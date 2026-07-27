@@ -19,7 +19,11 @@
     "phone": "ফোন",
     "address": "ঠিকানা",
     "rights": "সর্বস্বত্ব সংরক্ষিত।",
-    "description": "Redefining how true learning happens."
+    "description": "Redefining how true learning happens.",
+    "craftedFor": "পার্বত্য চট্টগ্রামের শিক্ষার্থীদের জন্য যত্নে তৈরি · বাংলাদেশে নির্মিত",
+    "explore": "ঘুরে দেখুন",
+    "account": "অ্যাকাউন্ট",
+    "blurb": "পার্বত্য চট্টগ্রাম ও এর বাইরের শিক্ষার্থীদের জন্য একটি অনলাইন শিক্ষা প্ল্যাটফর্ম।"
   },
   "classes": {
     "title": "আমাদের ক্লাসসমূহ",
