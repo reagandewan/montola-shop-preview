@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>পরমাণু কত ছোট? — নমুনা পাঠ</title>
+<meta name="lesson:class" content="৮">
+<meta name="lesson:subject" content="বিজ্ঞান">
+<meta name="lesson:chapter" content="অধ্যায় ৬ · পরমাণুর গঠন">
+<meta name="lesson:summary" content="চক ভেঙে ভেঙে দেখা — ভাঙা কি কোথাও গিয়ে থামে? নিজে চেষ্টা করে যাচাই করো।">
+<meta name="lesson:order" content="1">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#2E7D32;--gd:#1B5E20;--gs:#E8F5E9;--ink:#1A1A1A;--mut:#5b6b5d;--line:#d7e5d8;--bad:#B71C1C;--bads:#FDECEA}
+*{box-sizing:border-box;margin:0;padding:0}
+/* বাংলা অঙ্কের জন্য Noto Sans Bengali (OFL) */
+@font-face{font-family:'BnNum';src:url(/lesson-assets/bn-digits.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+09E6-09EF}
+body{background:#fff;color:var(--ink);font:500 17px/1.8 'BnNum','Hind Siliguri',sans-serif;padding:22px 18px 30px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:clamp(24px,5vw,32px);color:var(--gd);line-height:1.3;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:20px}
+h2{font-size:20px;color:var(--gd);margin:24px 0 8px}
+p{margin:10px 0}
+.box{background:var(--gs);border-left:5px solid var(--g);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.sim{border:2px dashed var(--line);border-radius:12px;padding:14px;margin:16px 0;background:#FAFCFA}
+.chalkbox{height:84px;display:flex;align-items:center;justify-content:center;background:#263238;border-radius:10px;margin:10px 0;overflow:hidden}
+#chalk{height:32px;background:#fafafa;border-radius:3px;transition:width .25s}
+.meter{display:flex;gap:18px;flex-wrap:wrap;font-weight:700;color:var(--gd);margin:6px 0}
+.btn{min-height:44px;border:0;border-radius:10px;background:var(--g);color:#fff;padding:9px 18px;font:700 16px 'BnNum','Hind Siliguri',sans-serif;cursor:pointer}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0}
+.op{display:block;width:100%;text-align:left;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;margin:7px 0;font:500 16px 'BnNum','Hind Siliguri',sans-serif;cursor:pointer;color:var(--ink)}
+.op.ok{border-color:var(--g);background:#C8E6C9}
+.op.bad{border-color:var(--bad);background:var(--bads)}
+.fb{margin-top:10px;border-radius:10px;font-size:15.5px}
+.fb:not(:empty){padding:10px 13px;background:var(--gs);border-left:5px solid var(--g)}
+.foot{margin-top:26px;padding-top:14px;border-top:1px solid #ddd;font-size:13px;color:var(--mut);text-align:center}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>পরমাণু কত ছোট?</h1>
+<p class="sub">অষ্টম শ্রেণি · বিজ্ঞান · অধ্যায় ৬</p>
+
+<p>পাহাড়ি ঝিরির পাথর পানির ঘষায় ভেঙে নুড়ি হয়, নুড়ি থেকে বালু, বালু থেকে আরও মিহি পলি। প্রশ্ন হলো — <b>এই ভাঙা কি কোথাও গিয়ে থামে?</b></p>
+
+<div class="sim">
+  <p><b>নিজে করে দেখো:</b> ১ সেন্টিমিটারের একটা চকের টুকরো। প্রতিবার অর্ধেক করবে।</p>
+  <div class="chalkbox"><div id="chalk" style="width:80%"></div></div>
+  <div class="meter"><span id="n">কতবার: ০</span><span id="len">মাপ: ১ সেন্টিমিটার</span></div>
+  <p id="msg"></p>
+  <div class="row">
+    <button class="btn" id="half">অর্ধেক করো</button>
+    <button class="btn alt" id="reset">আবার শুরু</button>
+  </div>
+</div>
+
+<div class="box">ভাঙতে ভাঙতে একসময় এমন একটা কণা পাওয়া যায়, যাকে ভাঙলে আর চক থাকে না। সেই ক্ষুদ্রতম কণার নাম <b>পরমাণু</b>।</div>
+
+<h2>যাচাই করো</h2>
+<div class="q">
+  <p><b>প্রশ্ন:</b> "অ্যাটম" শব্দটি এসেছে গ্রিক <i>atomos</i> থেকে। এর অর্থ কী?</p>
+  <div id="opts"></div>
+  <div class="fb" id="fb"></div>
+</div>
+
+<div class="foot">Montola School · www.montolaschool.com</div>
+
+</div>
+<script>
+(function(){
+  var bn = function(x){ return String(x).replace(/\d/g, function(d){ return '০১২৩৪৫৬৭৮৯'[d]; }); };
+
+  /* ---- চক ভাঙার সিমুলেশন ---- */
+  var cm = 1, times = 0;
+  var chalk = document.getElementById('chalk');
+  function draw(){
+    document.getElementById('n').textContent = 'কতবার: ' + bn(times);
+    var txt = cm >= 0.1 ? bn(cm.toFixed(cm < 1 ? 2 : 0)) + ' সেন্টিমিটার'
+            : cm >= 0.0001 ? bn((cm * 10).toPrecision(2)) + ' মিলিমিটার'
+            : bn((cm * 1e7).toPrecision(2)) + ' ন্যানোমিটার';
+    document.getElementById('len').textContent = 'মাপ: ' + txt;
+    chalk.style.width = Math.max(1.5, 80 * Math.pow(0.78, times)) + '%';
+    var m = '';
+    if (times >= 4 && times < 8) m = 'খালি চোখে আর ঠিকমতো দেখা যাচ্ছে না।';
+    else if (times >= 8 && times < 15) m = 'এখন অণুবীক্ষণ যন্ত্র লাগবে।';
+    else if (times >= 15 && times < 24) m = 'সাধারণ অণুবীক্ষণ যন্ত্রেও আর দেখা যায় না।';
+    else if (times >= 24) m = 'এখানেই থামতে হবে — এর পরের ভাগটা আর চক নয়, পরমাণু। ডেমোক্রিটাসই ঠিক ছিলেন।';
+    document.getElementById('msg').textContent = m;
+    document.getElementById('half').disabled = times >= 24;
+  }
+  document.getElementById('half').onclick = function(){ if (times < 24) { cm /= 2; times++; draw(); } };
+  document.getElementById('reset').onclick = function(){ cm = 1; times = 0; draw(); };
+  draw();
+
+  /* ---- কুইজ ---- */
+  var OPTS = [
+    ['অবিভাজ্য — যাকে আর ভাগ করা যায় না', true,  'ঠিক! গ্রিক ভাষায় a = না, tomos = কাটা।'],
+    ['ক্ষুদ্র',                            false, 'পরমাণু ক্ষুদ্র ঠিকই, কিন্তু শব্দটির মানে "যাকে ভাগ করা যায় না"।'],
+    ['নিরবচ্ছিন্ন',                        false, 'এটি ঠিক উল্টো — নিরবচ্ছিন্ন ছিল অ্যারিস্টটলের ধারণা।']
+  ];
+  var box = document.getElementById('opts'), fb = document.getElementById('fb');
+  OPTS.forEach(function(o){
+    var b = document.createElement('button');
+    b.className = 'op'; b.type = 'button'; b.textContent = o[0];
+    b.onclick = function(){
+      [].forEach.call(box.children, function(x){ x.disabled = true; });
+      b.className = 'op ' + (o[1] ? 'ok' : 'bad');
+      if (!o[1]) [].forEach.call(box.children, function(x, i){ if (OPTS[i][1]) x.className = 'op ok'; });
+      fb.textContent = o[2];
+    };
+    box.appendChild(b);
+  });
+
+  /* ---- নিজের উচ্চতা বাইরে জানানো (iframe-এ বসলে) ---- */
+  function tell(){
+    if (window.parent === window) return;
+    /* body-র উচ্চতা মাপি, documentElement নয় — documentElement কখনো
+       iframe-এর নিজের উচ্চতার চেয়ে ছোট হয় না, তাই পাঠ ছোট হলেও কমত না। */
+    var b = document.body, cs = getComputedStyle(b);
+    var h = b.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+    parent.postMessage({ montolaLessonHeight: Math.ceil(h) }, '*');
+  }
+  new ResizeObserver(tell).observe(document.body);
+  addEventListener('load', tell);
+  tell();
+})();
+</script>
+</body>
+</html>

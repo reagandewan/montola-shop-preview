@@ -1,0 +1,45 @@
+"use client";
+
+import Link from "next/link";
+import { useAuth } from "@/contexts/AuthContext";
+import { useI18n } from "@/contexts/I18nProvider";
+import LoadingSpinner from "@/components/LoadingSpinner";
+import { LuLock } from "react-icons/lu";
+
+/** পাঠগুলো শুধু লগইন করা ব্যবহারকারীর জন্য (শিক্ষক-অ্যাডমিনও দেখতে পারেন) */
+export default function RequireLogin({ children }: { children: React.ReactNode }) {
+    const { user, isLoading } = useAuth();
+    const { t } = useI18n();
+
+    if (isLoading) {
+        return (
+            <div className="min-h-[60vh] flex items-center justify-center">
+                <LoadingSpinner label={t("lessons.checking")} size="lg" />
+            </div>
+        );
+    }
+
+    if (!user) {
+        return (
+            <div className="min-h-[60vh] flex items-center justify-center px-6">
+                <div className="max-w-md w-full bg-white border border-gray-200 rounded-2xl p-8 text-center">
+                    <span className="w-14 h-14 rounded-full bg-primary-50 text-primary-600 flex items-center justify-center mx-auto mb-4">
+                        <LuLock size={26} />
+                    </span>
+                    <h2 className="text-xl font-bold text-gray-900 mb-2">{t("lessons.loginTitle")}</h2>
+                    <p className="text-gray-600 mb-6">{t("lessons.loginBody")}</p>
+                    <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                        <Link href="/auth/login" className="px-6 py-3 rounded-xl bg-primary-600 text-white font-semibold hover:bg-primary-700 transition">
+                            {t("auth.login")}
+                        </Link>
+                        <Link href="/auth/register" className="px-6 py-3 rounded-xl border-2 border-primary-600 text-primary-600 font-semibold hover:bg-primary-50 transition">
+                            {t("auth.register")}
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
+    return <>{children}</>;
+}

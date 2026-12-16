@@ -524,5 +524,16 @@
         "revealCta": "Tap to reveal how we teach",
         "principlesLabel": "6 principles",
         "hideCta": "Hide"
+    },
+    "lessons": {
+        "title": "Lessons",
+        "subtitle": "Interactive lessons — read, try, and check yourself.",
+        "classLabel": "Class",
+        "other": "Other",
+        "checking": "Checking…",
+        "loginTitle": "Lessons are for enrolled students",
+        "loginBody": "Please log in to open the lessons. Registration is free.",
+        "emptyTitle": "No lessons yet",
+        "emptyBody": "New lessons will appear here soon."
     }
 }
