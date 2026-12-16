@@ -11,6 +11,12 @@ import path from "path";
  *   <meta name="lesson:chapter" content="অধ্যায় ৬">
  *   <meta name="lesson:summary" content="এক লাইনের বর্ণনা">
  *   <meta name="lesson:order"   content="1">
+ *
+ * একটা পাঠ দুই রকমে থাকতে পারে — ভিডিও আর ইন্টারঅ্যাকটিভ। ইন্টারঅ্যাকটিভটা
+ * এই HTML ফাইলটাই। ভিডিও যোগ করতে শুধু নিচের লাইনটা <head>-এ লিখুন —
+ * YouTube লিঙ্কের শেষের আইডিটি (youtu.be/XXXX → XXXX):
+ *   <meta name="lesson:video"   content="XXXXXXXXXXX">
+ * লাইনটা না থাকলে ভিডিওর কার্ডটা “শীঘ্রই আসছে” লেখা অবস্থায় থাকবে।
  */
 export interface Lesson {
     slug: string;
@@ -20,6 +26,8 @@ export interface Lesson {
     chapter: string;
     summary: string;
     order: number;
+    /** YouTube আইডি — খালি হলে এই পাঠের ভিডিও সংস্করণ এখনো নেই */
+    videoId: string;
 }
 
 const DIR = path.join(process.cwd(), "public", "lessons");
@@ -41,6 +49,7 @@ function parse(slug: string, html: string): Lesson {
         chapter: meta(html, "lesson:chapter"),
         summary: meta(html, "lesson:summary"),
         order: parseInt(meta(html, "lesson:order") || "999", 10),
+        videoId: meta(html, "lesson:video"),
     };
 }
 
