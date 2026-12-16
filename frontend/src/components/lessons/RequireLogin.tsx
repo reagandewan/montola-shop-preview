@@ -6,10 +6,20 @@ import { useI18n } from "@/contexts/I18nProvider";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import { LuLock } from "react-icons/lu";
 
-/** পাঠগুলো শুধু লগইন করা ব্যবহারকারীর জন্য (শিক্ষক-অ্যাডমিনও দেখতে পারেন) */
+/**
+ * টেস্টিং পর্ব চলাকালীন পাঠগুলো সবার জন্য খোলা।
+ *
+ * নিচের সুইচটা `true` করলেই আগের নিয়ম ফিরে আসে — পাঠ দেখতে লগইন লাগবে
+ * (শিক্ষক-অ্যাডমিনও দেখতে পারেন)। এর বাইরে আর কিছু বদলাতে হবে না;
+ * `/lessons` ও `/lessons/<পাঠ>` দুটোই এই এক জায়গা থেকে নিয়ন্ত্রিত।
+ */
+const LOGIN_REQUIRED: boolean = false;
+
 export default function RequireLogin({ children }: { children: React.ReactNode }) {
     const { user, isLoading } = useAuth();
     const { t } = useI18n();
+
+    if (!LOGIN_REQUIRED) return <>{children}</>;
 
     if (isLoading) {
         return (
