@@ -8,6 +8,13 @@ import FormatChooser from "@/components/lessons/FormatChooser";
 
 type Props = { params: Promise<{ slug: string }> };
 
+/**
+ * পাঠগুলো public/lessons-এ ফাইল হিসেবে থাকে, তাই কোনগুলো আছে তা বিল্ডেই জানা।
+ * এটা false না হলে অজানা ठিকানা পাওয়া-যায়নি পাতা দেখালেও HTTP 200 বলত —
+ * সার্চ ইঞ্জিন তখন পাতাটাকে আসল বলে ধরত।
+ */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
     return getLessons().map((l) => ({ slug: l.slug }));
 }
