@@ -33,7 +33,7 @@ export default async function InteractiveLessonPage({ params }: Props) {
     return (
         <main className="min-h-screen bg-gray-50 pt-20 pb-10">
             <RequireLogin>
-                <div className="max-w-5xl mx-auto px-4">
+                <div className="max-w-7xl mx-auto px-6">
                     <LessonBack href={`/lessons/${lesson.slug}`} labelKey="lessons.backToLesson" />
                     <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">
                         <LessonFrame slug={lesson.slug} title={lesson.title} />

@@ -37,7 +37,7 @@ export default async function VideoLessonPage({ params }: Props) {
     return (
         <main className="min-h-screen bg-gray-50 pt-20 pb-10">
             <RequireLogin>
-                <div className="max-w-4xl mx-auto px-4">
+                <div className="max-w-7xl mx-auto px-6">
                     <LessonBack href={`/lessons/${lesson.slug}`} labelKey="lessons.backToLesson" />
                     <LessonHeading lesson={lesson} />
                     <div className="aspect-video bg-black rounded-2xl overflow-hidden border border-gray-200">

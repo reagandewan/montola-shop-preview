@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>আইসোটোপের ধর্ম ও ব্যবহার — যাচাইসহ পাঠ</title>
+<meta name="lesson:class" content="৮">
+<meta name="lesson:subject" content="বিজ্ঞান">
+<meta name="lesson:chapter" content="অধ্যায় ৬ · পরমাণুর গঠন">
+<meta name="lesson:summary" content="একই মৌল, আলাদা ভর — আর সেই পার্থক্য দিয়েই রোগ নির্ণয়, সার মাপা আর ফসিলের বয়স বের করা।">
+<meta name="lesson:order" content="4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* বাংলা অঙ্কের জন্য Noto Sans Bengali (OFL) — Hind Siliguri-তে ১ ও ৯ প্রায় একরকম দেখায় */
+@font-face{font-family:'BnNum';src:url(/lesson-assets/bn-digits.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+09E6-09EF}
+svg text{font-family:'BnNum','Hind Siliguri',sans-serif}
+:root{color-scheme:light;--g:#2E7D32;--gd:#1B5E20;--gs:#E8F5E9;--ink:#1A1A1A;--mut:#5b6b5d;--bad:#B71C1C;--bads:#FDECEA;--org:#E65100;--orgs:#FFF3E0;--line:#d7e5d8;--pr:#E53935;--ne:#78909C;--el:#1E88E5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#F4F8F4;color:var(--ink);font:500 17px/1.8 'BnNum','Hind Siliguri',sans-serif;overflow-x:clip}
+h1,h2,h3,b,strong,.lbl{font-weight:700}
+button{font:inherit;cursor:pointer;color:var(--ink);-webkit-text-fill-color:currentColor}
+input,select,textarea{color:var(--ink);background-color:#fff}
+.cf,.chip,.ordpick button,.sorter .bins button{color:var(--ink)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #F9A825;outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(max-width:600px){.wrap{padding:0 14px}}
+.t{display:inline;border:0;background:none;padding:0;margin:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline dotted var(--g) 2px;text-underline-offset:4px;cursor:help}
+.t:hover,.t.on{color:var(--gd);background:var(--gs);border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hdr{background:#fff;padding:14px 0 10px}
+/* হেডার এক সারিতে, পুরো প্রস্থ জুড়ে — শুধু শ্রেণি, বিষয়, অধ্যায় আর পাঠের নাম */
+.montola-header{border:2px solid var(--g);border-radius:12px;padding:13px 18px;background:#fff}
+.crumb{color:var(--g);font-weight:700;font-size:14px;line-height:1.5}
+.lname{font:900 23px/1.35 'BnNum','Hind Siliguri',sans-serif;color:var(--ink);margin-top:2px}
+@media(max-width:600px){.crumb{font-size:12.5px}.lname{font-size:18px}}
+</style>
+<div class="hdr"><div class="wrap">
+  <div class="montola-header">
+    <div class="crumb">অষ্টম শ্রেণি · বিজ্ঞান · অধ্যায় ৬ — পরমাণুর গঠন · পাঠ ৭ ও ৮</div>
+    <div class="lname">আইসোটোপের ধর্ম ও ব্যবহার — যাচাইসহ পাঠ</div>
+  </div>
+</div></div>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--gd);color:#fff;font-size:13px}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-top:7px;padding-bottom:7px}
+.steps{display:flex;gap:4px;flex:1}
+.steps i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}
+.steps i.on{background:#A5D6A7}
+.steps i.now{background:#F9A825}
+#barTxt{white-space:nowrap;font-weight:700}
+</style>
+<div class="bar"><div class="wrap"><div class="steps" id="steps"></div><span id="barTxt"></span></div></div>
+
+<style>
+.hero{background:var(--g);color:#fff;padding:26px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center}
+.hero h1{font-size:clamp(30px,7vw,44px);line-height:1.12;margin:0 0 10px}
+.hero p{margin:0 0 10px;color:#E8F5E9}
+.goals{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.goals ul{margin:4px 0 0;padding-left:20px}
+.howto{margin-top:10px;background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;font-size:15px}
+@media(max-width:560px){.hero .wrap{grid-template-columns:1fr}.hero svg{width:120px;justify-self:center;order:-1}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>একটা "ছদ্মবেশী" পরমাণু কী কী কাজে লাগে?</h1>
+    <p>শরীর না কেটেই ভেতরের রক্তনালি দেখা, গাছ না কেটেই সার কোথায় গেল তা মাপা, আর কোটি বছরের পুরনো হাড়ের বয়স বলে দেওয়া — তিনটে কাজই করা যায় একটিমাত্র কৌশলে। আজ সেই কৌশলটা শিখব।</p>
+    <div class="goals"><b>এই পাঠ শেষে তুমি পারবে:</b>
+      <ul><li>আইসোটোপদের রাসায়নিক ধর্ম এক কিন্তু ভর আলাদা — কেন, তা ব্যাখ্যা করতে</li><li>স্থায়ী ও অস্থায়ী আইসোটোপের পার্থক্য বলতে, আর তেজস্ক্রিয়তা কী তা বোঝাতে</li><li>চিকিৎসা, কৃষি, খাদ্য সংরক্ষণ ও ভূ-তাত্ত্বিক গবেষণায় আইসোটোপের ব্যবহার উদাহরণসহ বলতে</li><li>অর্ধায়ুর ধারণা কাজে লাগিয়ে সহজ হিসাবে ফসিলের বয়স বের করতে</li></ul>
+    </div>
+    <div class="howto">যে শব্দের নিচে <span class="t" style="cursor:default">সবুজ ফোঁটা-দাগ</span> আছে, সেখানে চাপ দাও (কম্পিউটারে মাউস রাখো) — শব্দটির বিস্তারিত ব্যাখ্যা দেখাবে।</div>
+  </div>
+  <svg viewBox="0 0 160 160" width="150" aria-hidden="true">
+    <circle cx="58" cy="80" r="26" fill="#EF5350"/>
+    <g stroke="#FFF59D" stroke-width="4" fill="none" stroke-linecap="round">
+      <path d="M92 58q10-7 20 0t20 0"/><path d="M92 80q10-7 20 0t20 0"/><path d="M92 102q10-7 20 0t20 0"/></g>
+    <circle cx="58" cy="80" r="36" fill="none" stroke="#A5D6A7" stroke-width="2.5" stroke-dasharray="6 7"/>
+    <text x="58" y="87" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#fff">14</text>
+    <text x="80" y="146" text-anchor="middle" font-family="Hind Siliguri" font-size="15" fill="#E8F5E9">বিকিরণ</text>
+  </svg>
+</div></section>
+
+<style>
+main{padding:18px 0 10px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 20px;overflow:hidden}
+.sec>h2{margin:0;background:var(--gs);color:var(--gd);font-size:20px;line-height:1.35;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sec>h2 small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.bd{padding:6px 16px 16px}
+.lockmsg{display:none;padding:14px 16px;color:var(--mut);font-size:15px}
+.sec.locked .bd{display:none}.sec.locked .lockmsg{display:block}.sec.locked>h2{background:#f1f3f1;color:#8a968b}
+p{margin:10px 0}
+.box{border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.box.tip{background:var(--gs);border-left:5px solid var(--g)}
+.box.warn{background:var(--orgs);border-left:5px solid var(--org)}
+.box.big{background:#FFFDE7;border-left:5px solid #F9A825}
+h3{font-size:18px;color:var(--gd);margin:20px 0 4px}
+.lbl{font-size:14px;color:var(--gd)}
+.btn{min-height:44px;border:0;border-radius:10px;background:var(--g);color:#fff;padding:8px 16px;font-weight:700}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn:disabled{background:#c9d3ca;color:#fff;border-color:#c9d3ca;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:100px;font:500 16px/1.7 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:10px}
+.hide{display:none!important}
+.fig{margin:14px 0;background:#FAFCFA;border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:13.5px;color:var(--mut);text-align:center;margin-top:6px;line-height:1.5}
+.flow{display:flex;flex-direction:column;margin:4px 0}
+.flow .n{border:2px solid var(--g);border-radius:10px;padding:7px 12px;background:#fff;font-size:15.5px;line-height:1.6}
+.flow .n.q{background:var(--gd);color:#fff;border-color:var(--gd)}
+.flow .n.x{border-color:var(--org);background:var(--orgs)}
+.flow .n.ok{background:#C8E6C9}
+.flow .ar{text-align:center;color:var(--g);font-weight:700;font-size:13.5px;line-height:1.35;padding:2px 0}
+.flow .ar::before{content:'↓';display:block;font-size:20px;line-height:1.1}
+.flow .br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.flow .br .n{height:100%}
+</style>
+<main><div class="wrap">
+
+<style>
+.q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#fff}
+.qs{margin:0 0 8px;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--g);border-radius:10px;padding:0 8px;margin-right:4px;vertical-align:2px}
+.tag.tf{background:#6A1B9A}.tag.nm{background:#1565C0}.tag.op{background:var(--org)}.tag.er{background:var(--bad)}.tag.fl{background:#00838F}
+.opts{display:grid;gap:8px}
+.op{text-align:left;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:var(--ink)}
+.op.sel{border-color:var(--g);background:var(--gs)}
+.op.ok{border-color:var(--g);background:#C8E6C9}
+.op.bad{border-color:var(--bad);background:var(--bads)}
+.op:disabled{cursor:default;color:var(--ink)}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.tfrow .op{text-align:center;font-weight:700}
+.t2 .lbl{margin:4px 0}
+.conf{margin:10px 0 6px;font-size:14px;color:var(--mut)}
+.cf{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:14px;margin:4px 4px 0 0}
+.cf.sel{border-color:var(--gd);background:var(--gd);color:#fff}
+.ni{width:150px;min-height:44px;font:600 18px 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:6px 10px}
+.ni.ok{border-color:var(--g);background:#C8E6C9}.ni.bad{border-color:var(--bad);background:var(--bads)}
+.fflow{display:grid;gap:8px;margin:8px 0}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.3fr);gap:6px;align-items:center}
+.frow .fn{border:2px solid var(--g);border-radius:10px;padding:6px 10px;font-size:15px;background:#fff}
+.frow .far{text-align:center;color:var(--g);font-weight:700}
+.fs{width:100%;min-height:44px;font:500 15px 'BnNum','Hind Siliguri',sans-serif;border:2px dashed #00838F;border-radius:10px;padding:4px 6px;background:#E0F7FA}
+.fs.ok{border:2px solid var(--g);background:#C8E6C9}.fs.bad{border:2px solid var(--bad);background:var(--bads)}
+.fix{grid-column:1/-1;font-size:14px;color:var(--bad)}
+@media(max-width:480px){.frow{grid-template-columns:1fr}.frow .far{transform:rotate(90deg)}}
+.fb{margin-top:8px;font-size:15.5px;border-radius:10px}
+.fb:not(:empty){padding:10px 12px}
+.fb.ok{background:#E8F5E9;border-left:5px solid var(--g)}
+.fb.bad{background:var(--bads);border-left:5px solid var(--bad)}
+.fb.neu{background:#F3F6F3}
+.fb .sol{display:block;margin-top:6px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.cphead{display:flex;align-items:center;gap:8px;margin-top:20px;background:var(--gd);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.cpnote{font-size:14px;color:var(--mut);margin:6px 0 0}
+.chk label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:16px}
+.chk input{width:22px;height:22px;margin-top:5px;flex:none;accent-color:var(--g)}
+</style>
+<style>
+.sorter .it{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.sorter .it p{margin:0 0 6px}
+.sorter .bins{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bins button{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 14px;font-size:15px}
+.sorter .bins button.ok{background:#C8E6C9;border-color:var(--g)}
+.sorter .bins button.bad{background:var(--bads);border-color:var(--bad)}
+.sorter .sf{font-size:14.5px;margin-top:6px}
+</style>
+<section class="sec" id="s0">
+  <h2>শুরুর আগে: তোমার অনুমান<small>৩টি প্রশ্ন · নম্বর নেই</small></h2>
+  <div class="bd">
+    <p>কিছু পড়ার আগে নিচের তিনটি প্রশ্নের উত্তর অনুমান করো। ভুল হলে কোনো সমস্যা নেই — আগে একবার ভেবে নিলে পরে পড়ার সময় মস্তিষ্ক উত্তরটা খুঁজতে থাকে, তাই মনে থাকে বেশি। উত্তর এখন দেখাব না; পাঠের শেষে মিলিয়ে দেখবে।</p>
+    <div id="pre"></div>
+  </div>
+</section>
+
+<style>
+.use{display:grid;gap:12px;margin:14px 0}
+.use .u{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;border:2px solid var(--g);border-radius:12px;padding:10px 12px;background:#fff;align-items:start}
+.use .u svg{width:72px;height:72px}
+.use .u h4{margin:0 0 4px;color:var(--gd);font-size:17px}
+.use .u p{margin:0;font-size:15.5px;line-height:1.65}
+@media(max-width:480px){.use .u{grid-template-columns:56px minmax(0,1fr)}.use .u svg{width:56px;height:56px}}
+.decay{border:2px dashed var(--line);border-radius:12px;padding:12px;margin:14px 0;background:#FAFCFA}
+.dgrid{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:10px 0}
+.dgrid i{display:block;aspect-ratio:1;border-radius:2px;background:#E53935;transition:background .3s}
+.dgrid i.g{background:#B0BEC5}
+.cnt{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.cnt div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;text-align:center}
+.cnt b{display:block;font:900 24px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.cnt span{font-size:13.5px;color:var(--mut)}
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 9px;text-align:center}
+.tbl th{background:var(--gs);color:var(--gd)}
+.tbl td:first-child{text-align:left}
+.wrapx{overflow-x:auto}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
+.cmp div{border-radius:10px;padding:10px 12px;font-size:15.5px}
+.cmp .a{background:#E8F5E9;border-top:5px solid var(--g)}
+.cmp .b{background:#FFF3E0;border-top:5px solid var(--org)}
+@media(max-width:480px){.cmp{grid-template-columns:1fr}}
+</style><style>
+.pick{display:grid;gap:8px;margin:8px 0}
+.pick button{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;text-align:left;color:var(--ink)}
+.pick button.ok{border-color:var(--g);background:#C8E6C9}
+.pick button.bad{border-color:var(--bad);background:var(--bads)}
+</style>
+<section class="sec locked" id="s1">
+  <h2>অংশ ১ · আইসোটোপের ধর্ম<small>রাসায়নিকভাবে এক, কিন্তু ভরে আলাদা</small></h2>
+  <div class="lockmsg">ওপরের অনুমান-প্রশ্নগুলোর উত্তর দিলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <p>গত পাঠে তুমি শিখেছ, একই মৌলের <button class="t" data-g="isotope">আইসোটোপদের</button> প্রোটন সংখ্যা এক কিন্তু নিউট্রন সংখ্যা আলাদা। এবার প্রশ্ন — এই পার্থক্যটা তাদের আচরণে কতটা প্রভাব ফেলে?</p>
+
+    <h3>রাসায়নিক ধর্মে পার্থক্য নেই</h3>
+    <p>একই মৌলের বিভিন্ন আইসোটোপের মধ্যে <button class="t" data-g="chemprop">রাসায়নিক ধর্মে</button> তেমন পার্থক্য নেই। <b>কারণ এদের প্রোটন ও ইলেকট্রন সংখ্যা সমান।</b></p>
+    <div class="box tip">রাসায়নিক বিক্রিয়ার সময় একটি পরমাণু অন্য পরমাণুর সাথে যোগাযোগ করে তার <b>বাইরের ইলেকট্রন</b> দিয়ে — নিউক্লিয়াসের ভেতরের নিউট্রন দিয়ে নয়। আইসোটোপদের ইলেকট্রন সংখ্যা ও বিন্যাস এক, তাই তাদের বিক্রিয়াও এক রকম।</div>
+    <div class="cmp">
+      <div class="a"><b>যা এক থাকে</b><br>প্রোটন সংখ্যা · ইলেকট্রন সংখ্যা · রাসায়নিক আচরণ · মৌলের নাম ও প্রতীক</div>
+      <div class="b"><b>যা আলাদা হয়</b><br>নিউট্রন সংখ্যা · ভরসংখ্যা · <button class="t" data-g="mass">ভর</button> · স্থায়ী নাকি অস্থায়ী</div>
+    </div>
+
+    <h3>তাহলে এদের আলাদা করে চেনা যায় কীভাবে?</h3>
+    <p>যেহেতু তাদের <b>ভর আলাদা</b>, তাই তাদের সহজেই শনাক্ত করা যায়। এই একটিমাত্র পার্থক্যই আইসোটোপকে বিজ্ঞানীদের হাতে এত কাজের জিনিস বানিয়ে দিয়েছে — কারণ রাসায়নিকভাবে সে হুবহু সাধারণ পরমাণুর মতোই আচরণ করবে, কিন্তু যন্ত্র দিয়ে তাকে আলাদা করে চেনা যাবে।</p>
+    <div class="box big"><b>এক কথায়:</b> আইসোটোপ হলো এমন এক "ছদ্মবেশী" পরমাণু — শরীর বা গাছের কাছে সে একদম স্বাভাবিক পরমাণু, কিন্তু বিজ্ঞানীর যন্ত্রের কাছে সে আলাদা করে ধরা পড়ে।</div>
+
+    <div class="cphead">যাচাই ১</div>
+    <p class="cpnote">এখানে কয়েক রকম প্রশ্ন আছে। বহুনির্বাচনিতে প্রথমবার ভুল হলে আরেকবার সুযোগ পাবে, তবে নম্বর ধরা হবে প্রথম চেষ্টারটাই — তাই আন্দাজে না চেপে আগে ভাবো।</p>
+    <div id="cp1"></div>
+  </div>
+</section><section class="sec locked" id="s2">
+  <h2>অংশ ২ · স্থায়ী, অস্থায়ী আর তেজস্ক্রিয়তা<small>কিছু নিউক্লিয়াস কেন নিজে থেকে ভেঙে যায়</small></h2>
+  <div class="lockmsg">যাচাই ১ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <p>সব আইসোটোপ এক রকম নয়। কিছু আইসোটোপের নিউক্লিয়াস <button class="t" data-g="stable">স্থায়ী</button> — কোটি বছরেও বদলায় না। আবার কিছু আইসোটোপ <button class="t" data-g="unstable">অস্থায়ী</button>।</p>
+    <div class="box tip"><b>অস্থায়ী আইসোটোপ বিভিন্ন তেজস্ক্রিয় রশ্মি ও কণা <button class="t" data-g="radiation">বিকিরণ</button> করে। তাই এদেরকে <button class="t" data-g="radioactive">তেজস্ক্রিয়</button> আইসোটোপ বলা হয়।</b> বিভিন্ন ক্ষেত্রে তেজস্ক্রিয় আইসোটোপের এই ধর্মটাই কাজে লাগানো হয়।</div>
+    <div class="wrapx"><table class="tbl">
+      <tr><th>আইসোটোপ</th><th>প্রোটন</th><th>নিউট্রন</th><th>স্থায়ী নাকি অস্থায়ী?</th></tr>
+      <tr><td>কার্বন-১২</td><td>৬</td><td>৬</td><td>স্থায়ী</td></tr>
+      <tr><td>কার্বন-১৩</td><td>৬</td><td>৭</td><td>স্থায়ী</td></tr>
+      <tr><td>কার্বন-১৪</td><td>৬</td><td>৮</td><td>অস্থায়ী — তেজস্ক্রিয়</td></tr>
+    </table></div>
+    <p class="cap" style="text-align:left">ছক ১ · কার্বনের তিনটি আইসোটোপ। নিউট্রন বেশি হয়ে গেলে নিউক্লিয়াস অস্বস্তিতে পড়ে যায় — তখন সে বিকিরণ ছেড়ে আরও স্থিতিশীল কিছুতে বদলে যেতে চায়।</p>
+
+    <h3>নিজে দেখো: অস্থায়ী পরমাণু সময়ের সাথে কমে যায়</h3>
+    <p>নিচের ছকে ১০০টি ঘর আছে। শুরুতে সবগুলোই লাল, অর্থাৎ সবই অস্থায়ী কার্বন-১৪ পরমাণু। সময় এগিয়ে নাও — দেখবে প্রতিবার প্রায় অর্ধেক পরমাণু ভেঙে ধূসর হয়ে যাচ্ছে। যত সময়ে অর্ধেক ভেঙে যায়, তাকে বলে <button class="t" data-g="halflife">অর্ধায়ু</button>; কার্বন-১৪-এর ক্ষেত্রে সেটা প্রায় ৫,৭৩০ বছর।</p>
+    <div class="decay">
+      <div class="dgrid" id="dGrid"></div>
+      <div class="cnt">
+        <div><b id="dYear">০</b><span>কত বছর পেরিয়েছে</span></div>
+        <div><b id="dLeft">১০০</b><span>অস্থায়ী (লাল) বাকি</span></div>
+        <div><b id="dGone">০</b><span>ভেঙে গেছে (ধূসর)</span></div>
+      </div>
+      <div class="row"><button class="btn" id="dStep">৫,৭৩০ বছর এগোও</button><button class="btn alt" id="dReset">আবার শুরু</button></div>
+      <div class="fb neu" id="dFb" style="padding:10px 12px">সময় এগিয়ে দেখো — কত দ্রুত লাল ঘর কমে যায়।</div>
+    </div>
+    <div class="box warn"><b>এখানেই আসল চাবিকাঠি:</b> লাল আর ধূসরের <b>অনুপাত</b> দেখলেই বলে দেওয়া যায় কত সময় পেরিয়েছে। ঠিক এই নিয়মেই বিজ্ঞানীরা ফসিলের বয়স বের করেন — সেটা অংশ ৪-এ দেখবে।</div>
+
+    <div class="cphead">যাচাই ২</div>
+    <p class="cpnote">সংজ্ঞা মনে রাখার পাশাপাশি এবার একটু হিসাবও করতে হবে।</p>
+    <div id="cp2"></div>
+  </div>
+</section><section class="sec locked" id="s3">
+  <h2>অংশ ৩ · চিকিৎসা ও কৃষিক্ষেত্রে ব্যবহার<small>না কেটে ভেতরে দেখা, আর সার কোথায় যাচ্ছে তা মাপা</small></h2>
+  <div class="lockmsg">যাচাই ২ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <p>তেজস্ক্রিয় আইসোটোপের বিকিরণ বাইরে থেকে যন্ত্র দিয়ে ধরা যায় — আর সে রাসায়নিকভাবে স্বাভাবিক পরমাণুর মতোই আচরণ করে। এই দুটো বৈশিষ্ট্য একসাথে মেলালেই অসাধারণ কিছু কাজ করা যায়।</p>
+
+    <h3>চিকিৎসা ক্ষেত্রে</h3>
+    <div class="use">
+      <div class="u"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 40c6-14 14-22 24-26" stroke="#C62828" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M14 48c8-16 18-24 30-28" stroke="#EF9A9A" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="44" cy="20" r="6" fill="#43A047"/><circle cx="32" cy="30" r="5" fill="#43A047"/><circle cx="22" cy="38" r="4" fill="#43A047"/></svg>
+        <div><h4>ক্ষতিগ্রস্ত রক্তনালি খুঁজে বের করা</h4><p>কোনো ক্ষুদ্র রক্তনালি ক্ষতিগ্রস্ত হলে রক্তের মাধ্যমে নির্দিষ্ট কতগুলো মৌলের তেজস্ক্রিয় আইসোটোপ পাঠিয়ে তা শনাক্ত করা যায়। এভাবে ব্যবহার করা আইসোটোপকে <button class="t" data-g="tracer">ট্রেসার</button> বলে।</p></div></div>
+      <div class="u"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#E1F5FE" stroke="#0288D1" stroke-width="2"/><circle cx="28" cy="30" r="8" fill="#90A4AE"/><g fill="#7B1FA2"><circle cx="42" cy="22" r="3.5"/><circle cx="46" cy="36" r="3.5"/><circle cx="36" cy="46" r="3.5"/></g></svg>
+        <div><h4>ক্যান্সার শনাক্ত ও ধ্বংস</h4><p><button class="t" data-g="cancer">ক্যান্সারে</button> আক্রান্ত রোগীর কোন কোষ ক্যান্সার আক্রান্ত, তা আইসোটোপ দিয়ে নির্ণয় করা যায়। আবার আক্রান্ত কোষ ধ্বংস করা যায় আইসোটোপের তেজস্ক্রিয় বিকিরণ ব্যবহার করে।</p></div></div>
+      <div class="u"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="16" width="36" height="34" rx="5" fill="#E8EAF6" stroke="#3949AB" stroke-width="2"/><rect x="24" y="24" width="4" height="20" fill="#5C6BC0"/><rect x="34" y="24" width="4" height="20" fill="#5C6BC0"/><g stroke="#AB47BC" stroke-width="2.5"><path d="M20 10v4M32 8v6M44 10v4"/></g></svg>
+        <div><h4>যন্ত্রপাতি জীবাণুমুক্ত করা</h4><p>এছাড়াও তেজস্ক্রিয় রশ্মি ব্যবহার করে ডাক্তারি যন্ত্রপাতি <button class="t" data-g="sterile">জীবাণুমুক্ত</button> করা হয়। তাপ দিলে নষ্ট হয়ে যায় এমন যন্ত্রের জন্য এটা বিশেষ কাজের।</p></div></div>
+    </div>
+
+    <h3>কৃষিক্ষেত্রে</h3>
+    <div class="use">
+      <div class="u"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="54" rx="16" ry="5" fill="#C5E1A5"/><path d="M32 54V22" stroke="#558B2F" stroke-width="3"/><path d="M32 34c-10-2-14-10-14-10s10-2 14 10zM32 28c10-2 14-10 14-10s-10-2-14 10z" fill="#7CB342"/><circle cx="46" cy="16" r="6" fill="#43A047"/><text x="46" y="20" text-anchor="middle" font-family="Arial" font-size="8" font-weight="700" fill="#fff">P</text></svg>
+        <div><h4>সার ব্যবস্থাপনা</h4><p>কখন কোন সার কী পরিমাণ ব্যবহার করতে হবে তা জানতে তেজস্ক্রিয় আইসোটোপ ব্যবহার করা হয়। <button class="t" data-g="phosphorus">ফসফরাস-৩২</button> মেশানো সার দিলে বাইরে থেকে মেপেই বোঝা যায় সার গাছের কোন অংশে কতটা পৌঁছেছে — গাছ না কেটেই।</p></div></div>
+      <div class="u"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="34" rx="10" ry="14" fill="#8D6E63"/><g stroke="#4E342E" stroke-width="2"><path d="M22 28l-10-6M22 36l-10 2M42 28l10-6M42 36l10 2"/></g><circle cx="28" cy="26" r="2.5" fill="#fff"/><circle cx="36" cy="26" r="2.5" fill="#fff"/><g stroke="#E65100" stroke-width="2.5" stroke-linecap="round"><path d="M14 10l6 6M32 6v8M50 10l-6 6"/></g></svg>
+        <div><h4><button class="t" data-g="pest">পতঙ্গ নিয়ন্ত্রণ</button></h4><p>কৃষিক্ষেত্রে পতঙ্গ নিয়ন্ত্রণে আইসোটোপের তেজস্ক্রিয় রশ্মি ব্যবহার করা হয়। এতে কীটনাশকের ব্যবহার কমে, ফলে মাটি ও পানি কম দূষিত হয়।</p></div></div>
+    </div>
+
+    <h3>মিলিয়ে নাও: কোনটা কোন ক্ষেত্রে?</h3>
+    <div class="sorter" id="sortUse"></div>
+
+    <div class="cphead">যাচাই ৩</div>
+    <p class="cpnote">এবারের প্রশ্নে শুধু "কী ব্যবহার হয়" নয়, "কেন ওটাই কাজ করে" — সেটাও ভাবতে হবে।</p>
+    <div id="cp3"></div>
+  </div>
+</section><section class="sec locked" id="s4">
+  <h2>অংশ ৪ · খাদ্য সংরক্ষণ ও ফসিলের বয়স<small>গামা রশ্মি আর সময়ের ঘড়ি</small></h2>
+  <div class="lockmsg">যাচাই ৩ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>খাদ্যদ্রব্য সংরক্ষণে</h3>
+    <p>ব্যাকটেরিয়াসহ অনেক জীবাণু তেজস্ক্রিয় রশ্মিতে মারা যায়। তাই তেজস্ক্রিয় রশ্মি ব্যবহার করে খাদ্যদ্রব্য বা ফলমূলকে জীবাণুমুক্ত করে সংরক্ষণ করা হয়।</p>
+    <div class="fig"><svg viewBox="0 0 320 110" aria-label="গামা রশ্মি ফলের ওপর পড়ে ভেতরের ব্যাকটেরিয়া মারছে">
+      <g stroke="#FB8C00" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M10 30q12-8 24 0t24 0"/><path d="M10 52q12-8 24 0t24 0"/><path d="M10 74q12-8 24 0t24 0"/></g>
+      <g fill="#E53935"><path d="M110 34c-16 0-26 12-26 26s12 28 26 38c14-10 26-24 26-38s-10-26-26-26z"/></g>
+      <g fill="#43A047"><path d="M110 34c-4-8-12-10-18-9 2 7 9 11 18 9zM110 34c4-8 12-10 18-9-2 7-9 11-18 9z"/></g>
+      <circle cx="230" cy="58" r="34" fill="#E0F7FA" stroke="#00838F" stroke-width="2"/>
+      <g stroke="#9E9E9E" stroke-width="2.5" stroke-linecap="round"><path d="M214 46l10 8M224 46l-10 8M238 62l10 8M248 62l-10 8M220 70l10 6"/></g>
+      <text x="230" y="104" text-anchor="middle" font-family="Hind Siliguri" font-size="13" fill="#5b6b5d">জীবাণু মারা যাচ্ছে</text>
+      <text x="34" y="98" text-anchor="middle" font-family="Hind Siliguri" font-size="13" fill="#5b6b5d">গামা রশ্মি</text>
+    </svg><div class="cap">চিত্র ১ · <button class="t" data-g="gamma">গামা রশ্মি</button> ফলের ভেতরে ঢুকে জীবাণুর কোষ নষ্ট করে দেয়, কিন্তু ফলটা রান্না হয় না বা নষ্ট হয় না। তাই ফল অনেক দিন ভালো থাকে।</div></div>
+    <div class="box warn"><b>মনে রেখো:</b> রশ্মি দিয়ে জীবাণুমুক্ত করা মানে খাবারটা নিজে তেজস্ক্রিয় হয়ে যাওয়া নয়। রশ্মি ভেতর দিয়ে চলে যায়, জীবাণু মারে, কিন্তু খাবারে কোনো তেজস্ক্রিয় পদার্থ রেখে যায় না।</div>
+
+    <h3>ভূ-তাত্ত্বিক বৈজ্ঞানিক গবেষণায়</h3>
+    <p>তোমরা অনেক সময় খবরে শুনে থাক যে, কোনো দেশে কয়েক কোটি বছরের পুরনো <button class="t" data-g="fossil">ফসিল</button> পাওয়া গেছে। কীভাবে বিজ্ঞানীরা জানেন যে, ফসিলটি কত বছরের পুরনো?</p>
+    <div class="box tip">এটি জানা যায় <b>আইসোটোপের ক্ষয় থেকে</b>। কোনো ফসিলে স্থায়ী ও অস্থায়ী আইসোটোপের <b>অনুপাত</b> থেকে বোঝা যায় ফসিলটি কত বছরের পুরনো।</div>
+    <div class="fig"><div class="flow">
+      <div class="n q">জীবিত অবস্থায়: দেহে <button class="t" data-g="carbon14">কার্বন-১৪</button>-এর পরিমাণ স্থির থাকে</div>
+      <div class="ar">মৃত্যুর পর নতুন কার্বন-১৪ আর ঢোকে না</div>
+      <div class="n x">পুরনো কার্বন-১৪ ভাঙতে থাকে, পরিমাণ কমতে থাকে</div>
+      <div class="ar">যন্ত্র দিয়ে এখন কতটা বাকি আছে তা মাপা হয়</div>
+      <div class="n ok">অনুপাত দেখে বলা যায় কত বছর আগে মারা গিয়েছিল</div>
+    </div><div class="cap">চিত্র ২ · কার্বন-১৪ এক ধরনের "ঘড়ি" — মৃত্যুর মুহূর্তে চালু হয়ে যায়, আর ক্ষয়ের হার দেখে সময় পড়া যায়।</div></div>
+
+    <h3>নিজে করো: ফসিলের বয়স বের করো</h3>
+    <p>নিচে একটি ফসিলে কার্বন-১৪ কতটা অবশিষ্ট আছে, সেটা ঠিক করো। অংশ ২-এর ছক মনে করো — প্রতি অর্ধায়ুতে অর্ধেক কমে। কার্বন-১৪-এর অর্ধায়ু প্রায় ৫,৭৩০ বছর।</p>
+    <div class="decay">
+      <p class="lbl">ফসিলে কার্বন-১৪ অবশিষ্ট আছে:</p>
+      <div class="pick" id="agePick"></div>
+      <div class="fb" id="ageFb"></div>
+    </div>
+
+    <div class="cphead">যাচাই ৪</div>
+    <p class="cpnote">এটাই শেষ অংশের যাচাই। এরপর পুরো পাঠের চূড়ান্ত যাচাই খুলবে।</p>
+    <div id="cp4"></div>
+  </div>
+</section>
+
+<style>
+.ordpick{display:flex;flex-wrap:wrap;gap:6px}
+.ordpick button{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 12px}
+.ordpick button:disabled{opacity:.35}
+.ordline{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:6px 10px;font-weight:700;color:var(--gd);margin-top:8px}
+.stim{background:#FFFDE7;border:2px solid #F9A825;border-radius:12px;padding:10px 14px;margin:12px 0}
+.res{border-radius:14px;padding:14px;margin:16px 0;border:2px solid var(--g);background:#fff}
+.res .score{font-size:40px;font-weight:700;color:var(--gd);line-height:1.1}
+.res h3{margin-top:14px}
+.res ul{margin:6px 0;padding-left:20px}
+.pv{display:grid;gap:6px}
+.pv div{background:#F3F6F3;border-radius:10px;padding:8px 10px;font-size:15px}
+.brk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.brk div{background:#F3F6F3;border-radius:10px;padding:6px 10px;font-size:14px}
+.brk b{display:block;font-size:18px;color:var(--gd)}
+</style>
+<section class="sec locked" id="s5">
+  <h2>চূড়ান্ত যাচাই<small>আগে মনে করে লেখো, তারপর সব ধরনের প্রশ্ন</small></h2>
+  <div class="lockmsg">যাচাই ৪ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>ধাপ ১ · বই না দেখে মনে করে লেখো</h3>
+    <p>পাতা ওপরের দিকে না গিয়ে এই পাঠ থেকে যা যা মনে আছে, সব লিখে ফেলো — আইসোটোপের ধর্ম, তেজস্ক্রিয়তা কী, আর কোন ক্ষেত্রে কীভাবে ব্যবহার হয়। না দেখে মনে করার এই চেষ্টাটাই স্মৃতিকে সবচেয়ে পাকা করে।</p>
+    <textarea id="frTxt" placeholder="যা মনে আছে লেখো…"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="frBtn">লেখা শেষ — মিলিয়ে দেখো</button></div>
+    <div id="frOut" class="hide">
+      <div class="chk" id="frList"><b>নিচের কোনগুলো তুমি লিখতে পেরেছ? সৎভাবে টিক দাও:</b></div>
+      <p class="lbl" id="frCount"></p>
+    </div>
+    <div id="finWrap" class="hide">
+      <h3>ধাপ ২ · মিশ্র প্রশ্ন</h3>
+      <p class="cpnote">এখানে প্রশ্নগুলো ইচ্ছা করে এলোমেলো করে সাজানো, যাতে প্রতিটি প্রশ্নে তোমাকে নিজেকেই বুঝতে হয় কোন ধারণা লাগবে।</p>
+      <div id="fin"></div>
+      <h3>ধাপ ৩ · সৃজনশীল প্রশ্ন</h3>
+      <div class="stim"><b>উদ্দীপক:</b> খাগড়াছড়ির একটি হাসপাতালে দুজন রোগীর চিকিৎসা চলছে। <b>প্রথম রোগীর</b> পেটের ভেতরে কোন ছোট রক্তনালি ক্ষতিগ্রস্ত হয়েছে, তা খুঁজে বের করতে ডাক্তার রক্তে একটি তেজস্ক্রিয় আইসোটোপ পাঠিয়ে বাইরে থেকে যন্ত্র দিয়ে তার গতিপথ দেখলেন। <b>দ্বিতীয় রোগীর</b> শরীরে কিছু অস্বাভাবিক কোষ পাওয়া গেছে; সেগুলোর ওপর নিয়ন্ত্রিত মাত্রায় তেজস্ক্রিয় বিকিরণ প্রয়োগ করা হলো।</div>
+      <div id="cq"></div>
+      <div id="finRes"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sum li{margin:4px 0}
+.fc{border-radius:14px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:19px;font-weight:700;border:2px solid var(--g);background:var(--gs);color:var(--gd);cursor:pointer;width:100%}
+.fc.back{background:var(--g);color:#fff}
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sched div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:14px}
+.sched b{display:block;font-size:16px;color:var(--gd)}
+.sched .due{border-color:var(--org);background:var(--orgs)}
+.sched .done{border-color:var(--g);background:#C8E6C9}
+</style>
+<section class="sec locked" id="s6">
+  <h2>মনে রাখো · আর কিছুদিন পর আবার যাচাই<small>সারসংক্ষেপ, ফ্ল্যাশকার্ড ও রিভিউ</small></h2>
+  <div class="lockmsg">চূড়ান্ত যাচাই শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>মনে রাখো</h3>
+    <ul class="sum" id="sumList"></ul>
+
+    <h3>ফ্ল্যাশকার্ড</h3>
+    <p class="cpnote">কার্ডের প্রশ্নটা পড়ে আগে মুখে বা খাতায় উত্তর বলো, তারপর কার্ডে চাপ দিয়ে উল্টাও। না পারলে "পারিনি" চাপলে কার্ডটা আবার পরে আসবে।</p>
+    <button class="fc" id="fc"></button>
+    <div class="row" style="margin-top:8px;justify-content:space-between"><span class="lbl" id="fcLeft"></span><span class="row"><button class="btn alt" id="fcNo">পারিনি</button><button class="btn" id="fcYes">পেরেছি</button></span></div>
+
+    <h3>কিছুদিন পর আবার যাচাই</h3>
+    <p>আজ যা শিখলে, কয়েক দিনের মধ্যে তার অনেকটা ভুলে যাওয়াই স্বাভাবিক। কিন্তু ঠিক ভুলে যাওয়ার মুখে আবার মনে করলে স্মৃতি অনেক পাকা হয়। তাই নিচের দিনগুলোয় ফিরে এসে রিভিউ দাও।</p>
+    <div class="sched" id="sched"></div>
+    <div class="row"><button class="btn" id="revBtn">এখন রিভিউ দাও</button></div>
+    <div id="rev"></div>
+    <div id="revRes"></div>
+  </div>
+</section>
+
+</div></main>
+
+<style>
+#pop{position:absolute;z-index:50;width:min(340px,calc(100vw - 16px));background:#fff;border:2px solid var(--g);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 14px 14px;font-size:15.5px;line-height:1.7}
+#pop.sheet{position:fixed;left:0;right:0;bottom:0;top:auto!important;width:auto;max-height:62vh;overflow-y:auto;border-radius:16px 16px 0 0;border-width:2px 0 0}
+#pop .pt{font-size:19px;font-weight:700;color:var(--gd);padding-right:36px;line-height:1.35}
+#pop .ps{font-size:13px;color:var(--mut);margin-bottom:6px}
+#pop .pd p{margin:6px 0}
+#pop .px{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:var(--gs);color:var(--gd);font-size:22px;line-height:1}
+#pop svg{width:100%;height:auto;max-height:120px;margin:6px 0}
+</style>
+<div id="pop" role="dialog" aria-live="polite" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const bn=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='montola-c8-sci-ch6-p78-v1';
+let S={step:0,pre:{},res:{},fin:[],done:null,rev:[]};
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const MON=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const addD=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return bn(d)+' '+MON[m-1]};
+
+/* ================= glossary ================= */
+const G={
+isotope:['আইসোটোপ','Isotope','একই মৌলের এমন পরমাণু, যাদের প্রোটন সংখ্যা সমান কিন্তু নিউট্রন সংখ্যা ভিন্ন, তাই ভরসংখ্যাও ভিন্ন।<p>যেমন কার্বন-১২, কার্বন-১৩ ও কার্বন-১৪ — তিনটিরই প্রোটন ৬টি, কিন্তু নিউট্রন যথাক্রমে ৬, ৭ ও ৮টি।</p>'],
+ radioactive:['তেজস্ক্রিয়','Radioactive','যে পরমাণুর নিউক্লিয়াস অস্থায়ী এবং নিজে থেকেই রশ্মি বা কণা ছুড়ে দেয়, তাকে তেজস্ক্রিয় বলে।<p>এই ছুড়ে দেওয়ার কাজটা বাইরে থেকে তাপ বা চাপ দিয়ে থামানো যায় না — নিউক্লিয়াস নিজের নিয়মেই এটা করে।</p>'],
+ unstable:['অস্থায়ী','Unstable','যে নিউক্লিয়াস নিজের গঠনে স্বস্তিতে নেই, তাই সময়ের সাথে বদলে গিয়ে আরও স্থিতিশীল কিছুতে পরিণত হয়।<p>নিউক্লিয়াসে প্রোটন ও নিউট্রনের অনুপাত ঠিকঠাক না হলে সে অস্থায়ী হয়ে পড়ে।</p>'],
+ stable:['স্থায়ী','Stable','যে নিউক্লিয়াস নিজে থেকে বদলায় না — কোটি কোটি বছর পরেও একই থাকে।<p>কার্বন-১২ ও কার্বন-১৩ স্থায়ী, কিন্তু কার্বন-১৪ অস্থায়ী।</p>'],
+ radiation:['বিকিরণ','Radiation','অস্থায়ী নিউক্লিয়াস থেকে বেরিয়ে আসা রশ্মি বা কণা।<p>প্রধানত তিন রকম — আলফা কণা, বিটা কণা আর গামা রশ্মি। গামা রশ্মি সবচেয়ে ভেদনক্ষম, অর্থাৎ অনেক পুরু জিনিসের ভেতর দিয়েও যেতে পারে।</p>'],
+ gamma:['গামা রশ্মি','Gamma ray','অত্যন্ত শক্তিশালী ও ভেদনক্ষম বিকিরণ, যা অস্থায়ী নিউক্লিয়াস থেকে বের হয়।<p>এটি জীবাণুর কোষ নষ্ট করে দিতে পারে — তাই খাদ্য সংরক্ষণে ও যন্ত্রপাতি জীবাণুমুক্ত করতে ব্যবহার হয়। তবে বেশি মাত্রায় মানুষের জন্যও ক্ষতিকর।</p>'],
+ tracer:['ট্রেসার','Tracer','তেজস্ক্রিয় আইসোটোপকে যখন শরীরে বা গাছে পাঠিয়ে তার গতিপথ অনুসরণ করা হয়, তখন তাকে ট্রেসার বলে।<p>বিকিরণ ধরা পড়ে বলে বাইরে থেকে যন্ত্র দিয়েই বোঝা যায় সে কোথায় পৌঁছেছে — শরীর না কেটেই।</p>'],
+ halflife:['অর্ধায়ু','Half-life','যত সময়ে কোনো তেজস্ক্রিয় পদার্থের অর্ধেক পরমাণু ভেঙে অন্য কিছুতে পরিণত হয়, সেই সময়কে তার অর্ধায়ু বলে।<p>কার্বন-১৪-এর অর্ধায়ু প্রায় ৫,৭৩০ বছর। প্রতিটি মৌলের অর্ধায়ু নির্দিষ্ট ও অপরিবর্তনীয় — এই নিয়মটাই ফসিলের বয়স বের করার চাবিকাঠি।</p>'],
+ fossil:['ফসিল','Fossil','বহু বছর আগে মারা যাওয়া প্রাণী বা উদ্ভিদের দেহের যে অংশ মাটি বা পাথরের ভেতরে চাপা পড়ে টিকে গেছে।<p>হাড়, দাঁত, খোলস বা গাছের গুঁড়ি — এগুলো থেকেই বিজ্ঞানীরা অতীতের প্রাণের ইতিহাস জানেন।</p>'],
+ cancer:['ক্যান্সার','Cancer','যে রোগে শরীরের কিছু কোষ নিয়ম ভেঙে অস্বাভাবিকভাবে বাড়তে থাকে এবং আশপাশের সুস্থ কোষের ক্ষতি করে।<p>তেজস্ক্রিয় বিকিরণ দিয়ে এই অস্বাভাবিক কোষগুলোকে ধ্বংস করা যায় — একে রেডিওথেরাপি বলে।</p>'],
+ sterile:['জীবাণুমুক্ত','Sterile','যেখানে কোনো জীবন্ত জীবাণু নেই, এমন অবস্থা।<p>অস্ত্রোপচারের যন্ত্রপাতি জীবাণুমুক্ত না হলে রোগীর শরীরে সংক্রমণ হতে পারে।</p>'],
+ chemprop:['রাসায়নিক ধর্ম','Chemical property','কোন পদার্থ কার সাথে কীভাবে বিক্রিয়া করে — সেই বৈশিষ্ট্য।<p>রাসায়নিক ধর্ম প্রধানত ইলেকট্রন বিন্যাসের ওপর নির্ভর করে। আইসোটোপদের ইলেকট্রন সংখ্যা এক বলেই তাদের রাসায়নিক ধর্মও প্রায় এক।</p>'],
+ phosphorus:['ফসফরাস-৩২','Phosphorus-32 (³²P)','ফসফরাসের একটি তেজস্ক্রিয় আইসোটোপ — ১৫টি প্রোটন ও ১৭টি নিউট্রন।<p>গাছ ফসফরাস সার হিসেবে গ্রহণ করে। তাই ³²P মেশানো সার দিলে বাইরে থেকে মেপেই বোঝা যায়, সার গাছের কোন অংশে কতটা পৌঁছাল।</p>'],
+ carbon14:['কার্বন-১৪','Carbon-14 (¹⁴C)','কার্বনের একটি অস্থায়ী তেজস্ক্রিয় আইসোটোপ — ৬টি প্রোটন ও ৮টি নিউট্রন।<p>জীবিত অবস্থায় প্রতিটি প্রাণী ও উদ্ভিদের দেহে কার্বন-১৪-এর পরিমাণ মোটামুটি স্থির থাকে। মৃত্যুর পর নতুন করে আর ঢোকে না, পুরনোটা ক্ষয় হতে থাকে — এই ক্ষয় থেকেই বয়স বের করা হয়।</p>'],
+ mass:['ভর','Mass','কোনো বস্তুতে কতটা পদার্থ আছে, তার পরিমাণ।<p>আইসোটোপদের রাসায়নিক আচরণ এক হলেও ভর আলাদা — এই ভরের পার্থক্যই তাদের আলাদা করে চেনার সুযোগ করে দেয়।</p>'],
+ pest:['পতঙ্গ নিয়ন্ত্রণ','Pest control','ফসলের ক্ষতি করে এমন পোকামাকড়ের সংখ্যা কমিয়ে রাখার ব্যবস্থা।<p>তেজস্ক্রিয় রশ্মি দিয়ে পুরুষ পোকাকে বন্ধ্যা করে ছেড়ে দিলে পরের প্রজন্মের সংখ্যা কমে যায় — এতে কীটনাশক কম লাগে।</p>']
+};
+const pop=$('#pop');let popFor=null,popT=null;
+const hoverOK=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function openPop(el){
+  const g=G[el.dataset.g];if(!g)return;
+  if(popFor)popFor.classList.remove('on');
+  popFor=el;el.classList.add('on');el.setAttribute('aria-expanded','true');
+  pop.innerHTML=`<button class="px" aria-label="বন্ধ করো">×</button><div class="pt">${g[0]}</div>${g[1]?`<div class="ps">${g[1]}</div>`:''}<div class="pd">${g[2]}</div>`;
+  pop.hidden=false;
+  if(innerWidth<700){pop.className='sheet';pop.style.left='';pop.style.top=''}
+  else{pop.className='';const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+    let x=r.left+scrollX;x=Math.max(8+scrollX,Math.min(x,scrollX+innerWidth-w-12));
+    let y=r.bottom+scrollY+8;if(r.bottom+h+16>innerHeight&&r.top>h+16)y=r.top+scrollY-h-8;
+    pop.style.left=x+'px';pop.style.top=y+'px'}
+}
+function closePop(){pop.hidden=true;if(popFor){popFor.classList.remove('on');popFor.setAttribute('aria-expanded','false')}popFor=null}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.t[data-g]');
+  if(t){e.preventDefault();if(popFor===t&&!pop.hidden)closePop();else openPop(t);return}
+  if(e.target.closest('.px')||!e.target.closest('#pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+if(hoverOK){
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('.t[data-g]');if(t){clearTimeout(popT);if(popFor!==t)openPop(t)}else if(e.target.closest('#pop'))clearTimeout(popT)});
+  document.addEventListener('mouseout',e=>{if(e.target.closest('.t[data-g]')||e.target.closest('#pop')){clearTimeout(popT);popT=setTimeout(()=>{if(!pop.matches(':hover'))closePop()},300)}});
+}
+document.querySelectorAll('.t[data-g]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.type='button'});
+
+/* ================= item banks =================
+ types: mcq (o[0] correct) · tf (v, r[0] correct reason) · num (a, tol, u, h, sol) · open (model, pts) · err (l, bad, ex) · fill (rows: [left,[opts... first correct]], ex) */
+const SEC={s1:'অংশ ১ · আইসোটোপের ধর্ম',s2:'অংশ ২ · স্থায়ী, অস্থায়ী ও তেজস্ক্রিয়তা',s3:'অংশ ৩ · চিকিৎসা ও কৃষিতে ব্যবহার',s4:'অংশ ৪ · খাদ্য সংরক্ষণ ও ফসিলের বয়স'};
+const PRE=[
+{id:'p1',q:'কার্বন-১২ আর কার্বন-১৪ — এদের রাসায়নিক আচরণ কেমন?',o:[['প্রায় একই রকম, কারণ ইলেকট্রন সংখ্যা সমান'],['সম্পূর্ণ আলাদা, কারণ ভর আলাদা'],['কার্বন-১৪ কোনো বিক্রিয়াই করে না'],['কার্বন-১২ বেশি সক্রিয়, কারণ হালকা']]},
+ {id:'p2',q:'ডাক্তার শরীরের ভেতরে রক্ত কোথায় যাচ্ছে তা না কেটে কীভাবে দেখতে পারেন?',o:[['তেজস্ক্রিয় আইসোটোপ রক্তে পাঠিয়ে বাইরে থেকে তার বিকিরণ মেপে'],['শুধু স্টেথোস্কোপ দিয়ে শুনে'],['রক্তের রং দেখে'],['এটা আসলে সম্ভব নয়']]},
+ {id:'p3',q:'হাজার হাজার বছরের পুরনো একটা ফসিলের বয়স বিজ্ঞানীরা কীভাবে বের করেন?',o:[['ফসিলে স্থায়ী ও অস্থায়ী আইসোটোপের অনুপাত মেপে'],['ফসিলটা কত ভারী তা মেপে'],['ফসিলের রং দেখে'],['ফসিল যে মাটিতে পাওয়া গেছে, তার গভীরতা মেপে']]}
+];
+const CP1=[
+{id:'c11',t:'s1',q:'একই মৌলের বিভিন্ন আইসোটোপের রাসায়নিক ধর্মে তেমন পার্থক্য নেই কেন?',o:[['এদের প্রোটন ও ইলেকট্রন সংখ্যা সমান'],['এদের নিউট্রন সংখ্যা সমান','নিউট্রন সংখ্যাই তো আলাদা — সেটাই আইসোটোপ বানায়।'],['এদের ভর সমান','ভর আলাদা, আর সেটাই এদের আলাদা করে চেনার উপায়।'],['এরা সবাই তেজস্ক্রিয়','সব আইসোটোপ তেজস্ক্রিয় নয়; অনেকেই স্থায়ী।']],ex:'রাসায়নিক বিক্রিয়া হয় বাইরের ইলেকট্রন দিয়ে। ইলেকট্রন এক থাকলে আচরণও এক থাকে।'},
+ {id:'t11',t:'s1',type:'tf',s:'আইসোটোপদের ভর আলাদা বলে তাদের সহজে শনাক্ত করা যায়।',v:true,r:[['ভরের পার্থক্য যন্ত্রে ধরা পড়ে, তাই আলাদা করে চেনা যায়'],['আইসোটোপদের রং আলাদা হয়','আইসোটোপের আলাদা রং হয় না; তারা দেখতে একই।'],['আইসোটোপদের প্রোটন সংখ্যা আলাদা','প্রোটন সংখ্যা সমান — আলাদা হলে তারা একই মৌলই থাকত না।'],['আইসোটোপ সবসময় আলাদা মৌল','আইসোটোপ একই মৌলের বিভিন্ন রূপ, আলাদা মৌল নয়।']],ex:'রাসায়নিকভাবে এক কিন্তু ভরে আলাদা — এই দুইয়ের মিলই আইসোটোপকে কাজে লাগায়।'},
+ {id:'c12',t:'s1',q:'তেজস্ক্রিয় আইসোটোপকে শরীরে পাঠালে শরীর তাকে স্বাভাবিক পরমাণুর মতোই গ্রহণ করে। কেন?',o:[['রাসায়নিক ধর্ম একই, তাই শরীরের কাছে সে স্বাভাবিক পরমাণুর মতোই'],['আইসোটোপ অনেক ছোট বলে','আকারের সাথে এর কোনো সম্পর্ক নেই।'],['শরীর তেজস্ক্রিয়তা বুঝতে পারে না','শরীর "বোঝা"র প্রশ্ন নয়; আসল কারণ রাসায়নিক আচরণ এক।'],['আইসোটোপের কোনো ভর নেই','আইসোটোপের ভর আছে, বরং স্বাভাবিকের চেয়ে বেশিই।']],ex:'এই "ছদ্মবেশ"-এর জন্যই আইসোটোপ ট্রেসার হিসেবে কাজ করে।'},
+ {id:'o11',t:'s1',type:'open',q:'আইসোটোপের কোন দুটি বৈশিষ্ট্য একসাথে মিললে সে বিজ্ঞানীদের কাজে লাগে? নিজের ভাষায় লেখো।',model:'প্রথম বৈশিষ্ট্য — আইসোটোপের রাসায়নিক ধর্ম সাধারণ পরমাণুর মতোই, কারণ তার প্রোটন ও ইলেকট্রন সংখ্যা একই। তাই শরীর বা গাছ তাকে স্বাভাবিক পরমাণুর মতোই গ্রহণ করে এবং সে স্বাভাবিক পথেই চলাচল করে। দ্বিতীয় বৈশিষ্ট্য — তার ভর আলাদা, আর তেজস্ক্রিয় হলে সে বিকিরণও ছাড়ে, তাই যন্ত্র দিয়ে বাইরে থেকেই তাকে শনাক্ত করা যায়। এই দুটি একসাথে মেলে বলেই আইসোটোপ পাঠিয়ে শরীর বা গাছ না কেটেই ভেতরে কী ঘটছে তা জানা যায়।',pts:['রাসায়নিক ধর্ম স্বাভাবিক পরমাণুর মতোই','তাই শরীর বা গাছ তাকে স্বাভাবিকভাবে গ্রহণ করে','ভর আলাদা ও বিকিরণ ছাড়ে বলে যন্ত্রে ধরা পড়ে','দুটো একসাথে বলেই না কেটে ভেতরের খবর পাওয়া যায়']}
+];
+const CP2=[
+{id:'c21',t:'s2',q:'তেজস্ক্রিয় আইসোটোপ বলতে কী বোঝায়?',o:[['যে অস্থায়ী আইসোটোপ নিজে থেকেই রশ্মি ও কণা বিকিরণ করে'],['যে আইসোটোপের ভর সবচেয়ে বেশি','ভর বেশি হলেই তেজস্ক্রিয় হয় না — কার্বন-১৩ ভারী হলেও স্থায়ী।'],['যে আইসোটোপের প্রোটন সংখ্যা বেশি','প্রোটন সংখ্যা তো একই মৌলে এক থাকে।'],['যে আইসোটোপ পানিতে দ্রবীভূত হয়','দ্রবীভূত হওয়ার সাথে তেজস্ক্রিয়তার সম্পর্ক নেই।']],ex:'অস্থায়ী নিউক্লিয়াস স্থিতিশীল হতে চায়, তাই বিকিরণ ছেড়ে দেয়।'},
+ {id:'t21',t:'s2',type:'tf',s:'কার্বনের তিনটি আইসোটোপই তেজস্ক্রিয়।',v:false,r:[['কার্বন-১২ ও কার্বন-১৩ স্থায়ী; শুধু কার্বন-১৪ অস্থায়ী ও তেজস্ক্রিয়'],['তিনটিরই প্রোটন সংখ্যা আলাদা','তিনটিরই প্রোটন ৬ — তাই তিনটিই কার্বন।'],['কার্বন কখনো তেজস্ক্রিয় হয় না','কার্বন-১৪ তেজস্ক্রিয়, আর সেটা দিয়েই ফসিলের বয়স মাপা হয়।'],['শুধু কার্বন-১২ তেজস্ক্রিয়','উল্টো — কার্বন-১২ সবচেয়ে স্থায়ী ও সাধারণ রূপ।']],ex:'একই মৌলের কিছু আইসোটোপ স্থায়ী, কিছু অস্থায়ী হতে পারে।'},
+ {id:'n21',t:'s2',type:'num',q:'১০০টি কার্বন-১৪ পরমাণু দিয়ে শুরু করলে, দুটি অর্ধায়ু পেরোনোর পর কতটি অস্থায়ী পরমাণু অবশিষ্ট থাকবে?',a:25,u:'টি',h:'প্রতি অর্ধায়ুতে বাকি থাকা পরমাণুর অর্ধেক ভেঙে যায়।',sol:'শুরুতে ১০০টি<br>১ম অর্ধায়ুর পর: ১০০ ÷ ২ = ৫০টি<br>২য় অর্ধায়ুর পর: ৫০ ÷ ২ = <b>২৫টি</b>'},
+ {id:'n22',t:'s2',type:'num',q:'কার্বন-১৪-এর অর্ধায়ু প্রায় ৫,৭৩০ বছর। দুটি অর্ধায়ু পেরোতে কত বছর লাগবে?',a:11460,u:'বছর',h:'একটি অর্ধায়ু ৫,৭৩০ বছর। দুটি অর্ধায়ু মানে এর দ্বিগুণ।',sol:'২ × ৫,৭৩০ = <b>১১,৪৬০ বছর</b>'},
+ {id:'c22',t:'s2',q:'একটি নিউক্লিয়াস অস্থায়ী হয়ে পড়ে কেন?',o:[['নিউক্লিয়াসে প্রোটন ও নিউট্রনের অনুপাত ঠিকঠাক না থাকলে'],['পরমাণুর বাইরের ইলেকট্রন কমে গেলে','ইলেকট্রনের সাথে নিউক্লিয়াসের স্থায়িত্বের সম্পর্ক নেই।'],['পরমাণুটি গরম হয়ে গেলে','তাপ দিয়ে নিউক্লিয়াসের স্থায়িত্ব বদলানো যায় না।'],['পরমাণুটি পানিতে ডুবে গেলে','বাইরের পরিবেশ নিউক্লিয়াসকে প্রভাবিত করে না।']],ex:'তাই কার্বন-১৪-এ ৮টি নিউট্রন (৬ প্রোটনের তুলনায় বেশি) থাকায় সে অস্থায়ী।'}
+];
+const CP3=[
+{id:'c31',t:'s3',q:'ক্ষতিগ্রস্ত ক্ষুদ্র রক্তনালি শনাক্ত করতে ডাক্তার কী করেন?',o:[['রক্তের মাধ্যমে নির্দিষ্ট মৌলের তেজস্ক্রিয় আইসোটোপ পাঠিয়ে বাইরে থেকে তার বিকিরণ মাপেন'],['রোগীর শরীর কেটে সরাসরি দেখেন','আইসোটোপ ব্যবহারের মূল সুবিধাই হলো না কেটে ভেতরের খবর পাওয়া।'],['রক্তে রং মিশিয়ে দেন','রং বাইরে থেকে দেখা যায় না; বিকিরণ যায়।'],['রোগীকে গামা রশ্মি দিয়ে জীবাণুমুক্ত করেন','জীবাণুমুক্ত করা আলাদা কাজ, রক্তনালি শনাক্ত করা নয়।']],ex:'এভাবে ব্যবহৃত আইসোটোপকে ট্রেসার বলে — সে পথ দেখিয়ে দেয়।'},
+ {id:'t31',t:'s3',type:'tf',s:'তেজস্ক্রিয় আইসোটোপ দিয়ে ক্যান্সার আক্রান্ত কোষ শুধু শনাক্তই করা যায়, ধ্বংস করা যায় না।',v:false,r:[['শনাক্তও করা যায়, আবার তেজস্ক্রিয় বিকিরণ দিয়ে আক্রান্ত কোষ ধ্বংসও করা যায়'],['ক্যান্সার কোষ আইসোটোপ গ্রহণ করে না','ক্যান্সার কোষও স্বাভাবিক কোষের মতোই আইসোটোপ গ্রহণ করে।'],['বিকিরণ কোনো কোষের ক্ষতি করতে পারে না','বিকিরণ কোষের ক্ষতি করতে পারে — এই ধর্মটাই চিকিৎসায় কাজে লাগানো হয়।'],['ক্যান্সারে আইসোটোপ ব্যবহার করা হয় না','ক্যান্সার নির্ণয় ও চিকিৎসা দুটোতেই আইসোটোপ ব্যবহার হয়।']],ex:'নির্ণয় ও নিরাময় — দুটো কাজেই আইসোটোপ ব্যবহার করা হয়।'},
+ {id:'c32',t:'s3',q:'কৃষিতে ফসফরাস-৩২ মেশানো সার ব্যবহার করে কী জানা যায়?',o:[['সার গাছের কোন অংশে কতটা পৌঁছাচ্ছে, অর্থাৎ কখন কোন সার কী পরিমাণ লাগবে'],['গাছটি কত বছরের পুরনো','বয়স বের করা হয় কার্বন-১৪ দিয়ে, সারের ফসফরাস দিয়ে নয়।'],['গাছের পাতার রং কেমন হবে','রঙের সাথে আইসোটোপের সম্পর্ক নেই।'],['মাটিতে কত পানি আছে','এটা অন্য পদ্ধতিতে মাপা হয়।']],ex:'গাছ না কেটেই বাইরে থেকে বিকিরণ মেপে এটা জানা যায় — তাই সার অপচয় কমে।'},
+ {id:'e31',t:'s3',type:'err',q:'নিচের চারটি বাক্যের একটিতে ভুল আছে। কোনটি?',l:['তেজস্ক্রিয় রশ্মি দিয়ে ডাক্তারি যন্ত্রপাতি জীবাণুমুক্ত করা হয়','কৃষিক্ষেত্রে পতঙ্গ নিয়ন্ত্রণে আইসোটোপের তেজস্ক্রিয় রশ্মি ব্যবহার করা হয়','আইসোটোপ শরীরে পাঠালে শরীর তাকে বাইরের জিনিস হিসেবে আটকে দেয়, তাই সে ছড়াতে পারে না','ক্যান্সার আক্রান্ত কোষ আইসোটোপের তেজস্ক্রিয় বিকিরণ ব্যবহার করে ধ্বংস করা যায়'],bad:2,ex:'ঠিক উল্টো — আইসোটোপের রাসায়নিক ধর্ম স্বাভাবিক পরমাণুর মতোই, তাই শরীর তাকে আলাদা করে চিনতেই পারে না; সে স্বাভাবিক পথেই ছড়িয়ে যায়। <b>এটাই তো ট্রেসার কাজ করার মূল কারণ।</b>'},
+ {id:'o31',t:'s3',type:'open',q:'খাগড়াছড়ির একজন কৃষক বললেন, "আমি তো চোখে দেখেই বুঝি কোন গাছে সার লেগেছে।" তেজস্ক্রিয় আইসোটোপ দিয়ে মাপার সুবিধাটা তাঁকে কীভাবে বোঝাবে?',model:'চোখে দেখে কেবল বোঝা যায় গাছটা ভালো আছে না খারাপ — কিন্তু সার আসলে শিকড়ে কতটা ঢুকল, পাতায় কতটা পৌঁছাল, আর কতটা মাটিতেই নষ্ট হলো, তা দেখা যায় না। ফসফরাস-৩২ মেশানো সার দিলে সেই আইসোটোপ গাছের ভেতরে যেখানেই যাক বিকিরণ ছাড়ে, আর যন্ত্র দিয়ে বাইরে থেকেই মেপে নেওয়া যায় সে কোথায় কতটা গেছে। এতে জানা যায় কখন সার দিলে গাছ সবচেয়ে বেশি নেয় আর কতটুকু দিলেই যথেষ্ট। ফলে বাড়তি সার কিনতে হয় না, খরচ কমে, আর বাড়তি সার মাটি ও পানিতে মিশে পরিবেশেরও ক্ষতি করে না।',pts:['চোখে দেখে ভেতরের হিসাব পাওয়া যায় না','আইসোটোপ বিকিরণ ছাড়ে বলে বাইরে থেকে মাপা যায়','জানা যায় কখন ও কতটুকু সার দিলে কাজ হবে','সার ও খরচ দুটোই কমে, পরিবেশেরও কম ক্ষতি হয়']}
+];
+const CP4=[
+{id:'c41',t:'s4',q:'তেজস্ক্রিয় রশ্মি দিয়ে খাদ্যদ্রব্য সংরক্ষণ করা হয় কীভাবে?',o:[['রশ্মি খাদ্যের জীবাণু মেরে ফেলে, ফলে খাবার দীর্ঘদিন নষ্ট হয় না'],['রশ্মি খাবারকে ঠান্ডা করে রাখে','রশ্মি খাবারকে ঠান্ডা করে না; সে জীবাণু মারে।'],['রশ্মি খাবারে নতুন পুষ্টি যোগ করে','রশ্মি পুষ্টি যোগ করে না।'],['রশ্মি খাবারকে তেজস্ক্রিয় বানিয়ে দেয়','এটি একটি প্রচলিত ভুল ধারণা — রশ্মি ভেতর দিয়ে চলে যায়, কোনো তেজস্ক্রিয় পদার্থ রেখে যায় না।']],ex:'ব্যাকটেরিয়াসহ অনেক জীবাণু তেজস্ক্রিয় রশ্মিতে মারা যায় — এই ধর্মটাই কাজে লাগানো হয়।'},
+ {id:'c42',t:'s4',q:'ফসিলের বয়স নির্ণয়ে কোন তথ্যটা দেখা হয়?',o:[['ফসিলে স্থায়ী ও অস্থায়ী আইসোটোপের অনুপাত'],['ফসিলের ওজন','ওজন থেকে বয়স জানা যায় না।'],['ফসিল কত গভীরে পাওয়া গেছে','গভীরতা একটা ইঙ্গিত দিতে পারে, কিন্তু বয়স নির্ণয়ের মূল পদ্ধতি আইসোটোপের অনুপাত।'],['ফসিলের রং','রং থেকে বয়স নির্ণয় করা যায় না।']],ex:'অস্থায়ী আইসোটোপ নির্দিষ্ট হারে ক্ষয় হয় — তাই অনুপাতটাই ঘড়ির কাঁটার কাজ করে।'},
+ {id:'t41',t:'s4',type:'tf',s:'জীবিত অবস্থায় প্রাণীর দেহে কার্বন-১৪-এর পরিমাণ কমতেই থাকে।',v:false,r:[['জীবিত অবস্থায় খাদ্য ও শ্বাসের মাধ্যমে নতুন কার্বন ঢোকে, তাই পরিমাণ মোটামুটি স্থির থাকে'],['জীবিত প্রাণীর দেহে কার্বন-১৪ থাকেই না','থাকে — আর সেটাই পরে ঘড়ির কাজ করে।'],['কার্বন-১৪ কখনো ক্ষয় হয় না','ক্ষয় হয়, তবে জীবিত অবস্থায় নতুন কার্বন ঢুকে সেই ক্ষতি পূরণ হয়ে যায়।'],['জীবিত অবস্থায় কার্বন-১৪ বাড়তে থাকে','বাড়ে না; ঢোকা আর ক্ষয় মোটামুটি সমান থাকে।']],ex:'মৃত্যুর পর নতুন কার্বন ঢোকা বন্ধ হয়ে যায় — তখনই ঘড়িটা চালু হয়।'},
+ {id:'n41',t:'s4',type:'num',q:'একটি ফসিলে কার্বন-১৪-এর মাত্র এক-চতুর্থাংশ (১/৪) অবশিষ্ট আছে। অর্ধায়ু ৫,৭৩০ বছর হলে ফসিলটি কত বছরের পুরনো?',a:11460,u:'বছর',h:'১/২ হতে একটি অর্ধায়ু, ১/৪ হতে দুটি অর্ধায়ু লাগে।',sol:'১ → ১/২ (১ম অর্ধায়ু)<br>১/২ → ১/৪ (২য় অর্ধায়ু)<br>অর্থাৎ ২টি অর্ধায়ু পেরিয়েছে<br>বয়স = ২ × ৫,৭৩০ = <b>১১,৪৬০ বছর</b>'},
+ {id:'o41',t:'s4',type:'open',q:'একজন বন্ধু বলল, "গামা রশ্মি দিয়ে জীবাণুমুক্ত করা ফল খেলে আমরাও তেজস্ক্রিয় হয়ে যাব।" তুমি কি একমত? ব্যাখ্যা করো।',model:'আমি একমত নই। গামা রশ্মি অত্যন্ত ভেদনক্ষম, তাই সে ফলের ভেতর দিয়ে চলে যায় এবং পথে যে জীবাণুগুলো পড়ে তাদের কোষ নষ্ট করে দেয়। কিন্তু রশ্মি নিজে কোনো পদার্থ নয়, তাই ফলের ভেতরে কোনো তেজস্ক্রিয় পরমাণু রেখে যায় না। তেজস্ক্রিয় হতে হলে ফলের ভেতরে অস্থায়ী নিউক্লিয়াসযুক্ত পরমাণু ঢুকতে হতো, কিন্তু এখানে তা ঘটছে না। ফলটি ঠিক আগের মতোই থাকে, শুধু জীবাণুমুক্ত হয়ে যায়। তাই এমন ফল খাওয়া নিরাপদ।',pts:['গামা রশ্মি ভেদনক্ষম, ভেতর দিয়ে চলে যায়','রশ্মি জীবাণুর কোষ নষ্ট করে','রশ্মি কোনো তেজস্ক্রিয় পদার্থ রেখে যায় না','তাই ফল তেজস্ক্রিয় হয় না, খাওয়া নিরাপদ']}
+];
+const FIN=[
+{id:'g1',t:'s1',q:'আইসোটোপদের রাসায়নিক ধর্ম এক হলেও কোন জিনিসটা আলাদা?',o:[['ভর'],['প্রোটন সংখ্যা','প্রোটন সংখ্যা সমান — সেটাই তাদের একই মৌল রাখে।'],['ইলেকট্রন সংখ্যা','ইলেকট্রন সংখ্যাও সমান, তাই রাসায়নিক ধর্ম এক।'],['মৌলের নাম','নাম একই — যেমন তিনটিই কার্বন।']],ex:'নিউট্রন আলাদা বলে ভর আলাদা, আর ভরের এই পার্থক্যেই তাদের শনাক্ত করা যায়।'},
+ {id:'g2',t:'s3',q:'তেজস্ক্রিয় আইসোটোপ ব্যবহার করে ডাক্তারি যন্ত্রপাতির ক্ষেত্রে কী করা হয়?',o:[['জীবাণুমুক্ত করা হয়'],['শক্ত করা হয়','রশ্মি ধাতুকে শক্ত করে না।'],['ধারালো করা হয়','ধার দেওয়া যান্ত্রিক কাজ, রশ্মির কাজ নয়।'],['ওজন কমানো হয়','রশ্মি ওজন বদলায় না।']],ex:'রশ্মি জীবাণুর কোষ নষ্ট করে দেয়, কিন্তু যন্ত্রটার কোনো ক্ষতি করে না।'},
+ {id:'g3',t:'s2',type:'tf',s:'সব আইসোটোপই তেজস্ক্রিয়।',v:false,r:[['কিছু আইসোটোপ স্থায়ী — যেমন কার্বন-১২; শুধু অস্থায়ীগুলোই তেজস্ক্রিয়'],['সব আইসোটোপের নিউট্রন সংখ্যা সমান','নিউট্রন সংখ্যা আলাদা হওয়াই আইসোটোপের বৈশিষ্ট্য।'],['তেজস্ক্রিয়তা কেবল ভারী মৌলে হয়','কার্বনের মতো হালকা মৌলেরও তেজস্ক্রিয় আইসোটোপ আছে।'],['আইসোটোপ কখনো বিকিরণ করে না','অস্থায়ী আইসোটোপ বিকিরণ করে।']],ex:'কার্বন-১২ ও ১৩ স্থায়ী, কার্বন-১৪ তেজস্ক্রিয় — একই মৌলেই দুরকম।'},
+ {id:'g4',t:'s4',type:'num',q:'একটি ফসিলে কার্বন-১৪-এর এক-অষ্টমাংশ (১/৮) অবশিষ্ট আছে। অর্ধায়ু ৫,৭৩০ বছর হলে বয়স কত বছর?',a:17190,u:'বছর',h:'১ → ১/২ → ১/৪ → ১/৮; মোট কয়টি অর্ধায়ু পেরোল গুনে নাও।',sol:'১ → ১/২ (১ম), ১/২ → ১/৪ (২য়), ১/৪ → ১/৮ (৩য়)<br>মোট ৩টি অর্ধায়ু<br>বয়স = ৩ × ৫,৭৩০ = <b>১৭,১৯০ বছর</b>'},
+ {id:'g5',t:'s3',q:'তেজস্ক্রিয় আইসোটোপ "ট্রেসার" হিসেবে কাজ করতে পারে কেন?',o:[['সে স্বাভাবিক পরমাণুর মতো চলাচল করে, কিন্তু বিকিরণ ছাড়ে বলে বাইরে থেকে ধরা পড়ে'],['সে খুব ভারী বলে এক জায়গায় থেমে থাকে','থেমে থাকলে তো সে পথ দেখাতে পারত না।'],['সে রঙিন বলে চোখে দেখা যায়','আইসোটোপ রঙিন নয়।'],['সে শরীরের কোষ ধ্বংস করে ফেলে','ট্রেসারের কাজ পথ দেখানো, ধ্বংস করা নয় (যদিও বেশি মাত্রায় বিকিরণ ক্ষতি করতে পারে)।']],ex:'রাসায়নিকভাবে স্বাভাবিক + বিকিরণে শনাক্তযোগ্য — এই দুইয়ের মিলই ট্রেসার।'},
+ {id:'g6',t:'s4',q:'মৃত্যুর পর দেহে কার্বন-১৪-এর পরিমাণ কমতে থাকে কেন?',o:[['নতুন কার্বন আর দেহে ঢোকে না, কিন্তু পুরনো কার্বন-১৪ ক্ষয় হতে থাকে'],['মাটি কার্বন শুষে নেয়','এটা ক্ষয়ের কারণ নয়।'],['দেহ পচে যায় বলে','পচা আর নিউক্লিয়াসের ক্ষয় আলাদা ব্যাপার।'],['কার্বন-১৪ বাতাসে উড়ে যায়','কার্বন-১৪ উড়ে যায় না; সে নিউক্লিয়াসের নিয়মে ভাঙে।']],ex:'এই "ঢোকা বন্ধ, ক্ষয় চালু" অবস্থাটাই ঘড়ি চালু করে দেয়।'},
+ {id:'g7',t:'s2',type:'num',q:'৮০০টি অস্থায়ী পরমাণু দিয়ে শুরু করে তিনটি অর্ধায়ু পেরোনোর পর কতটি অবশিষ্ট থাকবে?',a:100,u:'টি',h:'প্রতি অর্ধায়ুতে অর্ধেক হয়ে যায়। তিনবার অর্ধেক করো।',sol:'৮০০ → ৪০০ (১ম)<br>৪০০ → ২০০ (২য়)<br>২০০ → <b>১০০</b> (৩য়)'},
+ {id:'g8',t:'s1',q:'একজন শিক্ষার্থী বলল, "কার্বন-১৪ দিয়ে তৈরি কার্বন ডাই-অক্সাইড গাছ গ্রহণ করবে না, কারণ ওটা ভারী।" তার কথা কি ঠিক?',o:[['না — রাসায়নিক ধর্ম এক বলে গাছ তাকে স্বাভাবিক কার্বনের মতোই গ্রহণ করে'],['হ্যাঁ — ভারী বলে গাছ নেবে না','ভরের সামান্য পার্থক্যে রাসায়নিক আচরণ বদলায় না।'],['হ্যাঁ — তেজস্ক্রিয় বলে গাছ নেবে না','গাছের কোষ তেজস্ক্রিয়তা "চিনে" নিতে পারে না।'],['না — কারণ কার্বন-১৪ কোনো যৌগ গঠন করে না','কার্বন-১৪ স্বাভাবিকভাবেই যৌগ গঠন করে।']],ex:'গাছ কার্বন-১৪ গ্রহণ করে বলেই তো পরে ফসিলে সেটা পাওয়া যায় এবং বয়স মাপা যায়।'},
+ {id:'g9',t:'s4',type:'tf',s:'গামা রশ্মি দিয়ে জীবাণুমুক্ত করা খাবার নিজেও তেজস্ক্রিয় হয়ে যায়।',v:false,r:[['রশ্মি ভেতর দিয়ে চলে যায়, খাবারে কোনো তেজস্ক্রিয় পদার্থ রেখে যায় না'],['রশ্মি খাবারের পরমাণুর প্রোটন সংখ্যা বাড়িয়ে দেয়','গামা রশ্মি খাবারের মৌল বদলে দেয় না।'],['খাবারে আগে থেকেই তেজস্ক্রিয় পদার্থ থাকে','এটা এই প্রশ্নের কারণ নয়।'],['রশ্মি শুধু খাবারের উপরিভাগে কাজ করে','গামা রশ্মি ভেদনক্ষম, ভেতরেও পৌঁছায় — কিন্তু তবু তেজস্ক্রিয়তা রেখে যায় না।']],ex:'এটি একটি খুব প্রচলিত ভুল ধারণা। রশ্মি আর তেজস্ক্রিয় পদার্থ এক জিনিস নয়।'}
+];
+const CQ=[
+{id:'q1',t:'s2',cq:1,lab:'ক.',q:'(জ্ঞান) যে আইসোটোপ নিজে থেকেই রশ্মি ও কণা বিকিরণ করে, তাকে কী বলে?',o:[['তেজস্ক্রিয় আইসোটোপ'],['স্থায়ী আইসোটোপ','স্থায়ী আইসোটোপ বিকিরণ করে না।'],['আয়ন','আয়ন তৈরি হয় ইলেকট্রন কম-বেশি হলে।'],['নিউক্লিয়ন','নিউক্লিয়ন মানে প্রোটন ও নিউট্রন একসাথে।']],ex:'অস্থায়ী নিউক্লিয়াস স্থিতিশীল হতে চায় বলেই বিকিরণ ছাড়ে।'},
+ {id:'q2',t:'s1',cq:1,lab:'খ.',type:'open',q:'(অনুধাবন) প্রথম রোগীর ক্ষেত্রে আইসোটোপটি শরীরের ভেতরে স্বাভাবিকভাবেই চলাচল করতে পারল কেন? ব্যাখ্যা করো।',model:'আইসোটোপের রাসায়নিক ধর্ম সাধারণ পরমাণুর মতোই, কারণ তার প্রোটন ও ইলেকট্রন সংখ্যা সাধারণ পরমাণুর সমান; শুধু নিউট্রন সংখ্যা আলাদা। রাসায়নিক আচরণ ঠিক হয় বাইরের ইলেকট্রন দিয়ে, নিউক্লিয়াসের নিউট্রন দিয়ে নয়। তাই রক্তের কাছে ওই আইসোটোপ স্বাভাবিক পরমাণুর মতোই, এবং সে স্বাভাবিক পথেই চলাচল করতে পারল। তবু যন্ত্রে ধরা পড়ল, কারণ সে তেজস্ক্রিয় বিকিরণ ছাড়ছিল।',pts:['আইসোটোপের প্রোটন ও ইলেকট্রন সংখ্যা সাধারণ পরমাণুর সমান','রাসায়নিক ধর্ম ইলেকট্রনের ওপর নির্ভর করে','তাই শরীর তাকে স্বাভাবিক পরমাণুর মতোই গ্রহণ করে','বিকিরণের জন্য বাইরে থেকে শনাক্ত করা গেল']},
+ {id:'q3',t:'s4',cq:1,lab:'গ.',type:'num',q:'(প্রয়োগ) ডাক্তার যে আইসোটোপ ব্যবহার করলেন তার অর্ধায়ু ৬ ঘণ্টা। ২৪ ঘণ্টা পর রোগীর শরীরে শুরুর কত ভাগের এক ভাগ আইসোটোপ অবশিষ্ট থাকবে? (উত্তরে শুধু হরটি লেখো — যেমন ১/৮ হলে ৮)',a:16,u:'ভাগের ১ ভাগ',h:'২৪ ঘণ্টায় কয়টি অর্ধায়ু পেরোয় তা আগে বের করো, তারপর প্রতিবার অর্ধেক করো।',sol:'অর্ধায়ু সংখ্যা = ২৪ ÷ ৬ = ৪টি<br>১ → ১/২ → ১/৪ → ১/৮ → ১/১৬<br>অর্থাৎ অবশিষ্ট থাকবে <b>১৬ ভাগের ১ ভাগ</b>'},
+ {id:'q4',t:'s3',cq:1,lab:'ঘ.',type:'open',q:'(উচ্চতর দক্ষতা) দুজন রোগীর ক্ষেত্রেই তেজস্ক্রিয় আইসোটোপ ব্যবহার হলো, কিন্তু উদ্দেশ্য দুই রকম। তেজস্ক্রিয়তার কোন একই ধর্ম দুই জায়গায় দুইভাবে কাজে লাগল — বিশ্লেষণ করো।',model:'দুই ক্ষেত্রেই যে ধর্মটা কাজে লেগেছে তা হলো — অস্থায়ী নিউক্লিয়াস নিজে থেকেই শক্তিশালী রশ্মি ও কণা বিকিরণ করে। প্রথম রোগীর ক্ষেত্রে এই বিকিরণকে ব্যবহার করা হয়েছে শুধু সংকেত হিসেবে: আইসোটোপটি রক্তের সাথে যেখানেই যাক, তার বিকিরণ শরীর ভেদ করে বাইরে আসে, আর যন্ত্র সেটা ধরে ফেলে। তাই শরীর না কেটেই ভেতরের ক্ষতিগ্রস্ত রক্তনালি খুঁজে পাওয়া যায়। এখানে মাত্রা রাখা হয় খুব কম, যাতে বিকিরণ শরীরের ক্ষতি না করে। দ্বিতীয় রোগীর ক্ষেত্রে একই বিকিরণকে ব্যবহার করা হয়েছে অস্ত্র হিসেবে: বিকিরণের শক্তি কোষের ভেতরে ঢুকে কোষকে নষ্ট করে দিতে পারে, তাই নিয়ন্ত্রিত মাত্রায় সেটি অস্বাভাবিক কোষের ওপর ফেলে সেগুলো ধ্বংস করা হয়। অর্থাৎ বিকিরণের শনাক্তযোগ্যতা কাজে লাগল নির্ণয়ে, আর তার ধ্বংসক্ষমতা কাজে লাগল নিরাময়ে। পার্থক্যটা ধর্মে নয়, মাত্রায় ও উদ্দেশ্যে।',pts:['দুই ক্ষেত্রেই মূল ধর্ম — অস্থায়ী নিউক্লিয়াসের বিকিরণ','প্রথম ক্ষেত্রে বিকিরণ সংকেত হিসেবে, শনাক্ত করতে','দ্বিতীয় ক্ষেত্রে বিকিরণের শক্তি কোষ ধ্বংস করতে','পার্থক্য মাত্রায় ও উদ্দেশ্যে, ধর্মে নয়','শরীর না কেটেই ভেতরের খবর পাওয়ার সুবিধা উল্লেখ করেছি']}
+];
+const ALL=[...CP1,...CP2,...CP3,...CP4,...FIN,...CQ];
+const IT={};ALL.forEach(q=>IT[q.id]=q);
+
+/* ================= progress & gating ================= */
+const NAMES=['অনুমান','অংশ ১','অংশ ২','অংশ ৩','অংশ ৪','চূড়ান্ত','রিভিউ'];
+$('#steps').innerHTML=NAMES.map(()=>'<i></i>').join('');
+function paint(){
+  [...$('#steps').children].forEach((el,i)=>el.className=i<S.step?'on':i===S.step?'now':'');
+  $('#barTxt').textContent=bn(Math.min(S.step+1,7))+'/৭ · '+NAMES[Math.min(S.step,6)];
+  for(let i=0;i<=6;i++)document.getElementById('s'+i).classList.toggle('locked',i>S.step);
+}
+function advance(to,scroll){
+  if(S.step<to){S.step=to;save();paint();
+    if(scroll){const el=document.getElementById('s'+to);setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),350)}}
+}
+paint();
+
+/* ================= pretest ================= */
+(function(){
+  const el=$('#pre');let fired=false;
+  el.innerHTML=PRE.map((q,i)=>`<div class="q" data-id="${q.id}"><p class="qs"><b>${bn(i+1)}.</b> ${q.q}</p><div class="opts">${shuf(q.o.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op${S.pre[q.id]===o.k?' sel':''}" data-k="${o.k}">${o.t}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+  el.onclick=ev=>{const op=ev.target.closest('.op');if(!op)return;const c=op.closest('.q');
+    c.querySelectorAll('.op').forEach(b=>b.classList.remove('sel'));op.classList.add('sel');S.pre[c.dataset.id]=+op.dataset.k;save();
+    const f=c.querySelector('.fb');f.className='fb neu';f.textContent='অনুমান জমা হয়েছে। চাইলে বদলাতে পারো।';
+    if(!fired&&PRE.every(p=>S.pre[p.id]!==undefined)){fired=true;advance(1,true)}};
+})();
+/* ================= assessment engine ================= */
+const CONF=[['sure','নিশ্চিত'],['mid','মোটামুটি'],['guess','আন্দাজে']];
+const confH=()=>`<div class="conf">তুমি কতটা নিশ্চিত? ${CONF.map(c=>`<button class="cf" data-c="${c[0]}">${c[1]}</button>`).join('')}</div><button class="btn sub" disabled>জমা দাও</button>`;
+const opsH=(arr,cls)=>shuf(arr.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op ${cls}" data-k="${o.k}">${o.t}</button>`).join('');
+function cardH(it,i,start){
+  const T=it.type||'mcq',n=it.lab||bn(i+start)+'.';
+  let h=`<div class="q" data-id="${it.id}" data-type="${T}"><p class="qs"><b>${n}</b> `;
+  if(T==='mcq')h+=`${it.q}</p><div class="opts">${opsH(it.o,'mo')}</div>${confH()}`;
+  else if(T==='tf')h+=`<span class="tag tf">সত্য/মিথ্যা</span> "${it.s}"</p><div class="tfrow"><button class="op tfv" data-v="1">সত্য</button><button class="op tfv" data-v="0">মিথ্যা</button></div><div class="t2"><p class="lbl">কেন? সবচেয়ে ভালো কারণটি বাছো:</p><div class="opts">${opsH(it.r,'rs')}</div></div>${confH()}`;
+  else if(T==='num')h+=`<span class="tag nm">গণিত</span> ${it.q}</p><div class="row"><input class="ni" inputmode="decimal" autocomplete="off" aria-label="উত্তর"><span>${it.u||''}</span><button class="btn nsub">যাচাই করো</button></div>`;
+  else if(T==='open')h+=`<span class="tag op">ভেবে লেখো</span> ${it.q}</p><textarea class="ot" placeholder="নিজের ভাষায় লেখো…"></textarea><div class="row" style="margin-top:6px"><button class="btn osub">জমা দাও ও মিলিয়ে দেখো</button></div>`;
+  else if(T==='err')h+=`<span class="tag er">ভুল ধরো</span> ${it.q}</p><div class="opts">${it.l.map((t,k)=>`<button class="op el" data-k="${k}">${bn(k+1)}) ${t}</button>`).join('')}</div>`;
+  else if(T==='fill')h+=`<span class="tag fl">ফ্লোচার্ট পূরণ</span> ${it.q}</p><div class="fflow">${it.rows.map((r,k)=>`<div class="frow"><div class="fn">${r[0]}</div><span class="far">→</span><select class="fs" data-k="${k}" aria-label="সিদ্ধান্ত বাছো"><option value="">— বেছে নাও —</option>${shuf(r[1].map((o,j)=>({o,j}))).map(x=>`<option value="${x.j}">${x.o}</option>`).join('')}</select></div>`).join('')}</div><button class="btn fsub">যাচাই করো</button>`;
+  return h+`<div class="fb"></div></div>`;
+}
+const parseNum=s=>{s=String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[,\s%]/g,'').replace(/^\+/,'').replace(/[−–]/g,'-');return s===''?NaN:Number(s)};
+function block(el,items,mode,onDone,start){
+  start=start||1;let fired=false;
+  el.innerHTML=items.map((it,i)=>cardH(it,i,start)).join('');
+  const results=()=>[...el.querySelectorAll('.q')].map(c=>({id:c.dataset.id,type:c.dataset.type,ok:c.dataset.ok===''?null:c.dataset.ok==='1',c:c.dataset.conf}));
+  const check=()=>{if(fired)return;if([...el.querySelectorAll('.q')].every(c=>c.dataset.done)){fired=true;onDone&&onDone(results())}};
+  const finish=(c,ok)=>{c.dataset.done=1;c.dataset.ok=ok===null?'':(ok?'1':'0');c.querySelectorAll('.op,.cf,.sub,.nsub,.osub,.fsub,.ni,.ot,.fs').forEach(x=>x.disabled=true);const s=c.querySelector('.sub');if(s)s.classList.add('hide');check()};
+  const rec=(c,it,ok)=>{c.dataset.conf=(c.querySelector('.cf.sel')||{dataset:{}}).dataset.c||'mid';const cf=c.querySelector('.conf');if(cf)cf.classList.add('hide');if(mode!=='rev'){S.res[it.id]={ok,c:c.dataset.conf};save()}};
+  const sureNote=c=>c.dataset.conf==='sure'?'<br><i>তুমি নিশ্চিত ছিলে, তবু ভুল — এটা একটা ভুল ধারণা হতে পারে। মন দিয়ে ব্যাখ্যাটা পড়ো।</i>':'';
+  const ready=c=>{const s=c.querySelector('.sub');if(!s)return;const T=c.dataset.type;const pick=T==='mcq'?c.querySelector('.mo.sel'):(c.querySelector('.tfv.sel')&&c.querySelector('.rs.sel'));s.disabled=!(pick&&(c.dataset.tries||c.querySelector('.cf.sel')))};
+  el.onclick=ev=>{
+    if(ev.target.closest('.t[data-g]'))return;
+    const c=ev.target.closest('.q');if(!c||c.dataset.done)return;
+    const it=IT[c.dataset.id],T=c.dataset.type,tg=ev.target,fb=c.querySelector('.fb');
+    if(T==='mcq'||T==='tf'){
+      const op=tg.closest('.op'),cf=tg.closest('.cf'),sb=tg.closest('.sub');
+      if(op&&!op.disabled){const grp=op.classList.contains('tfv')?'.tfv':op.classList.contains('rs')?'.rs':'.mo';c.querySelectorAll(grp).forEach(b=>b.classList.remove('sel'));op.classList.add('sel');ready(c)}
+      else if(cf){c.querySelectorAll('.cf').forEach(b=>b.classList.remove('sel'));cf.classList.add('sel');ready(c)}
+      else if(sb&&!sb.disabled){
+        if(T==='mcq'){
+          const sel=c.querySelector('.mo.sel'),k=+sel.dataset.k,ok=k===0,first=!c.dataset.tries;
+          if(first){c.dataset.first=ok?'1':'0';rec(c,it,ok)}
+          c.dataset.tries=(+c.dataset.tries||0)+1;
+          if(ok){sel.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> '+it.ex+(first&&c.dataset.conf==='guess'?'<br><i>আন্দাজে ঠিক হয়েছে — ব্যাখ্যাটা আরেকবার পড়ে নাও।</i>':'')}
+          else if(c.dataset.tries==1){sel.classList.add('bad');sel.disabled=true;sel.classList.remove('sel');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> '+(it.o[k][1]||'')+sureNote(c)+'<br>আরেকবার চেষ্টা করো।';sb.disabled=true;return}
+          else{sel.classList.add('bad');c.querySelector('.mo[data-k="0"]').classList.add('ok');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি।</b> '+(it.o[k][1]||'')+'<br><b>সঠিক উত্তর:</b> '+it.o[0][0]+'। '+it.ex}
+          finish(c,c.dataset.first==='1');
+        }else{
+          const tv=c.querySelector('.tfv.sel'),rs=c.querySelector('.rs.sel'),v=tv.dataset.v==='1',k=+rs.dataset.k,okT=v===it.v,okR=k===0,ok=okT&&okR;
+          rec(c,it,ok);
+          tv.classList.add(okT?'ok':'bad');c.querySelector(`.tfv[data-v="${it.v?1:0}"]`).classList.add('ok');rs.classList.add(okR?'ok':'bad');c.querySelector('.rs[data-k="0"]').classList.add('ok');
+          const vt=it.v?'সত্য':'মিথ্যা';
+          if(ok){fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> বাক্যটি '+vt+', আর কারণটিও ঠিক বেছেছ। '+it.ex}
+          else{fb.className='fb bad';fb.innerHTML=(okT?'<b>সত্য/মিথ্যা ঠিক বলেছ, কিন্তু কারণটা ঠিক হয়নি।</b> '+(it.r[k][1]||''):'<b>বাক্যটি আসলে '+vt+'।</b> '+(okR?'কারণটা ঠিক বেছেছ, কিন্তু সিদ্ধান্ত উল্টো দিয়েছ — কারণটা আবার পড়ে মিলিয়ে দেখো।':(it.r[k][1]||'')))+sureNote(c)+'<br><b>সঠিক কারণ:</b> '+it.r[0][0]+'। '+it.ex}
+          finish(c,ok);
+        }
+      }
+    }
+    else if(T==='num'&&tg.closest('.nsub'))subNum(c,it);
+    else if(T==='open'&&tg.closest('.osub')){
+      const txt=c.querySelector('.ot').value.trim();
+      if(txt.length<15){fb.className='fb neu';fb.textContent='আগে নিজে অন্তত এক-দুই বাক্য লেখো। লেখার চেষ্টাটাই আসল শেখা।';return}
+      fb.className='fb neu';fb.innerHTML='<b>নমুনা উত্তর:</b> '+it.model+'<div class="chk" style="margin-top:8px"><b>তোমার উত্তরে কি এগুলো আছে? সৎভাবে টিক দাও:</b>'+it.pts.map(p=>`<label><input type="checkbox">${p}</label>`).join('')+'</div>';
+      finish(c,null);
+    }
+    else if(T==='err'&&tg.closest('.el')){
+      const b=tg.closest('.el'),k=+b.dataset.k,ok=k===it.bad;
+      b.classList.add(ok?'ok':'bad');c.querySelector(`.el[data-k="${it.bad}"]`).classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>ঠিক ধরেছ!</b> ':'<b>এই লাইনটা ঠিক আছে। ভুল আছে '+bn(it.bad+1)+' নম্বর লাইনে।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='fill'&&tg.closest('.fsub')){
+      const ss=[...c.querySelectorAll('.fs')];
+      if(ss.some(s=>s.value==='')){fb.className='fb neu';fb.textContent='আগে সবগুলো ঘর পূরণ করো।';return}
+      let ok=true;
+      ss.forEach(s=>{const r=s.value==='0';s.classList.add(r?'ok':'bad');if(!r){ok=false;s.closest('.frow').insertAdjacentHTML('beforeend',`<div class="fix">সঠিক: ${it.rows[+s.dataset.k][1][0]}</div>`)}});
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>সবগুলো ঠিক!</b> ':'<b>কিছু ঘর ভুল হয়েছে — লাল ঘরের নিচে সঠিক উত্তর দেখো।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+  };
+  el.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target.classList.contains('ni')){const c=ev.target.closest('.q');if(!c.dataset.done)subNum(c,IT[c.dataset.id])}};
+  function subNum(c,it){
+    const inp=c.querySelector('.ni'),x=parseNum(inp.value),fb=c.querySelector('.fb');
+    if(isNaN(x)){fb.className='fb neu';fb.textContent='উত্তর হিসেবে একটা সংখ্যা লেখো (বাংলা বা ইংরেজি অঙ্ক, দুটোই চলবে)।';return}
+    const ok=Math.abs(x-it.a)<=(it.tol||Math.max(1e-6,Math.abs(it.a)*1e-4));
+    const first=!c.dataset.tries;c.dataset.tries=(+c.dataset.tries||0)+1;
+    if(first){c.dataset.first=ok?'1':'0';if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}}
+    if(ok){inp.classList.remove('bad');inp.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b><span class="sol">'+it.sol+'</span>';finish(c,c.dataset.first==='1')}
+    else if(c.dataset.tries==1){inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> <b>সংকেত:</b> '+it.h+'<br>আবার হিসাব করে লেখো।'}
+    else{inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি। ধাপে ধাপে সমাধান দেখো:</b><span class="sol">'+it.sol+'</span>';finish(c,false)}
+  }
+}
+/* ================= sorter ================= */
+function sorter(el,items,bins){
+  el.innerHTML=items.map((it,i)=>`<div class="it" data-i="${i}"><p>${it[0]}</p><div class="bins">${bins.map((b,j)=>`<button data-j="${j}">${b}</button>`).join('')}</div><div class="sf"></div></div>`).join('');
+  el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const it=b.closest('.it');if(it.dataset.done)return;
+    const x=items[+it.dataset.i],j=+b.dataset.j,f=it.querySelector('.sf');
+    if(j===x[1]){b.classList.add('ok');it.dataset.done=1;f.textContent='ঠিক। '+(x[2]||'')}
+    else{b.classList.add('bad');f.textContent='হয়নি — আবার ভাবো। '+(x[3]||'')}};
+}
+
+/* ================= পাঠের নিজস্ব অংশ ================= */
+
+/* ---------- অংশ ২: ক্ষয়ের ছক ---------- */
+(function(){
+  const HL=5730;let step=0;
+  const g=$('#dGrid');
+  g.innerHTML=Array.from({length:100},()=>'<i></i>').join('');
+  const cells=[...g.children];
+  function draw(){
+    const left=Math.round(100/Math.pow(2,step));
+    cells.forEach((c,i)=>c.className=i<left?'':'g');
+    $('#dYear').textContent=bn((step*HL).toLocaleString('en-US'));
+    $('#dLeft').textContent=bn(left);
+    $('#dGone').textContent=bn(100-left);
+    const f=$('#dFb');f.className='fb neu';
+    f.innerHTML=step===0?'সময় এগিয়ে দেখো — কত দ্রুত লাল ঘর কমে যায়।'
+      :'<b>'+bn(step)+'টি অর্ধায়ু পেরিয়েছে।</b> প্রতিবার আগের সংখ্যার অর্ধেক ভেঙে যায়, তাই বাকি আছে '+bn(left)+'টি। '
+       +(step>=5?'খেয়াল করো — পুরোপুরি শূন্য কখনো হয় না, শুধু কমতেই থাকে।':'আরেকবার চাপো।');
+    $('#dStep').disabled=step>=7;
+  }
+  $('#dStep').onclick=()=>{if(step<7){step++;draw()}};
+  $('#dReset').onclick=()=>{step=0;draw()};
+  draw();
+})();
+
+/* ---------- অংশ ৩: কোনটা কোন ক্ষেত্রে ---------- */
+sorter($('#sortUse'),[
+ ['ক্ষতিগ্রস্ত ক্ষুদ্র রক্তনালি শনাক্ত করা',0,'রক্তে আইসোটোপ পাঠিয়ে বাইরে থেকে বিকিরণ মাপা হয়।','শরীরের ভেতরের ব্যাপার — কোন ক্ষেত্র?'],
+ ['কখন কোন সার কী পরিমাণ লাগবে তা জানা',1,'ফসফরাস-৩২ মেশানো সার দিয়ে মেপে দেখা হয়।','গাছ আর সারের কথা হচ্ছে।'],
+ ['ফলমূল জীবাণুমুক্ত করে বেশি দিন রাখা',2,'গামা রশ্মি জীবাণু মেরে দেয়।','এটা খাবারের সংরক্ষণ।'],
+ ['ক্যান্সার আক্রান্ত কোষ ধ্বংস করা',0,'বিকিরণের শক্তি দিয়ে অস্বাভাবিক কোষ নষ্ট করা হয়।','রোগীর চিকিৎসা।'],
+ ['ফসিল কত বছরের পুরনো তা বের করা',3,'স্থায়ী ও অস্থায়ী আইসোটোপের অনুপাত থেকে।','মাটির নিচের পুরনো জিনিস।'],
+ ['পতঙ্গ নিয়ন্ত্রণ করা',1,'তেজস্ক্রিয় রশ্মি ব্যবহার করে পোকা নিয়ন্ত্রণ করা হয়।','ফসলের ক্ষতি করে এমন পোকা।'],
+ ['ডাক্তারি যন্ত্রপাতি জীবাণুমুক্ত করা',0,'তাপ দিলে নষ্ট হয় এমন যন্ত্রেও রশ্মি কাজ করে।','হাসপাতালের যন্ত্র।']
+],['চিকিৎসা','কৃষি','খাদ্য সংরক্ষণ','ভূ-তাত্ত্বিক গবেষণা']);
+
+/* ---------- অংশ ৪: ফসিলের বয়স ---------- */
+(function(){
+  const HL=5730;
+  const OPT=[['অর্ধেক (১/২)',1],['এক-চতুর্থাংশ (১/৪)',2],['এক-অষ্টমাংশ (১/৮)',3],['এক-ষোড়শাংশ (১/১৬)',4]];
+  $('#agePick').innerHTML=OPT.map((o,i)=>`<button data-i="${i}">${o[0]}</button>`).join('');
+  $('#agePick').onclick=ev=>{
+    const b=ev.target.closest('button');if(!b)return;
+    $('#agePick').querySelectorAll('button').forEach(x=>x.className='');
+    b.className='ok';
+    const n=OPT[+b.dataset.i][1],yr=(n*HL).toLocaleString('en-US');
+    const f=$('#ageFb');f.className='fb ok';
+    f.innerHTML='<b>'+OPT[+b.dataset.i][0]+' বাকি থাকার মানে '+bn(n)+'টি অর্ধায়ু পেরিয়েছে।</b><span class="sol">বয়স = '+bn(n)+' × ৫,৭৩০ = <b>'+bn(yr)+' বছর</b></span>';
+  };
+})();
+
+block($('#cp1'),CP1,'cp',()=>advance(2,true));
+block($('#cp2'),CP2,'cp',()=>advance(3,true));
+block($('#cp3'),CP3,'cp',()=>advance(4,true));
+block($('#cp4'),CP4,'cp',()=>advance(5,true));
+
+
+const IDEAS=["একই মৌলের আইসোটোপদের রাসায়নিক ধর্মে তেমন পার্থক্য নেই, কারণ তাদের প্রোটন ও ইলেকট্রন সংখ্যা সমান", "ভর আলাদা বলে আইসোটোপদের সহজেই শনাক্ত করা যায়", "কিছু আইসোটোপ স্থায়ী, কিছু অস্থায়ী; অস্থায়ীগুলো রশ্মি ও কণা বিকিরণ করে বলে তাদের তেজস্ক্রিয় আইসোটোপ বলে", "চিকিৎসায়: ক্ষতিগ্রস্ত রক্তনালি শনাক্ত, ক্যান্সার কোষ নির্ণয় ও ধ্বংস, যন্ত্রপাতি জীবাণুমুক্ত করা", "কৃষিতে: পতঙ্গ নিয়ন্ত্রণ, আর কখন কোন সার কী পরিমাণ লাগবে তা নির্ণয়", "খাদ্যদ্রব্য সংরক্ষণে: তেজস্ক্রিয় রশ্মি জীবাণু মেরে ফল ও খাবার বেশি দিন ভালো রাখে", "ভূ-তাত্ত্বিক গবেষণায়: ফসিলে স্থায়ী ও অস্থায়ী আইসোটোপের অনুপাত থেকে বয়স নির্ণয়", "অর্ধায়ু — যত সময়ে অর্ধেক অস্থায়ী পরমাণু ভেঙে যায়; কার্বন-১৪-এর অর্ধায়ু প্রায় ৫,৭৩০ বছর"];
+const FC=[["আইসোটোপদের রাসায়নিক ধর্ম এক কেন?", "প্রোটন ও ইলেকট্রন সংখ্যা সমান বলে"], ["আইসোটোপদের আলাদা করে চেনা যায় কীভাবে?", "ভর আলাদা বলে"], ["তেজস্ক্রিয় আইসোটোপ কাকে বলে?", "যে অস্থায়ী আইসোটোপ রশ্মি ও কণা বিকিরণ করে"], ["চিকিৎসায় আইসোটোপের তিনটি ব্যবহার?", "রক্তনালি শনাক্ত · ক্যান্সার কোষ নির্ণয় ও ধ্বংস · যন্ত্রপাতি জীবাণুমুক্ত"], ["কৃষিতে আইসোটোপের দুটি ব্যবহার?", "পতঙ্গ নিয়ন্ত্রণ · কখন কোন সার কতটা লাগবে তা নির্ণয়"], ["খাদ্য সংরক্ষণে আইসোটোপ কীভাবে কাজ করে?", "তেজস্ক্রিয় রশ্মি জীবাণু মেরে ফেলে"], ["ফসিলের বয়স কীভাবে বের করা হয়?", "স্থায়ী ও অস্থায়ী আইসোটোপের অনুপাত থেকে"], ["অর্ধায়ু কাকে বলে?", "যত সময়ে অর্ধেক তেজস্ক্রিয় পরমাণু ভেঙে যায়"], ["কার্বনের কোন আইসোটোপ তেজস্ক্রিয়?", "কার্বন-১৪ (৬ প্রোটন, ৮ নিউট্রন)"], ["গামা রশ্মি দেওয়া খাবার কি তেজস্ক্রিয় হয়ে যায়?", "না — রশ্মি ভেতর দিয়ে চলে যায়, কিছু রেখে যায় না"]];
+/* ================= section 5: free recall + final ================= */
+$('#frList').insertAdjacentHTML('beforeend',IDEAS.map(t=>`<label><input type="checkbox">${t}</label>`).join(''));
+const frCount=()=>{const n=$('#frList').querySelectorAll('input:checked').length;$('#frCount').textContent='তুমি '+bn(IDEAS.length)+'টি মূল কথার মধ্যে '+bn(n)+'টি মনে করে লিখতে পেরেছ।'+(n<Math.ceil(IDEAS.length/2)?' যেগুলো বাদ পড়েছে, প্রশ্নের উত্তর দেওয়ার সময় সেগুলোয় বিশেষ নজর দাও।':'')};
+$('#frList').onchange=frCount;
+$('#frBtn').onclick=()=>{$('#frOut').classList.remove('hide');frCount();if($('#finWrap').classList.contains('hide')){$('#finWrap').classList.remove('hide');startFinal()}};
+
+let finR=null,cqR=null,finDone=false;
+function startFinal(){
+  finR=cqR=null;finDone=false;$('#finRes').innerHTML='';
+  block($('#fin'),shuf(FIN),'fin',r=>{finR=r;finCheck()},1);
+  block($('#cq'),CQ,'fin',r=>{cqR=r;finCheck()});
+}
+const TYPEN={mcq:'বহুনির্বাচনি',tf:'সত্য/মিথ্যা (কারণসহ)',num:'গণিত'};
+function finCheck(){
+  if(!finR||!cqR||finDone)return;finDone=true;
+  const auto=[...finR,...cqR].filter(r=>r.ok!==null);
+  const tot=auto.length,sc=auto.filter(r=>r.ok).length,need=Math.ceil(tot*0.8);
+  const d=today();S.fin.push({d,sc,tot});if(!S.done)S.done=d;save();
+  const by={};auto.forEach(r=>{const k=r.type in TYPEN?r.type:'mcq';by[k]=by[k]||[0,0];by[k][1]++;if(r.ok)by[k][0]++});
+  const miss=[...new Set(auto.filter(r=>!r.ok).map(r=>IT[r.id].t))].sort();
+  const sureWrong=Object.entries(S.res).filter(([id,v])=>v.c==='sure'&&!v.ok&&IT[id]).map(([id])=>IT[id].q||IT[id].s);
+  const preRows=PRE.map(p=>{const k=S.pre[p.id];return `<div><b>${p.q}</b><br>শুরুতে তোমার অনুমান: ${k===undefined?'—':p.o[k][0]} ${k===0?'✔':'✘'}<br>সঠিক উত্তর: ${p.o[0][0]}</div>`}).join('');
+  $('#finRes').innerHTML=`<div class="res">
+    <div class="lbl">তোমার ফল (প্রথম চেষ্টায়, নম্বর পাওয়া প্রশ্নগুলো)</div>
+    <div class="score">${bn(sc)}/${bn(tot)}</div>
+    <div class="brk">${Object.entries(by).map(([k,v])=>`<div><b>${bn(v[0])}/${bn(v[1])}</b>${TYPEN[k]}</div>`).join('')}</div>
+    <p>${sc>=need?'<b>অভিনন্দন! এই পাঠে তুমি দক্ষ।</b> এবার নিচের "মনে রাখো" অংশে যাও, আর রিভিউয়ের দিনগুলো মনে রেখো।':'<b>এখনও পুরোপুরি পাকা হয়নি।</b> দক্ষ হতে লাগবে অন্তত '+bn(need)+'টি। নিচের অংশগুলো আরেকবার পড়ে আবার চেষ্টা করো।'}</p>
+    <p class="cpnote">"ভেবে লেখো" প্রশ্নগুলোর নম্বর তুমি নিজে নমুনা উত্তরের সাথে মিলিয়ে দিয়েছ — খাতায় লিখে শিক্ষককে দেখালে আরও ভালো।</p>
+    ${miss.length?`<h3>আরেকবার পড়ো</h3><ul>${miss.map(t=>`<li><a href="#${t}">${SEC[t]}</a></li>`).join('')}</ul>`:''}
+    ${sureWrong.length?`<h3>যেগুলোতে নিশ্চিত ছিলে, তবু ভুল হয়েছে</h3><p class="cpnote">এগুলোই সবচেয়ে জেদি ভুল ধারণা। প্রতিটির সঠিক উত্তর খাতায় নিজের ভাষায় লিখে রাখো।</p><ul>${sureWrong.map(q=>`<li>${q}</li>`).join('')}</ul>`:''}
+    <h3>শুরুর অনুমান বনাম এখন</h3><div class="pv">${preRows}</div>
+    <p class="cpnote">${S.fin.length>1?'এ পর্যন্ত '+bn(S.fin.length)+' বার দিয়েছ · ':''}তারিখ: ${fmtD(d)}। এই ফলাফলের স্ক্রিনশট শিক্ষককে দেখাও।</p>
+    <div class="row"><button class="btn alt" id="finAgain">আবার চূড়ান্ত যাচাই দাও</button></div></div>`;
+  $('#finAgain').onclick=()=>{startFinal();$('#finWrap').scrollIntoView({behavior:'smooth'})};
+  advance(6,false);sched();
+}
+
+/* ================= section 6 ================= */
+$('#sumList').innerHTML=IDEAS.map(t=>`<li>${t}</li>`).join('');
+let deck=shuf(FC.map((c,i)=>i)),flip=false;
+function fcShow(){const c=$('#fc');if(!deck.length){c.className='fc';c.textContent='সব কার্ড পেরেছ! আবার খেলতে চাপো।';$('#fcLeft').textContent='';return}
+  const x=FC[deck[0]];c.className='fc'+(flip?' back':'');c.textContent=flip?x[1]:x[0];$('#fcLeft').textContent='বাকি কার্ড: '+bn(deck.length)}
+$('#fc').onclick=()=>{if(!deck.length){deck=shuf(FC.map((c,i)=>i));flip=false}else flip=!flip;fcShow()};
+$('#fcYes').onclick=()=>{if(deck.length){deck.shift();flip=false;fcShow()}};
+$('#fcNo').onclick=()=>{if(deck.length){deck.push(deck.shift());flip=false;fcShow()}};
+fcShow();
+function sched(){
+  if(!S.done){$('#sched').innerHTML='';return}
+  const td=today();
+  $('#sched').innerHTML=[[1,'১ দিন পর'],[7,'৭ দিন পর'],[21,'২১ দিন পর']].map(([n,l])=>{const d=addD(S.done,n);const done=S.rev.some(r=>r.d>=d);const due=!done&&d<=td;
+    return `<div class="${done?'done':due?'due':''}"><b>${l}</b>${fmtD(d)}<br>${done?'সম্পন্ন ✔':due?'আজই দাও':'আসছে'}</div>`}).join('');
+}
+const POOL=ALL.filter(q=>!q.cq&&['mcq','tf','num',undefined].includes(q.type));
+$('#revBtn').onclick=()=>{
+  $('#revRes').innerHTML='';
+  const pick=[...shuf(POOL.filter(q=>!q.type)).slice(0,2),...shuf(POOL.filter(q=>q.type==='tf')).slice(0,2),...shuf(POOL.filter(q=>q.type==='num')).slice(0,2)];
+  const n=pick.length;
+  block($('#rev'),shuf(pick),'rev',r=>{const sc=r.filter(x=>x.ok).length;S.rev.push({d:today(),sc});save();sched();
+    $('#revRes').innerHTML=`<div class="res"><div class="lbl">রিভিউ ফল</div><div class="score">${bn(sc)}/${bn(n)}</div><p>${sc>=n-1?'ভালো মনে আছে!':'যেগুলো ভুল হয়েছে, সেই অংশ আরেকবার পড়ে নাও।'} প্রতিবার রিভিউতে প্রশ্নগুলো আলাদা আসবে।</p></div>`});
+  $('#rev').scrollIntoView({behavior:'smooth',block:'start'});
+};
+sched();
+if(S.step>=6&&S.done){$('#frOut').classList.remove('hide');$('#finWrap').classList.remove('hide');startFinal()}
+}
+</script>
+
+<script>
+/* Montola: iframe-এ বসলে নিজের উচ্চতা বাইরে জানায়।
+   body মাপি, documentElement নয় — documentElement কখনো iframe-এর
+   নিজের উচ্চতার চেয়ে ছোট হয় না, তাই পাঠ ছোট হলেও কমত না। */
+(function(){
+  if(window.parent===window)return;
+  function tell(){
+    var b=document.body,cs=getComputedStyle(b);
+    var h=b.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);
+    parent.postMessage({montolaLessonHeight:Math.ceil(h)},'*');
+  }
+  new ResizeObserver(tell).observe(document.body);
+  addEventListener('load',tell);
+  tell();
+})();
+</script>
+</body>
+</html>

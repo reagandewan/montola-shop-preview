@@ -42,7 +42,7 @@ export default function FormatChooser({
                 {t("lessons.chooseFormat")}
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl">
                 {cards.map(({ key, href, ready, Icon, title, body }) => {
                     const inner = (
                         <>
