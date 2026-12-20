@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getLesson, getLessons } from "@/lib/lessons";
+import { chapterHref, getLesson, getLessonNav, getLessons, trailTo } from "@/lib/lessons";
 import RequireLogin from "@/components/lessons/RequireLogin";
-import LessonBack from "@/components/lessons/LessonBack";
+import LessonCrumbs from "@/components/lessons/LessonCrumbs";
+import LessonPager from "@/components/lessons/LessonPager";
 import LessonHeading from "@/components/lessons/LessonHeading";
 import FormatChooser from "@/components/lessons/FormatChooser";
 
@@ -34,17 +35,27 @@ export default async function LessonPage({ params }: Props) {
     const { slug } = await params;
     const lesson = getLesson(slug);
     if (!lesson) notFound();
+    const nav = getLessonNav(slug);
 
     return (
         <main className="min-h-screen bg-gray-50 pt-20 pb-16">
             <RequireLogin>
                 <div className="max-w-7xl mx-auto px-6">
-                    <LessonBack href="/lessons" labelKey="lessons.allLessons" />
+                    {nav && <LessonCrumbs items={[...trailTo(nav), { label: lesson.title }]} />}
                     <LessonHeading lesson={lesson} />
                     {lesson.summary && (
                         <p className="text-gray-600 leading-relaxed -mt-4 mb-8">{lesson.summary}</p>
                     )}
                     <FormatChooser slug={lesson.slug} hasVideo={Boolean(lesson.videoId)} />
+                    {nav && (
+                        <LessonPager
+                            prev={nav.prev}
+                            next={nav.next}
+                            chapterHref={chapterHref(nav.cls, nav.sub, nav.chap)}
+                            index={nav.index}
+                            total={nav.total}
+                        />
+                    )}
                 </div>
             </RequireLogin>
         </main>

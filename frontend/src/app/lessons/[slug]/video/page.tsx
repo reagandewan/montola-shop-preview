@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getLesson, getLessons } from "@/lib/lessons";
+import { chapterHref, getLesson, getLessonNav, getLessons, trailTo } from "@/lib/lessons";
 import RequireLogin from "@/components/lessons/RequireLogin";
-import LessonBack from "@/components/lessons/LessonBack";
+import LessonCrumbs from "@/components/lessons/LessonCrumbs";
+import LessonPager from "@/components/lessons/LessonPager";
 import LessonHeading from "@/components/lessons/LessonHeading";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,12 +34,21 @@ export default async function VideoLessonPage({ params }: Props) {
     const lesson = getLesson(slug);
     // ভিডিও না থাকলে এই পাতাটিরই অস্তিত্ব নেই — বেছে নেওয়ার পাতায় কার্ডটাও বন্ধ থাকে
     if (!lesson || !lesson.videoId) notFound();
+    const nav = getLessonNav(slug);
 
     return (
         <main className="min-h-screen bg-gray-50 pt-20 pb-10">
             <RequireLogin>
                 <div className="max-w-7xl mx-auto px-6">
-                    <LessonBack href={`/lessons/${lesson.slug}`} labelKey="lessons.backToLesson" />
+                    {nav && (
+                        <LessonCrumbs
+                            items={[
+                                ...trailTo(nav),
+                                { label: lesson.title, href: `/lessons/${lesson.slug}` },
+                                { label: "", prefixKey: "lessons.videoTitle" },
+                            ]}
+                        />
+                    )}
                     <LessonHeading lesson={lesson} />
                     <div className="aspect-video bg-black rounded-2xl overflow-hidden border border-gray-200">
                         <iframe
@@ -49,6 +59,15 @@ export default async function VideoLessonPage({ params }: Props) {
                             className="w-full h-full border-0"
                         />
                     </div>
+                    {nav && (
+                        <LessonPager
+                            prev={nav.prev}
+                            next={nav.next}
+                            chapterHref={chapterHref(nav.cls, nav.sub, nav.chap)}
+                            index={nav.index}
+                            total={nav.total}
+                        />
+                    )}
                 </div>
             </RequireLogin>
         </main>

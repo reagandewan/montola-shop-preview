@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getLesson, getLessons } from "@/lib/lessons";
+import { chapterHref, getLesson, getLessonNav, getLessons, trailTo } from "@/lib/lessons";
 import RequireLogin from "@/components/lessons/RequireLogin";
-import LessonBack from "@/components/lessons/LessonBack";
+import LessonCrumbs from "@/components/lessons/LessonCrumbs";
+import LessonPager from "@/components/lessons/LessonPager";
 import LessonFrame from "@/components/lessons/LessonFrame";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -29,15 +30,34 @@ export default async function InteractiveLessonPage({ params }: Props) {
     const { slug } = await params;
     const lesson = getLesson(slug);
     if (!lesson) notFound();
+    const nav = getLessonNav(slug);
 
     return (
         <main className="min-h-screen bg-gray-50 pt-20 pb-10">
             <RequireLogin>
                 <div className="max-w-7xl mx-auto px-6">
-                    <LessonBack href={`/lessons/${lesson.slug}`} labelKey="lessons.backToLesson" />
+                    {nav && (
+                        <LessonCrumbs
+                            items={[
+                                ...trailTo(nav),
+                                { label: lesson.title, href: `/lessons/${lesson.slug}` },
+                                { label: "", prefixKey: "lessons.interactiveTitle" },
+                            ]}
+                        />
+                    )}
                     <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">
                         <LessonFrame slug={lesson.slug} title={lesson.title} />
                     </div>
+                    {nav && (
+                        <LessonPager
+                            prev={nav.prev}
+                            next={nav.next}
+                            chapterHref={chapterHref(nav.cls, nav.sub, nav.chap)}
+                            index={nav.index}
+                            total={nav.total}
+                            suffix="/interactive"
+                        />
+                    )}
                 </div>
             </RequireLogin>
         </main>
