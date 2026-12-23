@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>তাপ ও তাপমাত্রা — এক নয়</title>
+<meta name="lesson:class" content="৭">
+<meta name="lesson:subject" content="বিজ্ঞান">
+<meta name="lesson:chapter" content="অধ্যায় ৯ · তাপ ও তাপমাত্রা">
+<meta name="lesson:summary" content="তাপ একটা শক্তি, তাপমাত্রা তার মাত্রা — দুই গ্লাসের পরীক্ষা দিয়ে পার্থক্যটা।">
+<meta name="lesson:order" content="1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* বাংলা অঙ্কের জন্য Noto Sans Bengali (OFL) — Hind Siliguri-তে ১ ও ৯ প্রায় একরকম দেখায় */
+@font-face{font-family:'BnNum';src:url(/lesson-assets/bn-digits.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+09E6-09EF}
+svg text{font-family:'BnNum','Hind Siliguri',sans-serif}
+:root{color-scheme:light;--g:#2E7D32;--gd:#1B5E20;--gs:#E8F5E9;--ink:#1A1A1A;--mut:#5b6b5d;--bad:#B71C1C;--bads:#FDECEA;--org:#E65100;--orgs:#FFF3E0;--line:#d7e5d8;--pr:#E53935;--ne:#78909C;--el:#1E88E5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#F4F8F4;color:var(--ink);font:500 17px/1.8 'BnNum','Hind Siliguri',sans-serif;overflow-x:clip}
+h1,h2,h3,b,strong,.lbl{font-weight:700}
+button{font:inherit;cursor:pointer;color:var(--ink);-webkit-text-fill-color:currentColor}
+input,select,textarea{color:var(--ink);background-color:#fff}
+.cf,.chip,.ordpick button,.sorter .bins button{color:var(--ink)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #F9A825;outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(max-width:600px){.wrap{padding:0 14px}}
+.t{display:inline;border:0;background:none;padding:0;margin:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline dotted var(--g) 2px;text-underline-offset:4px;cursor:help}
+.t:hover,.t.on{color:var(--gd);background:var(--gs);border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hdr{background:#fff;padding:14px 0 10px}
+/* হেডার এক সারিতে, পুরো প্রস্থ জুড়ে — শুধু শ্রেণি, বিষয়, অধ্যায় আর পাঠের নাম */
+.montola-header{border:2px solid var(--g);border-radius:12px;padding:13px 18px;background:#fff}
+.crumb{color:var(--g);font-weight:700;font-size:14px;line-height:1.5}
+.lname{font:900 23px/1.35 'BnNum','Hind Siliguri',sans-serif;color:var(--ink);margin-top:2px}
+@media(max-width:600px){.crumb{font-size:12.5px}.lname{font-size:18px}}
+</style>
+<div class="hdr"><div class="wrap">
+  <div class="montola-header">
+    <div class="crumb">সপ্তম শ্রেণি · বিজ্ঞান · অধ্যায় ৯ — তাপ ও তাপমাত্রা · পাঠ ১–২</div>
+    <div class="lname">তাপ ও তাপমাত্রা — এক নয়</div>
+  </div>
+</div></div>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--gd);color:#fff;font-size:13px}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-top:7px;padding-bottom:7px}
+.steps{display:flex;gap:4px;flex:1}
+.steps i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}
+.steps i.on{background:#A5D6A7}
+.steps i.now{background:#F9A825}
+#barTxt{white-space:nowrap;font-weight:700}
+</style>
+<div class="bar"><div class="wrap"><div class="steps" id="steps"></div><span id="barTxt"></span></div></div>
+
+<style>
+.hero{background:var(--g);color:#fff;padding:26px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center}
+.hero h1{font-size:clamp(30px,7vw,44px);line-height:1.12;margin:0 0 10px}
+.hero p{margin:0 0 10px;color:#E8F5E9}
+.goals{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.goals ul{margin:4px 0 0;padding-left:20px}
+.howto{margin-top:10px;background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;font-size:15px}
+@media(max-width:560px){.hero .wrap{grid-template-columns:1fr}.hero svg{width:120px;justify-self:center;order:-1}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <p class="crumb">শ্রেণি ৭ · বিজ্ঞান · অধ্যায় ৯ · তাপ ও তাপমাত্রা</p>
+    <h1>তাপ ও তাপমাত্রা — এক নয়</h1>
+    <p class="sub">বরফ ফেলে দেওয়ার পরও গ্লাসটা ঠান্ডা লাগে কেন? “ঠান্ডা” কি কিছু একটা, যা ভিতরে ঢোকে? এই পাঠে দুই গ্লাসের পরীক্ষাটা নিজে চালিয়ে উত্তরটা বের করবে।</p>
+    <div class="goals">
+      <b>এই পাঠ শেষে তুমি পারবে</b>
+      <ul><li>তাপ ও তাপমাত্রার পার্থক্য করতে</li><li>তাপ গ্রহণ ও বর্জনে বস্তু কেন গরম-ঠান্ডা হয় তা ব্যাখ্যা করতে</li><li>পদার্থ ও শক্তি আলাদা করে চিনতে</li></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+main{padding:18px 0 10px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 20px;overflow:hidden}
+.sec>h2{margin:0;background:var(--gs);color:var(--gd);font-size:20px;line-height:1.35;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sec>h2 small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.bd{padding:6px 16px 16px}
+.lockmsg{display:none;padding:14px 16px;color:var(--mut);font-size:15px}
+.sec.locked .bd{display:none}.sec.locked .lockmsg{display:block}.sec.locked>h2{background:#f1f3f1;color:#8a968b}
+p{margin:10px 0}
+.box{border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.box.tip{background:var(--gs);border-left:5px solid var(--g)}
+.box.warn{background:var(--orgs);border-left:5px solid var(--org)}
+.box.big{background:#FFFDE7;border-left:5px solid #F9A825}
+h3{font-size:18px;color:var(--gd);margin:20px 0 4px}
+.lbl{font-size:14px;color:var(--gd)}
+.btn{min-height:44px;border:0;border-radius:10px;background:var(--g);color:#fff;padding:8px 16px;font-weight:700}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn:disabled{background:#c9d3ca;color:#fff;border-color:#c9d3ca;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:100px;font:500 16px/1.7 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:10px}
+.hide{display:none!important}
+.fig{margin:14px 0;background:#FAFCFA;border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:13.5px;color:var(--mut);text-align:center;margin-top:6px;line-height:1.5}
+.flow{display:flex;flex-direction:column;margin:4px 0}
+.flow .n{border:2px solid var(--g);border-radius:10px;padding:7px 12px;background:#fff;font-size:15.5px;line-height:1.6}
+.flow .n.q{background:var(--gd);color:#fff;border-color:var(--gd)}
+.flow .n.x{border-color:var(--org);background:var(--orgs)}
+.flow .n.ok{background:#C8E6C9}
+.flow .ar{text-align:center;color:var(--g);font-weight:700;font-size:13.5px;line-height:1.35;padding:2px 0}
+.flow .ar::before{content:'↓';display:block;font-size:20px;line-height:1.1}
+.flow .br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.flow .br .n{height:100%}
+</style>
+<style>
+.sorter .it{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:#fff}
+.sorter .it p{margin:0 0 6px;font-weight:600}
+.sorter .bins{display:flex;gap:8px;flex-wrap:wrap}
+.sorter .bins button{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:9px;padding:4px 16px;font-weight:700}
+.sorter .bins button.ok{border-color:var(--g);background:#C8E6C9}
+.sorter .bins button.bad{border-color:var(--bad);background:var(--bads)}
+.sorter .sf{font-size:14.5px;color:var(--mut);margin-top:5px}
+.slab{display:block;font-size:14px;color:var(--gd);font-weight:700;margin:8px 2px 2px}
+.slab input{width:100%;margin-top:4px;accent-color:var(--g)}
+.dt{width:100%;border-collapse:collapse;margin-top:8px;font-size:14.5px}
+.dt th,.dt td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.dt th{background:var(--gs);color:var(--gd);font-weight:700}
+.dt td.ch{color:var(--org);font-weight:700}
+.dt td.no{color:var(--mut)}
+.verd{margin:8px 0 2px;padding:8px 12px;border-radius:9px;font-size:15px;background:#f1f3f1;color:var(--mut)}
+.verd.st{background:var(--gs);color:var(--gd)}
+.verd.mv{background:var(--orgs);color:#8a4b00}
+.btn.alt.on{background:var(--g);color:#fff}
+.fq{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.fq p{margin:0 0 8px;font-weight:600}
+.fq .opts{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.fq .sf{font-size:14.5px;margin-top:6px;color:var(--mut)}
+.fq .sf.ok{color:var(--gd)}.fq .sf.bad{color:var(--bad)}
+</style>
+<main><div class="wrap">
+
+<style>
+.q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#fff}
+.qs{margin:0 0 8px;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--g);border-radius:10px;padding:0 8px;margin-right:4px;vertical-align:2px}
+.tag.tf{background:#6A1B9A}.tag.nm{background:#1565C0}.tag.op{background:var(--org)}.tag.er{background:var(--bad)}.tag.fl{background:#00838F}
+.opts{display:grid;gap:8px}
+.op{text-align:left;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:var(--ink)}
+.op.sel{border-color:var(--g);background:var(--gs)}
+.op.ok{border-color:var(--g);background:#C8E6C9}
+.op.bad{border-color:var(--bad);background:var(--bads)}
+.op:disabled{cursor:default;color:var(--ink)}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.tfrow .op{text-align:center;font-weight:700}
+.t2 .lbl{margin:4px 0}
+.conf{margin:10px 0 6px;font-size:14px;color:var(--mut)}
+.cf{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:14px;margin:4px 4px 0 0}
+.cf.sel{border-color:var(--gd);background:var(--gd);color:#fff}
+.ni{width:150px;min-height:44px;font:600 18px 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:6px 10px}
+.ni.ok{border-color:var(--g);background:#C8E6C9}.ni.bad{border-color:var(--bad);background:var(--bads)}
+.fflow{display:grid;gap:8px;margin:8px 0}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.3fr);gap:6px;align-items:center}
+.frow .fn{border:2px solid var(--g);border-radius:10px;padding:6px 10px;font-size:15px;background:#fff}
+.frow .far{text-align:center;color:var(--g);font-weight:700}
+.fs{width:100%;min-height:44px;font:500 15px 'BnNum','Hind Siliguri',sans-serif;border:2px dashed #00838F;border-radius:10px;padding:4px 6px;background:#E0F7FA}
+.fs.ok{border:2px solid var(--g);background:#C8E6C9}.fs.bad{border:2px solid var(--bad);background:var(--bads)}
+.fix{grid-column:1/-1;font-size:14px;color:var(--bad)}
+@media(max-width:480px){.frow{grid-template-columns:1fr}.frow .far{transform:rotate(90deg)}}
+.fb{margin-top:8px;font-size:15.5px;border-radius:10px}
+.fb:not(:empty){padding:10px 12px}
+.fb.ok{background:#E8F5E9;border-left:5px solid var(--g)}
+.fb.bad{background:var(--bads);border-left:5px solid var(--bad)}
+.fb.neu{background:#F3F6F3}
+.fb .sol{display:block;margin-top:6px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.cphead{display:flex;align-items:center;gap:8px;margin-top:20px;background:var(--gd);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.cpnote{font-size:14px;color:var(--mut);margin:6px 0 0}
+.chk label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:16px}
+.chk input{width:22px;height:22px;margin-top:5px;flex:none;accent-color:var(--g)}
+</style>
+<style>
+.sorter .it{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.sorter .it p{margin:0 0 6px}
+.sorter .bins{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bins button{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 14px;font-size:15px}
+.sorter .bins button.ok{background:#C8E6C9;border-color:var(--g)}
+.sorter .bins button.bad{background:var(--bads);border-color:var(--bad)}
+.sorter .sf{font-size:14.5px;margin-top:6px}
+</style>
+<section class="sec" id="s0">
+  <h2>শুরুর আগে: তোমার অনুমান<small>৩টি প্রশ্ন · নম্বর নেই</small></h2>
+  <div class="bd">
+    <p>কিছু পড়ার আগে নিচের তিনটি প্রশ্নের উত্তর অনুমান করো। ভুল হলে কোনো সমস্যা নেই — আগে একবার ভেবে নিলে পরে পড়ার সময় মস্তিষ্ক উত্তরটা খুঁজতে থাকে, তাই মনে থাকে বেশি। উত্তর এখন দেখাব না; পাঠের শেষে মিলিয়ে দেখবে।</p>
+    <div id="pre"></div>
+  </div>
+</section>
+
+<style>
+.atomwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;margin:12px 0}
+@media(max-width:620px){.atomwrap{grid-template-columns:1fr}}
+.atombox{border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px;display:flex;justify-content:center}
+.atombox svg{width:100%;max-width:280px;height:auto}
+.cfg{font:900 30px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd);letter-spacing:2px;text-align:center;margin:6px 0}
+.cfgrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:10px 0}
+.cfgrow div{border:1px solid var(--line);border-radius:10px;padding:7px 8px;text-align:center;background:#fff}
+.cfgrow b{display:block;font:900 22px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.cfgrow span{font-size:13px;color:var(--mut)}
+.cfgrow .full{background:#E8F5E9;border-color:var(--g)}
+.zpick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.zpick button{min-width:46px;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:9px;font-weight:700;color:var(--ink)}
+.zpick button.on{border-color:var(--gd);background:var(--gd);color:#fff}
+.ncalc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.ncalc button{min-height:60px;border:2px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);font-size:15px;line-height:1.4}
+.ncalc button.on{border-color:var(--gd);background:#E8F5E9}
+.ncalc b{display:block;font:900 20px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.t18{width:100%;border-collapse:collapse;font-size:15px}
+.t18 th,.t18 td{border:1px solid var(--line);padding:6px 7px;text-align:center}
+.t18 th{background:var(--gs);color:var(--gd);font-size:14px}
+.t18 td:first-child{text-align:left}
+.t18 input{width:100%;min-width:62px;min-height:38px;border:2px solid var(--line);border-radius:7px;text-align:center;font:600 15px 'Hind Siliguri',sans-serif;color:var(--ink);background:#FAFCFA}
+.t18 input.ok{border-color:var(--g);background:#C8E6C9}
+.t18 input.bad{border-color:var(--bad);background:var(--bads)}
+.t18 tr.given td{background:#F4FAF4;font-weight:700;color:var(--gd)}
+.wrapx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+</style>
+<section class="sec locked" id="s1">
+  <h2>অংশ ১ · তাপ একটা শক্তি<small>পদার্থ আর শক্তির ভাগটা আগে বুঝে নেওয়া</small></h2>
+  <div class="lockmsg">ওপরের অনুমান-প্রশ্নগুলোর উত্তর দিলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <p>এ মহাবিশ্বে যা কিছু আছে তাকে দুই ভাগে ভাগ করা যায়। একটি ভাগে আছে <button class="t" data-g="podartho">পদার্থ</button> — যাদের <button class="t" data-g="vor">ভর</button> বা ওজন আছে, এবং বল প্রয়োগে বাধা দেয়। অন্য ভাগে আছে <button class="t" data-g="shokti">শক্তি</button>। এদের কোনো ভর নেই, এদের আমরা <button class="t" data-g="indriyo">ইন্দ্রিয়</button> দ্বারা অনুভব করতে পারি।</p>
+    <div class="box big"><b>মনে রেখো:</b> <button class="t" data-g="tap">তাপ</button> এমন এক ধরনের শক্তি। পঞ্চ ইন্দ্রিয়ের মধ্যে তাপকে কেবল <button class="t" data-g="tok">ত্বক</button> দ্বারা অনুভব করা যায়।</div>
+
+    <h3>নিজে করো · কোনটা পদার্থ, কোনটা শক্তি?</h3>
+    <p class="cpnote">ভর আছে কি না — এই একটা প্রশ্ন করলেই উত্তরটা পেয়ে যাবে।</p>
+    <div class="sorter" id="sortPS"></div>
+
+    <h3>যাচাই ১</h3>
+    <div id="cp1"></div>
+  </div>
+</section><section class="sec locked" id="s2">
+  <h2>অংশ ২ · তাপ নিলে গরম, ছাড়লে ঠান্ডা<small>বইয়ের দুই গ্লাসের কাজটা চালিয়ে দেখা</small></h2>
+  <div class="lockmsg">যাচাই ১ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <p>বইয়ের কাজটা মনে করো — দুটি গ্লাস নাও। একটিতে গরম পানি, অন্যটিতে <button class="t" data-g="borof">বরফের</button> টুকরা। দুই মিনিট অপেক্ষা করো। তারপর দুটো থেকেই পানি ও বরফ ফেলে দিয়ে পালা করে গ্লাস দুটি ধরো।</p>
+    <p>একটি গরম লাগবে, অন্যটি ঠান্ডা। এই <button class="t" data-g="onuvuti">অনুভূতির</button> পিছনে আসলে কী ঘটছে?</p>
+
+    <h3>নিজে চালাও · দুই গ্লাসের পরীক্ষা</h3>
+    <p class="cpnote">গ্লাস বেছে নিয়ে “দুই মিনিট অপেক্ষা করো” চাপো, তারপর ভিতরের জিনিস ফেলে দিয়ে গ্লাসটা ধরে দেখো।</p>
+    <div class="fig" id="glassSim">
+      <div class="row" style="justify-content:center;margin-bottom:6px">
+        <button class="btn alt gl on" data-gl="0">গরম পানির গ্লাস</button>
+        <button class="btn alt gl" data-gl="1">বরফের গ্লাস</button>
+      </div>
+      <svg viewBox="0 0 400 190" role="img" aria-label="গ্লাস ও তাপ চলাচলের দিক"></svg>
+      <div class="row" style="justify-content:center"><button class="btn" id="glWait">দুই মিনিট অপেক্ষা করো</button><button class="btn alt" id="glTouch" disabled>ফেলে দিয়ে ধরো</button><button class="btn alt" id="glRs">আবার</button></div>
+      <p class="verd" id="glV">একটি গ্লাস বেছে নিয়ে শুরু করো।</p>
+    </div>
+
+    <div class="box big"><b>মনে রেখো:</b> বস্তু যখন <button class="t" data-g="grohon">তাপ গ্রহণ</button> করে তখন তা গরম হয়। আবার বস্তু যখন <button class="t" data-g="borjon">তাপ বর্জন</button> করে তখন সেটি ঠান্ডা হয়।</div>
+
+    <h3>যাচাই ২</h3>
+    <div id="cp2"></div>
+  </div>
+</section><section class="sec locked" id="s3">
+  <h2>অংশ ৩ · তাপমাত্রা কী<small>কতটুকু গরম — সেটা বলার কথা</small></h2>
+  <div class="lockmsg">যাচাই ২ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <p>আরেকটি কাজ। একটি স্টিলের গ্লাস হাত দিয়ে ধরে দেখো — ঠান্ডা না গরম, মনে রাখো। এবার গ্লাসটিতে গরম পানি ঢেলে পূর্ণ করো, আর দুই মিনিট পর পর কয়েকবার ধরো। অনুভব করছ কি গ্লাসটি আস্তে আস্তে গরম হয়ে যাচ্ছে? এবার পানি ফেলে দিয়ে এক মিনিট পর পর ধরো — গ্লাসটি ঠান্ডা হচ্ছে।</p>
+    <div class="box big"><b>মনে রেখো:</b> কতটুকু গরম বা ঠান্ডা তা বোঝাতে <button class="t" data-g="tapmatra">তাপমাত্রা</button> বা <button class="t" data-g="ushnota">উষ্ণতা</button> ব্যবহার করা হয়। বেশি গরম হলে তাপমাত্রা বেশি, কম গরম হলে তাপমাত্রা কম। এভাবে তাপমাত্রা কোনো কিছুর <button class="t" data-g="tapiyo">তাপীয় অবস্থাকে</button> প্রকাশ করে।</div>
+
+    <h3>নিজে চালাও · কতটা গরম?</h3>
+    <p class="cpnote">স্লাইডারটা টেনে গ্লাসে তাপ বাড়াও বা কমাও। হাতের অনুভূতি আর তাপমাত্রার কথা দুটো পাশাপাশি দেখো।</p>
+    <div class="fig" id="tempSim">
+      <svg viewBox="0 0 400 180" role="img" aria-label="গ্লাসের তাপীয় অবস্থা ও তাপমাত্রার মাত্রা"></svg>
+      <label class="slab">গ্লাসে কতটুকু তাপ দেওয়া হয়েছে<input type="range" id="tmpR" min="0" max="5" step="1" value="2"></label>
+      <p class="verd" id="tmpV"></p>
+    </div>
+
+    <h3>যাচাই ৩</h3>
+    <div id="cp3"></div>
+  </div>
+</section><section class="sec locked" id="s4">
+  <h2>অংশ ৪ · তাপ আর তাপমাত্রা এক নয়<small>অধ্যায়ের সবচেয়ে জরুরি পার্থক্য</small></h2>
+  <div class="lockmsg">যাচাই ৩ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <p>তাহলে তাপ ও তাপমাত্রার পার্থক্য কী বুঝলে?</p>
+    <div class="box big"><b>মনে রেখো:</b> তাপ হলো এক ধরনের শক্তি, যার কারণে কোনো কিছুকে ঠান্ডা বা গরম লাগে। অন্যদিকে কতটুকু ঠান্ডা বা গরম লাগছে তা প্রকাশ করার <button class="t" data-g="matra">মাত্রাকে</button> তাপমাত্রা বলে।</div>
+    <p>কথাটা ছোট, কিন্তু এখানেই বেশিরভাগ ভুল হয়। অনেকে বলে ফেলে “গ্লাসে তাপমাত্রা ঢুকেছে” — অথচ ঢোকে তাপ, আর তাপমাত্রা শুধু জানায় তাতে গ্লাসটা কতটা গরম হলো।</p>
+
+    <h3>নিজে করো · কোন কথাটা কার?</h3>
+    <p class="cpnote">প্রতিটি কথা তাপের না তাপমাত্রার — ঠিক বোতামটি চাপো।</p>
+    <div class="sorter" id="sortTT"></div>
+
+    <h3>যাচাই ৪</h3>
+    <div id="cp4"></div>
+  </div>
+</section>
+
+<style>
+.ordpick{display:flex;flex-wrap:wrap;gap:6px}
+.ordpick button{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 12px}
+.ordpick button:disabled{opacity:.35}
+.ordline{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:6px 10px;font-weight:700;color:var(--gd);margin-top:8px}
+.stim{background:#FFFDE7;border:2px solid #F9A825;border-radius:12px;padding:10px 14px;margin:12px 0}
+.res{border-radius:14px;padding:14px;margin:16px 0;border:2px solid var(--g);background:#fff}
+.res .score{font-size:40px;font-weight:700;color:var(--gd);line-height:1.1}
+.res h3{margin-top:14px}
+.res ul{margin:6px 0;padding-left:20px}
+.pv{display:grid;gap:6px}
+.pv div{background:#F3F6F3;border-radius:10px;padding:8px 10px;font-size:15px}
+.brk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.brk div{background:#F3F6F3;border-radius:10px;padding:6px 10px;font-size:14px}
+.brk b{display:block;font-size:18px;color:var(--gd)}
+</style>
+<section class="sec locked" id="s5">
+  <h2>চূড়ান্ত যাচাই<small>আগে মনে করে লেখো, তারপর সব ধরনের প্রশ্ন</small></h2>
+  <div class="lockmsg">যাচাই ৪ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>ধাপ ১ · বই না দেখে মনে করে লেখো</h3>
+    <p>পাতা ওপরের দিকে না গিয়ে এই পাঠ থেকে যা যা মনে আছে, সব লিখে ফেলো — তাপ কী, তাপমাত্রা কী, তাপ গ্রহণ-বর্জনে কী হয়, আর পদার্থ-শক্তির পার্থক্য। না দেখে মনে করার এই চেষ্টাটাই স্মৃতিকে সবচেয়ে পাকা করে।</p>
+    <textarea id="frTxt" placeholder="যা মনে আছে লেখো…"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="frBtn">লেখা শেষ — মিলিয়ে দেখো</button></div>
+    <div id="frOut" class="hide">
+      <div class="chk" id="frList"><b>নিচের কোনগুলো তুমি লিখতে পেরেছ? সৎভাবে টিক দাও:</b></div>
+      <p class="lbl" id="frCount"></p>
+    </div>
+    <div id="finWrap" class="hide">
+      <h3>ধাপ ২ · মিশ্র প্রশ্ন</h3>
+      <p class="cpnote">এখানে প্রশ্নগুলো ইচ্ছা করে এলোমেলো করে সাজানো, যাতে প্রতিটি প্রশ্নে তোমাকে নিজেকেই বুঝতে হয় কোন ধারণা লাগবে।</p>
+      <div id="fin"></div>
+      <h3>ধাপ ৩ · সৃজনশীল প্রশ্ন</h3>
+      <div class="stim"><b>উদ্দীপক:</b> খাগড়াছড়ির মাটিরাঙ্গায় শীতের সকালে রিমি দুটি স্টিলের গ্লাস নিল। একটিতে ঢালল গরম পানি, অন্যটিতে রাখল কয়েক টুকরা বরফ। দুই মিনিট পর সে দুটি গ্লাস থেকেই ভিতরের জিনিস ফেলে দিয়ে পালা করে গ্লাস দুটি হাতে ধরল। একটি গরম, অন্যটি ঠান্ডা লাগল।</div>
+      <div id="cq"></div>
+      <div id="finRes"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sum li{margin:4px 0}
+.fc{border-radius:14px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:19px;font-weight:700;border:2px solid var(--g);background:var(--gs);color:var(--gd);cursor:pointer;width:100%}
+.fc.back{background:var(--g);color:#fff}
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sched div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:14px}
+.sched b{display:block;font-size:16px;color:var(--gd)}
+.sched .due{border-color:var(--org);background:var(--orgs)}
+.sched .done{border-color:var(--g);background:#C8E6C9}
+</style>
+<section class="sec locked" id="s6">
+  <h2>মনে রাখো · আর কিছুদিন পর আবার যাচাই<small>সারসংক্ষেপ, ফ্ল্যাশকার্ড ও রিভিউ</small></h2>
+  <div class="lockmsg">চূড়ান্ত যাচাই শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>মনে রাখো</h3>
+    <ul class="sum" id="sumList"></ul>
+
+    <h3>ফ্ল্যাশকার্ড</h3>
+    <p class="cpnote">কার্ডের প্রশ্নটা পড়ে আগে মুখে বা খাতায় উত্তর বলো, তারপর কার্ডে চাপ দিয়ে উল্টাও। না পারলে "পারিনি" চাপলে কার্ডটা আবার পরে আসবে।</p>
+    <button class="fc" id="fc"></button>
+    <div class="row" style="margin-top:8px;justify-content:space-between"><span class="lbl" id="fcLeft"></span><span class="row"><button class="btn alt" id="fcNo">পারিনি</button><button class="btn" id="fcYes">পেরেছি</button></span></div>
+
+    <h3>কিছুদিন পর আবার যাচাই</h3>
+    <p>আজ যা শিখলে, কয়েক দিনের মধ্যে তার অনেকটা ভুলে যাওয়াই স্বাভাবিক। কিন্তু ঠিক ভুলে যাওয়ার মুখে আবার মনে করলে স্মৃতি অনেক পাকা হয়। তাই নিচের দিনগুলোয় ফিরে এসে রিভিউ দাও।</p>
+    <div class="sched" id="sched"></div>
+    <div class="row"><button class="btn" id="revBtn">এখন রিভিউ দাও</button></div>
+    <div id="rev"></div>
+    <div id="revRes"></div>
+  </div>
+</section>
+
+</div></main>
+
+<style>
+#pop{position:absolute;z-index:50;width:min(340px,calc(100vw - 16px));background:#fff;border:2px solid var(--g);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 14px 14px;font-size:15.5px;line-height:1.7}
+#pop.sheet{position:fixed;left:0;right:0;bottom:0;top:auto!important;width:auto;max-height:62vh;overflow-y:auto;border-radius:16px 16px 0 0;border-width:2px 0 0}
+#pop .pt{font-size:19px;font-weight:700;color:var(--gd);padding-right:36px;line-height:1.35}
+#pop .ps{font-size:13px;color:var(--mut);margin-bottom:6px}
+#pop .pd p{margin:6px 0}
+#pop .px{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:var(--gs);color:var(--gd);font-size:22px;line-height:1}
+#pop svg{width:100%;height:auto;max-height:120px;margin:6px 0}
+</style>
+<div id="pop" role="dialog" aria-live="polite" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const bn=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='montola-c7-sci-ch9-p12-v1';
+let S={step:0,pre:{},res:{},fin:[],done:null,rev:[]};
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const MON=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const addD=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return bn(d)+' '+MON[m-1]};
+
+/* ================= glossary ================= */
+const G={
+ tap:['তাপ','Heat','এক ধরনের শক্তি, যার কারণে কোনো কিছুকে ঠান্ডা বা গরম লাগে।<p>তাপের ভর নেই — এটি পদার্থ নয়, শক্তি।</p>'],
+ tapmatra:['তাপমাত্রা','Temperature','কতটুকু ঠান্ডা বা গরম লাগছে, তা প্রকাশ করার মাত্রা।<p>উষ্ণতা শব্দটিও একই অর্থে ব্যবহার হয়।</p>'],
+ shokti:['শক্তি','Energy','যার কোনো ভর নেই, কিন্তু ইন্দ্রিয় দ্বারা অনুভব করা যায়।'],
+ podartho:['পদার্থ','Matter','যার ভর বা ওজন আছে এবং বল প্রয়োগে বাধা দেয়।'],
+ vor:['ভর','Mass','কোনো বস্তুতে পদার্থের পরিমাণ।'],
+ indriyo:['ইন্দ্রিয়','Sense organ','চোখ, কান, নাক, জিভ ও ত্বক — এই পাঁচটি।<p>তাপকে কেবল ত্বক দিয়ে অনুভব করা যায়।</p>'],
+ tok:['ত্বক','Skin','শরীরের বাইরের আবরণ। পঞ্চ ইন্দ্রিয়ের মধ্যে একমাত্র ত্বক দিয়েই তাপ অনুভব করা যায়।'],
+ grohon:['তাপ গ্রহণ','Absorbing heat','বাইরে থেকে তাপ নেওয়া। তাপ গ্রহণ করলে বস্তু গরম হয়।'],
+ borjon:['তাপ বর্জন','Releasing heat','তাপ ছেড়ে দেওয়া। তাপ বর্জন করলে বস্তু ঠান্ডা হয়।'],
+ tapiyo:['তাপীয় অবস্থা','Thermal state','কোনো বস্তু কতটা গরম বা ঠান্ডা — সেই অবস্থা। তাপমাত্রা এটিই প্রকাশ করে।'],
+ ushnota:['উষ্ণতা','Warmth / Temperature','তাপমাত্রার আরেক নাম।'],
+ onuvuti:['অনুভূতি','Sensation','ইন্দ্রিয় দিয়ে যা টের পাই।'],
+ borof:['বরফ','Ice','জমে যাওয়া পানি। বরফ আশপাশ থেকে তাপ নিয়ে নেয়, তাই পাত্রটি ঠান্ডা লাগে।'],
+ matra:['মাত্রা','Degree / Measure','পরিমাণ কতটুকু, তা প্রকাশের মাপ।']
+};
+const pop=$('#pop');let popFor=null,popT=null;
+const hoverOK=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function openPop(el){
+  const g=G[el.dataset.g];if(!g)return;
+  if(popFor)popFor.classList.remove('on');
+  popFor=el;el.classList.add('on');el.setAttribute('aria-expanded','true');
+  pop.innerHTML=`<button class="px" aria-label="বন্ধ করো">×</button><div class="pt">${g[0]}</div>${g[1]?`<div class="ps">${g[1]}</div>`:''}<div class="pd">${g[2]}</div>`;
+  pop.hidden=false;
+  if(innerWidth<700){pop.className='sheet';pop.style.left='';pop.style.top=''}
+  else{pop.className='';const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+    let x=r.left+scrollX;x=Math.max(8+scrollX,Math.min(x,scrollX+innerWidth-w-12));
+    let y=r.bottom+scrollY+8;if(r.bottom+h+16>innerHeight&&r.top>h+16)y=r.top+scrollY-h-8;
+    pop.style.left=x+'px';pop.style.top=y+'px'}
+}
+function closePop(){pop.hidden=true;if(popFor){popFor.classList.remove('on');popFor.setAttribute('aria-expanded','false')}popFor=null}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.t[data-g]');
+  if(t){e.preventDefault();if(popFor===t&&!pop.hidden)closePop();else openPop(t);return}
+  if(e.target.closest('.px')||!e.target.closest('#pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+if(hoverOK){
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('.t[data-g]');if(t){clearTimeout(popT);if(popFor!==t)openPop(t)}else if(e.target.closest('#pop'))clearTimeout(popT)});
+  document.addEventListener('mouseout',e=>{if(e.target.closest('.t[data-g]')||e.target.closest('#pop')){clearTimeout(popT);popT=setTimeout(()=>{if(!pop.matches(':hover'))closePop()},300)}});
+}
+document.querySelectorAll('.t[data-g]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.type='button'});
+
+/* ================= item banks =================
+ types: mcq (o[0] correct) · tf (v, r[0] correct reason) · num (a, tol, u, h, sol) · open (model, pts) · err (l, bad, ex) · fill (rows: [left,[opts... first correct]], ex) */
+const SEC={s1:'অংশ ১ · তাপ একটা শক্তি',s2:'অংশ ২ · তাপ নিলে গরম, ছাড়লে ঠান্ডা',s3:'অংশ ৩ · তাপমাত্রা কী',s4:'অংশ ৪ · তাপ আর তাপমাত্রা এক নয়'};
+const PRE=[
+ {id:'p1',q:'তাপ জিনিসটা কী বলে মনে হয়?',
+  o:[['এক ধরনের শক্তি — এর কোনো ভর নেই'],['এক ধরনের পদার্থ, যার ওজন আছে'],['একরকম বাতাস'],['খুব ছোট ছোট গরম কণা']]},
+ {id:'p2',q:'এক গ্লাসে বরফ রেখে কিছুক্ষণ পর বরফ ফেলে দিয়ে গ্লাসটা ধরলে ঠান্ডা লাগে কেন?',
+  o:[['গ্লাসটি বরফকে কিছু তাপ দিয়ে দিয়েছে'],['বরফ গ্লাসটিকে ঠান্ডা ঢেলে দিয়েছে'],['গ্লাসের ভিতরে ঠান্ডা আটকে গেছে'],['গ্লাসের ওজন কমে গেছে']]},
+ {id:'p3',q:'“তাপ” আর “তাপমাত্রা” — দুটো কি একই জিনিস?',
+  o:[['না, তাপ হলো শক্তি আর তাপমাত্রা হলো সেই শক্তির মাত্রা'],['হ্যাঁ, একই জিনিসের দুই নাম'],['না, তাপ তরলে আর তাপমাত্রা কঠিনে হয়'],['না, তাপ দিনে আর তাপমাত্রা রাতে মাপা হয়']]}
+];
+const CP1=[
+ {id:'c11',t:'s1',q:'বইয়ের ভাগ অনুযায়ী এই মহাবিশ্বের সবকিছু কোন দুই ভাগে ভাগ করা যায়?',
+  o:[['পদার্থ ও শক্তি'],
+     ['কঠিন ও তরল','এ দুটি পদার্থেরই অবস্থা — পুরো মহাবিশ্বের ভাগ নয়।'],
+     ['গরম ও ঠান্ডা','এগুলো তাপীয় অবস্থা, মহাবিশ্বের মূল ভাগ নয়।'],
+     ['জীব ও জড়','এটি ভিন্ন একটি শ্রেণিবিভাগ, এ অধ্যায়ের নয়।']],
+  ex:'বইয়ের প্রথম লাইনটাই এটা — একটি ভাগে পদার্থ, অন্য ভাগে শক্তি।'},
+ {id:'t11',t:'s1',type:'tf',s:'তাপের ভর আছে, তাই তাপ একটি পদার্থ।',v:false,
+  r:[['তাপ শক্তি — শক্তির কোনো ভর নেই'],
+     ['তাপ দেখা যায় না, তাই ভর নেই','দেখা যায় কি না তা দিয়ে ভর ঠিক হয় না — বাতাসও দেখা যায় না, তবু তার ভর আছে।'],
+     ['তাপ খুব হালকা, তাই ভর প্রায় শূন্য','প্রায় শূন্য নয় — শক্তির ভর নেই-ই।']],
+  ex:'পদার্থের ভর আছে ও বল প্রয়োগে বাধা দেয়। তাপ শক্তি, তাই এর কোনোটাই নেই।'},
+ {id:'c12',t:'s1',q:'পঞ্চ ইন্দ্রিয়ের মধ্যে কোনটি দিয়ে তাপ অনুভব করা যায়?',
+  o:[['ত্বক'],
+     ['চোখ','আগুনের আলো চোখে দেখা যায়, কিন্তু তাপটা দেখা যায় না — অনুভব হয় ত্বকে।'],
+     ['নাক','নাক গন্ধ পায়, তাপ নয়।'],
+     ['কান','কান শব্দ শোনে।']],
+  ex:'বইয়ের কথা — পঞ্চ ইন্দ্রিয়ের মধ্যে তাপকে কেবল ত্বক দ্বারা অনুভব করা যায়।'}
+];
+const CP2=[
+ {id:'c21',t:'s2',q:'গরম পানি রাখা গ্লাসটি গরম লাগে কেন?',
+  o:[['গ্লাসটি গরম পানি থেকে তাপ গ্রহণ করেছে'],
+     ['গরম পানি গ্লাসে কিছু পদার্থ রেখে গেছে','তাপ পদার্থ নয়, শক্তি — কোনো পদার্থ জমা থাকে না।'],
+     ['গ্লাসটি নিজেই তাপ তৈরি করেছে','গ্লাস নিজে তাপ বানায় না, বাইরে থেকে গ্রহণ করে।'],
+     ['গ্লাসের ভর বেড়ে গেছে','তাপ নিলে ভর বাড়ে না।']],
+  ex:'বস্তু যখন তাপ গ্রহণ করে তখন তা গরম হয় — এটাই বইয়ের কথা।'},
+ {id:'t21',t:'s2',type:'tf',s:'বরফ রাখা গ্লাসটি ঠান্ডা লাগে, কারণ গ্লাসটি বরফকে কিছু তাপ দিয়ে দিয়েছে।',v:true,
+  r:[['তাপ বর্জন করলে বস্তু ঠান্ডা হয়'],
+     ['বরফ গ্লাসে ঠান্ডা ঢেলে দিয়েছে','“ঠান্ডা” আলাদা কোনো জিনিস নয় যা ঢালা যায় — তাপ কমে গেলেই ঠান্ডা লাগে।'],
+     ['গ্লাসের ভিতরে ঠান্ডা আটকে গেছে','ঠান্ডা আটকে থাকে না — গ্লাস তাপ হারিয়েছে।']],
+  ex:'বস্তু যখন তাপ বর্জন করে তখন সেটি ঠান্ডা হয়।'},
+ {id:'e21',t:'s2',type:'err',q:'চারটি কথার একটিতে ভুল আছে। কোনটি?',
+  l:['তাপ গ্রহণ করলে বস্তু গরম হয়',
+     'তাপ বর্জন করলে বস্তু ঠান্ডা হয়',
+     'ঠান্ডা নিজেই এক ধরনের শক্তি, যা বস্তুতে ঢোকে',
+     'কোনো কিছু ঠান্ডা না গরম, তার পিছনে রয়েছে তাপ'],
+  bad:2,
+  ex:'“ঠান্ডা” আলাদা কোনো শক্তি নয়। তাপ কমে গেলে যে অবস্থা হয়, তাকেই আমরা ঠান্ডা বলি।'}
+];
+const CP3=[
+ {id:'c31',t:'s3',q:'কতটুকু গরম বা ঠান্ডা, তা বোঝাতে কোন কথাটি ব্যবহার করা হয়?',
+  o:[['তাপমাত্রা বা উষ্ণতা'],
+     ['তাপ','তাপ হলো শক্তিটা নিজেই — কতটুকু, সেটা বোঝায় তাপমাত্রা।'],
+     ['ভর','ভর দিয়ে গরম-ঠান্ডা বোঝা যায় না।'],
+     ['আয়তন','আয়তন জায়গার পরিমাণ বোঝায়।']],
+  ex:'বইয়ের কথা — কতটুকু গরম বা ঠান্ডা তা বোঝাতে তাপমাত্রা বা উষ্ণতা ব্যবহার করা হয়।'},
+ {id:'t31',t:'s3',type:'tf',s:'বেশি গরম হলে তাপমাত্রা বেশি, কম গরম হলে তাপমাত্রা কম।',v:true,
+  r:[['তাপমাত্রা কোনো কিছুর তাপীয় অবস্থাকে প্রকাশ করে'],
+     ['তাপমাত্রা শুধু ঠান্ডা জিনিসের বেলায় খাটে','গরম-ঠান্ডা দুই ক্ষেত্রেই তাপমাত্রা দিয়েই প্রকাশ করা হয়।'],
+     ['তাপমাত্রা বস্তুর আকারের উপর নির্ভর করে','আকার নয় — কতটা গরম, সেটাই তাপমাত্রা।']],
+  ex:'এভাবেই তাপমাত্রা কোনো কিছুর তাপীয় অবস্থাকে প্রকাশ করে।'},
+ {id:'g31',t:'s3',type:'num',q:'স্টিলের গ্লাসে গরম পানি ঢেলে প্রতি দুই মিনিট পর পর ধরা হলো — ২, ৪, ৬ ও ৮ মিনিটে। মোট কতবার গ্লাসটি ধরা হলো?',
+  a:4,u:'বার',h:'২ থেকে ৮ পর্যন্ত দুই-দুই করে গোনো।',
+  sol:'২, ৪, ৬ ও ৮ — মোট <b>৪ বার</b>। প্রতিবারেই গ্লাসটি আগের চেয়ে একটু বেশি গরম লেগেছে।'}
+];
+const CP4=[
+ {id:'c41',t:'s4',q:'তাপ ও তাপমাত্রার পার্থক্য কোনটি ঠিকভাবে বলেছে?',
+  o:[['তাপ হলো শক্তি, আর তাপমাত্রা হলো কতটুকু গরম-ঠান্ডা লাগছে তার মাত্রা'],
+     ['তাপ মাত্রা, আর তাপমাত্রা শক্তি','উল্টো হয়ে গেছে — শক্তিটা তাপ, মাত্রাটা তাপমাত্রা।'],
+     ['তাপ কঠিনে আর তাপমাত্রা তরলে কাজ করে','অবস্থার সাথে এর কোনো সম্পর্ক নেই।'],
+     ['দুটো একই জিনিসের দুই নাম','দুটো আলাদা — একটি শক্তি, অন্যটি সেই শক্তির মাত্রা।']],
+  ex:'বইয়ের শেষ লাইনটাই এটা — তাপ এক ধরনের শক্তি, আর কতটুকু ঠান্ডা বা গরম লাগছে তা প্রকাশ করার মাত্রাকে তাপমাত্রা বলে।'},
+ {id:'t41',t:'s4',type:'tf',s:'তাপমাত্রা নিজেই এক ধরনের শক্তি।',v:false,
+  r:[['তাপমাত্রা শক্তি নয়, এটি তাপীয় অবস্থার মাত্রা'],
+     ['তাপমাত্রা শক্তি, কারণ তা গরম করে','গরম করে তাপ — তাপমাত্রা শুধু সেটি কতটুকু তা জানায়।'],
+     ['তাপমাত্রার ভর আছে বলে এটি শক্তি','ভর থাকলে সেটি পদার্থ হতো, শক্তি নয়।']],
+  ex:'শক্তিটা তাপ। তাপমাত্রা সেই তাপের ফলে বস্তুটি কতটা গরম, তা প্রকাশ করে।'},
+ {id:'q41',t:'s4',type:'open',q:'তোমার বন্ধু বলছে, “গ্লাসটা গরম — মানে গ্লাসে অনেক তাপমাত্রা ঢুকেছে।” তার কথার ভুলটা ধরিয়ে দাও এবং ঠিক কথাটা লেখো।',
+  pts:['তাপমাত্রা ঢোকে না — ঢোকে তাপ','তাপ শক্তি, গ্লাস সেটি গ্রহণ করেছে','তাপমাত্রা শুধু জানায় কতটা গরম হয়েছে'],
+  model:'বন্ধুর কথার ভুল হলো — কোনো কিছুর ভিতরে “তাপমাত্রা ঢোকে” না।<p>গ্লাসটি গরম পানি থেকে <b>তাপ</b> গ্রহণ করেছে। তাপ এক ধরনের শক্তি, তাই সেটি এক জায়গা থেকে আরেক জায়গায় যেতে পারে।</p><p>তাপ গ্রহণ করার ফলে গ্লাসটি গরম হয়েছে, আর সেই গরম কতটুকু তা প্রকাশ করছে তাপমাত্রা। তাই ঠিক কথাটা হবে — “গ্লাসটি তাপ গ্রহণ করেছে, তাই এর তাপমাত্রা বেড়েছে।”</p>'}
+];
+const FIN=[
+ {id:'f1',t:'s1',q:'পদার্থের দুটি বৈশিষ্ট্য কোনগুলো?',
+  o:[['ভর আছে এবং বল প্রয়োগে বাধা দেয়'],
+     ['ভর নেই এবং ইন্দ্রিয় দিয়ে বোঝা যায়','এটি শক্তির বৈশিষ্ট্য, পদার্থের নয়।'],
+     ['গরম হয় এবং ঠান্ডা হয়','এগুলো তাপীয় অবস্থা, সংজ্ঞা নয়।'],
+     ['দেখা যায় এবং ধরা যায়','বাতাস পদার্থ, অথচ দেখা যায় না।']],
+  ex:'বইয়ের সংজ্ঞা — পদার্থের ভর বা ওজন আছে, এবং তা বল প্রয়োগে বাধা দেয়।'},
+ {id:'f2',t:'s2',type:'tf',s:'একই গ্লাস একবার তাপ গ্রহণ করতে পারে, আবার অন্য সময় তাপ বর্জনও করতে পারে।',v:true,
+  r:[['গরম পানি ঢাললে গ্রহণ করে, পানি ফেলে দিলে বর্জন করে'],
+     ['একটি বস্তু হয় শুধু গ্রহণ করে, নয় শুধু বর্জন','বইয়ের কাজেই দেখা গেছে একই গ্লাস দুটোই করছে।'],
+     ['শুধু ধাতব গ্লাস দুটোই পারে','ধাতু কি না, তাতে কিছু যায়-আসে না।']],
+  ex:'বইয়ের কাজে গরম পানিভর্তি গ্লাস আগে গরম হয়েছে, পানি ফেলার পর ধীরে ধীরে ঠান্ডা হয়েছে।'},
+ {id:'f3',t:'s3',q:'“তাপীয় অবস্থা” কথাটি কী প্রকাশ করে?',
+  o:[['বস্তুটি কতটা গরম বা ঠান্ডা'],
+     ['বস্তুটি কঠিন না তরল','এটি পদার্থের অবস্থা, তাপীয় অবস্থা নয়।'],
+     ['বস্তুটির ভর কত','ভরের সাথে সম্পর্ক নেই।'],
+     ['বস্তুটি কত পুরনো','সময়ের সাথে সম্পর্ক নেই।']],
+  ex:'তাপমাত্রা কোনো কিছুর তাপীয় অবস্থাকেই প্রকাশ করে।'},
+ {id:'f4',t:'s4',type:'err',q:'চারটির একটিতে ভুল আছে — কোনটি?',
+  l:['তাপ এক ধরনের শক্তি',
+     'তাপমাত্রা তাপীয় অবস্থাকে প্রকাশ করে',
+     'তাপ ও তাপমাত্রা একই জিনিস',
+     'তাপকে কেবল ত্বক দ্বারা অনুভব করা যায়'],
+  bad:2,
+  ex:'তাপ হলো শক্তি, আর তাপমাত্রা হলো সেই শক্তির ফলে বস্তুটি কতটা গরম তার মাত্রা। দুটি আলাদা।'},
+ {id:'f5',t:'s1',q:'শক্তির বৈশিষ্ট্য কোনটি?',
+  o:[['এর ভর নেই, তবু ইন্দ্রিয় দিয়ে অনুভব করা যায়'],
+     ['এর ভর আছে, কিন্তু অনুভব করা যায় না','ভর থাকলে সেটি পদার্থ।'],
+     ['এটি শুধু কঠিন বস্তুতে থাকে','শক্তি অবস্থার উপর নির্ভর করে না।'],
+     ['এটি বল প্রয়োগে বাধা দেয়','বাধা দেয় পদার্থ।']],
+  ex:'বইয়ের কথা — শক্তির কোনো ভর নেই, এদের আমরা ইন্দ্রিয় দ্বারা অনুভব করতে পারি।'}
+];
+const CQ=[
+ {id:'q1',t:'s4',cq:1,lab:'ক.',q:'(জ্ঞান) তাপমাত্রা কাকে বলে?',
+  o:[['কতটুকু ঠান্ডা বা গরম লাগছে তা প্রকাশ করার মাত্রাকে'],
+     ['এক ধরনের শক্তিকে','সেটি তাপের সংজ্ঞা।'],
+     ['পদার্থের ভরকে','ভরের সাথে সম্পর্ক নেই।'],
+     ['তাপ মাপার যন্ত্রকে','যন্ত্রটির নাম থার্মোমিটার।']],
+  ex:'কতটুকু ঠান্ডা বা গরম লাগছে তা প্রকাশ করার মাত্রাই তাপমাত্রা।'},
+ {id:'q2',t:'s1',cq:1,lab:'খ.',type:'open',q:'(অনুধাবন) “তাপ পদার্থ নয়, শক্তি” — ব্যাখ্যা করো।',
+  pts:['পদার্থের ভর আছে ও বল প্রয়োগে বাধা দেয়','তাপের ভর নেই, বাধাও দেয় না','তাপকে ত্বক দিয়ে অনুভব করা যায়'],
+  model:'এ মহাবিশ্বের সবকিছুকে দুই ভাগে ভাগ করা যায় — পদার্থ ও শক্তি।<p>পদার্থের ভর বা ওজন আছে এবং তা বল প্রয়োগে বাধা দেয়। কিন্তু তাপের কোনো ভর নেই, এবং এটি বল প্রয়োগে বাধাও দেয় না। তাই তাপকে পদার্থ বলা যায় না।</p><p>শক্তির কোনো ভর থাকে না, তবু ইন্দ্রিয় দ্বারা তা অনুভব করা যায়। তাপের বেলাতেও তাই — পঞ্চ ইন্দ্রিয়ের মধ্যে ত্বক দিয়ে আমরা তাপ অনুভব করি। এ কারণেই তাপ এক ধরনের শক্তি।</p>'},
+ {id:'q3',t:'s2',cq:1,lab:'গ.',type:'open',q:'(প্রয়োগ) উদ্দীপকে বরফ রাখা গ্লাসটি ঠান্ডা লাগার কারণ ব্যাখ্যা করো।',
+  pts:['গ্লাসটি বরফকে তাপ দিয়ে দিয়েছে','তাপ বর্জন করলে বস্তু ঠান্ডা হয়','ঠান্ডা আলাদা কিছু ঢোকেনি'],
+  model:'গ্লাসটি ঠান্ডা লেগেছে, কারণ সে তাপ বর্জন করেছে।<p>বরফের তাপমাত্রা গ্লাসের চেয়ে কম ছিল। তাই গ্লাসটি তার নিজের কিছু তাপ বরফকে দিয়ে দিয়েছে। বস্তু যখন তাপ বর্জন করে তখন সেটি ঠান্ডা হয় — তাই বরফ ফেলে দেওয়ার পরও গ্লাসটি ধরতে ঠান্ডা লেগেছে।</p><p>এখানে মনে রাখা দরকার, “ঠান্ডা” আলাদা কোনো জিনিস নয় যা গ্লাসে ঢুকেছে। গ্লাস তাপ হারিয়েছে — সেটাই ঠান্ডা লাগার কারণ।</p>'},
+ {id:'q4',t:'s4',cq:1,lab:'ঘ.',type:'open',q:'(উচ্চতর দক্ষতা) দুটি গ্লাসের অভিজ্ঞতা থেকে তাপ ও তাপমাত্রার পার্থক্য বিশ্লেষণ করে তোমার মতামত দাও।',
+  pts:['তাপ হলো শক্তি, যা এক বস্তু থেকে আরেকটিতে যায়','তাপমাত্রা জানায় বস্তুটি কতটা গরম','গ্রহণ-বর্জনে তাপ সরে, তাপমাত্রা বদলায়'],
+  model:'দুটি গ্লাসের অভিজ্ঞতা থেকে স্পষ্ট বোঝা যায় তাপ ও তাপমাত্রা এক জিনিস নয়।<p>গরম পানিভর্তি গ্লাসটি পানি থেকে তাপ গ্রহণ করেছে, আর বরফ রাখা গ্লাসটি বরফকে তাপ বর্জন করেছে। অর্থাৎ তাপ এমন একটি শক্তি, যা এক বস্তু থেকে আরেক বস্তুতে সরে যেতে পারে।</p><p>কিন্তু হাত দিয়ে ধরে আমরা যা টের পেয়েছি — একটি বেশি গরম, অন্যটি বেশি ঠান্ডা — সেটি হলো তাপমাত্রা। তাপমাত্রা নিজে সরে যায় না; এটি শুধু জানায় তাপ গ্রহণ বা বর্জনের ফলে বস্তুটির তাপীয় অবস্থা কী দাঁড়াল।</p><p>তাই আমার মতামত — তাপ হলো কারণ এবং শক্তি, আর তাপমাত্রা হলো তার ফল ও মাত্রা। দুটিকে গুলিয়ে ফেললে “তাপমাত্রা ঢুকেছে” জাতীয় ভুল কথা বলা হয়ে যায়।</p>'}
+];
+const ALL=[...CP1,...CP2,...CP3,...CP4,...FIN,...CQ];
+const IT={};ALL.forEach(q=>IT[q.id]=q);
+
+/* ================= progress & gating ================= */
+const NAMES=['অনুমান','অংশ ১','অংশ ২','অংশ ৩','অংশ ৪','চূড়ান্ত','রিভিউ'];
+$('#steps').innerHTML=NAMES.map(()=>'<i></i>').join('');
+function paint(){
+  [...$('#steps').children].forEach((el,i)=>el.className=i<S.step?'on':i===S.step?'now':'');
+  $('#barTxt').textContent=bn(Math.min(S.step+1,7))+'/৭ · '+NAMES[Math.min(S.step,6)];
+  for(let i=0;i<=6;i++)document.getElementById('s'+i).classList.toggle('locked',i>S.step);
+}
+function advance(to,scroll){
+  if(S.step<to){S.step=to;save();paint();
+    if(scroll){const el=document.getElementById('s'+to);setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),350)}}
+}
+paint();
+
+/* ================= pretest ================= */
+(function(){
+  const el=$('#pre');let fired=false;
+  el.innerHTML=PRE.map((q,i)=>`<div class="q" data-id="${q.id}"><p class="qs"><b>${bn(i+1)}.</b> ${q.q}</p><div class="opts">${shuf(q.o.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op${S.pre[q.id]===o.k?' sel':''}" data-k="${o.k}">${o.t}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+  el.onclick=ev=>{const op=ev.target.closest('.op');if(!op)return;const c=op.closest('.q');
+    c.querySelectorAll('.op').forEach(b=>b.classList.remove('sel'));op.classList.add('sel');S.pre[c.dataset.id]=+op.dataset.k;save();
+    const f=c.querySelector('.fb');f.className='fb neu';f.textContent='অনুমান জমা হয়েছে। চাইলে বদলাতে পারো।';
+    if(!fired&&PRE.every(p=>S.pre[p.id]!==undefined)){fired=true;advance(1,true)}};
+})();
+/* ================= assessment engine ================= */
+const CONF=[['sure','নিশ্চিত'],['mid','মোটামুটি'],['guess','আন্দাজে']];
+const confH=()=>`<div class="conf">তুমি কতটা নিশ্চিত? ${CONF.map(c=>`<button class="cf" data-c="${c[0]}">${c[1]}</button>`).join('')}</div><button class="btn sub" disabled>জমা দাও</button>`;
+const opsH=(arr,cls)=>shuf(arr.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op ${cls}" data-k="${o.k}">${o.t}</button>`).join('');
+function cardH(it,i,start){
+  const T=it.type||'mcq',n=it.lab||bn(i+start)+'.';
+  let h=`<div class="q" data-id="${it.id}" data-type="${T}"><p class="qs"><b>${n}</b> `;
+  if(T==='mcq')h+=`${it.q}</p><div class="opts">${opsH(it.o,'mo')}</div>${confH()}`;
+  else if(T==='tf')h+=`<span class="tag tf">সত্য/মিথ্যা</span> "${it.s}"</p><div class="tfrow"><button class="op tfv" data-v="1">সত্য</button><button class="op tfv" data-v="0">মিথ্যা</button></div><div class="t2"><p class="lbl">কেন? সবচেয়ে ভালো কারণটি বাছো:</p><div class="opts">${opsH(it.r,'rs')}</div></div>${confH()}`;
+  else if(T==='num')h+=`<span class="tag nm">গণিত</span> ${it.q}</p><div class="row"><input class="ni" inputmode="decimal" autocomplete="off" aria-label="উত্তর"><span>${it.u||''}</span><button class="btn nsub">যাচাই করো</button></div>`;
+  else if(T==='open')h+=`<span class="tag op">ভেবে লেখো</span> ${it.q}</p><textarea class="ot" placeholder="নিজের ভাষায় লেখো…"></textarea><div class="row" style="margin-top:6px"><button class="btn osub">জমা দাও ও মিলিয়ে দেখো</button></div>`;
+  else if(T==='err')h+=`<span class="tag er">ভুল ধরো</span> ${it.q}</p><div class="opts">${it.l.map((t,k)=>`<button class="op el" data-k="${k}">${bn(k+1)}) ${t}</button>`).join('')}</div>`;
+  else if(T==='fill')h+=`<span class="tag fl">ফ্লোচার্ট পূরণ</span> ${it.q}</p><div class="fflow">${it.rows.map((r,k)=>`<div class="frow"><div class="fn">${r[0]}</div><span class="far">→</span><select class="fs" data-k="${k}" aria-label="সিদ্ধান্ত বাছো"><option value="">— বেছে নাও —</option>${shuf(r[1].map((o,j)=>({o,j}))).map(x=>`<option value="${x.j}">${x.o}</option>`).join('')}</select></div>`).join('')}</div><button class="btn fsub">যাচাই করো</button>`;
+  return h+`<div class="fb"></div></div>`;
+}
+const parseNum=s=>{s=String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[,\s%]/g,'').replace(/^\+/,'').replace(/[−–]/g,'-');return s===''?NaN:Number(s)};
+function block(el,items,mode,onDone,start){
+  start=start||1;let fired=false;
+  el.innerHTML=items.map((it,i)=>cardH(it,i,start)).join('');
+  const results=()=>[...el.querySelectorAll('.q')].map(c=>({id:c.dataset.id,type:c.dataset.type,ok:c.dataset.ok===''?null:c.dataset.ok==='1',c:c.dataset.conf}));
+  const check=()=>{if(fired)return;if([...el.querySelectorAll('.q')].every(c=>c.dataset.done)){fired=true;onDone&&onDone(results())}};
+  const finish=(c,ok)=>{c.dataset.done=1;c.dataset.ok=ok===null?'':(ok?'1':'0');c.querySelectorAll('.op,.cf,.sub,.nsub,.osub,.fsub,.ni,.ot,.fs').forEach(x=>x.disabled=true);const s=c.querySelector('.sub');if(s)s.classList.add('hide');check()};
+  const rec=(c,it,ok)=>{c.dataset.conf=(c.querySelector('.cf.sel')||{dataset:{}}).dataset.c||'mid';const cf=c.querySelector('.conf');if(cf)cf.classList.add('hide');if(mode!=='rev'){S.res[it.id]={ok,c:c.dataset.conf};save()}};
+  const sureNote=c=>c.dataset.conf==='sure'?'<br><i>তুমি নিশ্চিত ছিলে, তবু ভুল — এটা একটা ভুল ধারণা হতে পারে। মন দিয়ে ব্যাখ্যাটা পড়ো।</i>':'';
+  const ready=c=>{const s=c.querySelector('.sub');if(!s)return;const T=c.dataset.type;const pick=T==='mcq'?c.querySelector('.mo.sel'):(c.querySelector('.tfv.sel')&&c.querySelector('.rs.sel'));s.disabled=!(pick&&(c.dataset.tries||c.querySelector('.cf.sel')))};
+  el.onclick=ev=>{
+    if(ev.target.closest('.t[data-g]'))return;
+    const c=ev.target.closest('.q');if(!c||c.dataset.done)return;
+    const it=IT[c.dataset.id],T=c.dataset.type,tg=ev.target,fb=c.querySelector('.fb');
+    if(T==='mcq'||T==='tf'){
+      const op=tg.closest('.op'),cf=tg.closest('.cf'),sb=tg.closest('.sub');
+      if(op&&!op.disabled){const grp=op.classList.contains('tfv')?'.tfv':op.classList.contains('rs')?'.rs':'.mo';c.querySelectorAll(grp).forEach(b=>b.classList.remove('sel'));op.classList.add('sel');ready(c)}
+      else if(cf){c.querySelectorAll('.cf').forEach(b=>b.classList.remove('sel'));cf.classList.add('sel');ready(c)}
+      else if(sb&&!sb.disabled){
+        if(T==='mcq'){
+          const sel=c.querySelector('.mo.sel'),k=+sel.dataset.k,ok=k===0,first=!c.dataset.tries;
+          if(first){c.dataset.first=ok?'1':'0';rec(c,it,ok)}
+          c.dataset.tries=(+c.dataset.tries||0)+1;
+          if(ok){sel.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> '+it.ex+(first&&c.dataset.conf==='guess'?'<br><i>আন্দাজে ঠিক হয়েছে — ব্যাখ্যাটা আরেকবার পড়ে নাও।</i>':'')}
+          else if(c.dataset.tries==1){sel.classList.add('bad');sel.disabled=true;sel.classList.remove('sel');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> '+(it.o[k][1]||'')+sureNote(c)+'<br>আরেকবার চেষ্টা করো।';sb.disabled=true;return}
+          else{sel.classList.add('bad');c.querySelector('.mo[data-k="0"]').classList.add('ok');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি।</b> '+(it.o[k][1]||'')+'<br><b>সঠিক উত্তর:</b> '+it.o[0][0]+'। '+it.ex}
+          finish(c,c.dataset.first==='1');
+        }else{
+          const tv=c.querySelector('.tfv.sel'),rs=c.querySelector('.rs.sel'),v=tv.dataset.v==='1',k=+rs.dataset.k,okT=v===it.v,okR=k===0,ok=okT&&okR;
+          rec(c,it,ok);
+          tv.classList.add(okT?'ok':'bad');c.querySelector(`.tfv[data-v="${it.v?1:0}"]`).classList.add('ok');rs.classList.add(okR?'ok':'bad');c.querySelector('.rs[data-k="0"]').classList.add('ok');
+          const vt=it.v?'সত্য':'মিথ্যা';
+          if(ok){fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> বাক্যটি '+vt+', আর কারণটিও ঠিক বেছেছ। '+it.ex}
+          else{fb.className='fb bad';fb.innerHTML=(okT?'<b>সত্য/মিথ্যা ঠিক বলেছ, কিন্তু কারণটা ঠিক হয়নি।</b> '+(it.r[k][1]||''):'<b>বাক্যটি আসলে '+vt+'।</b> '+(okR?'কারণটা ঠিক বেছেছ, কিন্তু সিদ্ধান্ত উল্টো দিয়েছ — কারণটা আবার পড়ে মিলিয়ে দেখো।':(it.r[k][1]||'')))+sureNote(c)+'<br><b>সঠিক কারণ:</b> '+it.r[0][0]+'। '+it.ex}
+          finish(c,ok);
+        }
+      }
+    }
+    else if(T==='num'&&tg.closest('.nsub'))subNum(c,it);
+    else if(T==='open'&&tg.closest('.osub')){
+      const txt=c.querySelector('.ot').value.trim();
+      if(txt.length<15){fb.className='fb neu';fb.textContent='আগে নিজে অন্তত এক-দুই বাক্য লেখো। লেখার চেষ্টাটাই আসল শেখা।';return}
+      fb.className='fb neu';fb.innerHTML='<b>নমুনা উত্তর:</b> '+it.model+'<div class="chk" style="margin-top:8px"><b>তোমার উত্তরে কি এগুলো আছে? সৎভাবে টিক দাও:</b>'+it.pts.map(p=>`<label><input type="checkbox">${p}</label>`).join('')+'</div>';
+      finish(c,null);
+    }
+    else if(T==='err'&&tg.closest('.el')){
+      const b=tg.closest('.el'),k=+b.dataset.k,ok=k===it.bad;
+      b.classList.add(ok?'ok':'bad');c.querySelector(`.el[data-k="${it.bad}"]`).classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>ঠিক ধরেছ!</b> ':'<b>এই লাইনটা ঠিক আছে। ভুল আছে '+bn(it.bad+1)+' নম্বর লাইনে।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='fill'&&tg.closest('.fsub')){
+      const ss=[...c.querySelectorAll('.fs')];
+      if(ss.some(s=>s.value==='')){fb.className='fb neu';fb.textContent='আগে সবগুলো ঘর পূরণ করো।';return}
+      let ok=true;
+      ss.forEach(s=>{const r=s.value==='0';s.classList.add(r?'ok':'bad');if(!r){ok=false;s.closest('.frow').insertAdjacentHTML('beforeend',`<div class="fix">সঠিক: ${it.rows[+s.dataset.k][1][0]}</div>`)}});
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>সবগুলো ঠিক!</b> ':'<b>কিছু ঘর ভুল হয়েছে — লাল ঘরের নিচে সঠিক উত্তর দেখো।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+  };
+  el.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target.classList.contains('ni')){const c=ev.target.closest('.q');if(!c.dataset.done)subNum(c,IT[c.dataset.id])}};
+  function subNum(c,it){
+    const inp=c.querySelector('.ni'),x=parseNum(inp.value),fb=c.querySelector('.fb');
+    if(isNaN(x)){fb.className='fb neu';fb.textContent='উত্তর হিসেবে একটা সংখ্যা লেখো (বাংলা বা ইংরেজি অঙ্ক, দুটোই চলবে)।';return}
+    const ok=Math.abs(x-it.a)<=(it.tol||Math.max(1e-6,Math.abs(it.a)*1e-4));
+    const first=!c.dataset.tries;c.dataset.tries=(+c.dataset.tries||0)+1;
+    if(first){c.dataset.first=ok?'1':'0';if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}}
+    if(ok){inp.classList.remove('bad');inp.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b><span class="sol">'+it.sol+'</span>';finish(c,c.dataset.first==='1')}
+    else if(c.dataset.tries==1){inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> <b>সংকেত:</b> '+it.h+'<br>আবার হিসাব করে লেখো।'}
+    else{inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি। ধাপে ধাপে সমাধান দেখো:</b><span class="sol">'+it.sol+'</span>';finish(c,false)}
+  }
+}
+/* ================= sorter ================= */
+function sorter(el,items,bins){
+  el.innerHTML=items.map((it,i)=>`<div class="it" data-i="${i}"><p>${it[0]}</p><div class="bins">${bins.map((b,j)=>`<button data-j="${j}">${b}</button>`).join('')}</div><div class="sf"></div></div>`).join('');
+  el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const it=b.closest('.it');if(it.dataset.done)return;
+    const x=items[+it.dataset.i],j=+b.dataset.j,f=it.querySelector('.sf');
+    if(j===x[1]){b.classList.add('ok');it.dataset.done=1;f.textContent='ঠিক। '+(x[2]||'')}
+    else{b.classList.add('bad');f.textContent='হয়নি — আবার ভাবো। '+(x[3]||'')}};
+}
+
+/* ================= পাঠের নিজস্ব অংশ ================= */
+
+/* ---------- অংশ ১ · পদার্থ না শক্তি ---------- */
+sorter($('#sortPS'),[
+ ['তাপ',1,'তাপের ভর নেই — এটি শক্তি।','ভর আছে কি? হাতে তুলে ওজন করা যায় কি?'],
+ ['একটি পাথর',0,'ভর আছে, বল প্রয়োগে বাধা দেয়।','পাথর কি ওজন করা যায়?'],
+ ['বাতাস',0,'দেখা যায় না, তবু বাতাসের ভর আছে।','দেখা যায় না মানেই ভর নেই নয়।'],
+ ['আলো',1,'আলোর ভর নেই — এটিও শক্তি।','আলো কি ওজন করা যায়?'],
+ ['এক গ্লাস পানি',0,'তরল হলেও এর ভর আছে।','পানির কি ওজন আছে?'],
+ ['শব্দ',1,'শব্দেরও ভর নেই, কান দিয়ে অনুভব করি।','শব্দ কি হাতে ধরা যায়?']
+],['পদার্থ','শক্তি']);
+
+/* ---------- অংশ ২ · দুই গ্লাসের পরীক্ষা ---------- */
+(function(){
+ const box=$('#glassSim'),sv=box.querySelector('svg'),vd=$('#glV');
+ let g=0,stage=0;   /* 0 = শুরু, 1 = অপেক্ষা শেষ, 2 = ধরা হয়েছে */
+ const HOT='#E53935', COLD='#1E88E5';
+ function draw(){
+  const hot=g===0, col=hot?HOT:COLD;
+  const filled=stage<2;
+  const arrows=stage>=1?`<g stroke="${col}" stroke-width="2.5" fill="none">${
+    [0,1,2].map(i=>{const y=90+i*16;
+      return hot?`<path d="M190 ${y} L128 ${y}" marker-end="url(#ah)"/>`
+                :`<path d="M128 ${y} L190 ${y}" marker-end="url(#ah)"/>`}).join('')}</g>`:'';
+  sv.innerHTML=`<defs><marker id="ah" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+     <polygon points="0,0 7,3.5 0,7" fill="${col}"/></marker></defs>
+   <rect x="0" y="0" width="400" height="190" fill="#FAFCFA"/>
+   <path d="M80 60 L92 160 L148 160 L160 60 Z" fill="none" stroke="#5b6b5d" stroke-width="2.5"/>
+   ${filled?`<path d="M86 ${hot?82:86} L93 155 L147 155 L154 ${hot?82:86} Z" fill="${hot?'#FFCDD2':'#BBDEFB'}"/>`:''}
+   ${filled&&!hot?`<g fill="#90CAF9" stroke="#42A5F5">${[[100,100],[122,112],[112,128]].map(([x,y])=>`<rect x="${x}" y="${y}" width="16" height="14" rx="3"/>`).join('')}</g>`:''}
+   <text x="120" y="50" font-size="13" text-anchor="middle" font-weight="700" fill="#1A1A1A">গ্লাস</text>
+   ${arrows}
+   <text x="290" y="${hot?86:86}" font-size="13.5" text-anchor="middle" fill="${col}" font-weight="700">${
+     stage===0?'':(hot?'তাপ গ্লাসে ঢুকছে':'তাপ গ্লাস থেকে বেরোচ্ছে')}</text>
+   <text x="290" y="110" font-size="12.5" text-anchor="middle" fill="#5b6b5d">${
+     stage===0?(hot?'ভিতরে গরম পানি':'ভিতরে বরফ'):(stage===1?'দুই মিনিট হলো':'এখন গ্লাসটি খালি')}</text>
+   ${stage===2?`<text x="290" y="140" font-size="16" text-anchor="middle" font-weight="700" fill="${col}">${hot?'গরম লাগছে':'ঠান্ডা লাগছে'}</text>`:''}`;
+ }
+ function say(){
+  if(stage===0){vd.className='verd';vd.textContent=g===0?'গরম পানি ঢালা হয়েছে। এবার দুই মিনিট অপেক্ষা করো।':'বরফ রাখা হয়েছে। এবার দুই মিনিট অপেক্ষা করো।';}
+  else if(stage===1){vd.className='verd';vd.innerHTML=g===0?'গরম পানি গ্লাসকে তাপ দিচ্ছে। এবার পানি ফেলে দিয়ে গ্লাসটা ধরো।':'গ্লাস বরফকে তাপ দিয়ে দিচ্ছে। এবার বরফ ফেলে দিয়ে গ্লাসটা ধরো।';}
+  else {vd.className='verd '+(g===0?'mv':'st');
+   vd.innerHTML=g===0?'<b>গরম লাগছে।</b> গ্লাসটি গরম পানি থেকে <b>তাপ গ্রহণ</b> করেছে — তাই গরম হয়েছে।'
+                     :'<b>ঠান্ডা লাগছে।</b> গ্লাসটি বরফকে কিছু <b>তাপ দিয়ে দিয়েছে</b> অর্থাৎ বর্জন করেছে — তাই ঠান্ডা হয়েছে।';}
+  $('#glTouch').disabled=stage!==1;
+ }
+ box.querySelectorAll('.gl').forEach(b=>b.onclick=()=>{
+  g=+b.dataset.gl;stage=0;box.querySelectorAll('.gl').forEach(x=>x.classList.toggle('on',x===b));draw();say()});
+ $('#glWait').onclick=()=>{if(stage===0){stage=1;draw();say()}};
+ $('#glTouch').onclick=()=>{if(stage===1){stage=2;draw();say()}};
+ $('#glRs').onclick=()=>{stage=0;draw();say()};
+ draw();say();
+})();
+
+/* ---------- অংশ ৩ · কতটা গরম ---------- */
+(function(){
+ const sv=$('#tempSim').querySelector('svg'),rg=$('#tmpR'),vd=$('#tmpV');
+ const WORD=['খুব ঠান্ডা','ঠান্ডা','একটু ঠান্ডা','হালকা গরম','গরম','খুব গরম'];
+ const COL=['#1565C0','#1E88E5','#4FC3F7','#FFB74D','#FB8C00','#E53935'];
+ function draw(){
+  const v=+rg.value, col=COL[v];
+  sv.innerHTML=`<rect x="0" y="0" width="400" height="180" fill="#FAFCFA"/>
+   <path d="M60 46 L72 148 L128 148 L140 46 Z" fill="none" stroke="#5b6b5d" stroke-width="2.5"/>
+   <path d="M66 62 L73 143 L127 143 L134 62 Z" fill="${col}" opacity=".45"/>
+   <text x="100" y="36" font-size="13" text-anchor="middle" font-weight="700">গ্লাস</text>
+   <g>${[0,1,2,3,4,5].map(i=>`<rect x="${200+i*28}" y="${132-i*16}" width="20" height="${16+i*16}" rx="3" fill="${i<=v?COL[i]:'#E0E0E0'}"/>`).join('')}</g>
+   <text x="284" y="166" font-size="12.5" text-anchor="middle" fill="#5b6b5d">তাপমাত্রার মাত্রা</text>
+   <text x="100" y="168" font-size="14" text-anchor="middle" font-weight="700" fill="${col}">${WORD[v]}</text>`;
+  vd.className='verd '+(v>=3?'mv':'st');
+  vd.innerHTML=`হাতে ধরলে মনে হবে <b>${WORD[v]}</b>। এই “কতটুকু”-টাই হলো <b>তাপমাত্রা</b> — গ্লাসের তাপীয় অবস্থা।`
+   +(v===0?' সবচেয়ে কম তাপ, তাই তাপমাত্রাও সবচেয়ে কম।':'')
+   +(v===5?' সবচেয়ে বেশি তাপ দেওয়া হয়েছে, তাই তাপমাত্রাও সবচেয়ে বেশি।':'');
+ }
+ rg.oninput=draw;draw();
+})();
+
+/* ---------- অংশ ৪ · কোন কথাটা কার ---------- */
+sorter($('#sortTT'),[
+ ['এটি এক ধরনের শক্তি',0,'তাপই শক্তি।','শক্তি কোনটা — তাপ না তাপমাত্রা?'],
+ ['কতটুকু গরম, তা প্রকাশ করে',1,'এটাই তাপমাত্রার কাজ।','“কতটুকু” কথাটা কার?'],
+ ['এক বস্তু থেকে আরেক বস্তুতে যেতে পারে',0,'তাপ গ্রহণ ও বর্জন হয়।','গ্লাস কী গ্রহণ করেছিল?'],
+ ['তাপীয় অবস্থাকে প্রকাশ করে',1,'বইয়ের ভাষায় এটিই তাপমাত্রা।','তাপীয় অবস্থা কে জানায়?'],
+ ['ত্বক দিয়ে একে অনুভব করা যায়',0,'পঞ্চ ইন্দ্রিয়ের মধ্যে ত্বক দিয়েই তাপ বোঝা যায়।','কোনটা অনুভব করি?'],
+ ['উষ্ণতা এর আরেক নাম',1,'তাপমাত্রা ও উষ্ণতা একই।','উষ্ণতা শব্দটা কার আরেক নাম?']
+],['তাপ','তাপমাত্রা']);
+
+/* ---- যাচাই ১–৪ বসানো (এই চারটি লাইন মুছো না) ---- */
+block($('#cp1'),CP1,'cp',()=>advance(2,true));
+block($('#cp2'),CP2,'cp',()=>advance(3,true));
+block($('#cp3'),CP3,'cp',()=>advance(4,true));
+block($('#cp4'),CP4,'cp',()=>advance(5,true));
+
+
+const IDEAS=[
+ 'মহাবিশ্বের সবকিছু দুই ভাগে — পদার্থ আর শক্তি',
+ 'পদার্থের ভর আছে ও বল প্রয়োগে বাধা দেয়; শক্তির ভর নেই',
+ 'তাপ এক ধরনের শক্তি',
+ 'পঞ্চ ইন্দ্রিয়ের মধ্যে কেবল ত্বক দিয়ে তাপ অনুভব করা যায়',
+ 'বস্তু তাপ গ্রহণ করলে গরম হয়',
+ 'বস্তু তাপ বর্জন করলে ঠান্ডা হয়',
+ 'কতটুকু গরম বা ঠান্ডা তা বোঝাতে তাপমাত্রা বা উষ্ণতা ব্যবহার হয়',
+ 'তাপমাত্রা কোনো কিছুর তাপীয় অবস্থাকে প্রকাশ করে',
+ 'তাপ হলো শক্তি, আর তাপমাত্রা হলো সেই গরম-ঠান্ডার মাত্রা'
+];
+const FC=[
+ ['তাপ কাকে বলে?','এক ধরনের শক্তি, যার কারণে কোনো কিছুকে ঠান্ডা বা গরম লাগে।'],
+ ['তাপমাত্রা কাকে বলে?','কতটুকু ঠান্ডা বা গরম লাগছে তা প্রকাশ করার মাত্রাকে।'],
+ ['মহাবিশ্বের সবকিছু কোন দুই ভাগে ভাগ করা যায়?','পদার্থ ও শক্তি।'],
+ ['পদার্থের দুটি বৈশিষ্ট্য কী?','ভর বা ওজন আছে, আর বল প্রয়োগে বাধা দেয়।'],
+ ['কোন ইন্দ্রিয় দিয়ে তাপ অনুভব করা যায়?','ত্বক।'],
+ ['বস্তু তাপ গ্রহণ করলে কী হয়?','গরম হয়।'],
+ ['বস্তু তাপ বর্জন করলে কী হয়?','ঠান্ডা হয়।'],
+ ['বরফ রাখা গ্লাস ঠান্ডা লাগে কেন?','গ্লাসটি বরফকে কিছু তাপ দিয়ে দিয়েছে।'],
+ ['তাপমাত্রা কী প্রকাশ করে?','কোনো কিছুর তাপীয় অবস্থা।'],
+ ['উষ্ণতা মানে কী?','তাপমাত্রা।'],
+ ['তাপ ও তাপমাত্রার মূল পার্থক্য কী?','তাপ শক্তি, তাপমাত্রা সেই গরম-ঠান্ডার মাত্রা।']
+];
+/* ================= section 5: free recall + final ================= */
+$('#frList').insertAdjacentHTML('beforeend',IDEAS.map(t=>`<label><input type="checkbox">${t}</label>`).join(''));
+const frCount=()=>{const n=$('#frList').querySelectorAll('input:checked').length;$('#frCount').textContent='তুমি '+bn(IDEAS.length)+'টি মূল কথার মধ্যে '+bn(n)+'টি মনে করে লিখতে পেরেছ।'+(n<Math.ceil(IDEAS.length/2)?' যেগুলো বাদ পড়েছে, প্রশ্নের উত্তর দেওয়ার সময় সেগুলোয় বিশেষ নজর দাও।':'')};
+$('#frList').onchange=frCount;
+$('#frBtn').onclick=()=>{$('#frOut').classList.remove('hide');frCount();if($('#finWrap').classList.contains('hide')){$('#finWrap').classList.remove('hide');startFinal()}};
+
+let finR=null,cqR=null,finDone=false;
+function startFinal(){
+  finR=cqR=null;finDone=false;$('#finRes').innerHTML='';
+  block($('#fin'),shuf(FIN),'fin',r=>{finR=r;finCheck()},1);
+  block($('#cq'),CQ,'fin',r=>{cqR=r;finCheck()});
+}
+const TYPEN={mcq:'বহুনির্বাচনি',tf:'সত্য/মিথ্যা (কারণসহ)',num:'গণিত'};
+function finCheck(){
+  if(!finR||!cqR||finDone)return;finDone=true;
+  const auto=[...finR,...cqR].filter(r=>r.ok!==null);
+  const tot=auto.length,sc=auto.filter(r=>r.ok).length,need=Math.ceil(tot*0.8);
+  const d=today();S.fin.push({d,sc,tot});if(!S.done)S.done=d;save();
+  const by={};auto.forEach(r=>{const k=r.type in TYPEN?r.type:'mcq';by[k]=by[k]||[0,0];by[k][1]++;if(r.ok)by[k][0]++});
+  const miss=[...new Set(auto.filter(r=>!r.ok).map(r=>IT[r.id].t))].sort();
+  const sureWrong=Object.entries(S.res).filter(([id,v])=>v.c==='sure'&&!v.ok&&IT[id]).map(([id])=>IT[id].q||IT[id].s);
+  const preRows=PRE.map(p=>{const k=S.pre[p.id];return `<div><b>${p.q}</b><br>শুরুতে তোমার অনুমান: ${k===undefined?'—':p.o[k][0]} ${k===0?'✔':'✘'}<br>সঠিক উত্তর: ${p.o[0][0]}</div>`}).join('');
+  $('#finRes').innerHTML=`<div class="res">
+    <div class="lbl">তোমার ফল (প্রথম চেষ্টায়, নম্বর পাওয়া প্রশ্নগুলো)</div>
+    <div class="score">${bn(sc)}/${bn(tot)}</div>
+    <div class="brk">${Object.entries(by).map(([k,v])=>`<div><b>${bn(v[0])}/${bn(v[1])}</b>${TYPEN[k]}</div>`).join('')}</div>
+    <p>${sc>=need?'<b>অভিনন্দন! এই পাঠে তুমি দক্ষ।</b> এবার নিচের "মনে রাখো" অংশে যাও, আর রিভিউয়ের দিনগুলো মনে রেখো।':'<b>এখনও পুরোপুরি পাকা হয়নি।</b> দক্ষ হতে লাগবে অন্তত '+bn(need)+'টি। নিচের অংশগুলো আরেকবার পড়ে আবার চেষ্টা করো।'}</p>
+    <p class="cpnote">"ভেবে লেখো" প্রশ্নগুলোর নম্বর তুমি নিজে নমুনা উত্তরের সাথে মিলিয়ে দিয়েছ — খাতায় লিখে শিক্ষককে দেখালে আরও ভালো।</p>
+    ${miss.length?`<h3>আরেকবার পড়ো</h3><ul>${miss.map(t=>`<li><a href="#${t}">${SEC[t]}</a></li>`).join('')}</ul>`:''}
+    ${sureWrong.length?`<h3>যেগুলোতে নিশ্চিত ছিলে, তবু ভুল হয়েছে</h3><p class="cpnote">এগুলোই সবচেয়ে জেদি ভুল ধারণা। প্রতিটির সঠিক উত্তর খাতায় নিজের ভাষায় লিখে রাখো।</p><ul>${sureWrong.map(q=>`<li>${q}</li>`).join('')}</ul>`:''}
+    <h3>শুরুর অনুমান বনাম এখন</h3><div class="pv">${preRows}</div>
+    <p class="cpnote">${S.fin.length>1?'এ পর্যন্ত '+bn(S.fin.length)+' বার দিয়েছ · ':''}তারিখ: ${fmtD(d)}। এই ফলাফলের স্ক্রিনশট শিক্ষককে দেখাও।</p>
+    <div class="row"><button class="btn alt" id="finAgain">আবার চূড়ান্ত যাচাই দাও</button></div></div>`;
+  $('#finAgain').onclick=()=>{startFinal();$('#finWrap').scrollIntoView({behavior:'smooth'})};
+  advance(6,false);sched();
+}
+
+/* ================= section 6 ================= */
+$('#sumList').innerHTML=IDEAS.map(t=>`<li>${t}</li>`).join('');
+let deck=shuf(FC.map((c,i)=>i)),flip=false;
+function fcShow(){const c=$('#fc');if(!deck.length){c.className='fc';c.textContent='সব কার্ড পেরেছ! আবার খেলতে চাপো।';$('#fcLeft').textContent='';return}
+  const x=FC[deck[0]];c.className='fc'+(flip?' back':'');c.textContent=flip?x[1]:x[0];$('#fcLeft').textContent='বাকি কার্ড: '+bn(deck.length)}
+$('#fc').onclick=()=>{if(!deck.length){deck=shuf(FC.map((c,i)=>i));flip=false}else flip=!flip;fcShow()};
+$('#fcYes').onclick=()=>{if(deck.length){deck.shift();flip=false;fcShow()}};
+$('#fcNo').onclick=()=>{if(deck.length){deck.push(deck.shift());flip=false;fcShow()}};
+fcShow();
+function sched(){
+  if(!S.done){$('#sched').innerHTML='';return}
+  const td=today();
+  $('#sched').innerHTML=[[1,'১ দিন পর'],[7,'৭ দিন পর'],[21,'২১ দিন পর']].map(([n,l])=>{const d=addD(S.done,n);const done=S.rev.some(r=>r.d>=d);const due=!done&&d<=td;
+    return `<div class="${done?'done':due?'due':''}"><b>${l}</b>${fmtD(d)}<br>${done?'সম্পন্ন ✔':due?'আজই দাও':'আসছে'}</div>`}).join('');
+}
+const POOL=ALL.filter(q=>!q.cq&&['mcq','tf','num',undefined].includes(q.type));
+$('#revBtn').onclick=()=>{
+  $('#revRes').innerHTML='';
+  const pick=[...shuf(POOL.filter(q=>!q.type)).slice(0,2),...shuf(POOL.filter(q=>q.type==='tf')).slice(0,2),...shuf(POOL.filter(q=>q.type==='num')).slice(0,2)];
+  const n=pick.length;
+  block($('#rev'),shuf(pick),'rev',r=>{const sc=r.filter(x=>x.ok).length;S.rev.push({d:today(),sc});save();sched();
+    $('#revRes').innerHTML=`<div class="res"><div class="lbl">রিভিউ ফল</div><div class="score">${bn(sc)}/${bn(n)}</div><p>${sc>=n-1?'ভালো মনে আছে!':'যেগুলো ভুল হয়েছে, সেই অংশ আরেকবার পড়ে নাও।'} প্রতিবার রিভিউতে প্রশ্নগুলো আলাদা আসবে।</p></div>`});
+  $('#rev').scrollIntoView({behavior:'smooth',block:'start'});
+};
+sched();
+if(S.step>=6&&S.done){$('#frOut').classList.remove('hide');$('#finWrap').classList.remove('hide');startFinal()}
+}
+</script>
+
+<script>
+/* Montola: iframe-এ বসলে নিজের উচ্চতা বাইরে জানায়।
+   body মাপি, documentElement নয় — documentElement কখনো iframe-এর
+   নিজের উচ্চতার চেয়ে ছোট হয় না, তাই পাঠ ছোট হলেও কমত না। */
+(function(){
+  if(window.parent===window)return;
+  function tell(){
+    var b=document.body,cs=getComputedStyle(b);
+    var h=b.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);
+    parent.postMessage({montolaLessonHeight:Math.ceil(h)},'*');
+  }
+  new ResizeObserver(tell).observe(document.body);
+  addEventListener('load',tell);
+  tell();
+})();
+</script>
+</body>
+</html>

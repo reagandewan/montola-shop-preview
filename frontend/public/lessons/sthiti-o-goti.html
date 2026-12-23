@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>স্থিতি ও গতি — সবই আপেক্ষিক</title>
+<meta name="lesson:class" content="৬">
+<meta name="lesson:subject" content="বিজ্ঞান">
+<meta name="lesson:chapter" content="অধ্যায় ১০ · গতি">
+<meta name="lesson:summary" content="বাসে বসে গাছ পিছনে ছুটতে দেখায় কেন — স্থিতি, গতি আর প্রসঙ্গ-কাঠামো।">
+<meta name="lesson:order" content="1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* বাংলা অঙ্কের জন্য Noto Sans Bengali (OFL) — Hind Siliguri-তে ১ ও ৯ প্রায় একরকম দেখায় */
+@font-face{font-family:'BnNum';src:url(/lesson-assets/bn-digits.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+09E6-09EF}
+svg text{font-family:'BnNum','Hind Siliguri',sans-serif}
+:root{color-scheme:light;--g:#2E7D32;--gd:#1B5E20;--gs:#E8F5E9;--ink:#1A1A1A;--mut:#5b6b5d;--bad:#B71C1C;--bads:#FDECEA;--org:#E65100;--orgs:#FFF3E0;--line:#d7e5d8;--pr:#E53935;--ne:#78909C;--el:#1E88E5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#F4F8F4;color:var(--ink);font:500 17px/1.8 'BnNum','Hind Siliguri',sans-serif;overflow-x:clip}
+h1,h2,h3,b,strong,.lbl{font-weight:700}
+button{font:inherit;cursor:pointer;color:var(--ink);-webkit-text-fill-color:currentColor}
+input,select,textarea{color:var(--ink);background-color:#fff}
+.cf,.chip,.ordpick button,.sorter .bins button{color:var(--ink)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #F9A825;outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(max-width:600px){.wrap{padding:0 14px}}
+.t{display:inline;border:0;background:none;padding:0;margin:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline dotted var(--g) 2px;text-underline-offset:4px;cursor:help}
+.t:hover,.t.on{color:var(--gd);background:var(--gs);border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hdr{background:#fff;padding:14px 0 10px}
+/* হেডার এক সারিতে, পুরো প্রস্থ জুড়ে — শুধু শ্রেণি, বিষয়, অধ্যায় আর পাঠের নাম */
+.montola-header{border:2px solid var(--g);border-radius:12px;padding:13px 18px;background:#fff}
+.crumb{color:var(--g);font-weight:700;font-size:14px;line-height:1.5}
+.lname{font:900 23px/1.35 'BnNum','Hind Siliguri',sans-serif;color:var(--ink);margin-top:2px}
+@media(max-width:600px){.crumb{font-size:12.5px}.lname{font-size:18px}}
+</style>
+<div class="hdr"><div class="wrap">
+  <div class="montola-header">
+    <div class="crumb">ষষ্ঠ শ্রেণি · বিজ্ঞান · অধ্যায় ১০ — গতি · পাঠ ১–২</div>
+    <div class="lname">স্থিতি ও গতি — সবই আপেক্ষিক</div>
+  </div>
+</div></div>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--gd);color:#fff;font-size:13px}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-top:7px;padding-bottom:7px}
+.steps{display:flex;gap:4px;flex:1}
+.steps i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}
+.steps i.on{background:#A5D6A7}
+.steps i.now{background:#F9A825}
+#barTxt{white-space:nowrap;font-weight:700}
+</style>
+<div class="bar"><div class="wrap"><div class="steps" id="steps"></div><span id="barTxt"></span></div></div>
+
+<style>
+.hero{background:var(--g);color:#fff;padding:26px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center}
+.hero h1{font-size:clamp(30px,7vw,44px);line-height:1.12;margin:0 0 10px}
+.hero p{margin:0 0 10px;color:#E8F5E9}
+.goals{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.goals ul{margin:4px 0 0;padding-left:20px}
+.howto{margin-top:10px;background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;font-size:15px}
+@media(max-width:560px){.hero .wrap{grid-template-columns:1fr}.hero svg{width:120px;justify-self:center;order:-1}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <p class="crumb">শ্রেণি ৬ · বিজ্ঞান · অধ্যায় ১০ · গতি</p>
+    <h1>স্থিতি ও গতি — সবই আপেক্ষিক</h1>
+    <p class="sub">বাসে জানালার পাশে বসলে রাস্তার গাছগুলো পিছনে ছুটতে দেখায়। গাছ তো মাটিতে পোঁতা — তবু এমন লাগে কেন? এই পাঠে সেই উত্তরটাই নিজে চালিয়ে দেখবে।</p>
+    <div class="goals">
+      <b>এই পাঠ শেষে তুমি পারবে</b>
+      <ul><li>স্থিতি ও গতির পার্থক্য করতে</li><li>সকল গতিই আপেক্ষিক কেন, তা ব্যাখ্যা করতে</li><li>যেকোনো ঘটনায় প্রসঙ্গ-কাঠামো কোনটি তা ঠিক করতে</li></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+main{padding:18px 0 10px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 20px;overflow:hidden}
+.sec>h2{margin:0;background:var(--gs);color:var(--gd);font-size:20px;line-height:1.35;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sec>h2 small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.bd{padding:6px 16px 16px}
+.lockmsg{display:none;padding:14px 16px;color:var(--mut);font-size:15px}
+.sec.locked .bd{display:none}.sec.locked .lockmsg{display:block}.sec.locked>h2{background:#f1f3f1;color:#8a968b}
+p{margin:10px 0}
+.box{border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.box.tip{background:var(--gs);border-left:5px solid var(--g)}
+.box.warn{background:var(--orgs);border-left:5px solid var(--org)}
+.box.big{background:#FFFDE7;border-left:5px solid #F9A825}
+h3{font-size:18px;color:var(--gd);margin:20px 0 4px}
+.lbl{font-size:14px;color:var(--gd)}
+.btn{min-height:44px;border:0;border-radius:10px;background:var(--g);color:#fff;padding:8px 16px;font-weight:700}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn:disabled{background:#c9d3ca;color:#fff;border-color:#c9d3ca;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:100px;font:500 16px/1.7 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:10px}
+.hide{display:none!important}
+.fig{margin:14px 0;background:#FAFCFA;border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:13.5px;color:var(--mut);text-align:center;margin-top:6px;line-height:1.5}
+.flow{display:flex;flex-direction:column;margin:4px 0}
+.flow .n{border:2px solid var(--g);border-radius:10px;padding:7px 12px;background:#fff;font-size:15.5px;line-height:1.6}
+.flow .n.q{background:var(--gd);color:#fff;border-color:var(--gd)}
+.flow .n.x{border-color:var(--org);background:var(--orgs)}
+.flow .n.ok{background:#C8E6C9}
+.flow .ar{text-align:center;color:var(--g);font-weight:700;font-size:13.5px;line-height:1.35;padding:2px 0}
+.flow .ar::before{content:'↓';display:block;font-size:20px;line-height:1.1}
+.flow .br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.flow .br .n{height:100%}
+</style>
+<style>
+.sorter .it{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:#fff}
+.sorter .it p{margin:0 0 6px;font-weight:600}
+.sorter .bins{display:flex;gap:8px;flex-wrap:wrap}
+.sorter .bins button{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:9px;padding:4px 16px;font-weight:700}
+.sorter .bins button.ok{border-color:var(--g);background:#C8E6C9}
+.sorter .bins button.bad{border-color:var(--bad);background:var(--bads)}
+.sorter .sf{font-size:14.5px;color:var(--mut);margin-top:5px}
+.slab{display:block;font-size:14px;color:var(--gd);font-weight:700;margin:8px 2px 2px}
+.slab input{width:100%;margin-top:4px;accent-color:var(--g)}
+.dt{width:100%;border-collapse:collapse;margin-top:8px;font-size:14.5px}
+.dt th,.dt td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.dt th{background:var(--gs);color:var(--gd);font-weight:700}
+.dt td.ch{color:var(--org);font-weight:700}
+.dt td.no{color:var(--mut)}
+.verd{margin:8px 0 2px;padding:8px 12px;border-radius:9px;font-size:15px;background:#f1f3f1;color:var(--mut)}
+.verd.st{background:var(--gs);color:var(--gd)}
+.verd.mv{background:var(--orgs);color:#8a4b00}
+.btn.alt.on{background:var(--g);color:#fff}
+.fq{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+.fq p{margin:0 0 8px;font-weight:600}
+.fq .opts{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.fq .sf{font-size:14.5px;margin-top:6px;color:var(--mut)}
+.fq .sf.ok{color:var(--gd)}.fq .sf.bad{color:var(--bad)}
+</style>
+<main><div class="wrap">
+
+<style>
+.q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#fff}
+.qs{margin:0 0 8px;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--g);border-radius:10px;padding:0 8px;margin-right:4px;vertical-align:2px}
+.tag.tf{background:#6A1B9A}.tag.nm{background:#1565C0}.tag.op{background:var(--org)}.tag.er{background:var(--bad)}.tag.fl{background:#00838F}
+.opts{display:grid;gap:8px}
+.op{text-align:left;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:var(--ink)}
+.op.sel{border-color:var(--g);background:var(--gs)}
+.op.ok{border-color:var(--g);background:#C8E6C9}
+.op.bad{border-color:var(--bad);background:var(--bads)}
+.op:disabled{cursor:default;color:var(--ink)}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.tfrow .op{text-align:center;font-weight:700}
+.t2 .lbl{margin:4px 0}
+.conf{margin:10px 0 6px;font-size:14px;color:var(--mut)}
+.cf{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:14px;margin:4px 4px 0 0}
+.cf.sel{border-color:var(--gd);background:var(--gd);color:#fff}
+.ni{width:150px;min-height:44px;font:600 18px 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:6px 10px}
+.ni.ok{border-color:var(--g);background:#C8E6C9}.ni.bad{border-color:var(--bad);background:var(--bads)}
+.fflow{display:grid;gap:8px;margin:8px 0}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.3fr);gap:6px;align-items:center}
+.frow .fn{border:2px solid var(--g);border-radius:10px;padding:6px 10px;font-size:15px;background:#fff}
+.frow .far{text-align:center;color:var(--g);font-weight:700}
+.fs{width:100%;min-height:44px;font:500 15px 'BnNum','Hind Siliguri',sans-serif;border:2px dashed #00838F;border-radius:10px;padding:4px 6px;background:#E0F7FA}
+.fs.ok{border:2px solid var(--g);background:#C8E6C9}.fs.bad{border:2px solid var(--bad);background:var(--bads)}
+.fix{grid-column:1/-1;font-size:14px;color:var(--bad)}
+@media(max-width:480px){.frow{grid-template-columns:1fr}.frow .far{transform:rotate(90deg)}}
+.fb{margin-top:8px;font-size:15.5px;border-radius:10px}
+.fb:not(:empty){padding:10px 12px}
+.fb.ok{background:#E8F5E9;border-left:5px solid var(--g)}
+.fb.bad{background:var(--bads);border-left:5px solid var(--bad)}
+.fb.neu{background:#F3F6F3}
+.fb .sol{display:block;margin-top:6px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.cphead{display:flex;align-items:center;gap:8px;margin-top:20px;background:var(--gd);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.cpnote{font-size:14px;color:var(--mut);margin:6px 0 0}
+.chk label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:16px}
+.chk input{width:22px;height:22px;margin-top:5px;flex:none;accent-color:var(--g)}
+</style>
+<style>
+.sorter .it{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.sorter .it p{margin:0 0 6px}
+.sorter .bins{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bins button{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 14px;font-size:15px}
+.sorter .bins button.ok{background:#C8E6C9;border-color:var(--g)}
+.sorter .bins button.bad{background:var(--bads);border-color:var(--bad)}
+.sorter .sf{font-size:14.5px;margin-top:6px}
+</style>
+<section class="sec" id="s0">
+  <h2>শুরুর আগে: তোমার অনুমান<small>৩টি প্রশ্ন · নম্বর নেই</small></h2>
+  <div class="bd">
+    <p>কিছু পড়ার আগে নিচের তিনটি প্রশ্নের উত্তর অনুমান করো। ভুল হলে কোনো সমস্যা নেই — আগে একবার ভেবে নিলে পরে পড়ার সময় মস্তিষ্ক উত্তরটা খুঁজতে থাকে, তাই মনে থাকে বেশি। উত্তর এখন দেখাব না; পাঠের শেষে মিলিয়ে দেখবে।</p>
+    <div id="pre"></div>
+  </div>
+</section>
+
+<style>
+.atomwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;margin:12px 0}
+@media(max-width:620px){.atomwrap{grid-template-columns:1fr}}
+.atombox{border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px;display:flex;justify-content:center}
+.atombox svg{width:100%;max-width:280px;height:auto}
+.cfg{font:900 30px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd);letter-spacing:2px;text-align:center;margin:6px 0}
+.cfgrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:10px 0}
+.cfgrow div{border:1px solid var(--line);border-radius:10px;padding:7px 8px;text-align:center;background:#fff}
+.cfgrow b{display:block;font:900 22px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.cfgrow span{font-size:13px;color:var(--mut)}
+.cfgrow .full{background:#E8F5E9;border-color:var(--g)}
+.zpick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.zpick button{min-width:46px;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:9px;font-weight:700;color:var(--ink)}
+.zpick button.on{border-color:var(--gd);background:var(--gd);color:#fff}
+.ncalc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.ncalc button{min-height:60px;border:2px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);font-size:15px;line-height:1.4}
+.ncalc button.on{border-color:var(--gd);background:#E8F5E9}
+.ncalc b{display:block;font:900 20px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.t18{width:100%;border-collapse:collapse;font-size:15px}
+.t18 th,.t18 td{border:1px solid var(--line);padding:6px 7px;text-align:center}
+.t18 th{background:var(--gs);color:var(--gd);font-size:14px}
+.t18 td:first-child{text-align:left}
+.t18 input{width:100%;min-width:62px;min-height:38px;border:2px solid var(--line);border-radius:7px;text-align:center;font:600 15px 'Hind Siliguri',sans-serif;color:var(--ink);background:#FAFCFA}
+.t18 input.ok{border-color:var(--g);background:#C8E6C9}
+.t18 input.bad{border-color:var(--bad);background:var(--bads)}
+.t18 tr.given td{background:#F4FAF4;font-weight:700;color:var(--gd)}
+.wrapx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+</style>
+<section class="sec locked" id="s1">
+  <h2>অংশ ১ · স্থির না গতিশীল<small>চারপাশে তাকিয়ে দুই দলে ভাগ করা</small></h2>
+  <div class="lockmsg">ওপরের অনুমান-প্রশ্নগুলোর উত্তর দিলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <p>আনুশেহ রাস্তার এক পাশে বাসস্ট্যান্ডে দাঁড়িয়ে আছে। সে বলছে, রাস্তার পাশের গাছপালা, ঘরবাড়ি, ল্যাম্পপোস্ট ও বাসস্টপ সবই স্থির রয়েছে। সে কেন এ কথা বলছে?</p>
+    <p>কারণ এসব বস্তু <button class="t" data-g="sapekkhe">তার সাপেক্ষে</button> সময়ের সাথে <button class="t" data-g="obosthan">অবস্থান</button> পরিবর্তন করছে না।</p>
+    <div class="box big"><b>মনে রেখো:</b> কোনো বস্তু যদি সময়ের সাথে <button class="t" data-g="porjo">পর্যবেক্ষকের</button> সাপেক্ষে অবস্থান পরিবর্তন না করে, তা হলে তা স্থির — আর বস্তুর ঐ অবস্থাকে বলা হয় <button class="t" data-g="sthiti">স্থিতি</button>।</div>
+    <p>আবার অনেক বস্তু আছে যারা চলমান। চলমান ট্রেন, চলন্ত বাস, সাইকেল, হেঁটে চলা লোক — এদের অবস্থান প্রতিক্ষণে বদলাচ্ছে। এই অবস্থাকেই বলে <button class="t" data-g="goti">গতি</button>।</p>
+
+    <h3>নিজে করো · কোনটি কোন দলে?</h3>
+    <p class="cpnote">প্রতিটি উদাহরণের পাশে ঠিক বোতামটি চাপো। ভুল হলে আবার চেষ্টা করতে পারবে।</p>
+    <div class="sorter" id="sortGoti"></div>
+
+    <h3>যাচাই ১</h3>
+    <div id="cp1"></div>
+  </div>
+</section><section class="sec locked" id="s2">
+  <h2>অংশ ২ · গতি মানে অবস্থান বদলানো<small>কলম হাতে নিয়ে নিজেই পরীক্ষা করা</small></h2>
+  <div class="lockmsg">যাচাই ১ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <p>বইয়ের কাজটা মনে আছে? হাত দিয়ে একটি কলম ধরে রাখো। কলমের আশেপাশের প্রত্যেকটি জিনিস — চেয়ার, টেবিল, জানালা — থেকে কলমের একটি নির্দিষ্ট <button class="t" data-g="durotto">দূরত্ব</button> ও <button class="t" data-g="dik">দিক</button> আছে।</p>
+    <p>কলম স্থির রাখলে, অর্থাৎ <button class="t" data-g="paripar">পারিপার্শ্বিকের</button> সাপেক্ষে না নাড়ালে, সময় গড়ালেও সেই দূরত্বগুলো বদলায় না। কিন্তু কলমটা নাড়াতে থাকলে প্রতিটি দূরত্ব <button class="t" data-g="protikkhon">প্রতিক্ষণে</button> বদলাতে থাকে।</p>
+
+    <h3>নিজে চালাও · ঘড়ি চললে দূরত্ব বদলায় কি?</h3>
+    <p class="cpnote">আগে “হাতে ধরে রাখো” বেছে সময়ের স্লাইডারটা টানো। তারপর “নাড়াও” বেছে আবার টানো — আর দূরত্বের ঘরগুলোর দিকে নজর রাখো।</p>
+    <div class="fig" id="penSim">
+      <div class="row" style="justify-content:center;margin-bottom:6px">
+        <button class="btn alt mode on" data-m="0">হাতে ধরে রাখো</button>
+        <button class="btn alt mode" data-m="1">কলম নাড়াও</button>
+      </div>
+      <svg viewBox="0 0 440 190" role="img" aria-label="ঘরের ভিতর কলম ও তিনটি জিনিসের অবস্থান"></svg>
+      <label class="slab">সময় <span id="penT">০</span> সেকেন্ড<input type="range" id="penR" min="0" max="4" step="1" value="0"></label>
+      <table class="dt"><thead><tr><th>কোথা থেকে</th><th>দূরত্ব</th><th>বদলেছে?</th></tr></thead><tbody id="penTb"></tbody></table>
+      <p class="verd" id="penV"></p>
+    </div>
+
+    <div class="box big"><b>মনে রেখো:</b> কোনো বস্তু পর্যবেক্ষকের সাপেক্ষে অবস্থান পরিবর্তন করলে তাকে বলা হয় <button class="t" data-g="gotishil">গতিশীল</button>, আর বস্তুর এ অবস্থাকে বলা হয় গতি।</div>
+
+    <h3>যাচাই ২</h3>
+    <div id="cp2"></div>
+  </div>
+</section><section class="sec locked" id="s3">
+  <h2>অংশ ৩ · একই গাছ, দুই রকম উত্তর<small>পর্যবেক্ষক বদলে দিলে কী হয়</small></h2>
+  <div class="lockmsg">যাচাই ২ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <p>আরিয়ান বাসস্টপে দাঁড়িয়ে ছিল। বাসে বসে থাকা একজন যাত্রী বাসের গতিতে তাকে অতিক্রম করে গেল। আরিয়ানের সাপেক্ষে বাস ও বাসের যাত্রী গতিশীল। কিন্তু বাসস্টপের পাশে দাঁড়িয়ে থাকা গাছটি তার সাপেক্ষে স্থির।</p>
+    <p>অথচ বাসের যাত্রীর নিকট মনে হচ্ছে যে গাছটি তার সাপেক্ষে পিছন দিকে সরে যাচ্ছে। অর্থাৎ <b>একই গাছ</b> আরিয়ানের সাপেক্ষে স্থির, কিন্তু বাসের যাত্রীর সাপেক্ষে গতিশীল।</p>
+
+    <h3>নিজে চালাও · কার চোখে দেখবে?</h3>
+    <p class="cpnote">নিচের দুটো বোতাম দিয়ে পর্যবেক্ষক বদলে দাও, তারপর “চালাও” চাপো। একই ঘটনা, কিন্তু ছকের উত্তরগুলো কীভাবে বদলে যায় দেখো।</p>
+    <div class="fig" id="busSim">
+      <div class="row" style="justify-content:center;margin-bottom:6px">
+        <button class="btn alt obs on" data-o="0">আরিয়ানের চোখে</button>
+        <button class="btn alt obs" data-o="1">বাসযাত্রীর চোখে</button>
+      </div>
+      <svg viewBox="0 0 440 180" role="img" aria-label="বাসস্টপে আরিয়ান, গাছ এবং চলন্ত বাসে বসা যাত্রী"></svg>
+      <div class="row" style="justify-content:center"><button class="btn" id="busGo">চালাও</button><button class="btn alt" id="busRs">শুরুতে ফেরাও</button></div>
+      <table class="dt"><thead><tr><th>কোন জিনিস</th><th id="busWho">আরিয়ানের সাপেক্ষে</th></tr></thead><tbody id="busTb"></tbody></table>
+      <p class="verd" id="busV"></p>
+    </div>
+
+    <div class="box big"><b>মনে রেখো:</b> এই মহাবিশ্বের কোনো বস্তুই <button class="t" data-g="porom">পরম</button> স্থিতি বা পরম গতিতে থাকতে পারে না। স্থিতি বা গতি কথা দুটি সম্পূর্ণ <button class="t" data-g="apekkhik">আপেক্ষিক</button> এবং নির্ভর করে কে পর্যবেক্ষক তার উপর।</div>
+
+    <h3>যাচাই ৩</h3>
+    <div id="cp3"></div>
+  </div>
+</section><section class="sec locked" id="s4">
+  <h2>অংশ ৪ · প্রসঙ্গ-কাঠামো<small>কার সাপেক্ষে মাপছি, সেটা ঠিক করা</small></h2>
+  <div class="lockmsg">যাচাই ৩ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <p>স্থিতি বা গতি পরিমাপের আগে ঠিক করে নিতে হবে কার সাপেক্ষে মাপা হবে। যে পর্যবেক্ষকের সাপেক্ষে গতি বা স্থিতি পরিমাপ করা হয়, তাকে বলা হয় <button class="t" data-g="prosongo">প্রসঙ্গ-কাঠামো</button>।</p>
+    <p>প্রসঙ্গ-কাঠামো হতে পারে যে কোনো ব্যক্তি, যে কোনো বস্তু, যে কোনো স্থান — কিন্তু সকল ক্ষেত্রেই এদের সুনির্দিষ্ট হতে হবে। তুমি যদি তোমার বাড়ির সাপেক্ষে একটা রিকশার <button class="t" data-g="beg">গতিবেগ</button> মাপতে চাও, এক্ষেত্রে তোমার বাড়ি হবে প্রসঙ্গ-কাঠামো।</p>
+
+    <h3>নিজে করো · প্রসঙ্গ-কাঠামো কোনটি?</h3>
+    <p class="cpnote">প্রতিটি বাক্যে কোনটি প্রসঙ্গ-কাঠামো, সেই বোতামটি চাপো।</p>
+    <div id="frameQ"></div>
+
+    <p>আমরা জানি, সমগ্র বিশ্বজগৎ গতিশীল। মনে করো, তুমি তোমার বিছানায় শুয়ে আছ। তুমি অবশ্যই বলবে যে, তুমি ভূমির সাপেক্ষে স্থির আছ। কিন্তু পৃথিবী নিজেই তার <button class="t" data-g="okkho">অক্ষের</button> চারদিকে ঘুরছে। সুতরাং পৃথিবীর সাথে তুমিও গতিশীল।</p>
+    <div class="box big"><b>মনে রেখো:</b> প্রসঙ্গ-কাঠামো না বললে “স্থির” বা “গতিশীল” কথাটা অসম্পূর্ণ থাকে।</div>
+
+    <h3>যাচাই ৪</h3>
+    <div id="cp4"></div>
+  </div>
+</section>
+
+<style>
+.ordpick{display:flex;flex-wrap:wrap;gap:6px}
+.ordpick button{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 12px}
+.ordpick button:disabled{opacity:.35}
+.ordline{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:6px 10px;font-weight:700;color:var(--gd);margin-top:8px}
+.stim{background:#FFFDE7;border:2px solid #F9A825;border-radius:12px;padding:10px 14px;margin:12px 0}
+.res{border-radius:14px;padding:14px;margin:16px 0;border:2px solid var(--g);background:#fff}
+.res .score{font-size:40px;font-weight:700;color:var(--gd);line-height:1.1}
+.res h3{margin-top:14px}
+.res ul{margin:6px 0;padding-left:20px}
+.pv{display:grid;gap:6px}
+.pv div{background:#F3F6F3;border-radius:10px;padding:8px 10px;font-size:15px}
+.brk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.brk div{background:#F3F6F3;border-radius:10px;padding:6px 10px;font-size:14px}
+.brk b{display:block;font-size:18px;color:var(--gd)}
+</style>
+<section class="sec locked" id="s5">
+  <h2>চূড়ান্ত যাচাই<small>আগে মনে করে লেখো, তারপর সব ধরনের প্রশ্ন</small></h2>
+  <div class="lockmsg">যাচাই ৪ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>ধাপ ১ · বই না দেখে মনে করে লেখো</h3>
+    <p>পাতা ওপরের দিকে না গিয়ে এই পাঠ থেকে যা যা মনে আছে, সব লিখে ফেলো — স্থিতি কাকে বলে, গতি কাকে বলে, কেন সকল গতিই আপেক্ষিক, আর প্রসঙ্গ-কাঠামো কী। না দেখে মনে করার এই চেষ্টাটাই স্মৃতিকে সবচেয়ে পাকা করে।</p>
+    <textarea id="frTxt" placeholder="যা মনে আছে লেখো…"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="frBtn">লেখা শেষ — মিলিয়ে দেখো</button></div>
+    <div id="frOut" class="hide">
+      <div class="chk" id="frList"><b>নিচের কোনগুলো তুমি লিখতে পেরেছ? সৎভাবে টিক দাও:</b></div>
+      <p class="lbl" id="frCount"></p>
+    </div>
+    <div id="finWrap" class="hide">
+      <h3>ধাপ ২ · মিশ্র প্রশ্ন</h3>
+      <p class="cpnote">এখানে প্রশ্নগুলো ইচ্ছা করে এলোমেলো করে সাজানো, যাতে প্রতিটি প্রশ্নে তোমাকে নিজেকেই বুঝতে হয় কোন ধারণা লাগবে।</p>
+      <div id="fin"></div>
+      <h3>ধাপ ৩ · সৃজনশীল প্রশ্ন</h3>
+      <div class="stim"><b>উদ্দীপক:</b> খাগড়াছড়ির পানছড়ি থেকে সকালে একটি বাস ছাড়ল। মিতু জানালার পাশে বসেছে, আর তার ছোট ভাই রনি ঠিক পাশের সিটে। বাসস্ট্যান্ডে তাদের বাবা দাঁড়িয়ে হাত নাড়ছেন। বাস চলতে শুরু করলে মিতু বলে উঠল, “দেখ দেখ, রাস্তার গাছগুলো পিছনে ছুটছে!”</div>
+      <div id="cq"></div>
+      <div id="finRes"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sum li{margin:4px 0}
+.fc{border-radius:14px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:19px;font-weight:700;border:2px solid var(--g);background:var(--gs);color:var(--gd);cursor:pointer;width:100%}
+.fc.back{background:var(--g);color:#fff}
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sched div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:14px}
+.sched b{display:block;font-size:16px;color:var(--gd)}
+.sched .due{border-color:var(--org);background:var(--orgs)}
+.sched .done{border-color:var(--g);background:#C8E6C9}
+</style>
+<section class="sec locked" id="s6">
+  <h2>মনে রাখো · আর কিছুদিন পর আবার যাচাই<small>সারসংক্ষেপ, ফ্ল্যাশকার্ড ও রিভিউ</small></h2>
+  <div class="lockmsg">চূড়ান্ত যাচাই শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>মনে রাখো</h3>
+    <ul class="sum" id="sumList"></ul>
+
+    <h3>ফ্ল্যাশকার্ড</h3>
+    <p class="cpnote">কার্ডের প্রশ্নটা পড়ে আগে মুখে বা খাতায় উত্তর বলো, তারপর কার্ডে চাপ দিয়ে উল্টাও। না পারলে "পারিনি" চাপলে কার্ডটা আবার পরে আসবে।</p>
+    <button class="fc" id="fc"></button>
+    <div class="row" style="margin-top:8px;justify-content:space-between"><span class="lbl" id="fcLeft"></span><span class="row"><button class="btn alt" id="fcNo">পারিনি</button><button class="btn" id="fcYes">পেরেছি</button></span></div>
+
+    <h3>কিছুদিন পর আবার যাচাই</h3>
+    <p>আজ যা শিখলে, কয়েক দিনের মধ্যে তার অনেকটা ভুলে যাওয়াই স্বাভাবিক। কিন্তু ঠিক ভুলে যাওয়ার মুখে আবার মনে করলে স্মৃতি অনেক পাকা হয়। তাই নিচের দিনগুলোয় ফিরে এসে রিভিউ দাও।</p>
+    <div class="sched" id="sched"></div>
+    <div class="row"><button class="btn" id="revBtn">এখন রিভিউ দাও</button></div>
+    <div id="rev"></div>
+    <div id="revRes"></div>
+  </div>
+</section>
+
+</div></main>
+
+<style>
+#pop{position:absolute;z-index:50;width:min(340px,calc(100vw - 16px));background:#fff;border:2px solid var(--g);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 14px 14px;font-size:15.5px;line-height:1.7}
+#pop.sheet{position:fixed;left:0;right:0;bottom:0;top:auto!important;width:auto;max-height:62vh;overflow-y:auto;border-radius:16px 16px 0 0;border-width:2px 0 0}
+#pop .pt{font-size:19px;font-weight:700;color:var(--gd);padding-right:36px;line-height:1.35}
+#pop .ps{font-size:13px;color:var(--mut);margin-bottom:6px}
+#pop .pd p{margin:6px 0}
+#pop .px{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:var(--gs);color:var(--gd);font-size:22px;line-height:1}
+#pop svg{width:100%;height:auto;max-height:120px;margin:6px 0}
+</style>
+<div id="pop" role="dialog" aria-live="polite" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const bn=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='montola-c6-sci-ch10-p12-v1';
+let S={step:0,pre:{},res:{},fin:[],done:null,rev:[]};
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const MON=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const addD=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return bn(d)+' '+MON[m-1]};
+
+/* ================= glossary ================= */
+const G={
+ sthiti:['স্থিতি','Rest','সময়ের সাথে পর্যবেক্ষকের সাপেক্ষে কোনো বস্তুর অবস্থান পরিবর্তন না করা।<p>যেমন: তোমার টেবিলে রাখা বই — ঘরের সাপেক্ষে স্থির।</p>'],
+ goti:['গতি','Motion','পর্যবেক্ষকের সাপেক্ষে সময়ের সাথে বস্তুর অবস্থান পরিবর্তন করা।<p>যেমন: চলন্ত বাস, উড়ন্ত পাখি, গড়িয়ে যাওয়া ফুটবল।</p>'],
+ gotishil:['গতিশীল','In motion','যে বস্তুর গতি আছে, অর্থাৎ যার অবস্থান বদলাচ্ছে।'],
+ porjo:['পর্যবেক্ষক','Observer','যে দেখছে বা মাপছে। কে পর্যবেক্ষক, তার উপরেই নির্ভর করে বস্তুটি স্থির না গতিশীল।'],
+ sapekkhe:['সাপেক্ষে','Relative to','"কার তুলনায়" — এই কথাটা না বললে স্থিতি বা গতির কথা অসম্পূর্ণ থাকে।'],
+ obosthan:['অবস্থান','Position','কোনো বস্তু কোথায় আছে। অবস্থান বোঝাতে লাগে দূরত্ব আর দিক — দুটোই।'],
+ prosongo:['প্রসঙ্গ-কাঠামো','Frame of reference','যে পর্যবেক্ষক বা সুনির্দিষ্ট বস্তু/বিন্দুর সাপেক্ষে গতি বা স্থিতি নির্ণয় করা হয়।<p>পৃথিবীর সাপেক্ষে চাঁদের বেগ জানতে চাইলে পৃথিবী হবে প্রসঙ্গ-কাঠামো।</p>'],
+ apekkhik:['আপেক্ষিক','Relative','যা অন্য কিছুর তুলনায় ঠিক হয়, নিজে নিজে নয়।<p>স্থিতি ও গতি দুটোই আপেক্ষিক।</p>'],
+ porom:['পরম','Absolute','কোনো তুলনা ছাড়াই যা সত্য।<p>এই মহাবিশ্বে পরম স্থিতি বা পরম গতি বলে কিছু নেই।</p>'],
+ paripar:['পারিপার্শ্বিক','Surroundings','চারপাশের জিনিসপত্র — চেয়ার, টেবিল, দেয়াল, জানালা।'],
+ okkho:['অক্ষ','Axis','যে কাল্পনিক রেখার চারদিকে কোনো বস্তু ঘোরে।<p>পৃথিবী তার নিজের অক্ষের চারদিকে ঘুরছে।</p>'],
+ durotto:['দূরত্ব','Distance','দুটি জিনিসের মাঝের ব্যবধান।'],
+ dik:['দিক','Direction','কোন দিকে — উত্তর না দক্ষিণ, সামনে না পিছনে।'],
+ beg:['বেগ','Velocity','নির্দিষ্ট দিকে কত দ্রুত সরছে।<p>বেগ বলার সময়ও প্রসঙ্গ-কাঠামো লাগে।</p>'],
+ protikkhon:['প্রতিক্ষণে','Every moment','প্রতি মুহূর্তে, একটানা।']
+};
+const pop=$('#pop');let popFor=null,popT=null;
+const hoverOK=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function openPop(el){
+  const g=G[el.dataset.g];if(!g)return;
+  if(popFor)popFor.classList.remove('on');
+  popFor=el;el.classList.add('on');el.setAttribute('aria-expanded','true');
+  pop.innerHTML=`<button class="px" aria-label="বন্ধ করো">×</button><div class="pt">${g[0]}</div>${g[1]?`<div class="ps">${g[1]}</div>`:''}<div class="pd">${g[2]}</div>`;
+  pop.hidden=false;
+  if(innerWidth<700){pop.className='sheet';pop.style.left='';pop.style.top=''}
+  else{pop.className='';const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+    let x=r.left+scrollX;x=Math.max(8+scrollX,Math.min(x,scrollX+innerWidth-w-12));
+    let y=r.bottom+scrollY+8;if(r.bottom+h+16>innerHeight&&r.top>h+16)y=r.top+scrollY-h-8;
+    pop.style.left=x+'px';pop.style.top=y+'px'}
+}
+function closePop(){pop.hidden=true;if(popFor){popFor.classList.remove('on');popFor.setAttribute('aria-expanded','false')}popFor=null}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.t[data-g]');
+  if(t){e.preventDefault();if(popFor===t&&!pop.hidden)closePop();else openPop(t);return}
+  if(e.target.closest('.px')||!e.target.closest('#pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+if(hoverOK){
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('.t[data-g]');if(t){clearTimeout(popT);if(popFor!==t)openPop(t)}else if(e.target.closest('#pop'))clearTimeout(popT)});
+  document.addEventListener('mouseout',e=>{if(e.target.closest('.t[data-g]')||e.target.closest('#pop')){clearTimeout(popT);popT=setTimeout(()=>{if(!pop.matches(':hover'))closePop()},300)}});
+}
+document.querySelectorAll('.t[data-g]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.type='button'});
+
+/* ================= item banks =================
+ types: mcq (o[0] correct) · tf (v, r[0] correct reason) · num (a, tol, u, h, sol) · open (model, pts) · err (l, bad, ex) · fill (rows: [left,[opts... first correct]], ex) */
+const SEC={s1:'অংশ ১ · স্থির না গতিশীল',s2:'অংশ ২ · গতি মানে অবস্থান বদলানো',s3:'অংশ ৩ · একই গাছ, দুই রকম উত্তর',s4:'অংশ ৪ · প্রসঙ্গ-কাঠামো'};
+const PRE=[
+ {id:'p1',q:'বাসে জানালার পাশে বসে আছ, বাস চলছে। বাইরের গাছগুলো তোমার কাছে কেমন লাগে?',
+  o:[['পিছন দিকে সরে যাচ্ছে'],['ঠিক আগের জায়গাতেই স্থির দাঁড়িয়ে আছে'],['সামনের দিকে এগিয়ে আসছে'],['উপরের দিকে উঠে যাচ্ছে']]},
+ {id:'p2',q:'তুমি বিছানায় চুপ করে শুয়ে আছ। তুমি কি স্থির?',
+  o:[['কার সাপেক্ষে বলছি, তার উপর নির্ভর করে'],['হ্যাঁ, একদম স্থির'],['না, কখনোই স্থির নই'],['ঘুমিয়ে থাকলে স্থির, জেগে থাকলে নয়']]},
+ {id:'p3',q:'একই গাছ কি একই সময়ে একজনের কাছে স্থির আর আরেকজনের কাছে গতিশীল হতে পারে?',
+  o:[['পারে'],['পারে না — গাছ তো গাছই'],['শুধু ঝড়ের সময় পারে'],['শুধু রাতের বেলা পারে']]}
+];
+const CP1=[
+ {id:'c11',t:'s1',q:'নিচের কোনটি স্থিতির উদাহরণ?',
+  o:[['রাস্তার পাশে পোঁতা ল্যাম্পপোস্ট'],
+     ['হেঁটে চলা লোক','লোকটি সময়ের সাথে জায়গা বদলাচ্ছে — এটি গতির উদাহরণ।'],
+     ['গাছ থেকে পড়তে থাকা ফল','ফলটি নিচে নেমে আসছে, অর্থাৎ তার অবস্থান বদলাচ্ছে।'],
+     ['গড়িয়ে যাওয়া ফুটবল','বল গড়াচ্ছে মানেই তার অবস্থান প্রতিক্ষণে বদলাচ্ছে।']],
+  ex:'ল্যাম্পপোস্ট মাটিতে পোঁতা — তোমার সাপেক্ষে সময়ের সাথে তার অবস্থান বদলায় না। সেটাই স্থিতি।'},
+ {id:'t11',t:'s1',type:'tf',s:'কোনো বস্তু স্থির কি না, সেটা কার সাপেক্ষে তা না বললেও চলে — বস্তুটা দেখলেই বোঝা যায়।',v:false,
+  r:[['কার সাপেক্ষে স্থির তা না বললে কথাটা অসম্পূর্ণ থাকে'],
+     ['বড় বস্তু সবসময় স্থির, ছোট বস্তু নয়','আকারের সাথে স্থিতির কোনো সম্পর্ক নেই — পাহাড়ও পৃথিবীর সাথে ঘুরছে।'],
+     ['খালি চোখে দেখলেই সব বোঝা যায়','চোখে দেখে মনে হয় গাছ স্থির, অথচ বাসের যাত্রীর কাছে সেটাই সরে যাচ্ছে।']],
+  ex:'বইয়ের কথাটা মনে রেখো — স্থিতি বা গতি পরিমাপের আগে ঠিক করে নিতে হবে কার সাপেক্ষে মাপা হবে।'},
+ {id:'e11',t:'s1',type:'err',q:'চারটি কথার একটিতে ভুল আছে। কোনটি?',
+  l:['রাস্তার পাশের গাছ আনুশেহর সাপেক্ষে স্থির',
+     'ঘরবাড়ি ও দালানকোঠা স্থিতির উদাহরণ',
+     'কোনো বস্তু একজনের সাপেক্ষে স্থির হলে সে আর কারও সাপেক্ষেই গতিশীল হতে পারে না',
+     'হাতে ধরে রাখা কলম পারিপার্শ্বিকের সাপেক্ষে স্থির'],
+  bad:2,
+  ex:'এটাই এই অধ্যায়ের সবচেয়ে বড় কথা — একই বস্তু একজনের সাপেক্ষে স্থির, আবার আরেকজনের সাপেক্ষে গতিশীল হতে পারে।'}
+];
+const CP2=[
+ {id:'c21',t:'s2',q:'বইয়ের ভাষায় গতি কাকে বলে?',
+  o:[['পর্যবেক্ষকের সাপেক্ষে সময়ের সাথে বস্তুর অবস্থান পরিবর্তন করাকে'],
+     ['বস্তুর জোরে চলাকে','জোরে না ধীরে, তাতে কিছু যায়-আসে না। শামুকের চলাও গতি।'],
+     ['বস্তুর নিজে থেকে নড়াচড়া করাকে','কেউ ঠেলে দিলেও সেটি গতি — নিজে থেকে নড়তে হবে এমন নয়।'],
+     ['বস্তুর আকার বদলানোকে','আকার বদলানো আর জায়গা বদলানো এক কথা নয়।']],
+  ex:'অবস্থান, আর সময়ের সাথে সেই অবস্থান বদলানো — এই দুটো কথাই সংজ্ঞার প্রাণ।'},
+ {id:'g21',t:'s2',type:'num',q:'আরিয়ান রেলস্টেশনে দাঁড়িয়ে আছে। তার সামনে দিয়ে একটি ট্রেন চলে গেল। আরিয়ানের সাপেক্ষে এই তিনটির মধ্যে কয়টির অবস্থান প্রতিক্ষণে বদলাচ্ছে — ট্রেন, স্টেশনের ঘড়ি, প্ল্যাটফর্মের বেঞ্চ?',
+  a:1,u:'টি',h:'আরিয়ান থেকে কোনটার দূরত্ব বদলাচ্ছে, সেটাই গোনো।',
+  sol:'শুধু <b>ট্রেন</b>। ঘড়ি ও বেঞ্চ আরিয়ানের সাপেক্ষে স্থির, কারণ তাদের দূরত্ব বদলাচ্ছে না। উত্তর <b>১ টি</b>।'},
+ {id:'t21',t:'s2',type:'tf',s:'হাতে ধরা কলমটি এদিক-সেদিক নাড়ালে সেটি পারিপার্শ্বিকের সাপেক্ষে গতিশীল।',v:true,
+  r:[['কলম থেকে চেয়ার-টেবিলের দূরত্ব ও দিক ক্রমাগত বদলাচ্ছে'],
+     ['কলমটা তো তোমার হাতেই আছে, তাই স্থির','হাতে আছে বলেই স্থির নয় — ঘরের জিনিসের সাপেক্ষে তার অবস্থান বদলাচ্ছে।'],
+     ['কলম ছোট জিনিস, তাই এর গতি ধরা হয় না','আকার দিয়ে গতি ঠিক হয় না।']],
+  ex:'বইয়ের কাজটাই এটা — কলম নাড়ালে আশপাশের প্রত্যেকটি জিনিস থেকে তার দূরত্ব ও দিক বদলায়।'}
+];
+const CP3=[
+ {id:'c31',t:'s3',q:'চলন্ত বাসে বসা যাত্রীর কাছে বাসস্টপের গাছটি কেমন?',
+  o:[['পিছন দিকে সরে যাচ্ছে, অর্থাৎ গতিশীল'],
+     ['স্থির, কারণ গাছ তো মাটিতে পোঁতা','গাছ পোঁতা ঠিকই, কিন্তু যাত্রীর সাপেক্ষে গাছের অবস্থান প্রতিক্ষণে বদলাচ্ছে।'],
+     ['সামনের দিকে এগিয়ে আসছে','বাস যেদিকে যাচ্ছে, গাছকে তার উল্টো দিকে সরতে দেখায়।'],
+     ['একবার স্থির, একবার গতিশীল','যতক্ষণ বাস চলছে, ততক্ষণ যাত্রীর কাছে গাছ গতিশীলই থাকবে।']],
+  ex:'একই গাছ — আরিয়ানের সাপেক্ষে স্থির, বাসযাত্রীর সাপেক্ষে গতিশীল। পর্যবেক্ষক বদলালে উত্তরও বদলায়।'},
+ {id:'t31',t:'s3',type:'tf',s:'এই মহাবিশ্বে অন্তত কিছু বস্তু পরম স্থিতিতে আছে।',v:false,
+  r:[['স্থিতি ও গতি দুটোই আপেক্ষিক, তাই পরম স্থিতি বলে কিছু নেই'],
+     ['পাহাড় আর সমুদ্র পরম স্থিতিতে আছে','পাহাড় পৃথিবীর সাথেই ঘুরছে — পৃথিবী নিজেই তার অক্ষের চারদিকে ঘোরে।'],
+     ['খুব ভারী বস্তু পরম স্থিতিতে থাকে','ভারী না হালকা, তা দিয়ে স্থিতি ঠিক হয় না।']],
+  ex:'বইয়ের সিদ্ধান্ত — এই মহাবিশ্বের কোনো বস্তুই পরম স্থিতি বা পরম গতিতে থাকতে পারে না।'},
+ {id:'c32',t:'s3',q:'তুমি সাইকেলের পিছনের সিটে বসে আছ, বন্ধু সাইকেল চালাচ্ছে। তোমার সাপেক্ষে বন্ধুটি কেমন?',
+  o:[['স্থির'],
+     ['গতিশীল','তোমরা দুজনই একসাথে এগোচ্ছ, তাই তোমার থেকে তার দূরত্ব বদলাচ্ছে না।'],
+     ['প্রথমে স্থির, পরে গতিশীল','সাইকেল সোজা চললে পুরো সময়টাই সে তোমার সাপেক্ষে স্থির থাকবে।']],
+  ex:'মাঠে দাঁড়ানো বন্ধুর সাপেক্ষে তোমরা দুজনই গতিশীল, অথচ একে অন্যের সাপেক্ষে স্থির। এটাই আপেক্ষিকতা।'},
+ {id:'e31',t:'s3',type:'err',q:'চারটির একটিতে ভুল আছে — কোনটি?',
+  l:['আরিয়ানের সাপেক্ষে বাস ও বাসের যাত্রী গতিশীল',
+     'আরিয়ানের সাপেক্ষে বাসস্টপের গাছটি স্থির',
+     'বাসের যাত্রীর সাপেক্ষেও গাছটি স্থির',
+     'সকল গতিই আপেক্ষিক'],
+  bad:2,
+  ex:'বাসের যাত্রীর কাছে গাছটি পিছনে সরে যেতে দেখায় — অর্থাৎ তার সাপেক্ষে গাছ গতিশীল।'}
+];
+const CP4=[
+ {id:'c41',t:'s4',q:'প্রসঙ্গ-কাঠামো কাকে বলে?',
+  o:[['যে পর্যবেক্ষক বা সুনির্দিষ্ট বিন্দুর সাপেক্ষে গতি বা স্থিতি নির্ণয় করা হয়'],
+     ['যে বস্তুটির গতি মাপা হচ্ছে','যার গতি মাপছ সেটি নয় — যার সাপেক্ষে মাপছ, সেটিই প্রসঙ্গ-কাঠামো।'],
+     ['গতি মাপার যন্ত্র','যন্ত্র নয়। এটি একটি সুনির্দিষ্ট বস্তু, ব্যক্তি বা স্থান।'],
+     ['গতির একক','একক নয় — যার তুলনায় মাপা হচ্ছে, সেই বস্তু বা বিন্দু।']],
+  ex:'বইয়ের কথা — প্রসঙ্গ-কাঠামো হলো এমন কোনো সুনির্দিষ্ট বস্তু বা বিন্দু, যার সাপেক্ষে বস্তুর স্থিতি বা গতি নির্ণয় করা হয়।'},
+ {id:'c42',t:'s4',q:'“পৃথিবীর সাপেক্ষে চাঁদের বেগ কত?” — এখানে প্রসঙ্গ-কাঠামো কোনটি?',
+  o:[['পৃথিবী'],
+     ['চাঁদ','চাঁদের বেগ মাপা হচ্ছে — চাঁদ এখানে পর্যবেক্ষণের বস্তু, প্রসঙ্গ-কাঠামো নয়।'],
+     ['সূর্য','প্রশ্নে সূর্যের কথা নেই। যার সাপেক্ষে বলা হয়েছে, সেটিই নিতে হবে।'],
+     ['আকাশ','আকাশ সুনির্দিষ্ট কোনো বস্তু বা বিন্দু নয়।']],
+  ex:'“— এর সাপেক্ষে” কথাটার ঠিক আগে যে নামটি আছে, সেটিই প্রসঙ্গ-কাঠামো।'},
+ {id:'q41',t:'s4',type:'open',q:'তুমি বিছানায় চুপ করে শুয়ে আছ। তোমাকে একই সময়ে স্থির আবার গতিশীল — দুটোই বলা যায় কেন? দুটি প্রসঙ্গ-কাঠামোর নাম লিখে ব্যাখ্যা করো।',
+  pts:['ভূমি বা ঘরকে প্রসঙ্গ-কাঠামো ধরলে আমি স্থির','সূর্যকে ধরলে আমি গতিশীল, কারণ পৃথিবী ঘুরছে','দুই প্রসঙ্গ-কাঠামোতে দুই রকম — তাই গতি আপেক্ষিক'],
+  model:'ভূমি বা ঘরকে প্রসঙ্গ-কাঠামো ধরলে আমি স্থির, কারণ ঘরের দেয়াল ও জানালা থেকে আমার দূরত্ব সময়ের সাথে বদলাচ্ছে না।<p>কিন্তু পৃথিবী নিজেই তার অক্ষের চারদিকে ঘুরছে। সূর্যকে প্রসঙ্গ-কাঠামো ধরলে আমি পৃথিবীর সাথে সাথেই ঘুরছি — তখন আমি গতিশীল।</p><p>তাই একই আমি, দুই প্রসঙ্গ-কাঠামোতে দুই রকম। এতেই বোঝা যায় স্থিতি ও গতি দুটোই আপেক্ষিক।</p>'}
+];
+const FIN=[
+ {id:'f1',t:'s1',q:'স্থিতির সংজ্ঞায় কোন দুটি কথা না থাকলে সংজ্ঞাটি অসম্পূর্ণ থেকে যায়?',
+  o:[['সময় এবং পর্যবেক্ষক'],
+     ['রং এবং আকার','রং বা আকারের সাথে স্থিতির কোনো সম্পর্ক নেই।'],
+     ['ওজন এবং উচ্চতা','ভারী-হালকা দিয়ে স্থিতি ঠিক হয় না।'],
+     ['দিন এবং রাত','সময় মানে এখানে ঘড়ির সময়, দিন-রাত নয়।']],
+  ex:'“সময়ের সাথে” আর “পর্যবেক্ষকের সাপেক্ষে” — এই দুটো শব্দবন্ধই সংজ্ঞাটিকে পূর্ণ করে।'},
+ {id:'f2',t:'s3',type:'tf',s:'আরিয়ান বাসস্টপে দাঁড়িয়ে আছে, আর একটি বাস তাকে অতিক্রম করে যাচ্ছে। আরিয়ানের সাপেক্ষে বাসের যাত্রী গতিশীল।',v:true,
+  r:[['যাত্রী বাসের সাথে এগোচ্ছে, তাই আরিয়ান থেকে তার দূরত্ব বদলাচ্ছে'],
+     ['যাত্রী তো সিটে বসে আছে, তাই স্থির','বসে থাকা মানে বাসের সাপেক্ষে স্থির — আরিয়ানের সাপেক্ষে নয়।'],
+     ['বাস গতিশীল, কিন্তু ভিতরের মানুষ নয়','বাসের সাথে ভিতরের সবকিছুই এগোচ্ছে।']],
+  ex:'বাসের ভিতরে বসা যাত্রী বাসের সাপেক্ষে স্থির, কিন্তু আরিয়ানের সাপেক্ষে গতিশীল।'},
+ {id:'f3',t:'s4',q:'তুমি তোমার বাড়ির সাপেক্ষে একটি রিকশার গতিবেগ মাপতে চাও। প্রসঙ্গ-কাঠামো কোনটি?',
+  o:[['তোমার বাড়ি'],
+     ['রিকশা','রিকশার গতিবেগ মাপা হচ্ছে, তাই রিকশা এখানে পর্যবেক্ষণের বস্তু।'],
+     ['রিকশাচালক','চালক রিকশার সাথেই চলছে — তার সাপেক্ষে রিকশা স্থির।'],
+     ['রাস্তা','প্রশ্নে বাড়ির কথা বলা হয়েছে, রাস্তার নয়।']],
+  ex:'বইয়ের উদাহরণ হুবহু এটাই — বাড়ির সাপেক্ষে মাপলে বাড়িই প্রসঙ্গ-কাঠামো।'},
+ {id:'f4',t:'s2',type:'num',q:'তুমি সাইকেলের পিছনের সিটে বসে আছ, বন্ধু চালাচ্ছে, আর মাঠে আরেক বন্ধু স্থির দাঁড়িয়ে আছে। স্থির বন্ধুটির সাপেক্ষে সাইকেলে থাকা কতজন গতিশীল?',
+  a:2,u:'জন',h:'সাইকেলে কতজন আছে, সেটা আগে ভাবো।',
+  sol:'সাইকেলে তুমি আর চালক বন্ধু — মোট দুজন। স্থির বন্ধুর সাপেক্ষে দুজনেরই অবস্থান বদলাচ্ছে। উত্তর <b>২ জন</b>।'},
+ {id:'f5',t:'s3',type:'err',q:'চারটির একটিতে ভুল আছে — কোনটি?',
+  l:['স্থিতি বা গতি নির্ভর করে কে পর্যবেক্ষক তার উপর',
+     'পৃথিবী তার অক্ষের চারদিকে ঘুরছে',
+     'ভূমির সাপেক্ষে স্থির থাকলে কেউ আর কোনোভাবেই গতিশীল নয়',
+     'প্রসঙ্গ-কাঠামো হতে পারে যেকোনো ব্যক্তি, বস্তু বা স্থান'],
+  bad:2,
+  ex:'ভূমির সাপেক্ষে স্থির থাকলেও পৃথিবীর সাথে সাথে আমরা ঘুরছি — তাই সূর্যের সাপেক্ষে গতিশীল।'},
+ {id:'f6',t:'s1',q:'নিচের কোন জোড়াটির দুটিই গতির উদাহরণ?',
+  o:[['উড়ন্ত পাখি ও গড়িয়ে যাওয়া ফুটবল'],
+     ['দালানকোঠা ও চলন্ত রিকশা','দালানকোঠা স্থিতির উদাহরণ, তাই পুরো জোড়াটি হয় না।'],
+     ['ল্যাম্পপোস্ট ও রাস্তার পাশের গাছ','দুটিই স্থিতির উদাহরণ।'],
+     ['টেবিলে রাখা বই ও হেঁটে চলা লোক','টেবিলে রাখা বই ঘরের সাপেক্ষে স্থির।']],
+  ex:'দুটিরই অবস্থান সময়ের সাথে বদলাচ্ছে — তাই দুটিই গতির উদাহরণ।'}
+];
+const CQ=[
+ {id:'q1',t:'s4',cq:1,lab:'ক.',q:'(জ্ঞান) প্রসঙ্গ-কাঠামো কাকে বলে?',
+  o:[['যার সাপেক্ষে কোনো বস্তুর স্থিতি বা গতি নির্ণয় করা হয়, সেই সুনির্দিষ্ট বস্তু বা বিন্দুকে'],
+     ['যে বস্তুর গতি মাপা হয় তাকে','সেটি পর্যবেক্ষণের বস্তু, প্রসঙ্গ-কাঠামো নয়।'],
+     ['গতি মাপার যন্ত্রকে','প্রসঙ্গ-কাঠামো কোনো যন্ত্র নয়।'],
+     ['বস্তুর অতিক্রান্ত দূরত্বকে','দূরত্ব একটি রাশি, প্রসঙ্গ-কাঠামো নয়।']],
+  ex:'যার সাপেক্ষে মাপা হচ্ছে — সেটিই প্রসঙ্গ-কাঠামো।'},
+ {id:'q2',t:'s3',cq:1,lab:'খ.',type:'open',q:'(অনুধাবন) “সকল গতিই আপেক্ষিক” — কথাটি ব্যাখ্যা করো।',
+  pts:['স্থির না গতিশীল, তা পর্যবেক্ষকের সাপেক্ষে ঠিক হয়','একই গাছ আরিয়ানের কাছে স্থির, যাত্রীর কাছে গতিশীল','পরম স্থিতি বা পরম গতি বলে কিছু নেই'],
+  model:'কোনো বস্তু স্থির না গতিশীল, তা একা একা ঠিক করা যায় না — ঠিক করতে হয় কোনো পর্যবেক্ষকের সাপেক্ষে।<p>বাসস্টপের একটি গাছ আরিয়ানের সাপেক্ষে স্থির, কিন্তু চলন্ত বাসে বসা যাত্রীর সাপেক্ষে সেটিই পিছন দিকে সরে যাচ্ছে, অর্থাৎ গতিশীল। একই গাছ, অথচ দুই পর্যবেক্ষকের কাছে দুই রকম।</p><p>এ থেকেই বোঝা যায় এই মহাবিশ্বের কোনো বস্তুই পরম স্থিতি বা পরম গতিতে থাকতে পারে না। তাই বলা হয়, সকল গতিই আপেক্ষিক।</p>'},
+ {id:'q3',t:'s3',cq:1,lab:'গ.',type:'open',q:'(প্রয়োগ) উদ্দীপকে মিতুর সাপেক্ষে রনি স্থির না গতিশীল? কারণসহ লেখো।',
+  pts:['মিতুর সাপেক্ষে রনি স্থির','দুজনই একই বাসে একই দিকে সমান হারে এগোচ্ছে','তাই মিতু থেকে রনির দূরত্ব ও দিক বদলাচ্ছে না'],
+  model:'মিতুর সাপেক্ষে রনি স্থির।<p>মিতু ও রনি দুজনই একই বাসে বসে আছে এবং বাসের সাথে সাথে একই দিকে সমান হারে এগোচ্ছে। ফলে সময় যতই যাক, মিতু থেকে রনির দূরত্ব ও দিক বদলাচ্ছে না।</p><p>যেহেতু সময়ের সাথে মিতুর সাপেক্ষে রনির অবস্থানের কোনো পরিবর্তন হচ্ছে না, তাই মিতুর সাপেক্ষে রনি স্থিতিতে আছে। অথচ বাসস্ট্যান্ডে দাঁড়ানো বাবার সাপেক্ষে রনি গতিশীল।</p>'},
+ {id:'q4',t:'s3',cq:1,lab:'ঘ.',type:'open',q:'(উচ্চতর দক্ষতা) মিতুর কথাটি — “রাস্তার গাছগুলো পিছনে ছুটছে” — কি বৈজ্ঞানিকভাবে ঠিক? বাবার দৃষ্টিকোণ থেকেও বিচার করে তোমার মতামত দাও।',
+  pts:['মিতুর প্রসঙ্গ-কাঠামো চলন্ত বাস, তাই তার কথা ঠিক','বাবার প্রসঙ্গ-কাঠামো ভূমি, তাই তাঁর কাছে গাছ স্থির','প্রসঙ্গ-কাঠামো না বললে কথাটা অসম্পূর্ণ থাকে'],
+  model:'মিতুর কথাটি তার নিজের প্রসঙ্গ-কাঠামোর বিচারে সম্পূর্ণ ঠিক।<p>মিতু বাসের ভিতরে আছে, তাই তার প্রসঙ্গ-কাঠামো হলো চলন্ত বাস। এই প্রসঙ্গ-কাঠামোর সাপেক্ষে রাস্তার গাছ থেকে তার দূরত্ব প্রতিক্ষণে বদলাচ্ছে এবং গাছগুলো পিছন দিকে সরে যাচ্ছে। সুতরাং মিতুর সাপেক্ষে গাছ সত্যিই গতিশীল।</p><p>কিন্তু বাসস্ট্যান্ডে দাঁড়ানো বাবার প্রসঙ্গ-কাঠামো হলো ভূমি। তাঁর সাপেক্ষে গাছগুলোর অবস্থান একটুও বদলাচ্ছে না, তাই তাঁর কাছে গাছ স্থির এবং বাসই গতিশীল। দুজনের উত্তর আলাদা হলেও কেউই ভুল বলছেন না।</p><p>এ থেকে বোঝা যায়, স্থিতি ও গতির কথা বলার সময় প্রসঙ্গ-কাঠামো না বললে কথাটা অসম্পূর্ণ থাকে। তাই আমার মতামত — মিতুর কথাটি ঠিক, তবে পূর্ণাঙ্গ হতো যদি সে বলত “বাসের সাপেক্ষে গাছগুলো পিছনে ছুটছে”।</p>'}
+];
+const ALL=[...CP1,...CP2,...CP3,...CP4,...FIN,...CQ];
+const IT={};ALL.forEach(q=>IT[q.id]=q);
+
+/* ================= progress & gating ================= */
+const NAMES=['অনুমান','অংশ ১','অংশ ২','অংশ ৩','অংশ ৪','চূড়ান্ত','রিভিউ'];
+$('#steps').innerHTML=NAMES.map(()=>'<i></i>').join('');
+function paint(){
+  [...$('#steps').children].forEach((el,i)=>el.className=i<S.step?'on':i===S.step?'now':'');
+  $('#barTxt').textContent=bn(Math.min(S.step+1,7))+'/৭ · '+NAMES[Math.min(S.step,6)];
+  for(let i=0;i<=6;i++)document.getElementById('s'+i).classList.toggle('locked',i>S.step);
+}
+function advance(to,scroll){
+  if(S.step<to){S.step=to;save();paint();
+    if(scroll){const el=document.getElementById('s'+to);setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),350)}}
+}
+paint();
+
+/* ================= pretest ================= */
+(function(){
+  const el=$('#pre');let fired=false;
+  el.innerHTML=PRE.map((q,i)=>`<div class="q" data-id="${q.id}"><p class="qs"><b>${bn(i+1)}.</b> ${q.q}</p><div class="opts">${shuf(q.o.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op${S.pre[q.id]===o.k?' sel':''}" data-k="${o.k}">${o.t}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+  el.onclick=ev=>{const op=ev.target.closest('.op');if(!op)return;const c=op.closest('.q');
+    c.querySelectorAll('.op').forEach(b=>b.classList.remove('sel'));op.classList.add('sel');S.pre[c.dataset.id]=+op.dataset.k;save();
+    const f=c.querySelector('.fb');f.className='fb neu';f.textContent='অনুমান জমা হয়েছে। চাইলে বদলাতে পারো।';
+    if(!fired&&PRE.every(p=>S.pre[p.id]!==undefined)){fired=true;advance(1,true)}};
+})();
+/* ================= assessment engine ================= */
+const CONF=[['sure','নিশ্চিত'],['mid','মোটামুটি'],['guess','আন্দাজে']];
+const confH=()=>`<div class="conf">তুমি কতটা নিশ্চিত? ${CONF.map(c=>`<button class="cf" data-c="${c[0]}">${c[1]}</button>`).join('')}</div><button class="btn sub" disabled>জমা দাও</button>`;
+const opsH=(arr,cls)=>shuf(arr.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op ${cls}" data-k="${o.k}">${o.t}</button>`).join('');
+function cardH(it,i,start){
+  const T=it.type||'mcq',n=it.lab||bn(i+start)+'.';
+  let h=`<div class="q" data-id="${it.id}" data-type="${T}"><p class="qs"><b>${n}</b> `;
+  if(T==='mcq')h+=`${it.q}</p><div class="opts">${opsH(it.o,'mo')}</div>${confH()}`;
+  else if(T==='tf')h+=`<span class="tag tf">সত্য/মিথ্যা</span> "${it.s}"</p><div class="tfrow"><button class="op tfv" data-v="1">সত্য</button><button class="op tfv" data-v="0">মিথ্যা</button></div><div class="t2"><p class="lbl">কেন? সবচেয়ে ভালো কারণটি বাছো:</p><div class="opts">${opsH(it.r,'rs')}</div></div>${confH()}`;
+  else if(T==='num')h+=`<span class="tag nm">গণিত</span> ${it.q}</p><div class="row"><input class="ni" inputmode="decimal" autocomplete="off" aria-label="উত্তর"><span>${it.u||''}</span><button class="btn nsub">যাচাই করো</button></div>`;
+  else if(T==='open')h+=`<span class="tag op">ভেবে লেখো</span> ${it.q}</p><textarea class="ot" placeholder="নিজের ভাষায় লেখো…"></textarea><div class="row" style="margin-top:6px"><button class="btn osub">জমা দাও ও মিলিয়ে দেখো</button></div>`;
+  else if(T==='err')h+=`<span class="tag er">ভুল ধরো</span> ${it.q}</p><div class="opts">${it.l.map((t,k)=>`<button class="op el" data-k="${k}">${bn(k+1)}) ${t}</button>`).join('')}</div>`;
+  else if(T==='fill')h+=`<span class="tag fl">ফ্লোচার্ট পূরণ</span> ${it.q}</p><div class="fflow">${it.rows.map((r,k)=>`<div class="frow"><div class="fn">${r[0]}</div><span class="far">→</span><select class="fs" data-k="${k}" aria-label="সিদ্ধান্ত বাছো"><option value="">— বেছে নাও —</option>${shuf(r[1].map((o,j)=>({o,j}))).map(x=>`<option value="${x.j}">${x.o}</option>`).join('')}</select></div>`).join('')}</div><button class="btn fsub">যাচাই করো</button>`;
+  return h+`<div class="fb"></div></div>`;
+}
+const parseNum=s=>{s=String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[,\s%]/g,'').replace(/^\+/,'').replace(/[−–]/g,'-');return s===''?NaN:Number(s)};
+function block(el,items,mode,onDone,start){
+  start=start||1;let fired=false;
+  el.innerHTML=items.map((it,i)=>cardH(it,i,start)).join('');
+  const results=()=>[...el.querySelectorAll('.q')].map(c=>({id:c.dataset.id,type:c.dataset.type,ok:c.dataset.ok===''?null:c.dataset.ok==='1',c:c.dataset.conf}));
+  const check=()=>{if(fired)return;if([...el.querySelectorAll('.q')].every(c=>c.dataset.done)){fired=true;onDone&&onDone(results())}};
+  const finish=(c,ok)=>{c.dataset.done=1;c.dataset.ok=ok===null?'':(ok?'1':'0');c.querySelectorAll('.op,.cf,.sub,.nsub,.osub,.fsub,.ni,.ot,.fs').forEach(x=>x.disabled=true);const s=c.querySelector('.sub');if(s)s.classList.add('hide');check()};
+  const rec=(c,it,ok)=>{c.dataset.conf=(c.querySelector('.cf.sel')||{dataset:{}}).dataset.c||'mid';const cf=c.querySelector('.conf');if(cf)cf.classList.add('hide');if(mode!=='rev'){S.res[it.id]={ok,c:c.dataset.conf};save()}};
+  const sureNote=c=>c.dataset.conf==='sure'?'<br><i>তুমি নিশ্চিত ছিলে, তবু ভুল — এটা একটা ভুল ধারণা হতে পারে। মন দিয়ে ব্যাখ্যাটা পড়ো।</i>':'';
+  const ready=c=>{const s=c.querySelector('.sub');if(!s)return;const T=c.dataset.type;const pick=T==='mcq'?c.querySelector('.mo.sel'):(c.querySelector('.tfv.sel')&&c.querySelector('.rs.sel'));s.disabled=!(pick&&(c.dataset.tries||c.querySelector('.cf.sel')))};
+  el.onclick=ev=>{
+    if(ev.target.closest('.t[data-g]'))return;
+    const c=ev.target.closest('.q');if(!c||c.dataset.done)return;
+    const it=IT[c.dataset.id],T=c.dataset.type,tg=ev.target,fb=c.querySelector('.fb');
+    if(T==='mcq'||T==='tf'){
+      const op=tg.closest('.op'),cf=tg.closest('.cf'),sb=tg.closest('.sub');
+      if(op&&!op.disabled){const grp=op.classList.contains('tfv')?'.tfv':op.classList.contains('rs')?'.rs':'.mo';c.querySelectorAll(grp).forEach(b=>b.classList.remove('sel'));op.classList.add('sel');ready(c)}
+      else if(cf){c.querySelectorAll('.cf').forEach(b=>b.classList.remove('sel'));cf.classList.add('sel');ready(c)}
+      else if(sb&&!sb.disabled){
+        if(T==='mcq'){
+          const sel=c.querySelector('.mo.sel'),k=+sel.dataset.k,ok=k===0,first=!c.dataset.tries;
+          if(first){c.dataset.first=ok?'1':'0';rec(c,it,ok)}
+          c.dataset.tries=(+c.dataset.tries||0)+1;
+          if(ok){sel.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> '+it.ex+(first&&c.dataset.conf==='guess'?'<br><i>আন্দাজে ঠিক হয়েছে — ব্যাখ্যাটা আরেকবার পড়ে নাও।</i>':'')}
+          else if(c.dataset.tries==1){sel.classList.add('bad');sel.disabled=true;sel.classList.remove('sel');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> '+(it.o[k][1]||'')+sureNote(c)+'<br>আরেকবার চেষ্টা করো।';sb.disabled=true;return}
+          else{sel.classList.add('bad');c.querySelector('.mo[data-k="0"]').classList.add('ok');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি।</b> '+(it.o[k][1]||'')+'<br><b>সঠিক উত্তর:</b> '+it.o[0][0]+'। '+it.ex}
+          finish(c,c.dataset.first==='1');
+        }else{
+          const tv=c.querySelector('.tfv.sel'),rs=c.querySelector('.rs.sel'),v=tv.dataset.v==='1',k=+rs.dataset.k,okT=v===it.v,okR=k===0,ok=okT&&okR;
+          rec(c,it,ok);
+          tv.classList.add(okT?'ok':'bad');c.querySelector(`.tfv[data-v="${it.v?1:0}"]`).classList.add('ok');rs.classList.add(okR?'ok':'bad');c.querySelector('.rs[data-k="0"]').classList.add('ok');
+          const vt=it.v?'সত্য':'মিথ্যা';
+          if(ok){fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> বাক্যটি '+vt+', আর কারণটিও ঠিক বেছেছ। '+it.ex}
+          else{fb.className='fb bad';fb.innerHTML=(okT?'<b>সত্য/মিথ্যা ঠিক বলেছ, কিন্তু কারণটা ঠিক হয়নি।</b> '+(it.r[k][1]||''):'<b>বাক্যটি আসলে '+vt+'।</b> '+(okR?'কারণটা ঠিক বেছেছ, কিন্তু সিদ্ধান্ত উল্টো দিয়েছ — কারণটা আবার পড়ে মিলিয়ে দেখো।':(it.r[k][1]||'')))+sureNote(c)+'<br><b>সঠিক কারণ:</b> '+it.r[0][0]+'। '+it.ex}
+          finish(c,ok);
+        }
+      }
+    }
+    else if(T==='num'&&tg.closest('.nsub'))subNum(c,it);
+    else if(T==='open'&&tg.closest('.osub')){
+      const txt=c.querySelector('.ot').value.trim();
+      if(txt.length<15){fb.className='fb neu';fb.textContent='আগে নিজে অন্তত এক-দুই বাক্য লেখো। লেখার চেষ্টাটাই আসল শেখা।';return}
+      fb.className='fb neu';fb.innerHTML='<b>নমুনা উত্তর:</b> '+it.model+'<div class="chk" style="margin-top:8px"><b>তোমার উত্তরে কি এগুলো আছে? সৎভাবে টিক দাও:</b>'+it.pts.map(p=>`<label><input type="checkbox">${p}</label>`).join('')+'</div>';
+      finish(c,null);
+    }
+    else if(T==='err'&&tg.closest('.el')){
+      const b=tg.closest('.el'),k=+b.dataset.k,ok=k===it.bad;
+      b.classList.add(ok?'ok':'bad');c.querySelector(`.el[data-k="${it.bad}"]`).classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>ঠিক ধরেছ!</b> ':'<b>এই লাইনটা ঠিক আছে। ভুল আছে '+bn(it.bad+1)+' নম্বর লাইনে।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='fill'&&tg.closest('.fsub')){
+      const ss=[...c.querySelectorAll('.fs')];
+      if(ss.some(s=>s.value==='')){fb.className='fb neu';fb.textContent='আগে সবগুলো ঘর পূরণ করো।';return}
+      let ok=true;
+      ss.forEach(s=>{const r=s.value==='0';s.classList.add(r?'ok':'bad');if(!r){ok=false;s.closest('.frow').insertAdjacentHTML('beforeend',`<div class="fix">সঠিক: ${it.rows[+s.dataset.k][1][0]}</div>`)}});
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>সবগুলো ঠিক!</b> ':'<b>কিছু ঘর ভুল হয়েছে — লাল ঘরের নিচে সঠিক উত্তর দেখো।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+  };
+  el.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target.classList.contains('ni')){const c=ev.target.closest('.q');if(!c.dataset.done)subNum(c,IT[c.dataset.id])}};
+  function subNum(c,it){
+    const inp=c.querySelector('.ni'),x=parseNum(inp.value),fb=c.querySelector('.fb');
+    if(isNaN(x)){fb.className='fb neu';fb.textContent='উত্তর হিসেবে একটা সংখ্যা লেখো (বাংলা বা ইংরেজি অঙ্ক, দুটোই চলবে)।';return}
+    const ok=Math.abs(x-it.a)<=(it.tol||Math.max(1e-6,Math.abs(it.a)*1e-4));
+    const first=!c.dataset.tries;c.dataset.tries=(+c.dataset.tries||0)+1;
+    if(first){c.dataset.first=ok?'1':'0';if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}}
+    if(ok){inp.classList.remove('bad');inp.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b><span class="sol">'+it.sol+'</span>';finish(c,c.dataset.first==='1')}
+    else if(c.dataset.tries==1){inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> <b>সংকেত:</b> '+it.h+'<br>আবার হিসাব করে লেখো।'}
+    else{inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি। ধাপে ধাপে সমাধান দেখো:</b><span class="sol">'+it.sol+'</span>';finish(c,false)}
+  }
+}
+/* ================= sorter ================= */
+function sorter(el,items,bins){
+  el.innerHTML=items.map((it,i)=>`<div class="it" data-i="${i}"><p>${it[0]}</p><div class="bins">${bins.map((b,j)=>`<button data-j="${j}">${b}</button>`).join('')}</div><div class="sf"></div></div>`).join('');
+  el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const it=b.closest('.it');if(it.dataset.done)return;
+    const x=items[+it.dataset.i],j=+b.dataset.j,f=it.querySelector('.sf');
+    if(j===x[1]){b.classList.add('ok');it.dataset.done=1;f.textContent='ঠিক। '+(x[2]||'')}
+    else{b.classList.add('bad');f.textContent='হয়নি — আবার ভাবো। '+(x[3]||'')}};
+}
+
+/* ================= পাঠের নিজস্ব অংশ ================= */
+
+/* ---------- অংশ ১ · স্থির না গতিশীল ---------- */
+sorter($('#sortGoti'),[
+ ['রাস্তার পাশে পোঁতা ল্যাম্পপোস্ট',0,'এক জায়গায় স্থির দাঁড়িয়ে আছে।','তোমার সাপেক্ষে এর অবস্থান কি বদলাচ্ছে?'],
+ ['চলমান ট্রেন',1,'প্রতিক্ষণে অবস্থান বদলাচ্ছে।','ট্রেন তো এগিয়ে যাচ্ছে — অবস্থান বদলাচ্ছে না কি?'],
+ ['দালানকোঠা',0,'ঘরবাড়ি-দালানকোঠা স্থিতির উদাহরণ।','দালান কি জায়গা বদলায়?'],
+ ['পাখি উড়ে যাওয়া',1,'আকাশে পাখির অবস্থান বদলাচ্ছে।','পাখি উড়লে সে কি এক জায়গায় থাকে?'],
+ ['রাস্তার পাশের গাছ',0,'আনুশেহর সাপেক্ষে গাছ স্থির।','গাছ কি নিজে হেঁটে বেড়ায়?'],
+ ['গাছ থেকে ফল পড়া',1,'ফলটি নিচের দিকে নেমে আসছে।','ফল পড়লে তার অবস্থান কি একই থাকে?'],
+ ['হেঁটে চলা লোক',1,'হাঁটা মানেই অবস্থান বদলানো।','হাঁটলে কি জায়গা বদলায় না?'],
+ ['টেবিলে রাখা বই',0,'ঘরের সাপেক্ষে বইটি স্থির।','কেউ না ছুঁলে বইটি কি নিজে সরে?']
+],['স্থিতি','গতি']);
+
+/* ---------- অংশ ২ · কলম ও সময় ---------- */
+(function(){
+ const box=$('#penSim'),sv=box.querySelector('svg'),tb=$('#penTb'),vd=$('#penV'),rg=$('#penR');
+ const REF=[['চেয়ার',40,150],['টেবিলের কোনা',400,150],['জানালা',225,35]];
+ let mode=0;
+ const penAt=t=>mode===0?[225,100]:[225+[0,55,-60,80,-35][t],100+[0,-28,22,-14,30][t]];
+ const dist=(a,b)=>Math.round(Math.hypot(a[0]-b[0],a[1]-b[1])/10);
+ function draw(){
+  const t=+rg.value,p=penAt(t),p0=penAt(0);
+  $('#penT').textContent=bn(t);
+  sv.innerHTML=`<rect x="8" y="8" width="424" height="164" rx="10" fill="#FAFCFA" stroke="#d7e5d8"/>
+   ${REF.map(([n,x,y])=>`<g><circle cx="${x}" cy="${y}" r="7" fill="#78909C"/><text x="${x}" y="${y+22}" font-size="12" text-anchor="middle" fill="#5b6b5d">${n}</text></g>`).join('')}
+   ${REF.map(([,x,y])=>`<line x1="${x}" y1="${y}" x2="${p[0]}" y2="${p[1]}" stroke="#2E7D32" stroke-width="1.5" stroke-dasharray="4 3" opacity=".75"/>`).join('')}
+   ${mode?`<circle cx="${p0[0]}" cy="${p0[1]}" r="6" fill="none" stroke="#E65100" stroke-width="2" stroke-dasharray="3 3"/>`:''}
+   <g transform="translate(${p[0]},${p[1]})"><rect x="-4" y="-16" width="8" height="32" rx="3" fill="#1E88E5"/><polygon points="-4,16 4,16 0,24" fill="#1A1A1A"/></g>
+   <text x="${p[0]}" y="${p[1]-24}" font-size="12.5" text-anchor="middle" font-weight="700" fill="#1E88E5">কলম</text>`;
+  const rows=REF.map(([n],i)=>{const d=dist(REF[i].slice(1),p),d0=dist(REF[i].slice(1),p0),ch=d!==d0;
+   return `<tr><td>${n}</td><td>${bn(d)} একক</td><td class="${ch?'ch':'no'}">${ch?'হ্যাঁ, বদলেছে':'না'}</td></tr>`});
+  tb.innerHTML=rows.join('');
+  const any=REF.some((r,i)=>dist(r.slice(1),p)!==dist(r.slice(1),p0));
+  vd.className='verd '+(any?'mv':'st');
+  vd.innerHTML=any?'<b>গতি।</b> সময়ের সাথে পারিপার্শ্বিকের সাপেক্ষে কলমের অবস্থান বদলাচ্ছে।'
+   :(t===0?'স্লাইডারটা ডান দিকে টানো, তারপর দেখো দূরত্ব বদলায় কি না।'
+     :'<b>স্থিতি।</b> ঘড়ি চলছে, তবু কোনো দূরত্বই বদলায়নি — কলমটি পারিপার্শ্বিকের সাপেক্ষে স্থির।');
+ }
+ box.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{
+  mode=+b.dataset.m;box.querySelectorAll('.mode').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ rg.oninput=draw;draw();
+})();
+
+/* ---------- অংশ ৩ · কার চোখে? ---------- */
+(function(){
+ const box=$('#busSim'),sv=box.querySelector('svg'),tb=$('#busTb'),vd=$('#busV');
+ let obs=0,u=0,run=null;
+ const TREE='<g transform="translate(%X%,0)"><rect x="-4" y="96" width="8" height="34" fill="#6D4C41"/><circle cx="0" cy="88" r="22" fill="#66BB6A"/></g>';
+ const MAN='<g transform="translate(%X%,0)"><circle cx="0" cy="98" r="8" fill="#F9A825"/><rect x="-5" y="107" width="10" height="20" rx="4" fill="#1565C0"/></g>';
+ const BUS='<g transform="translate(%X%,0)"><rect x="-46" y="78" width="92" height="46" rx="7" fill="#FFB300" stroke="#8D6E63" stroke-width="2"/><rect x="-36" y="86" width="26" height="18" rx="3" fill="#E1F5FE"/><rect x="2" y="86" width="26" height="18" rx="3" fill="#E1F5FE"/><circle cx="-26" cy="126" r="8" fill="#37474F"/><circle cx="26" cy="126" r="8" fill="#37474F"/><circle cx="15" cy="95" r="6" fill="#F9A825"/></g>';
+ function draw(){
+  const shift=u*250;
+  const bus = obs===0 ? 40+shift : 230;
+  const tree= obs===0 ? 330 : 330-shift;
+  const man = obs===0 ? 290 : 290-shift;
+  sv.innerHTML=`<rect x="0" y="0" width="440" height="180" fill="#E3F2FD"/>
+   <rect x="0" y="130" width="440" height="50" fill="#CFD8DC"/>
+   <line x1="0" y1="152" x2="440" y2="152" stroke="#fff" stroke-width="3" stroke-dasharray="18 14"/>
+   ${TREE.replace('%X%',tree)}${MAN.replace('%X%',man)}
+   <text x="${man}" y="146" font-size="11.5" text-anchor="middle" fill="#1A1A1A">আরিয়ান</text>
+   ${BUS.replace('%X%',bus)}
+   <text x="${bus}" y="70" font-size="11.5" text-anchor="middle" fill="#1A1A1A">বাস ও যাত্রী</text>
+   <g><rect x="${obs===0?man-34:bus-34}" y="18" width="68" height="20" rx="10" fill="#1B5E20"/>
+      <text x="${obs===0?man:bus}" y="32" font-size="11.5" text-anchor="middle" fill="#fff" font-weight="700">পর্যবেক্ষক</text></g>`;
+  const who=obs===0?'আরিয়ানের সাপেক্ষে':'বাসযাত্রীর সাপেক্ষে';
+  $('#busWho').textContent=who;
+  const rows=obs===0
+   ?[['বাসস্টপের গাছ','স্থির'],['আরিয়ান নিজে','স্থির'],['বাস','গতিশীল'],['বাসের যাত্রী','গতিশীল']]
+   :[['বাসস্টপের গাছ','গতিশীল'],['আরিয়ান','গতিশীল'],['বাস','স্থির'],['যাত্রী নিজে','স্থির']];
+  tb.innerHTML=rows.map(([a,b])=>`<tr><td>${a}</td><td class="${b==='স্থির'?'no':'ch'}">${b}</td></tr>`).join('');
+  vd.className='verd '+(obs?'mv':'st');
+  vd.innerHTML=obs===0
+   ?'আরিয়ান ভূমিতে দাঁড়িয়ে — তার কাছে গাছ স্থির, বাস ছুটছে।'
+   :'যাত্রীর কাছে বাস স্থির, আর <b>গাছটাই পিছন দিকে ছুটছে</b>। একই ঘটনা, উল্টো উত্তর।';
+ }
+ $('#busGo').onclick=()=>{if(run)return;const t0=performance.now();
+  (function step(n){u=Math.min(1,(n-t0)/2200);draw();run=u<1?requestAnimationFrame(step):null})(t0)};
+ $('#busRs').onclick=()=>{if(run){cancelAnimationFrame(run);run=null}u=0;draw()};
+ box.querySelectorAll('.obs').forEach(b=>b.onclick=()=>{
+  if(run){cancelAnimationFrame(run);run=null}
+  obs=+b.dataset.o;u=0;box.querySelectorAll('.obs').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ draw();
+})();
+
+/* ---------- অংশ ৪ · প্রসঙ্গ-কাঠামো বাছাই ---------- */
+(function(){
+ const Q=[
+  ['পৃথিবীর সাপেক্ষে চাঁদের বেগ জানতে চাই।',['পৃথিবী','চাঁদ','সূর্য'],0,'“— এর সাপেক্ষে” কথাটার আগে যে নাম, সেটিই প্রসঙ্গ-কাঠামো।'],
+  ['তোমার বাড়ির সাপেক্ষে একটি রিকশার গতিবেগ মাপবে।',['তোমার বাড়ি','রিকশা','রিকশাচালক'],0,'বাড়ির সাপেক্ষে মাপছ, তাই বাড়িই প্রসঙ্গ-কাঠামো।'],
+  ['আরিয়ান স্টেশনে দাঁড়িয়ে বলল, ট্রেনটি গতিশীল।',['আরিয়ান','ট্রেন','প্ল্যাটফর্মের বেঞ্চ'],0,'আরিয়ান নিজেই পর্যবেক্ষক — তার সাপেক্ষেই ট্রেনকে গতিশীল বলা হচ্ছে।'],
+  ['বাসের যাত্রী বলল, গাছটা পিছনে সরে যাচ্ছে।',['বাসের যাত্রী','গাছ','ল্যাম্পপোস্ট'],0,'যাত্রীই এখানে পর্যবেক্ষক, তাই যাত্রীই প্রসঙ্গ-কাঠামো।']
+ ];
+ const el=$('#frameQ');
+ el.innerHTML=Q.map((q,i)=>{const ord=shuf(q[1].map((t,k)=>[t,k]));
+  return `<div class="fq" data-i="${i}"><p>${q[0]}</p><div class="opts">${
+   ord.map(([t,k])=>`<button class="op" data-k="${k}">${t}</button>`).join('')}</div><div class="sf"></div></div>`}).join('');
+ el.onclick=ev=>{const b=ev.target.closest('.op');if(!b)return;
+  const w=b.closest('.fq'),q=Q[+w.dataset.i],f=w.querySelector('.sf');
+  if(w.dataset.done)return;
+  if(+b.dataset.k===q[2]){b.classList.add('ok');w.dataset.done=1;f.className='sf ok';f.innerHTML='<b>ঠিক।</b> '+q[3];
+   w.querySelectorAll('.op').forEach(x=>x.disabled=true)}
+  else{b.classList.add('bad');f.className='sf bad';f.textContent='হয়নি — যার গতি মাপা হচ্ছে সেটি নয়, যার সাপেক্ষে মাপা হচ্ছে সেটি বেছো।'}};
+})();
+
+/* ---- যাচাই ১–৪ বসানো (এই চারটি লাইন মুছো না) ---- */
+block($('#cp1'),CP1,'cp',()=>advance(2,true));
+block($('#cp2'),CP2,'cp',()=>advance(3,true));
+block($('#cp3'),CP3,'cp',()=>advance(4,true));
+block($('#cp4'),CP4,'cp',()=>advance(5,true));
+
+
+const IDEAS=[
+ 'সময়ের সাথে পর্যবেক্ষকের সাপেক্ষে অবস্থান না বদলালে সেটি স্থিতি',
+ 'পর্যবেক্ষকের সাপেক্ষে অবস্থান বদলালে সেটি গতি',
+ 'স্থিতি বা গতি বলার আগে বলতে হবে কার সাপেক্ষে',
+ 'একই বস্তু একজনের সাপেক্ষে স্থির, আরেকজনের সাপেক্ষে গতিশীল হতে পারে',
+ 'এই মহাবিশ্বে পরম স্থিতি বা পরম গতি বলে কিছু নেই — সকল গতিই আপেক্ষিক',
+ 'যার সাপেক্ষে মাপা হয় তাকে বলে প্রসঙ্গ-কাঠামো',
+ 'প্রসঙ্গ-কাঠামো হতে পারে যেকোনো ব্যক্তি, বস্তু বা স্থান — তবে সুনির্দিষ্ট হতে হবে',
+ 'পৃথিবী নিজেই ঘুরছে, তাই ভূমির সাপেক্ষে স্থির থাকলেও আমরা গতিশীল'
+];
+const FC=[
+ ['স্থিতি কাকে বলে?','সময়ের সাথে পর্যবেক্ষকের সাপেক্ষে কোনো বস্তুর অবস্থান পরিবর্তন না করা।'],
+ ['গতি কাকে বলে?','পর্যবেক্ষকের সাপেক্ষে বস্তুর অবস্থান পরিবর্তন করা।'],
+ ['প্রসঙ্গ-কাঠামো কাকে বলে?','যে পর্যবেক্ষক বা সুনির্দিষ্ট বিন্দুর সাপেক্ষে গতি বা স্থিতি নির্ণয় করা হয়।'],
+ ['চলন্ত বাসের যাত্রীর কাছে রাস্তার গাছ কেমন?','পিছন দিকে সরে যাচ্ছে — অর্থাৎ গতিশীল।'],
+ ['পরম স্থিতি কি সম্ভব?','না। এই মহাবিশ্বের কোনো বস্তুই পরম স্থিতি বা পরম গতিতে থাকতে পারে না।'],
+ ['বিছানায় শুয়ে থাকলে তুমি স্থির না গতিশীল?','ভূমির সাপেক্ষে স্থির, কিন্তু পৃথিবী ঘুরছে বলে গতিশীলও।'],
+ ['“সকল গতিই আপেক্ষিক” মানে কী?','স্থিতি বা গতি নির্ভর করে কে পর্যবেক্ষক তার উপর।'],
+ ['পৃথিবীর সাপেক্ষে চাঁদের বেগ — প্রসঙ্গ-কাঠামো কোনটি?','পৃথিবী।'],
+ ['সাইকেলের পিছনে বসা তুমি — চালক বন্ধু তোমার সাপেক্ষে কেমন?','স্থির।'],
+ ['স্থিতি বা গতি মাপার আগে কী ঠিক করে নিতে হবে?','কার সাপেক্ষে মাপা হবে।'],
+ ['অবস্থান বোঝাতে কী কী লাগে?','দূরত্ব আর দিক — দুটোই।'],
+ ['আরিয়ানের সাপেক্ষে বাসের যাত্রী কেমন?','গতিশীল।']
+];
+/* ================= section 5: free recall + final ================= */
+$('#frList').insertAdjacentHTML('beforeend',IDEAS.map(t=>`<label><input type="checkbox">${t}</label>`).join(''));
+const frCount=()=>{const n=$('#frList').querySelectorAll('input:checked').length;$('#frCount').textContent='তুমি '+bn(IDEAS.length)+'টি মূল কথার মধ্যে '+bn(n)+'টি মনে করে লিখতে পেরেছ।'+(n<Math.ceil(IDEAS.length/2)?' যেগুলো বাদ পড়েছে, প্রশ্নের উত্তর দেওয়ার সময় সেগুলোয় বিশেষ নজর দাও।':'')};
+$('#frList').onchange=frCount;
+$('#frBtn').onclick=()=>{$('#frOut').classList.remove('hide');frCount();if($('#finWrap').classList.contains('hide')){$('#finWrap').classList.remove('hide');startFinal()}};
+
+let finR=null,cqR=null,finDone=false;
+function startFinal(){
+  finR=cqR=null;finDone=false;$('#finRes').innerHTML='';
+  block($('#fin'),shuf(FIN),'fin',r=>{finR=r;finCheck()},1);
+  block($('#cq'),CQ,'fin',r=>{cqR=r;finCheck()});
+}
+const TYPEN={mcq:'বহুনির্বাচনি',tf:'সত্য/মিথ্যা (কারণসহ)',num:'গণিত'};
+function finCheck(){
+  if(!finR||!cqR||finDone)return;finDone=true;
+  const auto=[...finR,...cqR].filter(r=>r.ok!==null);
+  const tot=auto.length,sc=auto.filter(r=>r.ok).length,need=Math.ceil(tot*0.8);
+  const d=today();S.fin.push({d,sc,tot});if(!S.done)S.done=d;save();
+  const by={};auto.forEach(r=>{const k=r.type in TYPEN?r.type:'mcq';by[k]=by[k]||[0,0];by[k][1]++;if(r.ok)by[k][0]++});
+  const miss=[...new Set(auto.filter(r=>!r.ok).map(r=>IT[r.id].t))].sort();
+  const sureWrong=Object.entries(S.res).filter(([id,v])=>v.c==='sure'&&!v.ok&&IT[id]).map(([id])=>IT[id].q||IT[id].s);
+  const preRows=PRE.map(p=>{const k=S.pre[p.id];return `<div><b>${p.q}</b><br>শুরুতে তোমার অনুমান: ${k===undefined?'—':p.o[k][0]} ${k===0?'✔':'✘'}<br>সঠিক উত্তর: ${p.o[0][0]}</div>`}).join('');
+  $('#finRes').innerHTML=`<div class="res">
+    <div class="lbl">তোমার ফল (প্রথম চেষ্টায়, নম্বর পাওয়া প্রশ্নগুলো)</div>
+    <div class="score">${bn(sc)}/${bn(tot)}</div>
+    <div class="brk">${Object.entries(by).map(([k,v])=>`<div><b>${bn(v[0])}/${bn(v[1])}</b>${TYPEN[k]}</div>`).join('')}</div>
+    <p>${sc>=need?'<b>অভিনন্দন! এই পাঠে তুমি দক্ষ।</b> এবার নিচের "মনে রাখো" অংশে যাও, আর রিভিউয়ের দিনগুলো মনে রেখো।':'<b>এখনও পুরোপুরি পাকা হয়নি।</b> দক্ষ হতে লাগবে অন্তত '+bn(need)+'টি। নিচের অংশগুলো আরেকবার পড়ে আবার চেষ্টা করো।'}</p>
+    <p class="cpnote">"ভেবে লেখো" প্রশ্নগুলোর নম্বর তুমি নিজে নমুনা উত্তরের সাথে মিলিয়ে দিয়েছ — খাতায় লিখে শিক্ষককে দেখালে আরও ভালো।</p>
+    ${miss.length?`<h3>আরেকবার পড়ো</h3><ul>${miss.map(t=>`<li><a href="#${t}">${SEC[t]}</a></li>`).join('')}</ul>`:''}
+    ${sureWrong.length?`<h3>যেগুলোতে নিশ্চিত ছিলে, তবু ভুল হয়েছে</h3><p class="cpnote">এগুলোই সবচেয়ে জেদি ভুল ধারণা। প্রতিটির সঠিক উত্তর খাতায় নিজের ভাষায় লিখে রাখো।</p><ul>${sureWrong.map(q=>`<li>${q}</li>`).join('')}</ul>`:''}
+    <h3>শুরুর অনুমান বনাম এখন</h3><div class="pv">${preRows}</div>
+    <p class="cpnote">${S.fin.length>1?'এ পর্যন্ত '+bn(S.fin.length)+' বার দিয়েছ · ':''}তারিখ: ${fmtD(d)}। এই ফলাফলের স্ক্রিনশট শিক্ষককে দেখাও।</p>
+    <div class="row"><button class="btn alt" id="finAgain">আবার চূড়ান্ত যাচাই দাও</button></div></div>`;
+  $('#finAgain').onclick=()=>{startFinal();$('#finWrap').scrollIntoView({behavior:'smooth'})};
+  advance(6,false);sched();
+}
+
+/* ================= section 6 ================= */
+$('#sumList').innerHTML=IDEAS.map(t=>`<li>${t}</li>`).join('');
+let deck=shuf(FC.map((c,i)=>i)),flip=false;
+function fcShow(){const c=$('#fc');if(!deck.length){c.className='fc';c.textContent='সব কার্ড পেরেছ! আবার খেলতে চাপো।';$('#fcLeft').textContent='';return}
+  const x=FC[deck[0]];c.className='fc'+(flip?' back':'');c.textContent=flip?x[1]:x[0];$('#fcLeft').textContent='বাকি কার্ড: '+bn(deck.length)}
+$('#fc').onclick=()=>{if(!deck.length){deck=shuf(FC.map((c,i)=>i));flip=false}else flip=!flip;fcShow()};
+$('#fcYes').onclick=()=>{if(deck.length){deck.shift();flip=false;fcShow()}};
+$('#fcNo').onclick=()=>{if(deck.length){deck.push(deck.shift());flip=false;fcShow()}};
+fcShow();
+function sched(){
+  if(!S.done){$('#sched').innerHTML='';return}
+  const td=today();
+  $('#sched').innerHTML=[[1,'১ দিন পর'],[7,'৭ দিন পর'],[21,'২১ দিন পর']].map(([n,l])=>{const d=addD(S.done,n);const done=S.rev.some(r=>r.d>=d);const due=!done&&d<=td;
+    return `<div class="${done?'done':due?'due':''}"><b>${l}</b>${fmtD(d)}<br>${done?'সম্পন্ন ✔':due?'আজই দাও':'আসছে'}</div>`}).join('');
+}
+const POOL=ALL.filter(q=>!q.cq&&['mcq','tf','num',undefined].includes(q.type));
+$('#revBtn').onclick=()=>{
+  $('#revRes').innerHTML='';
+  const pick=[...shuf(POOL.filter(q=>!q.type)).slice(0,2),...shuf(POOL.filter(q=>q.type==='tf')).slice(0,2),...shuf(POOL.filter(q=>q.type==='num')).slice(0,2)];
+  const n=pick.length;
+  block($('#rev'),shuf(pick),'rev',r=>{const sc=r.filter(x=>x.ok).length;S.rev.push({d:today(),sc});save();sched();
+    $('#revRes').innerHTML=`<div class="res"><div class="lbl">রিভিউ ফল</div><div class="score">${bn(sc)}/${bn(n)}</div><p>${sc>=n-1?'ভালো মনে আছে!':'যেগুলো ভুল হয়েছে, সেই অংশ আরেকবার পড়ে নাও।'} প্রতিবার রিভিউতে প্রশ্নগুলো আলাদা আসবে।</p></div>`});
+  $('#rev').scrollIntoView({behavior:'smooth',block:'start'});
+};
+sched();
+if(S.step>=6&&S.done){$('#frOut').classList.remove('hide');$('#finWrap').classList.remove('hide');startFinal()}
+}
+</script>
+
+<script>
+/* Montola: iframe-এ বসলে নিজের উচ্চতা বাইরে জানায়।
+   body মাপি, documentElement নয় — documentElement কখনো iframe-এর
+   নিজের উচ্চতার চেয়ে ছোট হয় না, তাই পাঠ ছোট হলেও কমত না। */
+(function(){
+  if(window.parent===window)return;
+  function tell(){
+    var b=document.body,cs=getComputedStyle(b);
+    var h=b.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);
+    parent.postMessage({montolaLessonHeight:Math.ceil(h)},'*');
+  }
+  new ResizeObserver(tell).observe(document.body);
+  addEventListener('load',tell);
+  tell();
+})();
+</script>
+</body>
+</html>
