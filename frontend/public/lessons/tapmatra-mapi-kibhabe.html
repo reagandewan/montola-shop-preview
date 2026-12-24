@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>তাপমাত্রা মাপি কীভাবে</title>
+<meta name="lesson:class" content="৭">
+<meta name="lesson:subject" content="বিজ্ঞান">
+<meta name="lesson:chapter" content="অধ্যায় ৯ · তাপ ও তাপমাত্রা">
+<meta name="lesson:summary" content="থার্মোমিটারের ভিতরে কী, হিমাঙ্ক আর স্ফুটনাঙ্ক, সেলসিয়াস ও ফারেনহাইট স্কেল আর এক স্কেল থেকে অন্য স্কেলে যাওয়ার হিসাব।">
+<meta name="lesson:order" content="2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* বাংলা অঙ্কের জন্য Noto Sans Bengali (OFL) — Hind Siliguri-তে ১ ও ৯ প্রায় একরকম দেখায় */
+@font-face{font-family:'BnNum';src:url(/lesson-assets/bn-digits.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+09E6-09EF}
+svg text{font-family:'BnNum','Hind Siliguri',sans-serif}
+:root{color-scheme:light;--g:#2E7D32;--gd:#1B5E20;--gs:#E8F5E9;--ink:#1A1A1A;--mut:#5b6b5d;--bad:#B71C1C;--bads:#FDECEA;--org:#E65100;--orgs:#FFF3E0;--line:#d7e5d8;--pr:#E53935;--ne:#78909C;--el:#1E88E5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#F4F8F4;color:var(--ink);font:500 17px/1.8 'BnNum','Hind Siliguri',sans-serif;overflow-x:clip}
+h1,h2,h3,b,strong,.lbl{font-weight:700}
+button{font:inherit;cursor:pointer;color:var(--ink);-webkit-text-fill-color:currentColor}
+input,select,textarea{color:var(--ink);background-color:#fff}
+.cf,.chip,.ordpick button,.sorter .bins button{color:var(--ink)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #F9A825;outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(max-width:600px){.wrap{padding:0 14px}}
+.t{display:inline;border:0;background:none;padding:0;margin:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline dotted var(--g) 2px;text-underline-offset:4px;cursor:help}
+.t:hover,.t.on{color:var(--gd);background:var(--gs);border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* হেডার এক সারিতে, পুরো প্রস্থ জুড়ে — শুধু শ্রেণি, বিষয়, অধ্যায় আর পাঠের নাম */
+.crumb{color:var(--g);font-weight:700;font-size:14px;line-height:1.5}
+@media(max-width:600px){.crumb{font-size:12.5px}}
+</style>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--gd);color:#fff;font-size:13px}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-top:7px;padding-bottom:7px}
+.steps{display:flex;gap:4px;flex:1}
+.steps i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}
+.steps i.on{background:#A5D6A7}
+.steps i.now{background:#F9A825}
+#barTxt{white-space:nowrap;font-weight:700}
+</style>
+<div class="bar"><div class="wrap"><div class="steps" id="steps"></div><span id="barTxt"></span></div></div>
+
+<style>
+.hero{background:var(--g);color:#fff;padding:26px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center}
+.hero h1{font-size:clamp(30px,7vw,44px);line-height:1.12;margin:0 0 10px}
+.hero p{margin:0 0 10px;color:#E8F5E9}
+.goals{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.goals ul{margin:4px 0 0;padding-left:20px}
+@media(max-width:560px){.hero .wrap{grid-template-columns:1fr}.hero svg{width:120px;justify-self:center;order:-1}}
+</style>
+<section class="hero">
+  <div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <p class="crumb">শ্রেণি ৭ · বিজ্ঞান · অধ্যায় ৯ · তাপ ও তাপমাত্রা · পাঠ ২</p>
+      <h1>তাপমাত্রা মাপি কীভাবে</h1>
+      <p class="sub">হাত দিয়ে ধরে বলা যায় গরম বেড়েছে। কতটা বেড়েছে, সেটা বলা যায় না। এই পাঠে সেই ‘কতটা’ বের করার যন্ত্র আর তার দাগগুলো।</p>
+      <div class="goals">
+        <b>এই পাঠ শেষে তুমি পারবে</b>
+        <ul><li>থার্মোমিটার কীভাবে তাপমাত্রা মাপে তা বলতে</li><li>হিমাঙ্ক, স্ফুটনাঙ্ক আর দুই স্থিরাঙ্ক চিনতে</li><li>সেলসিয়াস থেকে ফারেনহাইটে, আর ফারেনহাইট থেকে সেলসিয়াসে বদলাতে</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+main{padding:18px 0 10px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 20px;overflow:hidden}
+.sec>h2{margin:0;background:var(--gs);color:var(--gd);font-size:20px;line-height:1.35;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sec>h2 small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.bd{padding:6px 16px 16px}
+.lockmsg{display:none;padding:14px 16px;color:var(--mut);font-size:15px}
+.sec.locked .bd{display:none}.sec.locked .lockmsg{display:block}.sec.locked>h2{background:#f1f3f1;color:#8a968b}
+p{margin:10px 0}
+.box{border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.box.tip{background:var(--gs);border-left:5px solid var(--g)}
+.box.warn{background:var(--orgs);border-left:5px solid var(--org)}
+.box.big{background:#FFFDE7;border-left:5px solid #F9A825}
+h3{font-size:18px;color:var(--gd);margin:20px 0 4px}
+.lbl{font-size:14px;color:var(--gd)}
+.btn{min-height:44px;border:0;border-radius:10px;background:var(--g);color:#fff;padding:8px 16px;font-weight:700}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn:disabled{background:#c9d3ca;color:#fff;border-color:#c9d3ca;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:100px;font:500 16px/1.7 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:10px}
+.hide{display:none!important}
+.fig{margin:14px 0;background:#FAFCFA;border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:13.5px;color:var(--mut);text-align:center;margin-top:6px;line-height:1.5}
+.flow{display:flex;flex-direction:column;margin:4px 0}
+.flow .n{border:2px solid var(--g);border-radius:10px;padding:7px 12px;background:#fff;font-size:15.5px;line-height:1.6}
+.flow .n.q{background:var(--gd);color:#fff;border-color:var(--gd)}
+.flow .n.x{border-color:var(--org);background:var(--orgs)}
+.flow .n.ok{background:#C8E6C9}
+.flow .ar{text-align:center;color:var(--g);font-weight:700;font-size:13.5px;line-height:1.35;padding:2px 0}
+.flow .ar::before{content:'↓';display:block;font-size:20px;line-height:1.1}
+.flow .br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.flow .br .n{height:100%}
+</style>
+<style>
+/* ---- শ্রেণি ৭ · তাপ ও তাপমাত্রা ---- */
+.keyline{font-size:18.5px;line-height:1.72;font-weight:600;color:#1B4D23;
+  background:#EEF6EE;border-left:5px solid var(--g);border-radius:0 10px 10px 0;
+  padding:12px 15px;margin:2px 0 16px}
+.sec .bd>p,.sec .bd>ul,.sec .bd>ol{max-width:36em}
+.scene{position:relative;margin:4px 0 14px;background:#FAFCFA;border:1px solid var(--line);
+  border-radius:12px;padding:8px}
+.scene svg{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);font-size:12.5px;font-weight:700;
+  background:#fff;padding:2px 8px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.hot{cursor:pointer}
+.say{min-height:3.1em;margin:0 0 14px;background:#F3F6F3;border-radius:10px;
+  padding:9px 12px;font-size:15.5px;line-height:1.7}
+.say b{color:var(--gd)}
+.sl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.sl input[type=range]{flex:1 1 180px;min-width:150px;height:30px;accent-color:var(--g)}
+.sl .rv{font:700 17px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd);
+  background:var(--gs);border-radius:8px;padding:3px 10px;min-width:74px;text-align:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:8px 0 12px}
+.card7{border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px}
+.card7 h4{margin:0 0 4px;font-size:15.5px;color:var(--gd)}
+.card7 p{margin:0;font-size:15px;line-height:1.65}
+.bars{display:grid;gap:7px;margin:8px 0 12px}
+.bars .br7{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center;font-size:15px}
+.bars .bk{height:22px;border-radius:6px;background:var(--gs);overflow:hidden}
+.bars .bk i{display:block;height:100%;width:0;background:var(--g);transition:width .7s}
+.pick{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 10px}
+.pick button{min-height:42px;border:2px solid var(--line);background:#fff;border-radius:10px;
+  padding:5px 13px;font-size:15px;color:var(--ink)}
+.pick button.on{border-color:var(--gd);background:var(--gd);color:#fff}
+.conv{display:grid;gap:8px;margin:8px 0 12px}
+.conv .row{gap:8px}
+.steps7{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;
+  font:600 16px/2 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.steps7 span{display:block}
+@media(max-width:430px){.keyline{font-size:17px;padding:11px 13px}}
+</style><main><div class="wrap">
+
+<style>
+.q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#fff}
+.qs{margin:0 0 8px;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--g);border-radius:10px;padding:0 8px;margin-right:4px;vertical-align:2px}
+.tag.tf{background:#6A1B9A}.tag.nm{background:#1565C0}.tag.op{background:var(--org)}.tag.er{background:var(--bad)}.tag.fl{background:#00838F}
+.opts{display:grid;gap:8px}
+.op{text-align:left;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:var(--ink)}
+.op.sel{border-color:var(--g);background:var(--gs)}
+.op.ok{border-color:var(--g);background:#C8E6C9}
+.op.bad{border-color:var(--bad);background:var(--bads)}
+.op:disabled{cursor:default;color:var(--ink)}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.tfrow .op{text-align:center;font-weight:700}
+.t2 .lbl{margin:4px 0}
+.conf{margin:10px 0 6px;font-size:14px;color:var(--mut)}
+.cf{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:14px;margin:4px 4px 0 0}
+.cf.sel{border-color:var(--gd);background:var(--gd);color:#fff}
+.ni{width:150px;min-height:44px;font:600 18px 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:6px 10px}
+.ni.ok{border-color:var(--g);background:#C8E6C9}.ni.bad{border-color:var(--bad);background:var(--bads)}
+.fflow{display:grid;gap:8px;margin:8px 0}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.3fr);gap:6px;align-items:center}
+.frow .fn{border:2px solid var(--g);border-radius:10px;padding:6px 10px;font-size:15px;background:#fff}
+.frow .far{text-align:center;color:var(--g);font-weight:700}
+.fs{width:100%;min-height:44px;font:500 15px 'BnNum','Hind Siliguri',sans-serif;border:2px dashed #00838F;border-radius:10px;padding:4px 6px;background:#E0F7FA}
+.fs.ok{border:2px solid var(--g);background:#C8E6C9}.fs.bad{border:2px solid var(--bad);background:var(--bads)}
+.fix{grid-column:1/-1;font-size:14px;color:var(--bad)}
+@media(max-width:480px){.frow{grid-template-columns:1fr}.frow .far{transform:rotate(90deg)}}
+.fb{margin-top:8px;font-size:15.5px;border-radius:10px}
+.fb:not(:empty){padding:10px 12px}
+.fb.ok{background:#E8F5E9;border-left:5px solid var(--g)}
+.fb.bad{background:var(--bads);border-left:5px solid var(--bad)}
+.tag.bl{background:#E8F0FB;color:#2F74C0}.tag.mt{background:#F0EAF7;color:#7B5EA7}
+.slot{display:inline-block;min-width:92px;border-bottom:3px solid var(--g);margin:0 4px;text-align:center;font-weight:700;line-height:1.3}
+.slot.ok{color:#1B5E20;border-color:#1B5E20}.slot.bad{color:#B3261E;border-color:#B3261E}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bank .bw{flex:0 1 auto;padding:9px 16px;border-radius:999px}
+.mhint{margin:2px 0 8px;font-size:.88em;color:#5a6b5c}
+.mt2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mcol .op{width:100%;text-align:left;margin:0}
+.mcol .op.sel{outline:3px solid var(--g);outline-offset:1px}
+@media(max-width:430px){.mt2{gap:6px}.mcol .op{padding:9px 10px;font-size:.93em}}
+.fb.neu{background:#F3F6F3}
+.fb .sol{display:block;margin-top:6px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.cphead{display:flex;align-items:center;gap:8px;margin-top:20px;background:var(--gd);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.cpnote{font-size:14px;color:var(--mut);margin:6px 0 0}
+.chk label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:16px}
+.chk input{width:22px;height:22px;margin-top:5px;flex:none;accent-color:var(--g)}
+</style>
+<style>
+.sorter .it{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.sorter .it p{margin:0 0 6px}
+.sorter .bins{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bins button{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 14px;font-size:15px}
+.sorter .bins button.ok{background:#C8E6C9;border-color:var(--g)}
+.sorter .bins button.bad{background:var(--bads);border-color:var(--bad)}
+.sorter .sf{font-size:14.5px;margin-top:6px}
+</style>
+<section class="sec" id="s0">
+  <h2>শুরুর আগে: তোমার অনুমান<small>৩টি প্রশ্ন · নম্বর নেই</small></h2>
+  <div class="bd">
+    <p>পড়া শুরুর আগে নিচের তিনটি প্রশ্নের উত্তর আন্দাজ করো। ভুল হলে কিছু যায় আসে না। উত্তর এখন দেখাব না; পাঠের শেষে নিজের আন্দাজের সাথে মিলিয়ে দেখবে।</p>
+    <div id="pre"></div>
+  </div>
+</section>
+
+<style>
+.atomwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;margin:12px 0}
+@media(max-width:620px){.atomwrap{grid-template-columns:1fr}}
+.atombox{border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px;display:flex;justify-content:center}
+.atombox svg{width:100%;max-width:280px;height:auto}
+.cfg{font:900 30px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd);letter-spacing:2px;text-align:center;margin:6px 0}
+.cfgrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:10px 0}
+.cfgrow div{border:1px solid var(--line);border-radius:10px;padding:7px 8px;text-align:center;background:#fff}
+.cfgrow b{display:block;font:900 22px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.cfgrow span{font-size:13px;color:var(--mut)}
+.cfgrow .full{background:#E8F5E9;border-color:var(--g)}
+.zpick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.zpick button{min-width:46px;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:9px;font-weight:700;color:var(--ink)}
+.zpick button.on{border-color:var(--gd);background:var(--gd);color:#fff}
+.ncalc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.ncalc button{min-height:60px;border:2px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);font-size:15px;line-height:1.4}
+.ncalc button.on{border-color:var(--gd);background:#E8F5E9}
+.ncalc b{display:block;font:900 20px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.t18{width:100%;border-collapse:collapse;font-size:15px}
+.t18 th,.t18 td{border:1px solid var(--line);padding:6px 7px;text-align:center}
+.t18 th{background:var(--gs);color:var(--gd);font-size:14px}
+.t18 td:first-child{text-align:left}
+.t18 input{width:100%;min-width:62px;min-height:38px;border:2px solid var(--line);border-radius:7px;text-align:center;font:600 15px 'Hind Siliguri',sans-serif;color:var(--ink);background:#FAFCFA}
+.t18 input.ok{border-color:var(--g);background:#C8E6C9}
+.t18 input.bad{border-color:var(--bad);background:var(--bads)}
+.t18 tr.given td{background:#F4FAF4;font-weight:700;color:var(--gd)}
+.wrapx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+</style>
+<section class="sec locked" id="s1">
+  <h2>অংশ ১ · মাপার যন্ত্র কেন দরকার<small>ত্বক বলে গরম বেড়েছে, যন্ত্র বলে কতটা</small></h2>
+  <div class="lockmsg">ওপরের অনুমান-প্রশ্নগুলোর উত্তর দিলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="keyline">তাপমাত্রা বদলালে তরলের আয়তন বদলায়। সেই বদলটুকু মেপেই থার্মোমিটার তাপমাত্রা বলে দেয়।</p>
+<p>আগের পাঠে গরম পানিভরা গ্লাসটা দুই মিনিট পরপর ধরে দেখেছিলে। প্রতিবারই আগের চেয়ে বেশি গরম লেগেছিল। একই রকম ঘটনা রোজ ঘটে। কোনো দিন সকালে কম গরম থাকে, দুপুরে গরম বেশি।</p>
+<p>কোনো কিছু ধরলে বা <button class="t" data-g="tok">ত্বকের</button> স্পর্শে আমরা কিছুটা বুঝতে পারি, গরম বেড়েছে না কমেছে। কিন্তু কতটা বেড়েছে? সেখানেই হাত থেমে যায়। একেবারে সঠিকভাবে বলা যায় না।</p>
+<p>সঠিকভাবে বলার জন্য যন্ত্র লাগে। তাপমাত্রা পরিমাপের যন্ত্রের নাম <button class="t" data-g="thermo">থার্মোমিটার</button>। থার্মোমিটার ব্যবহার করে মানুষের শরীরের তাপমাত্রা মাপা হয়। <button class="t" data-g="abhaoyabid">আবহাওয়াবিদ</button>গণ বায়ুর তাপমাত্রা মাপার জন্য থার্মোমিটার ব্যবহার করেন। শিল্পকারখানায় নির্দিষ্ট তাপমাত্রা বজায় রাখতে হয়, সেজন্য কল-কারখানাতেও থার্মোমিটার দিয়ে তাপমাত্রা মাপা হয়।</p>
+<p>যন্ত্রটা মাপে কী করে? তাপমাত্রার পরিবর্তন হলে তরল পদার্থের <button class="t" data-g="ayoton">আয়তন</button> বাড়ে বা কমে। সেই আয়তন কতটুকু বাড়ল বা কমল তা মেপেই বের করা হয় তাপমাত্রা কতটুকু বাড়ল বা কমল। থার্মোমিটারে <button class="t" data-g="parod">পারদ</button> বা <button class="t" data-g="alcohol">অ্যালকোহল</button>, এমন তরল ব্যবহার করা হয়।</p>
+<p>নিচের পাত্রটায় আঁচ বাড়িয়ে-কমিয়ে দেখো। বাঁ পাশে একটা হাত, ডান পাশে একটা থার্মোমিটার। দুজনের জবাব মিলিয়ে দেখো।</p>
+<div class="scene">
+<svg viewBox="0 0 460 212" role="img" aria-label="চুলার উপর পানির পাত্র, পাশে হাত আর থার্মোমিটার">
+ <rect width="460" height="212" fill="#F7FAFB"/>
+ <g id="fl1" opacity="0">
+   <path d="M96 196 q10-24 20-6 q8-20 18 2 q8-16 14 4Z" fill="#F2A33D"/>
+   <path d="M112 196 q6-14 12-3 q5-12 10 3Z" fill="#E4572E"/>
+ </g>
+ <rect x="74" y="194" width="110" height="7" rx="3" fill="#8C9AA5"/>
+ <path d="M70 62 L188 62 L178 190 L80 190Z" fill="#EAF1F5" stroke="#9FB3C0" stroke-width="2.5"/>
+ <path id="w1" d="M78 100 L180 100 L178 190 L80 190Z" fill="#8EC6EA"/>
+ <g id="hand1" transform="translate(214,92)">
+  <rect x="0" y="20" width="58" height="30" rx="14" fill="#F0C9A4" stroke="#C99A72" stroke-width="2"/>
+  <rect x="10" y="-2" width="12" height="28" rx="6" fill="#F0C9A4" stroke="#C99A72" stroke-width="2"/>
+  <rect x="26" y="-6" width="12" height="32" rx="6" fill="#F0C9A4" stroke="#C99A72" stroke-width="2"/>
+  <rect x="42" y="0" width="12" height="26" rx="6" fill="#F0C9A4" stroke="#C99A72" stroke-width="2"/>
+ </g>
+ <rect x="350" y="30" width="24" height="140" rx="12" fill="#fff" stroke="#9FB3C0" stroke-width="2.5"/>
+ <circle cx="362" cy="180" r="18" fill="#fff" stroke="#9FB3C0" stroke-width="2.5"/>
+ <circle cx="362" cy="180" r="12" fill="#C0392B"/>
+ <rect id="m1" x="357" y="148" width="10" height="18" fill="#C0392B"/>
+ <g id="mk1" opacity="0"><rect x="340" y="147" width="44" height="2.4" rx="1" fill="#7A8C98"/></g>
+</svg>
+<span class="pin" style="left:28%;top:12%">পানির পাত্র</span>
+<span class="pin" style="left:54%;top:30%">হাত</span>
+<span class="pin" style="left:79%;top:9%">থার্মোমিটার</span>
+</div>
+<div class="sl"><label for="s1sl">আঁচ</label><input type="range" id="s1sl" min="0" max="10" step="1" value="0"><span class="rv" id="s1rv">০</span></div>
+<div class="two">
+ <div class="card7"><h4>ত্বক যা বলছে</h4><p id="s1skin">ঠান্ডা</p></div>
+ <div class="card7"><h4>নলের পারদ</h4><p id="s1dev">নিচেই আছে</p></div>
+</div>
+<p class="say" id="s1say">স্লাইডারটা একটু একটু করে ডানে সরাও।</p>
+<p>ত্বক মোটে কয়েক রকম কথা বলতে পারে। নলের পারদ প্রতিটি ধাপেই আলাদা উচ্চতায় গিয়ে থামে। এই আলাদা উচ্চতাগুলোর গায়ে দাগ কেটে সংখ্যা বসিয়ে দিলেই তাপমাত্রা পড়া যায়। সেই দাগ কীভাবে বসে, অংশ ৩-এ দেখবে।</p>
+
+  <div class="chkbox"><b>যাচাই ১</b><div id="cp1"></div></div>
+  </div>
+</section><section class="sec locked" id="s2">
+  <h2>অংশ ২ · পারদ থার্মোমিটারের ভিতরে<small>বাল্ব, সরু ছিদ্র আর দাগ, প্রতিটির কাজ আলাদা</small></h2>
+  <div class="lockmsg">যাচাই ১ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="keyline">নলের ছিদ্র খুব সরু। বাল্বের তাপমাত্রা একটু বাড়লেই পারদ অনেকখানি উপরে উঠে যায়।</p>
+<p>যে থার্মোমিটারে পারদ ব্যবহার করে তাপমাত্রা মাপা হয়, তাকেই বলে পারদ থার্মোমিটার। জ্বর মাপার থার্মোমিটার আমরা সবাই দেখেছি। ওটা একটা পারদ থার্মোমিটার।</p>
+<p>এর ভিতরে থাকে সরু ও সুষম <button class="t" data-g="chhidro">ছিদ্রযুক্ত</button> একটি সরু কাঁচনল। নলটির একপ্রান্তে পাতলা দেয়ালসহ একটি <button class="t" data-g="balb">বাল্ব</button> থাকে। বাল্বটি পূর্ণ করে ফাঁপা নলটির কিছু অংশে পারদ ভরা হয়। নলের বাকি অংশে খুব সামান্য পরিমাণ পারদ বাষ্প থাকে। আর নলটির গায়ে তাপমাত্রা পরিমাপের নির্দিষ্ট স্কেল অনুযায়ী দাগ কাটা হয়।</p>
+<p>আসল কৌশলটা ওই সরু ছিদ্রে। বাল্বের তাপমাত্রা একটু বাড়লেই সরু ছিদ্র দিয়ে পারদ অনেকখানি উপরে উঠে যায়। পারদ নলের কোন দাগ পর্যন্ত উঠল, তা দেখেই বোঝা যায় তাপমাত্রা কতটুকু বেড়েছে।</p>
+<p>ছবির চারটি অংশে একটা একটা করে চাপ দাও।</p>
+<div class="scene">
+<svg viewBox="0 0 460 150" role="img" aria-label="পারদ থার্মোমিটারের অংশগুলো">
+ <rect width="460" height="150" fill="#F7FAFB"/>
+ <g id="pTube" class="hot">
+  <rect x="78" y="56" width="340" height="34" rx="17" fill="#fff" stroke="#9FB3C0" stroke-width="3"/>
+  <rect x="86" y="69" width="324" height="8" rx="4" fill="#EDF2F5"/>
+ </g>
+ <g id="pMerc" class="hot"><rect x="86" y="69" width="150" height="8" rx="4" fill="#C0392B"/></g>
+ <g id="pBulb" class="hot"><circle cx="62" cy="73" r="26" fill="#fff" stroke="#9FB3C0" stroke-width="3"/>
+   <circle cx="62" cy="73" r="18" fill="#C0392B"/></g>
+ <g id="pScale" class="hot" stroke="#6F8390" stroke-width="2">
+   <path d="M110 56 v-12 M150 56 v-8 M190 56 v-8 M230 56 v-12 M270 56 v-8 M310 56 v-8 M350 56 v-12 M390 56 v-8"/>
+   <text x="110" y="36" font-size="15" fill="#4C6270" stroke="none" text-anchor="middle">৩৫</text>
+   <text x="230" y="36" font-size="15" fill="#4C6270" stroke="none" text-anchor="middle">৩৮</text>
+   <text x="350" y="36" font-size="15" fill="#4C6270" stroke="none" text-anchor="middle">৪১</text>
+ </g>
+ <text x="62" y="130" font-size="15" fill="#4C6270" text-anchor="middle">বাল্ব</text>
+ <text x="248" y="130" font-size="15" fill="#4C6270" text-anchor="middle">কাঁচনল</text>
+ <text x="390" y="130" font-size="15" fill="#4C6270" text-anchor="middle">দাগ</text>
+ <rect id="pHL" x="0" y="0" width="0" height="0" rx="10" fill="none" stroke="#F9A825" stroke-width="3.5" opacity="0"/>
+</svg>
+</div>
+<p class="say" id="s2say">চারটির যেকোনো একটিতে চাপ দিয়ে শুরু করো।</p>
+<h3>নিজে করো: থার্মোমিটার দিয়ে জ্বর নির্ণয়</h3>
+<p>মানুষের শরীরের স্বাভাবিক তাপমাত্রা ৯৮.৪ ডিগ্রি ফারেনহাইট। এর চেয়ে তাপমাত্রা বেশি হলে জ্বর হয়েছে বলে ধরা হয়। নিচে পাঁচজন শিক্ষার্থীর মাপা তাপমাত্রা দেওয়া আছে। প্রতিটির জন্য সিদ্ধান্ত নাও।</p>
+<div class="sorter" id="feverSort"></div>
+<p>শেষ দুজনের কথা খেয়াল করো। ৯৮.৪ ঠিক স্বাভাবিক মাপটাই, এর চেয়ে বেশি নয়। সীমার গায়ে দাঁড়ানো সংখ্যাটাই সবচেয়ে বেশি ভুল করায়।</p>
+
+  <div class="chkbox"><b>যাচাই ২</b><div id="cp2"></div></div>
+  </div>
+</section><section class="sec locked" id="s3">
+  <h2>অংশ ৩ · স্থিরাঙ্ক আর দুই স্কেল<small>বরফ গলা আর পানি ফোটা, এই দুই জায়গা থেকেই সব দাগ</small></h2>
+  <div class="lockmsg">যাচাই ২ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="keyline">দুটো নির্দিষ্ট তাপমাত্রা ঠিক করে নিয়ে মাঝের ব্যবধানকে সমান ভাগে ভাগ করা হয়। কয় ভাগ করা হলো, তার উপরেই স্কেলের চেহারা।</p>
+<p>কোনো কিছু পরিমাপের জন্য একটি নির্দিষ্ট <button class="t" data-g="adorshoman">আদর্শমান</button> ঠিক করে নেওয়া হয়। তারপর সেই আদর্শমানের সাথে তুলনা করে নতুন কোনো কিছুর পরিমাপ বের করা হয়। তাপমাত্রা পরিমাপেরও এ রকম আদর্শমান আছে।</p>
+<p>এক্ষেত্রে দুটি নির্দিষ্ট তাপমাত্রার ব্যবধানের একটি অংশকে আদর্শমান হিসেবে ধরে নেওয়া হয়। এই দুটি নির্দিষ্ট তাপমাত্রাকে বলে <button class="t" data-g="sthirangko">স্থিরাঙ্ক</button>। একটিকে <button class="t" data-g="nimno">নিম্ন স্থিরাঙ্ক</button>, অন্যটিকে <button class="t" data-g="urdho">ঊর্ধ্ব স্থিরাঙ্ক</button> বলে।</p>
+<div class="two">
+ <div class="card7"><h4><button class="t" data-g="himangko">হিমাঙ্ক</button></h4><p>স্বাভাবিক চাপে যে তাপমাত্রায় বিশুদ্ধ বরফ গলে পানিতে পরিণত হয়, সেই তাপমাত্রাকে হিমাঙ্ক বলে। হিমাঙ্ককে থার্মোমিটারের নিম্ন-স্থিরাঙ্ক হিসেবে ব্যবহার করা হয়।</p></div>
+ <div class="card7"><h4><button class="t" data-g="sfutanangko">স্ফুটনাঙ্ক</button></h4><p>স্বাভাবিক চাপে যে তাপমাত্রায় বিশুদ্ধ পানি ফুটে বাষ্পে পরিণত হয়, সেই তাপমাত্রাকে স্ফুটনাঙ্ক বলে। স্ফুটনাঙ্ককে ঊর্ধ্ব-স্থিরাঙ্ক হিসেবে ধরা হয়।</p></div>
+</div>
+<p>ঊর্ধ্ব ও নিম্ন স্থিরাঙ্কের মধ্যবর্তী ব্যবধানকে কয়েকটি সমান অংশে ভাগ করা যায়। কয়টি সমান অংশে ভাগ করা হলো, তার ভিত্তিতেই আলাদা আলাদা স্কেল পাওয়া যায়। দুটি স্কেল বেশি চলে।</p>
+<h3><button class="t" data-g="celsius">সেলসিয়াস স্কেল</button></h3>
+<p>এ স্কেলে নিম্ন স্থিরাঙ্ককে ০ ডিগ্রি আর ঊর্ধ্ব স্থিরাঙ্ককে ১০০ ডিগ্রি ধরা হয়। মধ্যবর্তী ব্যবধানকে সমান একশত ভাগে ভাগ করা হয়। প্রত্যেক ভাগকে বলা হয় এক ডিগ্রি সেলসিয়াস (১° সে.)। বিজ্ঞানী সেলসিয়াস এ স্কেল উদ্ভাবন করেন বলে তাঁর নাম অনুসারেই স্কেলটির নাম। বৈজ্ঞানিক কাজে এ স্কেল ব্যবহার করা হয়। বাংলাদেশসহ পৃথিবীর অনেক দেশেও এটাই চলে। আবহাওয়ার খবরে শুনবে, দিনের সর্বোচ্চ তাপমাত্রা ছিল ৩২ ডিগ্রি সেলসিয়াস।</p>
+<p>০ থেকে ১০০-এর মধ্যবর্তী দূরত্বকে ১০০ ভাগে ভাগ করা হয় বলে একে <button class="t" data-g="centigrade">সেন্টিগ্রেড</button> স্কেলও বলা হয়।</p>
+<h3><button class="t" data-g="farenhait">ফারেনহাইট স্কেল</button></h3>
+<p>এ স্কেলে নিম্ন স্থিরাঙ্ককে ৩২ ডিগ্রি আর ঊর্ধ্ব স্থিরাঙ্ককে ২১২ ডিগ্রি ধরা হয়। মধ্যবর্তী ব্যবধানকে সমান ১৮০ ভাগে ভাগ করা হয়। প্রত্যেক ভাগকে বলা হয় এক ডিগ্রি ফারেনহাইট (১° ফা.)। বিজ্ঞানী ফারেনহাইট এ স্কেল উদ্ভাবন করেন বলে তাঁর নাম অনুসারেই এ স্কেলের নাম। জ্বর হলে কেউ কেউ বলেন জ্বর ১০১ ডিগ্রি। আসলে গায়ের তাপমাত্রা ছিল ১০১ ডিগ্রি ফারেনহাইট।</p>
+<p>দুটো স্কেল পাশাপাশি দাঁড় করালে ব্যাপারটা পরিষ্কার হয়। স্লাইডার টানো, কিংবা নিচের দুটো বোতামে চাপ দাও।</p>
+<div class="scene">
+<svg viewBox="0 0 460 268" role="img" aria-label="সেলসিয়াস আর ফারেনহাইট স্কেল পাশাপাশি">
+ <rect width="460" height="268" fill="#F7FAFB"/>
+ <text x="118" y="26" font-size="15" fill="#1B5E20" text-anchor="middle">সেলসিয়াস</text>
+ <text x="342" y="26" font-size="15" fill="#1B5E20" text-anchor="middle">ফারেনহাইট</text>
+ <rect x="100" y="36" width="36" height="194" rx="8" fill="#fff" stroke="#9FB3C0" stroke-width="2.5"/>
+ <rect id="cfill" x="104" y="218" width="28" height="10" fill="#C0392B"/>
+ <rect x="324" y="36" width="36" height="194" rx="8" fill="#fff" stroke="#9FB3C0" stroke-width="2.5"/>
+ <rect id="ffill" x="328" y="218" width="28" height="10" fill="#C0392B"/>
+ <g font-size="13" fill="#4C6270" stroke="#9FB3C0" stroke-width="1.6">
+  <path d="M136 224 h10 M136 188 h10 M136 152 h10 M136 116 h10 M136 80 h10 M136 44 h10"/>
+  <path d="M314 224 h10 M314 188 h10 M314 152 h10 M314 116 h10 M314 80 h10 M314 44 h10"/>
+  <text x="152" y="229" stroke="none">০</text><text x="152" y="193" stroke="none">২০</text>
+  <text x="152" y="157" stroke="none">৪০</text><text x="152" y="121" stroke="none">৬০</text>
+  <text x="152" y="85" stroke="none">৮০</text><text x="152" y="49" stroke="none">১০০</text>
+  <text x="286" y="229" stroke="none">৩২</text><text x="286" y="193" stroke="none">৬৮</text>
+  <text x="280" y="157" stroke="none">১০৪</text><text x="280" y="121" stroke="none">১৪০</text>
+  <text x="280" y="85" stroke="none">১৭৬</text><text x="280" y="49" stroke="none">২১২</text>
+ </g>
+ <g id="mark3"><path d="M96 224 h268" stroke="#1B5E20" stroke-width="2.6" stroke-dasharray="7 5"/>
+   <circle cx="118" cy="224" r="6" fill="#1B5E20"/><circle cx="342" cy="224" r="6" fill="#1B5E20"/></g>
+ <text x="230" y="252" font-size="15" fill="#4C6270" text-anchor="middle" id="markTxt">০° সে. = ৩২° ফা.</text>
+</svg>
+</div>
+<div class="sl"><label for="s3sl">তাপমাত্রা</label><input type="range" id="s3sl" min="0" max="100" step="1" value="0"><span class="rv" id="s3rv">০° সে.</span></div>
+<div class="pick"><button id="s3ice">বরফ গলছে</button><button id="s3boil">পানি ফুটছে</button></div>
+<p class="say" id="s3say">দুটো স্কেলের দাগ এক জায়গায় থাকে না, কিন্তু গরমটা একই।</p>
+
+  <div class="chkbox"><b>যাচাই ৩</b><div id="cp3"></div></div>
+  </div>
+</section><section class="sec locked" id="s4">
+  <h2>অংশ ৪ · এক স্কেল থেকে আরেক স্কেলে<small>একটাই সমীকরণ, দুই দিকেই কাজ করে</small></h2>
+  <div class="lockmsg">যাচাই ৩ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="keyline">C/৫ = (F−৩২)/৯। এখানে C সেলসিয়াস স্কেলের তাপমাত্রা, আর F ফারেনহাইট স্কেলের তাপমাত্রা।</p>
+<p>সেলসিয়াস স্কেলে তাপমাত্রা জানা থাকলে আমরা তাকে ফারেনহাইট স্কেলে রূপান্তর করতে পারি। আবার উলটোটাও করা যায়। তার জন্য একটি সমীকরণ জানতে হবে। সেটাই উপরে লেখা আছে।</p>
+<p>বইয়ের উদাহরণটা দেখে নাও। বাংলাদেশ ক্রিকেট দলের একজন খেলোয়াড় অস্ট্রেলিয়ায় খেলতে গিয়ে অসুস্থ হয়ে পড়ল। সেখানকার ডাক্তার তার গায়ের তাপমাত্রা মেপে বলল, তাপমাত্রা ৩৮ ডিগ্রি সেলসিয়াস। ফারেনহাইট স্কেলে ঐ খেলোয়াড়ের তাপমাত্রা কত?</p>
+<div class="steps7"><span>৩৮/৫ = (F−৩২)/৯</span><span>বা, ৫ × (F−৩২) = ৯ × ৩৮</span><span>বা, F−৩২ = ৩৪২/৫</span><span>বা, F = ৬৮.৪ + ৩২ = ১০০.৪</span></div>
+<p>ফারেনহাইট স্কেলে ঐ খেলোয়াড়ের তাপমাত্রা ১০০.৪ ডিগ্রি ফারেনহাইট।</p>
+<p>এবার নিজের সংখ্যা বসিয়ে দেখো। ঘরে একটা সংখ্যা লিখে যেকোনো একটা বোতামে চাপ দাও, ধাপগুলো নিজে নিজেই সাজবে।</p>
+<div class="conv">
+ <div class="row"><input class="ni" id="cvIn" inputmode="decimal" autocomplete="off" aria-label="তাপমাত্রা" value="৩৭">
+  <button class="btn" id="cvCF">সে. থেকে ফা.</button><button class="btn alt" id="cvFC">ফা. থেকে সে.</button></div>
+ <div class="steps7" id="cvOut"><span>সংখ্যা লিখে একটা বোতামে চাপ দাও।</span></div>
+</div>
+<h3>বইয়ের কাজ: পাঁচ বন্ধুর ছক</h3>
+<p>পাঁচজন বন্ধুর গায়ের তাপমাত্রা ফারেনহাইট স্কেলের থার্মোমিটার দিয়ে মাপা হয়েছে। সূত্র কাজে লাগিয়ে প্রতিটিকে সেলসিয়াস স্কেলে রূপান্তর করে ঘরে লেখো। মন্তব্যের ঘর নিজে নিজে ভরে যাবে। মনে রেখো, স্বাভাবিক তাপমাত্রা ৯৮.৪ ডিগ্রি ফারেনহাইট।</p>
+<div class="wrapx"><table class="t18" id="cvTab">
+<thead><tr><th>শিক্ষার্থীর নাম</th><th>ফারেনহাইট স্কেলে</th><th>সেলসিয়াস স্কেলে</th><th>মন্তব্য</th></tr></thead>
+<tbody></tbody></table></div>
+<div class="row" style="margin-top:10px"><button class="btn" id="cvChk">ছক মিলিয়ে দেখো</button><button class="btn alt" id="cvRe">আবার</button></div>
+<p class="say" id="cvSay">পাঁচটি ঘরই পূরণ করে তারপর মিলিয়ে দেখো।</p>
+
+  <div class="chkbox"><b>যাচাই ৪</b><div id="cp4"></div></div>
+  </div>
+</section>
+
+<style>
+.ordpick{display:flex;flex-wrap:wrap;gap:6px}
+.ordpick button{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 12px}
+.ordpick button:disabled{opacity:.35}
+.ordline{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:6px 10px;font-weight:700;color:var(--gd);margin-top:8px}
+.stim{background:#FFFDE7;border:2px solid #F9A825;border-radius:12px;padding:10px 14px;margin:12px 0}
+.res{border-radius:14px;padding:14px;margin:16px 0;border:2px solid var(--g);background:#fff}
+.res .score{font-size:40px;font-weight:700;color:var(--gd);line-height:1.1}
+.res h3{margin-top:14px}
+.res ul{margin:6px 0;padding-left:20px}
+.pv{display:grid;gap:6px}
+.pv div{background:#F3F6F3;border-radius:10px;padding:8px 10px;font-size:15px}
+.brk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.brk div{background:#F3F6F3;border-radius:10px;padding:6px 10px;font-size:14px}
+.brk b{display:block;font-size:18px;color:var(--gd)}
+</style>
+<section class="sec locked" id="s5">
+  <h2>চূড়ান্ত যাচাই<small>আগে মনে করে লেখো, তারপর সব ধরনের প্রশ্ন</small></h2>
+  <div class="lockmsg">যাচাই ৪ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>ধাপ ১ · বই না দেখে মনে করে লেখো</h3>
+    <p>পাতা ওপরের দিকে না গিয়ে এই পাঠ থেকে যা যা মনে আছে, সব লিখে ফেলো: থার্মোমিটার কী মেপে তাপমাত্রা বলে, দুটি স্থিরাঙ্কের নাম, দুই স্কেলের সংখ্যাগুলো আর রূপান্তরের সমীকরণ। বই খুলে দেখে নেওয়ার চেয়ে এই চেষ্টাটা অনেক বেশি কাজে দেয়।</p>
+    <textarea id="frTxt" placeholder="যা মনে আছে লেখো…"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="frBtn">লেখা শেষ, মিলিয়ে দেখো</button></div>
+    <div id="frOut" class="hide">
+      <div class="chk" id="frList"><b>নিচের কোনগুলো তুমি লিখতে পেরেছ? সৎভাবে টিক দাও:</b></div>
+      <p class="lbl" id="frCount"></p>
+    </div>
+    <div id="finWrap" class="hide">
+      <h3>ধাপ ২ · মিশ্র প্রশ্ন</h3>
+      <p class="cpnote">এখানে প্রশ্নগুলো ইচ্ছা করে এলোমেলো করে সাজানো, যাতে প্রতিটি প্রশ্নে তোমাকে নিজেকেই বুঝতে হয় কোন ধারণা লাগবে।</p>
+      <div id="fin"></div>
+      <h3>ধাপ ৩ · সৃজনশীল প্রশ্ন</h3>
+      <div class="stim"><b>উদ্দীপক:</b> পানছড়ির হাটে এক মারমা দোকানি দুই রকম থার্মোমিটার সাজিয়ে বসেছেন। একটিতে দাগ কাটা ০ থেকে ১০০, অন্যটিতে ৩২ থেকে ২১২। ত্রিপুরা ছাত্রী মিথিলা প্রথমটি কিনে বাড়ি ফিরে ছোট ভাইয়ের গায়ের তাপমাত্রা মাপল, উঠল ৪০ ডিগ্রি। পাশের বাড়ির চাচি বললেন, জ্বর হলে তো ১০১ ওঠে, ৪০ তো কিছুই না।</div>
+      <div id="cq"></div>
+      <div id="finRes"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sum li{margin:4px 0}
+.fc{border-radius:14px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:19px;font-weight:700;border:2px solid var(--g);background:var(--gs);color:var(--gd);cursor:pointer;width:100%}
+.fc.back{background:var(--g);color:#fff}
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sched div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:14px}
+.sched b{display:block;font-size:16px;color:var(--gd)}
+.sched .due{border-color:var(--org);background:var(--orgs)}
+.sched .done{border-color:var(--g);background:#C8E6C9}
+</style>
+<section class="sec locked" id="s6">
+  <h2>মনে রাখো · আর কিছুদিন পর আবার যাচাই<small>সারসংক্ষেপ, ফ্ল্যাশকার্ড ও রিভিউ</small></h2>
+  <div class="lockmsg">চূড়ান্ত যাচাই শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>মনে রাখো</h3>
+    <ul class="sum" id="sumList"></ul>
+
+    <h3>ফ্ল্যাশকার্ড</h3>
+    <p class="cpnote">কার্ডের প্রশ্নটা পড়ে আগে মুখে বা খাতায় উত্তর বলো, তারপর কার্ডে চাপ দিয়ে উল্টাও। না পারলে "পারিনি" চাপলে কার্ডটা আবার পরে আসবে।</p>
+    <button class="fc" id="fc"></button>
+    <div class="row" style="margin-top:8px;justify-content:space-between"><span class="lbl" id="fcLeft"></span><span class="row"><button class="btn alt" id="fcNo">পারিনি</button><button class="btn" id="fcYes">পেরেছি</button></span></div>
+
+    <h3>কিছুদিন পর আবার যাচাই</h3>
+    <p>আজ যা শিখলে, কয়েক দিনের মধ্যে তার অনেকটা ভুলে যাওয়াই স্বাভাবিক। কিন্তু ঠিক ভুলে যাওয়ার মুখে আবার মনে করলে স্মৃতি অনেক পাকা হয়। নিচের দিনগুলোয় ফিরে এসে রিভিউ দাও।</p>
+    <div class="sched" id="sched"></div>
+    <div class="row"><button class="btn" id="revBtn">এখন রিভিউ দাও</button></div>
+    <div id="rev"></div>
+    <div id="revRes"></div>
+  </div>
+</section>
+
+</div></main>
+
+<style>
+#pop{position:absolute;z-index:50;width:min(340px,calc(100vw - 16px));background:#fff;border:2px solid var(--g);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 14px 14px;font-size:15.5px;line-height:1.7}
+#pop.sheet{position:fixed;left:0;right:0;bottom:0;top:auto!important;width:auto;max-height:62vh;overflow-y:auto;border-radius:16px 16px 0 0;border-width:2px 0 0}
+#pop .pt{font-size:19px;font-weight:700;color:var(--gd);padding-right:36px;line-height:1.35}
+#pop .ps{font-size:13px;color:var(--mut);margin-bottom:6px}
+#pop .pd p{margin:6px 0}
+#pop .px{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:var(--gs);color:var(--gd);font-size:22px;line-height:1}
+#pop svg{width:100%;height:auto;max-height:120px;margin:6px 0}
+</style>
+<div id="pop" role="dialog" aria-live="polite" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const bn=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='montola-c7-sci-ch9-p2-v1';
+let S={step:0,pre:{},res:{},fin:[],done:null,rev:[]};
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const MON=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const addD=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return bn(d)+' '+MON[m-1]};
+
+/* ================= glossary ================= */
+const G={
+tok:['ত্বক','Skin','শরীরের উপরের আবরণ, যা দিয়ে আমরা ছুঁয়ে অনুভব করি।<p>পঞ্চ ইন্দ্রিয়ের মধ্যে কেবল ত্বক দিয়েই তাপ অনুভব করা যায়। তবে ত্বক কত ডিগ্রি তা বলতে পারে না।</p>'],
+thermo:['থার্মোমিটার','Thermometer','তাপমাত্রা পরিমাপের যন্ত্র।<p>শরীরের তাপমাত্রা, বায়ুর তাপমাত্রা, কল-কারখানার তাপমাত্রা, সবই থার্মোমিটার দিয়ে মাপা হয়।</p>'],
+abhaoyabid:['আবহাওয়াবিদ','Meteorologist','যিনি আবহাওয়া নিয়ে কাজ করেন।<p>আবহাওয়াবিদগণ বায়ুর তাপমাত্রা মাপার জন্য থার্মোমিটার ব্যবহার করেন।</p>'],
+ayoton:['আয়তন','Volume','কোনো কিছু কতটুকু জায়গা দখল করে আছে।<p>তাপমাত্রার পরিবর্তন হলে তরল পদার্থের আয়তন বাড়ে বা কমে। থার্মোমিটার সেটাই কাজে লাগায়।</p>'],
+parod:['পারদ','Mercury','রুপালি রঙের একটি তরল ধাতু।<p>থার্মোমিটারে পারদ ব্যবহার করে তাপমাত্রা মাপা হয়। যে থার্মোমিটারে পারদ থাকে তাকে পারদ থার্মোমিটার বলে।</p>'],
+alcohol:['অ্যালকোহল','Alcohol','এক ধরনের তরল, যা থার্মোমিটারেও ব্যবহার করা হয়।<p>পারদের মতো অ্যালকোহলের আয়তনও তাপমাত্রার সাথে বদলায়।</p>'],
+balb:['বাল্ব','Bulb','থার্মোমিটারের নলের একপ্রান্তে থাকা পাতলা দেয়ালের গোল ঘরটি।<p>বাল্বটি পূর্ণ করে নলের কিছু অংশে পারদ ভরা হয়।</p>'],
+chhidro:['ছিদ্রযুক্ত নল','Capillary bore','ভিতরে সরু ও সুষম ফাঁপা পথওয়ালা কাঁচনল।<p>ছিদ্রটি খুব সরু। বাল্বের তাপমাত্রা একটু বাড়লেই পারদ অনেকখানি উপরে উঠে যায়।</p>'],
+adorshoman:['আদর্শমান','Standard','পরিমাপের জন্য আগে থেকে ঠিক করে নেওয়া একটি নির্দিষ্ট মাপ।<p>তার সাথে তুলনা করেই নতুন কিছুর পরিমাপ বের করা হয়।</p>'],
+sthirangko:['স্থিরাঙ্ক','Fixed point','তাপমাত্রার স্কেল বানাতে যে দুটি নির্দিষ্ট তাপমাত্রা বেছে নেওয়া হয়।<p>একটি নিম্ন স্থিরাঙ্ক, অন্যটি ঊর্ধ্ব স্থিরাঙ্ক।</p>'],
+nimno:['নিম্ন স্থিরাঙ্ক','Lower fixed point','দুই স্থিরাঙ্কের নিচেরটি।<p>হিমাঙ্ককে থার্মোমিটারের নিম্ন-স্থিরাঙ্ক হিসেবে ব্যবহার করা হয়। সেলসিয়াসে ০, ফারেনহাইটে ৩২।</p>'],
+urdho:['ঊর্ধ্ব স্থিরাঙ্ক','Upper fixed point','দুই স্থিরাঙ্কের উপরেরটি।<p>স্ফুটনাঙ্ককে ঊর্ধ্ব-স্থিরাঙ্ক ধরা হয়। সেলসিয়াসে ১০০, ফারেনহাইটে ২১২।</p>'],
+himangko:['হিমাঙ্ক','Freezing point','স্বাভাবিক চাপে যে তাপমাত্রায় বিশুদ্ধ বরফ গলে পানিতে পরিণত হয়।<p>সেলসিয়াস স্কেলে ০ ডিগ্রি, ফারেনহাইট স্কেলে ৩২ ডিগ্রি।</p>'],
+sfutanangko:['স্ফুটনাঙ্ক','Boiling point','স্বাভাবিক চাপে যে তাপমাত্রায় বিশুদ্ধ পানি ফুটে বাষ্পে পরিণত হয়।<p>সেলসিয়াস স্কেলে ১০০ ডিগ্রি, ফারেনহাইট স্কেলে ২১২ ডিগ্রি।</p>'],
+celsius:['সেলসিয়াস স্কেল','Celsius scale','যে স্কেলে নিম্ন স্থিরাঙ্ক ০ আর ঊর্ধ্ব স্থিরাঙ্ক ১০০।<p>মাঝের ব্যবধান সমান একশত ভাগে ভাগ করা। প্রতি ভাগ এক ডিগ্রি সেলসিয়াস।</p>'],
+centigrade:['সেন্টিগ্রেড','Centigrade','সেলসিয়াস স্কেলের আরেক নাম।<p>Centi অর্থ একশত, grade অর্থ ভাগ। ০ থেকে ১০০-এর দূরত্বকে ১০০ ভাগে ভাগ করা হয় বলেই এই নাম।</p>'],
+farenhait:['ফারেনহাইট স্কেল','Fahrenheit scale','যে স্কেলে নিম্ন স্থিরাঙ্ক ৩২ আর ঊর্ধ্ব স্থিরাঙ্ক ২১২।<p>মাঝের ব্যবধান সমান ১৮০ ভাগে ভাগ করা। প্রতি ভাগ এক ডিগ্রি ফারেনহাইট।</p>']
+};
+const pop=$('#pop');let popFor=null,popT=null;
+const hoverOK=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function openPop(el){
+  const g=G[el.dataset.g];if(!g)return;
+  if(popFor)popFor.classList.remove('on');
+  popFor=el;el.classList.add('on');el.setAttribute('aria-expanded','true');
+  pop.innerHTML=`<button class="px" aria-label="বন্ধ করো">×</button><div class="pt">${g[0]}</div>${g[1]?`<div class="ps">${g[1]}</div>`:''}<div class="pd">${g[2]}</div>`;
+  pop.hidden=false;
+  if(innerWidth<700){pop.className='sheet';pop.style.left='';pop.style.top=''}
+  else{pop.className='';const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+    let x=r.left+scrollX;x=Math.max(8+scrollX,Math.min(x,scrollX+innerWidth-w-12));
+    let y=r.bottom+scrollY+8;if(r.bottom+h+16>innerHeight&&r.top>h+16)y=r.top+scrollY-h-8;
+    pop.style.left=x+'px';pop.style.top=y+'px'}
+}
+function closePop(){pop.hidden=true;if(popFor){popFor.classList.remove('on');popFor.setAttribute('aria-expanded','false')}popFor=null}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.t[data-g]');
+  if(t){e.preventDefault();if(popFor===t&&!pop.hidden)closePop();else openPop(t);return}
+  if(e.target.closest('.px')||!e.target.closest('#pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+if(hoverOK){
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('.t[data-g]');if(t){clearTimeout(popT);if(popFor!==t)openPop(t)}else if(e.target.closest('#pop'))clearTimeout(popT)});
+  document.addEventListener('mouseout',e=>{if(e.target.closest('.t[data-g]')||e.target.closest('#pop')){clearTimeout(popT);popT=setTimeout(()=>{if(!pop.matches(':hover'))closePop()},300)}});
+}
+document.querySelectorAll('.t[data-g]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.type='button'});
+
+/* ================= item banks =================
+ types: mcq (o[0] correct) · tf (v, r[0] correct reason) · num (a, tol, u, h, sol) · open (model, pts) · err (l, bad, ex) · fill (rows: [left,[opts... first correct]], ex) */
+const SEC={s1:'অংশ ১ · মাপার যন্ত্র কেন দরকার',s2:'অংশ ২ · পারদ থার্মোমিটারের ভিতরে',s3:'অংশ ৩ · স্থিরাঙ্ক আর দুই স্কেল',s4:'অংশ ৪ · এক স্কেল থেকে আরেক স্কেলে'};
+const PRE=[
+{id:'p1',q:'জ্বর মাপার থার্মোমিটারের ভিতরের নলটা এত সরু রাখা হয় কেন?',
+ o:[['সামান্য তাপেই পারদ অনেকখানি ওঠে'],['নল মোটা হলে কাচটা ফেটে যেত'],['পারদ কম লাগে, খরচ বাঁচে'],['সরু না হলে পারদ আর কখনো নিচে নামত না']]},
+{id:'p2',q:'সেলসিয়াস স্কেলে পানির স্ফুটনাঙ্ক ১০০ ডিগ্রি। ফারেনহাইট স্কেলে সেটা কত?',
+ o:[['২১২ ডিগ্রি'],['১০০ ডিগ্রি, দুই স্কেলেই একই সংখ্যা'],['১৮০ ডিগ্রি'],['৩২ ডিগ্রি']]},
+{id:'p3',q:'একই গরম পানিতে দুটি থার্মোমিটার ডোবানো হলো। একটি সেলসিয়াস স্কেলের, অন্যটি ফারেনহাইট স্কেলের। কী দেখা যাবে?',
+ o:[['দুই রকম সংখ্যা, কিন্তু গরম একই'],['ফারেনহাইটেরটা বেশি দেখাবে, কারণ ওই পাশের পানিটা বেশি গরম হয়ে যাবে'],['একই সংখ্যা, কারণ পানি তো একটাই'],['কোনোটাতেই কিছু পড়া যাবে না']]}
+];
+const CP1=[
+{id:'c11',t:'s1',q:'থার্মোমিটার আসলে সরাসরি কী মাপে?',
+ o:[['ভিতরের তরলের আয়তন কতটুকু বাড়ল বা কমল'],
+    ['বস্তুর ভর কতটুকু বাড়ল','ভরের কথা এখানে আসছে না। তাপ দিলে তরলের আয়তন বদলায়, যন্ত্র সেটাই ধরে।'],
+    ['গায়ে কতটা গরম লাগছে','গরম লাগাটা ত্বকের অনুভূতি। যন্ত্র কারো অনুভূতি মাপে না।'],
+    ['ভিতরের পারদের রং','পারদের রং বদলায় না। বদলায় তার আয়তন।']],
+ ex:'আয়তন কতটুকু বদলাল তা মেপেই তাপমাত্রা কতটুকু বদলাল তা বের করা হয়।'},
+{id:'c12',t:'s1',type:'tf',s:'ত্বক দিয়ে ধরে সঠিকভাবে বলা যায় তাপমাত্রা কত ডিগ্রি বেড়েছে।',v:false,
+ r:[['ত্বক দিয়ে বড়জোর বোঝা যায় গরম বেড়েছে না কমেছে'],
+    ['ত্বক তাপ অনুভবই করতে পারে না','করতে পারে। পঞ্চ ইন্দ্রিয়ের মধ্যে ত্বক দিয়েই তাপ অনুভব করি।'],
+    ['ত্বক শুধু ঠান্ডা বোঝে, গরম বোঝে না','দুটোই বোঝে। কিন্তু কত ডিগ্রি তা বলতে পারে না।']],
+ ex:'একেবারে সঠিকভাবে বলার জন্যই যন্ত্র দরকার হয়।'},
+{id:'c13',t:'s1',q:'নিচের কোন কাজে থার্মোমিটার লাগে না?',
+ o:[['নদীর পানি কত গভীর তা মাপতে'],
+    ['জ্বর হয়েছে কি না দেখতে','শরীরের তাপমাত্রা মাপতে থার্মোমিটার লাগে।'],
+    ['আবহাওয়ার খবরের জন্য বায়ুর তাপমাত্রা মাপতে','আবহাওয়াবিদগণ এজন্যই থার্মোমিটার ব্যবহার করেন।'],
+    ['কল-কারখানায় নির্দিষ্ট তাপমাত্রা বজায় রাখতে','শিল্পকারখানায় তাপমাত্রা মেপে দেখতে হয়।']],
+ ex:'গভীরতা মাপা দৈর্ঘ্যের কাজ। থার্মোমিটার মাপে তাপমাত্রা।'}
+];
+const CP2=[
+{id:'c21',t:'s2',q:'থার্মোমিটারের নলের ছিদ্র খুব সরু রাখা হয় কেন?',
+ o:[['বাল্বের তাপমাত্রা একটু বাড়লেই পারদ অনেকখানি ওঠে'],
+    ['পারদ যাতে বাল্ব থেকে বেরিয়ে যেতে না পারে','বেরোনোর পথই নেই, নলের মাথা বন্ধ। সরু রাখার কারণটা অন্য।'],
+    ['সরু নলে পারদ কম লাগে বলে থার্মোমিটারের দাম কম পড়ে','খরচের কথা বইয়ে নেই। কারণটা পড়ার সুবিধা নিয়ে।'],
+    ['নল সরু হলে কাচটা শক্ত হয়','কাচের শক্তির সাথে ছিদ্রের চওড়ার সম্পর্ক নেই।']],
+ ex:'পারদ নলের কোন দাগ পর্যন্ত উঠল, তা দেখেই তাপমাত্রা পড়া যায়। ওঠা বেশি হলে পড়া সহজ।'},
+{id:'c22',t:'s2',type:'blank',q:'থার্মোমিটারের নলের একপ্রান্তে পাতলা দেয়ালসহ একটি ___ থাকে, সেটি পারদে পূর্ণ।',
+ bank:['বাল্ব','দাগ','স্কেল','বাষ্প'],
+ ex:'বাল্বের দেয়াল পাতলা, তাতে বাইরের তাপ তাড়াতাড়ি ভিতরের পারদে পৌঁছায়।'},
+{id:'c23',t:'s2',q:'এক শিক্ষার্থীর গায়ের তাপমাত্রা থার্মোমিটারে উঠল ৯৮.৪ ডিগ্রি ফারেনহাইট। কী বলবে?',
+ o:[['জ্বর নেই, এটাই স্বাভাবিক মাপ'],
+    ['কিছুই বলা যাবে না, আরও একবার মেপে দেখতে হবে','একবারের পাঠই যথেষ্ট। ৯৮.৪ স্বাভাবিক তাপমাত্রা।'],
+    ['জ্বর আছে, কারণ ৯৮-এর বেশি উঠেছে','স্বাভাবিক মাপটাই ৯৮.৪। তার চেয়ে বেশি হলে তবে জ্বর।'],
+    ['জ্বর নেই, কারণ ১০০-এর কম','সীমাটা ১০০ নয়, ৯৮.৪।']],
+ ex:'মানুষের শরীরের স্বাভাবিক তাপমাত্রা ৯৮.৪ ডিগ্রি ফারেনহাইট। এর চেয়ে বেশি হলে জ্বর ধরা হয়।'}
+];
+const CP3=[
+{id:'c31',t:'s3',q:'হিমাঙ্ক কাকে বলে?',
+ o:[['স্বাভাবিক চাপে যে তাপমাত্রায় বিশুদ্ধ বরফ গলে পানি হয়'],
+    ['যে তাপমাত্রায় বিশুদ্ধ পানি ফুটে বাষ্প হয়','ওটা স্ফুটনাঙ্ক, ঊর্ধ্ব-স্থিরাঙ্ক।'],
+    ['যে তাপমাত্রায় পানি জমে বরফ হয়ে ফেটে যায়','ফাটার কথা আসছে না। বরফ গলে পানি হওয়ার তাপমাত্রাই হিমাঙ্ক।'],
+    ['সবচেয়ে কম যে তাপমাত্রা হতে পারে','এমন কোনো কথা বইয়ে নেই।']],
+ ex:'হিমাঙ্ককে থার্মোমিটারের নিম্ন-স্থিরাঙ্ক হিসেবে ব্যবহার করা হয়।'},
+{id:'c32',t:'s3',type:'num',q:'ফারেনহাইট স্কেলে দুই স্থিরাঙ্কের মাঝের ব্যবধানকে কত সমান ভাগে ভাগ করা হয়?',
+ a:180,u:'ভাগ',h:'নিম্ন স্থিরাঙ্ক ৩২, ঊর্ধ্ব স্থিরাঙ্ক ২১২। দুটোর পার্থক্য বের করো।',
+ sol:'২১২ − ৩২ = <b>১৮০</b> ভাগ। প্রত্যেক ভাগকে বলে এক ডিগ্রি ফারেনহাইট।'},
+{id:'c33',t:'s3',type:'err',q:'চারটি বাক্যের একটিতে ভুল আছে, কোনটি?',
+ l:['সেলসিয়াস স্কেলের নিম্ন স্থিরাঙ্ক ০ ডিগ্রি।',
+    'ফারেনহাইট স্কেলের ঊর্ধ্ব স্থিরাঙ্ক ২১২ ডিগ্রি।',
+    'ফারেনহাইট স্কেলের ব্যবধানকে সমান ১০০ ভাগে ভাগ করা হয়।',
+    'সেলসিয়াস স্কেলকে সেন্টিগ্রেড স্কেলও বলা হয়।'],
+ bad:2,
+ ex:'ফারেনহাইটে ৩২ থেকে ২১২, মাঝের ব্যবধান ১৮০ ভাগে ভাগ করা। ১০০ ভাগ হয় সেলসিয়াসে।'}
+];
+const CP4=[
+{id:'c41',t:'s4',type:'num',q:'এক শিক্ষার্থীর গায়ের তাপমাত্রা ৪০ ডিগ্রি সেলসিয়াস। ফারেনহাইট স্কেলে তা কত ডিগ্রি?',
+ a:104,tol:0.2,u:'° ফা.',h:'C/৫ = (F−৩২)/৯ সমীকরণে C-এর জায়গায় ৪০ বসাও।',
+ sol:'৪০/৫ = (F−৩২)/৯<br>বা, ৫ × (F−৩২) = ৯ × ৪০<br>বা, F−৩২ = ৩৬০/৫ = ৭২<br>বা, F = ৭২ + ৩২ = <b>১০৪</b>° ফা.'},
+{id:'c42',t:'s4',type:'num',q:'ফারেনহাইট স্কেলে তাপমাত্রা ৯৫ ডিগ্রি। সেলসিয়াস স্কেলে তা কত ডিগ্রি?',
+ a:35,tol:0.2,u:'° সে.',h:'এবার F-এর জায়গায় ৯৫ বসাও। আগে ৯৫ থেকে ৩২ বাদ দাও।',
+ sol:'C/৫ = (৯৫−৩২)/৯<br>বা, C/৫ = ৬৩/৯ = ৭<br>বা, C = ৭ × ৫ = <b>৩৫</b>° সে.'},
+{id:'c43',t:'s4',q:'সেলসিয়াস স্কেলে তাপমাত্রা ৫ ডিগ্রি বাড়লে ফারেনহাইট স্কেলে কত বাড়বে?',
+ o:[['৯ ডিগ্রি'],
+    ['৫ ডিগ্রি','দুই স্কেলের এক ভাগের মাপ এক নয়। একই ব্যবধান সেলসিয়াসে ১০০ ভাগ, ফারেনহাইটে ১৮০ ভাগ।'],
+    ['৩২ ডিগ্রি','৩২ হলো ফারেনহাইটের নিম্ন স্থিরাঙ্ক, বাড়ার পরিমাণ নয়।'],
+    ['৪১ ডিগ্রি','৪১ পাওয়া যায় ৫ ডিগ্রি সেলসিয়াসকে ফারেনহাইটে বদলালে। প্রশ্ন কিন্তু বাড়ার পরিমাণ নিয়ে।']],
+ ex:'সমীকরণে C-এর সাথে ৫ আর F-এর সাথে ৯ বসানো। সেলসিয়াসে ৫ ভাগ বাড়া মানে ফারেনহাইটে ৯ ভাগ বাড়া।'}
+];
+const FIN=[
+{id:'f1',type:'match',q:'বাম পাশের সাথে ডান পাশের মিল করো।',
+ pairs:[['হিমাঙ্ক','নিম্ন স্থিরাঙ্ক'],['স্ফুটনাঙ্ক','ঊর্ধ্ব স্থিরাঙ্ক'],['সেলসিয়াস স্কেল','১০০ সমান ভাগ'],['ফারেনহাইট স্কেল','১৮০ সমান ভাগ']],
+ ex:'দুই স্থিরাঙ্ক দুই স্কেলেই এক ঘটনা, কেবল সংখ্যা আর ভাগের হিসাব আলাদা।'},
+{id:'f2',q:'সেলসিয়াস স্কেলকে সেন্টিগ্রেড বলা হয় কেন?',
+ o:[['০ থেকে ১০০-এর দূরত্বকে একশত ভাগে ভাগ করা হয়'],
+    ['স্কেলটা একশত বছর আগে প্রথম তৈরি হয়েছিল বলে','সময়ের সাথে নামের সম্পর্ক নেই।'],
+    ['এতে একশত রকম তরল ব্যবহার করা যায়','তরলের সংখ্যার সাথে নামের সম্পর্ক নেই।'],
+    ['বিজ্ঞানী সেন্টিগ্রেড স্কেলটা বানিয়েছিলেন','স্কেলটি উদ্ভাবন করেন বিজ্ঞানী সেলসিয়াস।']],
+ ex:'Centi অর্থ একশত, grade অর্থ ভাগ।'},
+{id:'f3',type:'num',q:'বিশুদ্ধ বরফ গলছে। সেলসিয়াস থার্মোমিটারে ০ ডিগ্রি উঠেছে। পাশে রাখা ফারেনহাইট থার্মোমিটারে কত উঠবে?',
+ a:32,tol:0.2,u:'° ফা.',h:'সমীকরণে C-এর জায়গায় ০ বসাও।',
+ sol:'০/৫ = (F−৩২)/৯<br>বা, F−৩২ = ০<br>বা, F = <b>৩২</b>° ফা.। এটাই ফারেনহাইট স্কেলের নিম্ন স্থিরাঙ্ক।'},
+{id:'f4',type:'tf',s:'ফারেনহাইট স্কেলে জ্বর ১০১ ডিগ্রি মানে সেলসিয়াস স্কেলেও ১০১ ডিগ্রি।',v:false,
+ r:[['দুই স্কেলের দাগ আলাদা, তাই এক গরমে দুই সংখ্যা'],
+    ['সেলসিয়াসের সংখ্যা সবসময় বড় হয়','উলটো। একই তাপমাত্রায় ফারেনহাইটের সংখ্যাটাই বড়।'],
+    ['জ্বরে কখনো ১০১ ডিগ্রি ওঠে না','ওঠে। কিন্তু সেটা ফারেনহাইট স্কেলের ১০১।']],
+ ex:'১০১ ডিগ্রি ফারেনহাইট সেলসিয়াসে প্রায় ৩৮.৩ ডিগ্রি।'}
+];
+const CQ=[
+{id:'q1',type:'open',q:'উদ্দীপকের মিথিলা যে থার্মোমিটারটি কিনেছে, সেটি কোন স্কেলের? কীভাবে বুঝলে? ছোট ভাইয়ের গায়ের তাপমাত্রা ফারেনহাইট স্কেলে কত হবে, ধাপে ধাপে হিসাব করে দেখাও।',
+ model:'থার্মোমিটারটিতে দাগ কাটা ০ থেকে ১০০ পর্যন্ত। সেলসিয়াস স্কেলে নিম্ন স্থিরাঙ্ক ০ আর ঊর্ধ্ব স্থিরাঙ্ক ১০০, তাই এটি সেলসিয়াস স্কেলের থার্মোমিটার। এবার হিসাব। আমরা জানি C/৫ = (F−৩২)/৯। এখানে C = ৪০। তাহলে ৪০/৫ = (F−৩২)/৯, বা ৫ × (F−৩২) = ৯ × ৪০, বা F−৩২ = ৩৬০/৫ = ৭২, বা F = ৭২ + ৩২ = ১০৪। ফারেনহাইট স্কেলে ছোট ভাইয়ের তাপমাত্রা ১০৪ ডিগ্রি ফারেনহাইট।',
+ pts:['দাগ ০ থেকে ১০০ দেখে বুঝেছি এটা সেলসিয়াস স্কেল','সমীকরণ C/৫ = (F−৩২)/৯ লিখেছি','ধাপে ধাপে হিসাব করে দেখিয়েছি','উত্তর ১০৪ ডিগ্রি ফারেনহাইট লিখেছি']},
+{id:'q2',type:'open',q:'চাচি বললেন, জ্বর হলে তো ১০১ ওঠে, ৪০ তো কিছুই না। তাঁর কথাটা কোথায় ভুল হলো? দুই স্কেলের স্থিরাঙ্ক আর ভাগসংখ্যা দিয়ে বুঝিয়ে লেখো।',
+ model:'চাচি দুটি আলাদা স্কেলের সংখ্যা মিলিয়ে ফেলেছেন। জ্বরের ১০১ সংখ্যাটা ফারেনহাইট স্কেলের, আর মিথিলার থার্মোমিটারের ৪০ সংখ্যাটা সেলসিয়াস স্কেলের। সেলসিয়াস স্কেলে নিম্ন স্থিরাঙ্ক ০ আর ঊর্ধ্ব স্থিরাঙ্ক ১০০, মাঝের ব্যবধান ১০০ ভাগে ভাগ করা। ফারেনহাইট স্কেলে নিম্ন স্থিরাঙ্ক ৩২ আর ঊর্ধ্ব স্থিরাঙ্ক ২১২, মাঝের ব্যবধান ১৮০ ভাগে ভাগ করা। দুই স্কেলের ভাগের মাপ আলাদা, শুরুর জায়গাও আলাদা। ৪০ ডিগ্রি সেলসিয়াসকে রূপান্তর করলে পাওয়া যায় ১০৪ ডিগ্রি ফারেনহাইট, যা ১০১-এর চেয়েও বেশি। ছোট ভাইয়ের জ্বর তাই কম নয়, বরং বেশিই।',
+ pts:['দুই স্কেলের সংখ্যা মিলিয়ে ফেলার ভুলটা ধরেছি','দুই স্কেলের নিম্ন ও ঊর্ধ্ব স্থিরাঙ্ক আলাদা, এটা লিখেছি','সেলসিয়াসে ১০০ ভাগ আর ফারেনহাইটে ১৮০ ভাগ, এটা লিখেছি','৪০ ডিগ্রি সেলসিয়াস মানে ১০৪ ডিগ্রি ফারেনহাইট, এটা দেখিয়েছি']}
+];
+const ALL=[...CP1,...CP2,...CP3,...CP4,...FIN,...CQ];
+const IT={};ALL.forEach(q=>IT[q.id]=q);
+
+/* ================= progress & gating ================= */
+const NAMES=['অনুমান','অংশ ১','অংশ ২','অংশ ৩','অংশ ৪','চূড়ান্ত','রিভিউ'];
+$('#steps').innerHTML=NAMES.map(()=>'<i></i>').join('');
+function paint(){
+  [...$('#steps').children].forEach((el,i)=>el.className=i<S.step?'on':i===S.step?'now':'');
+  $('#barTxt').textContent=bn(Math.min(S.step+1,7))+'/৭ · '+NAMES[Math.min(S.step,6)];
+  for(let i=0;i<=6;i++)document.getElementById('s'+i).classList.toggle('locked',i>S.step);
+}
+function advance(to,scroll){
+  if(S.step<to){S.step=to;save();paint();
+    if(scroll){const el=document.getElementById('s'+to);setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),350)}}
+}
+paint();
+
+/* ================= pretest ================= */
+(function(){
+  const el=$('#pre');let fired=false;
+  el.innerHTML=PRE.map((q,i)=>`<div class="q" data-id="${q.id}"><p class="qs"><b>${bn(i+1)}.</b> ${q.q}</p><div class="opts">${shuf(q.o.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op${S.pre[q.id]===o.k?' sel':''}" data-k="${o.k}">${o.t}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+  el.onclick=ev=>{const op=ev.target.closest('.op');if(!op)return;const c=op.closest('.q');
+    c.querySelectorAll('.op').forEach(b=>b.classList.remove('sel'));op.classList.add('sel');S.pre[c.dataset.id]=+op.dataset.k;save();
+    const f=c.querySelector('.fb');f.className='fb neu';f.textContent='অনুমান জমা হয়েছে। চাইলে বদলাতে পারো।';
+    if(!fired&&PRE.every(p=>S.pre[p.id]!==undefined)){fired=true;advance(1,true)}};
+})();
+/* ================= assessment engine ================= */
+const CONF=[['sure','নিশ্চিত'],['mid','মোটামুটি'],['guess','আন্দাজে']];
+const confH=()=>`<div class="conf">তুমি কতটা নিশ্চিত? ${CONF.map(c=>`<button class="cf" data-c="${c[0]}">${c[1]}</button>`).join('')}</div><button class="btn sub" disabled>জমা দাও</button>`;
+const opsH=(arr,cls)=>shuf(arr.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op ${cls}" data-k="${o.k}">${o.t}</button>`).join('');
+function cardH(it,i,start){
+  const T=it.type||'mcq',n=it.lab||bn(i+start)+'.';
+  let h=`<div class="q" data-id="${it.id}" data-type="${T}"><p class="qs"><b>${n}</b> `;
+  if(T==='mcq')h+=`${it.q}</p><div class="opts">${opsH(it.o,'mo')}</div>${confH()}`;
+  else if(T==='tf')h+=`<span class="tag tf">সত্য/মিথ্যা</span> "${it.s}"</p><div class="tfrow"><button class="op tfv" data-v="1">সত্য</button><button class="op tfv" data-v="0">মিথ্যা</button></div><div class="t2"><p class="lbl">কেন? সবচেয়ে ভালো কারণটি বাছো:</p><div class="opts">${opsH(it.r,'rs')}</div></div>${confH()}`;
+  else if(T==='num')h+=`<span class="tag nm">গণিত</span> ${it.q}</p><div class="row"><input class="ni" inputmode="decimal" autocomplete="off" aria-label="উত্তর"><span>${it.u||''}</span><button class="btn nsub">যাচাই করো</button></div>`;
+  else if(T==='open')h+=`<span class="tag op">ভেবে লেখো</span> ${it.q}</p><textarea class="ot" placeholder="নিজের ভাষায় লেখো…"></textarea><div class="row" style="margin-top:6px"><button class="btn osub">জমা দাও ও মিলিয়ে দেখো</button></div>`;
+  else if(T==='err')h+=`<span class="tag er">ভুল ধরো</span> ${it.q}</p><div class="opts">${it.l.map((t,k)=>`<button class="op el" data-k="${k}">${bn(k+1)}) ${t}</button>`).join('')}</div>`;
+  else if(T==='blank')h+=`<span class="tag bl">শূন্যস্থান</span> ${it.q.replace('___','<span class="slot">\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0</span>')}</p><div class="bank">${shuf(it.bank.map((w,k)=>({w,k}))).map(x=>`<button class="op bw" data-k="${x.k}">${x.w}</button>`).join('')}</div>`;
+  else if(T==='match')h+=`<span class="tag mt">মিল করো</span> ${it.q}</p><p class="mhint">বাঁ পাশের একটা চাপো, তারপর ডান পাশের মিলটা চাপো।</p><div class="mt2"><div class="mcol">${it.pairs.map((p,k)=>`<button class="op ml" data-k="${k}">${p[0]}</button>`).join('')}</div><div class="mcol">${(()=>{let r,n=0;do{r=shuf(it.pairs.map((p,k)=>({t:p[1],k})))}while(++n<20&&r.every((x,i)=>x.k===i));return r})().map(x=>`<button class="op mr" data-k="${x.k}">${x.t}</button>`).join('')}</div></div>`;
+  else if(T==='fill')h+=`<span class="tag fl">ফ্লোচার্ট পূরণ</span> ${it.q}</p><div class="fflow">${it.rows.map((r,k)=>`<div class="frow"><div class="fn">${r[0]}</div><span class="far">→</span><select class="fs" data-k="${k}" aria-label="সিদ্ধান্ত বাছো"><option value="">বেছে নাও</option>${shuf(r[1].map((o,j)=>({o,j}))).map(x=>`<option value="${x.j}">${x.o}</option>`).join('')}</select></div>`).join('')}</div><button class="btn fsub">যাচাই করো</button>`;
+  return h+`<div class="fb"></div></div>`;
+}
+const parseNum=s=>{s=String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[,\s%]/g,'').replace(/^\+/,'').replace(/[−–]/g,'-');return s===''?NaN:Number(s)};
+function block(el,items,mode,onDone,start){
+  start=start||1;let fired=false;
+  el.innerHTML=items.map((it,i)=>cardH(it,i,start)).join('');
+  const results=()=>[...el.querySelectorAll('.q')].map(c=>({id:c.dataset.id,type:c.dataset.type,ok:c.dataset.ok===''?null:c.dataset.ok==='1',c:c.dataset.conf}));
+  const check=()=>{if(fired)return;if([...el.querySelectorAll('.q')].every(c=>c.dataset.done)){fired=true;onDone&&onDone(results())}};
+  const finish=(c,ok)=>{c.dataset.done=1;c.dataset.ok=ok===null?'':(ok?'1':'0');c.querySelectorAll('.op,.cf,.sub,.nsub,.osub,.fsub,.ni,.ot,.fs').forEach(x=>x.disabled=true);const s=c.querySelector('.sub');if(s)s.classList.add('hide');check()};
+  const rec=(c,it,ok)=>{c.dataset.conf=(c.querySelector('.cf.sel')||{dataset:{}}).dataset.c||'mid';const cf=c.querySelector('.conf');if(cf)cf.classList.add('hide');if(mode!=='rev'){S.res[it.id]={ok,c:c.dataset.conf};save()}};
+  const sureNote=c=>c.dataset.conf==='sure'?'<br><i>তুমি নিশ্চিত ছিলে, তবু ভুল। এটা একটা ভুল ধারণা হতে পারে। মন দিয়ে ব্যাখ্যাটা পড়ো।</i>':'';
+  const ready=c=>{const s=c.querySelector('.sub');if(!s)return;const T=c.dataset.type;const pick=T==='mcq'?c.querySelector('.mo.sel'):(c.querySelector('.tfv.sel')&&c.querySelector('.rs.sel'));s.disabled=!(pick&&(c.dataset.tries||c.querySelector('.cf.sel')))};
+  el.onclick=ev=>{
+    if(ev.target.closest('.t[data-g]'))return;
+    const c=ev.target.closest('.q');if(!c||c.dataset.done)return;
+    const it=IT[c.dataset.id],T=c.dataset.type,tg=ev.target,fb=c.querySelector('.fb');
+    if(T==='mcq'||T==='tf'){
+      const op=tg.closest('.op'),cf=tg.closest('.cf'),sb=tg.closest('.sub');
+      if(op&&!op.disabled){const grp=op.classList.contains('tfv')?'.tfv':op.classList.contains('rs')?'.rs':'.mo';c.querySelectorAll(grp).forEach(b=>b.classList.remove('sel'));op.classList.add('sel');ready(c)}
+      else if(cf){c.querySelectorAll('.cf').forEach(b=>b.classList.remove('sel'));cf.classList.add('sel');ready(c)}
+      else if(sb&&!sb.disabled){
+        if(T==='mcq'){
+          const sel=c.querySelector('.mo.sel'),k=+sel.dataset.k,ok=k===0,first=!c.dataset.tries;
+          if(first){c.dataset.first=ok?'1':'0';rec(c,it,ok)}
+          c.dataset.tries=(+c.dataset.tries||0)+1;
+          if(ok){sel.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> '+it.ex+(first&&c.dataset.conf==='guess'?'<br><i>আন্দাজে ঠিক হয়েছে। ব্যাখ্যাটা আরেকবার পড়ে নাও।</i>':'')}
+          else if(c.dataset.tries==1){sel.classList.add('bad');sel.disabled=true;sel.classList.remove('sel');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> '+(it.o[k][1]||'')+sureNote(c)+'<br>আরেকবার চেষ্টা করো।';sb.disabled=true;return}
+          else{sel.classList.add('bad');c.querySelector('.mo[data-k="0"]').classList.add('ok');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি।</b> '+(it.o[k][1]||'')+'<br><b>সঠিক উত্তর:</b> '+it.o[0][0]+'। '+it.ex}
+          finish(c,c.dataset.first==='1');
+        }else{
+          const tv=c.querySelector('.tfv.sel'),rs=c.querySelector('.rs.sel'),v=tv.dataset.v==='1',k=+rs.dataset.k,okT=v===it.v,okR=k===0,ok=okT&&okR;
+          rec(c,it,ok);
+          tv.classList.add(okT?'ok':'bad');c.querySelector(`.tfv[data-v="${it.v?1:0}"]`).classList.add('ok');rs.classList.add(okR?'ok':'bad');c.querySelector('.rs[data-k="0"]').classList.add('ok');
+          const vt=it.v?'সত্য':'মিথ্যা';
+          if(ok){fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> বাক্যটি '+vt+', আর কারণটিও ঠিক বেছেছ। '+it.ex}
+          else{fb.className='fb bad';fb.innerHTML=(okT?'<b>সত্য/মিথ্যা ঠিক বলেছ, কিন্তু কারণটা ঠিক হয়নি।</b> '+(it.r[k][1]||''):'<b>বাক্যটি আসলে '+vt+'।</b> '+(okR?'কারণটা ঠিক বেছেছ, কিন্তু সিদ্ধান্ত উল্টো দিয়েছ। কারণটা আবার পড়ে মিলিয়ে দেখো।':(it.r[k][1]||'')))+sureNote(c)+'<br><b>সঠিক কারণ:</b> '+it.r[0][0]+'। '+it.ex}
+          finish(c,ok);
+        }
+      }
+    }
+    else if(T==='num'&&tg.closest('.nsub'))subNum(c,it);
+    else if(T==='open'&&tg.closest('.osub')){
+      const txt=c.querySelector('.ot').value.trim();
+      if(txt.length<15){fb.className='fb neu';fb.textContent='আগে নিজে অন্তত এক-দুই বাক্য লেখো। লেখার চেষ্টাটাই আসল শেখা।';return}
+      fb.className='fb neu';fb.innerHTML='<b>নমুনা উত্তর:</b> '+it.model+'<div class="chk" style="margin-top:8px"><b>তোমার উত্তরে কি এগুলো আছে? সৎভাবে টিক দাও:</b>'+it.pts.map(p=>`<label><input type="checkbox">${p}</label>`).join('')+'</div>';
+      finish(c,null);
+    }
+    else if(T==='err'&&tg.closest('.el')){
+      const b=tg.closest('.el'),k=+b.dataset.k,ok=k===it.bad;
+      b.classList.add(ok?'ok':'bad');c.querySelector(`.el[data-k="${it.bad}"]`).classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>ঠিক ধরেছ!</b> ':'<b>এই লাইনটা ঠিক আছে। ভুল আছে '+bn(it.bad+1)+' নম্বর লাইনে।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='blank'&&tg.closest('.bw')){
+      const b=tg.closest('.bw'),k=+b.dataset.k,ok=k===0,sl=c.querySelector('.slot');
+      sl.textContent=it.bank[k];sl.classList.add(ok?'ok':'bad');
+      b.classList.add(ok?'ok':'bad');
+      if(!ok)c.querySelector('.bw[data-k="0"]').classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');
+      fb.innerHTML=(ok?'<b>ঠিক!</b> ':'<b>হয়নি। সঠিক শব্দ: </b>'+it.bank[0]+'। ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='match'&&(tg.closest('.ml')||tg.closest('.mr'))){
+      const b=tg.closest('.op');if(b.disabled||b.classList.contains('ok'))return;
+      if(b.classList.contains('ml')){c.querySelectorAll('.ml').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');return}
+      const L=c.querySelector('.ml.sel');
+      if(!L){fb.className='fb neu';fb.textContent='আগে বাঁ পাশের একটা চাপো।';return}
+      const ok=L.dataset.k===b.dataset.k;
+      if(ok){L.classList.remove('sel');L.classList.add('ok');b.classList.add('ok');L.disabled=b.disabled=true;
+        const left=[...c.querySelectorAll('.ml')].filter(x=>!x.classList.contains('ok')).length;
+        if(left){fb.className='fb ok';fb.innerHTML='<b>মিলেছে!</b> আর '+bn(left)+'টা বাকি।';return}
+        const w=+c.dataset.wrong||0,good=w===0;
+        fb.className='fb '+(good?'ok':'neu');
+        fb.innerHTML=(good?'<b>সবগুলো মিলেছে, একবারেই!</b> ':'<b>সবগুলো মিলেছে।</b> ')+it.ex;
+        if(mode!=='rev'){S.res[it.id]={ok:good,c:'mid'};save()}
+        finish(c,good);
+      }else{
+        c.dataset.wrong=(+c.dataset.wrong||0)+1;
+        b.classList.add('bad');L.classList.remove('sel');
+        setTimeout(()=>b.classList.remove('bad'),600);
+        fb.className='fb bad';fb.innerHTML='<b>এই দুটো মেলে না।</b> আবার দেখো, ‘'+it.pairs[+L.dataset.k][0]+'’-র সাথে কোনটা যায়?';
+      }
+    }
+    else if(T==='fill'&&tg.closest('.fsub')){
+      const ss=[...c.querySelectorAll('.fs')];
+      if(ss.some(s=>s.value==='')){fb.className='fb neu';fb.textContent='আগে সবগুলো ঘর পূরণ করো।';return}
+      let ok=true;
+      ss.forEach(s=>{const r=s.value==='0';s.classList.add(r?'ok':'bad');if(!r){ok=false;s.closest('.frow').insertAdjacentHTML('beforeend',`<div class="fix">সঠিক: ${it.rows[+s.dataset.k][1][0]}</div>`)}});
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>সবগুলো ঠিক!</b> ':'<b>কিছু ঘর ভুল হয়েছে। লাল ঘরের নিচে সঠিক উত্তর দেখো।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+  };
+  el.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target.classList.contains('ni')){const c=ev.target.closest('.q');if(!c.dataset.done)subNum(c,IT[c.dataset.id])}};
+  function subNum(c,it){
+    const inp=c.querySelector('.ni'),x=parseNum(inp.value),fb=c.querySelector('.fb');
+    if(isNaN(x)){fb.className='fb neu';fb.textContent='উত্তর হিসেবে একটা সংখ্যা লেখো (বাংলা বা ইংরেজি অঙ্ক, দুটোই চলবে)।';return}
+    const ok=Math.abs(x-it.a)<=(it.tol||Math.max(1e-6,Math.abs(it.a)*1e-4));
+    const first=!c.dataset.tries;c.dataset.tries=(+c.dataset.tries||0)+1;
+    if(first){c.dataset.first=ok?'1':'0';if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}}
+    if(ok){inp.classList.remove('bad');inp.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b><span class="sol">'+it.sol+'</span>';finish(c,c.dataset.first==='1')}
+    else if(c.dataset.tries==1){inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> <b>সংকেত:</b> '+it.h+'<br>আবার হিসাব করে লেখো।'}
+    else{inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি। ধাপে ধাপে সমাধান দেখো:</b><span class="sol">'+it.sol+'</span>';finish(c,false)}
+  }
+}
+/* ================= sorter ================= */
+function sorter(el,items,bins){
+  el.innerHTML=items.map((it,i)=>`<div class="it" data-i="${i}"><p>${it[0]}</p><div class="bins">${bins.map((b,j)=>`<button data-j="${j}">${b}</button>`).join('')}</div><div class="sf"></div></div>`).join('');
+  el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const it=b.closest('.it');if(it.dataset.done)return;
+    const x=items[+it.dataset.i],j=+b.dataset.j,f=it.querySelector('.sf');
+    if(j===x[1]){b.classList.add('ok');it.dataset.done=1;f.textContent='ঠিক। '+(x[2]||'')}
+    else{b.classList.add('bad');f.textContent='হয়নি। আবার ভাবো। '+(x[3]||'')}};
+}
+
+/* ================= পাঠের নিজস্ব অংশ ================= */
+
+/* ---- পাঠ ২-এর নিজস্ব অংশ ---- */
+/* tell() এখান থেকে ডাকা যায় না। ফিডব্যাক লিখি el.innerHTML দিয়ে।
+   iframe-এর উচ্চতা body-র ResizeObserver নিজেই পাঠায়। */
+const say2=(id,t)=>{const e=$('#'+id);if(e)e.innerHTML=t};
+const num2=s=>parseFloat(String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[^0-9.\-]/g,''));
+const fmt2=x=>bn(String(Math.round(x*100)/100));
+
+/* অংশ ১ — আঁচ বাড়লে ত্বক আর নল কী বলে */
+(()=>{const sl=$('#s1sl');if(!sl)return;
+ const m=$('#m1'),w=$('#w1'),fl=$('#fl1'),mk=$('#mk1'),mkr=mk.querySelector('rect'),
+       rv=$('#s1rv'),sk=$('#s1skin'),dv=$('#s1dev');
+ const skins=['ঠান্ডা','একটু গরম','গরম','খুব গরম'];
+ const seenS=new Set(),seenP=new Set();
+ let lastY=null,touched=false;
+ const col=v=>{const a=[142,198,234],b=[228,105,80];
+   return 'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*v/10)).join(',')+')'};
+ const draw=()=>{
+   const v=+sl.value,h=18+v*11.6,y=166-h;
+   m.setAttribute('y',y);m.setAttribute('height',h);
+   w.setAttribute('fill',col(v));fl.setAttribute('opacity',v>0?'1':'0');
+   rv.textContent=bn(v);
+   const k=v<=1?0:v<=4?1:v<=7?2:3;
+   sk.textContent=skins[k];
+   if(touched){seenS.add(k);seenP.add(v);
+     dv.textContent=lastY===null||y===lastY?'একই জায়গায়':(y<lastY?'আগের ধূসর দাগের চেয়ে উপরে':'আগের ধূসর দাগের চেয়ে নিচে');
+     if(lastY!==null&&lastY!==y){mk.setAttribute('opacity','1');mkr.setAttribute('y',lastY-1.2)}
+     say2('s1say','ত্বক এ পর্যন্ত বলতে পেরেছে <b>'+bn(seenS.size)+'</b> রকম কথা। নলের পারদ থেমেছে <b>'+bn(seenP.size)+'</b>টি আলাদা উচ্চতায়।');
+   }
+   lastY=y;
+ };
+ m.style.transition=w.style.transition='all .35s';
+ sl.oninput=()=>{touched=true;draw()};
+ draw();
+})();
+
+/* অংশ ২ক — থার্মোমিটারের অংশগুলো */
+(()=>{const hl=$('#pHL');if(!hl)return;
+ const T={
+  pBulb:['বাল্ব','নলের একপ্রান্তে পাতলা দেয়ালসহ এই বাল্বটি থাকে। বাল্ব পূর্ণ করে নলের কিছু অংশে পারদ ভরা থাকে। দেয়াল পাতলা বলে বাইরের তাপ তাড়াতাড়ি ভিতরের পারদে পৌঁছায়।'],
+  pTube:['কাঁচনল','সরু ও সুষম ছিদ্রযুক্ত একটি সরু কাঁচনল। ছিদ্র সরু বলেই বাল্বের তাপমাত্রা একটু বাড়লে পারদ অনেকখানি উপরে উঠে যায়। নলের বাকি অংশে খুব সামান্য পরিমাণ পারদ বাষ্প থাকে।'],
+  pMerc:['পারদ','তাপমাত্রা বাড়লে পারদের আয়তন বাড়ে, পারদ সরু পথ ধরে এগিয়ে যায়। তাপমাত্রা কমলে আবার পিছিয়ে আসে।'],
+  pScale:['দাগ','নলটির গায়ে তাপমাত্রা পরিমাপের নির্দিষ্ট স্কেল অনুযায়ী দাগ কাটা থাকে। পারদ কোন দাগ পর্যন্ত উঠল, তা দেখেই তাপমাত্রা পড়া যায়।']};
+ Object.keys(T).forEach(id=>{const e=$('#'+id);if(!e)return;
+  e.onclick=()=>{const b=e.getBBox();
+    hl.setAttribute('x',b.x-7);hl.setAttribute('y',b.y-7);
+    hl.setAttribute('width',b.width+14);hl.setAttribute('height',b.height+14);
+    hl.setAttribute('opacity','1');
+    say2('s2say','<b>'+T[id][0]+'।</b> '+T[id][1]);}});
+})();
+
+/* অংশ ২খ — জ্বর নির্ণয় */
+(()=>{const el=$('#feverSort');if(!el)return;
+ sorter(el,[
+  ['অংচিং · ৯৫.০ ডিগ্রি ফারেনহাইট',1,'স্বাভাবিক মাপের চেয়ে কম।','৯৫ তো ৯৮.৪-এর চেয়েও কম।'],
+  ['রিপা · ১০১.০ ডিগ্রি ফারেনহাইট',0,'৯৮.৪ ছাড়িয়ে গেছে।','সংখ্যাটা ৯৮.৪-এর চেয়ে বেশি কি না দেখো।'],
+  ['মংসুই · ৯৭.৭ ডিগ্রি ফারেনহাইট',1,'৯৮.৪-এর নিচে আছে।','৯৭.৭ কিন্তু ৯৮.৪-এর চেয়ে কম।'],
+  ['নয়ন · ৯৮.৪ ডিগ্রি ফারেনহাইট',1,'ঠিক স্বাভাবিক মাপটাই। বেশি হলে তবে জ্বর, সমান হলে নয়।','বইয়ের কথাটা মনে করো, এর চেয়ে বেশি হলে জ্বর।'],
+  ['জুঁই · ৯৯.৮ ডিগ্রি ফারেনহাইট',0,'এক ডিগ্রির বেশি উঠে গেছে।','৯৯.৮ আর ৯৮.৪ পাশাপাশি রেখে দেখো।']
+ ],['জ্বর আছে','জ্বর নেই']);
+})();
+
+/* অংশ ৩ — দুই স্কেল পাশাপাশি */
+(()=>{const sl=$('#s3sl');if(!sl)return;
+ const cf=$('#cfill'),ff=$('#ffill'),mk=$('#mark3'),rv=$('#s3rv'),mt=$('#markTxt');
+ const set=(c,msg)=>{
+   const y=224-c*1.8,F=c*9/5+32;
+   cf.setAttribute('y',y);cf.setAttribute('height',228-y);
+   ff.setAttribute('y',y);ff.setAttribute('height',228-y);
+   mk.setAttribute('transform','translate(0,'+(y-224)+')');
+   rv.textContent=bn(c)+'° সে.';
+   mt.textContent=bn(c)+'° সে. = '+fmt2(F)+'° ফা.';
+   say2('s3say',msg||('একই জায়গায় দাগ, কিন্তু দুই সংখ্যা। সেলসিয়াসে <b>'+bn(c)+'</b>, ফারেনহাইটে <b>'+fmt2(F)+'</b>।'));
+ };
+ [cf,ff,mk].forEach(e=>e.style.transition='all .3s');
+ sl.oninput=()=>set(+sl.value);
+ $('#s3ice').onclick=()=>{sl.value=0;set(0,'বিশুদ্ধ বরফ গলছে। সেলসিয়াসে <b>০</b>, ফারেনহাইটে <b>৩২</b>। এটাই দুই স্কেলের নিম্ন স্থিরাঙ্ক।')};
+ $('#s3boil').onclick=()=>{sl.value=100;set(100,'বিশুদ্ধ পানি ফুটছে। সেলসিয়াসে <b>১০০</b>, ফারেনহাইটে <b>২১২</b>। এটাই ঊর্ধ্ব স্থিরাঙ্ক। মাঝের ব্যবধান সেলসিয়াসে ১০০ ভাগ, ফারেনহাইটে ১৮০ ভাগ।')};
+ set(0,'বরফ গলছে, এখানেই দুই স্কেলের শুরু। স্লাইডার টেনে উপরে ওঠাও।');
+})();
+
+/* অংশ ৪ক — রূপান্তর যন্ত্র */
+(()=>{const inp=$('#cvIn');if(!inp)return;
+ const out=$('#cvOut'),L=a=>out.innerHTML=a.map(x=>'<span>'+x+'</span>').join('');
+ const bad=()=>L(['ঘরে একটা সংখ্যা লেখো, তারপর বোতামে চাপ দাও।']);
+ $('#cvCF').onclick=()=>{const c=num2(inp.value);if(isNaN(c))return bad();
+   const F=c*9/5+32;
+   L(['C/৫ = (F−৩২)/৯','এখানে C = '+fmt2(c),
+      'বা, '+fmt2(c)+'/৫ = (F−৩২)/৯',
+      'বা, ৫ × (F−৩২) = ৯ × '+fmt2(c),
+      'বা, F−৩২ = '+fmt2(9*c)+'/৫ = '+fmt2(9*c/5),
+      'বা, F = '+fmt2(9*c/5)+' + ৩২ = <b>'+fmt2(F)+'</b>',
+      fmt2(c)+'° সে. মানে <b>'+fmt2(F)+'° ফা.</b>'])};
+ $('#cvFC').onclick=()=>{const f=num2(inp.value);if(isNaN(f))return bad();
+   const C=(f-32)*5/9;
+   L(['C/৫ = (F−৩২)/৯','এখানে F = '+fmt2(f),
+      'বা, C/৫ = ('+fmt2(f)+'−৩২)/৯',
+      'বা, C/৫ = '+fmt2(f-32)+'/৯',
+      'বা, ৯ × C = ৫ × '+fmt2(f-32),
+      'বা, C = '+fmt2(5*(f-32))+'/৯ = <b>'+fmt2(C)+'</b>',
+      fmt2(f)+'° ফা. মানে <b>'+fmt2(C)+'° সে.</b>'])};
+})();
+
+/* অংশ ৪খ — বইয়ের ছক */
+(()=>{const tb=$('#cvTab');if(!tb)return;
+ const R=[['অংচিং',95,35],['মংসুই',97.7,36.5],['রিপা',98.6,37],['নয়ন',100.4,38],['জুঁই',104,40]];
+ const body=tb.querySelector('tbody');
+ const fill=()=>{body.innerHTML=R.map((r,i)=>'<tr><td>'+r[0]+'</td><td>'+bn(r[1])+
+   '</td><td><input data-k="'+i+'" inputmode="decimal" autocomplete="off" aria-label="'+r[0]+'-এর সেলসিয়াস মান"></td><td class="cm">·</td></tr>').join('');
+   say2('cvSay','পাঁচটি ঘরই পূরণ করে তারপর মিলিয়ে দেখো।')};
+ $('#cvChk').onclick=()=>{
+   const ins=[...body.querySelectorAll('input')];
+   if(ins.some(x=>x.value.trim()===''))return say2('cvSay','আগে পাঁচটি ঘরই পূরণ করো।');
+   let ok=0;
+   ins.forEach(x=>{const k=+x.dataset.k,v=num2(x.value),good=!isNaN(v)&&Math.abs(v-R[k][2])<=0.15;
+     x.classList.remove('ok','bad');x.classList.add(good?'ok':'bad');if(good)ok++;
+     const cm=body.rows[k].querySelector('.cm');
+     cm.textContent=R[k][1]>98.4?'জ্বর আছে':'জ্বর নেই';
+     cm.style.color=R[k][1]>98.4?'#B71C1C':'#1B5E20'});
+   say2('cvSay',ok===5
+     ?'পাঁচটিই মিলেছে। মন্তব্যের ঘর দেখো, ৯৮.৪ ছাড়ালেই জ্বর।'
+     :'পাঁচটির মধ্যে <b>'+bn(ok)+'</b>টি মিলেছে। লাল ঘরগুলো আবার হিসাব করো, উপরের যন্ত্রটা মিলিয়ে দেখার কাজে লাগবে।')};
+ $('#cvRe').onclick=fill;
+ fill();
+})();
+
+/* ---- যাচাই ১–৪ বসানো (এই চারটি লাইন মুছো না) ---- */
+block($('#cp1'),CP1,'cp',()=>advance(2,true));
+block($('#cp2'),CP2,'cp',()=>advance(3,true));
+block($('#cp3'),CP3,'cp',()=>advance(4,true));
+block($('#cp4'),CP4,'cp',()=>advance(5,true));
+
+
+const IDEAS=[
+ 'ত্বক দিয়ে বোঝা যায় গরম বেড়েছে না কমেছে, কতটা বেড়েছে তা নয়',
+ 'তাপমাত্রা পরিমাপের যন্ত্রের নাম থার্মোমিটার',
+ 'তাপমাত্রা বদলালে তরলের আয়তন বদলায়, সেই বদল মেপেই তাপমাত্রা বের করা হয়',
+ 'পারদ থার্মোমিটারে থাকে সরু ছিদ্রযুক্ত কাঁচনল, একপ্রান্তে পাতলা দেয়ালের বাল্ব',
+ 'ছিদ্র সরু বলে সামান্য তাপেই পারদ অনেকখানি উপরে ওঠে',
+ 'মানুষের শরীরের স্বাভাবিক তাপমাত্রা ৯৮.৪ ডিগ্রি ফারেনহাইট, বেশি হলে জ্বর',
+ 'দুটি নির্দিষ্ট তাপমাত্রাকে বলে স্থিরাঙ্ক, একটি নিম্ন আর একটি ঊর্ধ্ব',
+ 'হিমাঙ্ক নিম্ন স্থিরাঙ্ক, স্ফুটনাঙ্ক ঊর্ধ্ব স্থিরাঙ্ক',
+ 'সেলসিয়াস স্কেলে ০ থেকে ১০০, মাঝের ব্যবধান ১০০ ভাগে ভাগ করা',
+ 'ফারেনহাইট স্কেলে ৩২ থেকে ২১২, মাঝের ব্যবধান ১৮০ ভাগে ভাগ করা',
+ 'দুই স্কেলের সম্পর্ক C/৫ = (F−৩২)/৯'
+];
+const FC=[
+ ['তাপমাত্রা মাপার যন্ত্রের নাম কী?','থার্মোমিটার।'],
+ ['থার্মোমিটার আসলে কী মেপে তাপমাত্রা বলে?','ভিতরের তরলের আয়তন কতটুকু বাড়ল বা কমল, সেটা মেপে।'],
+ ['পারদ থার্মোমিটারের নলের ছিদ্র সরু রাখা হয় কেন?','সামান্য তাপেই পারদ অনেকখানি উপরে ওঠে, পড়তে সুবিধা হয়।'],
+ ['মানুষের শরীরের স্বাভাবিক তাপমাত্রা কত?','৯৮.৪ ডিগ্রি ফারেনহাইট। এর চেয়ে বেশি হলে জ্বর।'],
+ ['হিমাঙ্ক কাকে বলে?','স্বাভাবিক চাপে যে তাপমাত্রায় বিশুদ্ধ বরফ গলে পানিতে পরিণত হয়।'],
+ ['স্ফুটনাঙ্ক কাকে বলে?','স্বাভাবিক চাপে যে তাপমাত্রায় বিশুদ্ধ পানি ফুটে বাষ্পে পরিণত হয়।'],
+ ['সেলসিয়াস স্কেলের দুই স্থিরাঙ্ক কত?','নিম্ন ০ ডিগ্রি, ঊর্ধ্ব ১০০ ডিগ্রি।'],
+ ['ফারেনহাইট স্কেলের দুই স্থিরাঙ্ক কত?','নিম্ন ৩২ ডিগ্রি, ঊর্ধ্ব ২১২ ডিগ্রি।'],
+ ['সেন্টিগ্রেড নামটা এলো কোথা থেকে?','Centi অর্থ একশত, grade অর্থ ভাগ। ১০০ ভাগে ভাগ করা হয় বলে।'],
+ ['দুই স্কেলের সম্পর্কের সমীকরণ কী?','C/৫ = (F−৩২)/৯।'],
+ ['৩৮ ডিগ্রি সেলসিয়াস মানে ফারেনহাইটে কত?','১০০.৪ ডিগ্রি ফারেনহাইট।']
+];
+/* ================= section 5: free recall + final ================= */
+$('#frList').insertAdjacentHTML('beforeend',IDEAS.map(t=>`<label><input type="checkbox">${t}</label>`).join(''));
+const frCount=()=>{const n=$('#frList').querySelectorAll('input:checked').length;$('#frCount').textContent='তুমি '+bn(IDEAS.length)+'টি মূল কথার মধ্যে '+bn(n)+'টি মনে করে লিখতে পেরেছ।'+(n<Math.ceil(IDEAS.length/2)?' যেগুলো বাদ পড়েছে, প্রশ্নের উত্তর দেওয়ার সময় সেগুলোয় বিশেষ নজর দাও।':'')};
+$('#frList').onchange=frCount;
+$('#frBtn').onclick=()=>{$('#frOut').classList.remove('hide');frCount();if($('#finWrap').classList.contains('hide')){$('#finWrap').classList.remove('hide');startFinal()}};
+
+let finR=null,cqR=null,finDone=false;
+function startFinal(){
+  finR=cqR=null;finDone=false;$('#finRes').innerHTML='';
+  block($('#fin'),shuf(FIN),'fin',r=>{finR=r;finCheck()},1);
+  block($('#cq'),CQ,'fin',r=>{cqR=r;finCheck()});
+}
+const TYPEN={mcq:'বহুনির্বাচনি',tf:'সত্য/মিথ্যা (কারণসহ)',num:'গণিত',blank:'শূন্যস্থান পূরণ',match:'মিলকরণ',err:'ভুল ধরা',fill:'ছক পূরণ'};
+function finCheck(){
+  if(!finR||!cqR||finDone)return;finDone=true;
+  const auto=[...finR,...cqR].filter(r=>r.ok!==null);
+  const tot=auto.length,sc=auto.filter(r=>r.ok).length,need=Math.ceil(tot*0.8);
+  const d=today();S.fin.push({d,sc,tot});if(!S.done)S.done=d;save();
+  const by={};auto.forEach(r=>{const k=r.type in TYPEN?r.type:'mcq';by[k]=by[k]||[0,0];by[k][1]++;if(r.ok)by[k][0]++});
+  const miss=[...new Set(auto.filter(r=>!r.ok).map(r=>IT[r.id].t))].sort();
+  const sureWrong=Object.entries(S.res).filter(([id,v])=>v.c==='sure'&&!v.ok&&IT[id]).map(([id])=>IT[id].q||IT[id].s);
+  const preRows=PRE.map(p=>{const k=S.pre[p.id];return `<div><b>${p.q}</b><br>শুরুতে তোমার অনুমান: ${k===undefined?'দাওনি':p.o[k][0]} ${k===0?'✔':'✘'}<br>সঠিক উত্তর: ${p.o[0][0]}</div>`}).join('');
+  $('#finRes').innerHTML=`<div class="res">
+    <div class="lbl">তোমার ফল (প্রথম চেষ্টায়, নম্বর পাওয়া প্রশ্নগুলো)</div>
+    <div class="score">${bn(sc)}/${bn(tot)}</div>
+    <div class="brk">${Object.entries(by).map(([k,v])=>`<div><b>${bn(v[0])}/${bn(v[1])}</b>${TYPEN[k]}</div>`).join('')}</div>
+    <p>${sc>=need?'<b>অভিনন্দন! এই পাঠে তুমি দক্ষ।</b> এবার নিচের "মনে রাখো" অংশে যাও, আর রিভিউয়ের দিনগুলো মনে রেখো।':'<b>এখনও পুরোপুরি পাকা হয়নি।</b> দক্ষ হতে লাগবে অন্তত '+bn(need)+'টি। নিচের অংশগুলো আরেকবার পড়ে আবার চেষ্টা করো।'}</p>
+    <p class="cpnote">"ভেবে লেখো" প্রশ্নগুলোর নম্বর তুমি নিজে নমুনা উত্তরের সাথে মিলিয়ে দিয়েছ — খাতায় লিখে শিক্ষককে দেখালে আরও ভালো।</p>
+    ${miss.length?`<h3>আরেকবার পড়ো</h3><ul>${miss.map(t=>`<li><a href="#${t}">${SEC[t]}</a></li>`).join('')}</ul>`:''}
+    ${sureWrong.length?`<h3>যেগুলোতে নিশ্চিত ছিলে, তবু ভুল হয়েছে</h3><p class="cpnote">এগুলোই সবচেয়ে জেদি ভুল ধারণা। প্রতিটির সঠিক উত্তর খাতায় নিজের ভাষায় লিখে রাখো।</p><ul>${sureWrong.map(q=>`<li>${q}</li>`).join('')}</ul>`:''}
+    <h3>শুরুর অনুমান বনাম এখন</h3><div class="pv">${preRows}</div>
+    <p class="cpnote">${S.fin.length>1?'এ পর্যন্ত '+bn(S.fin.length)+' বার দিয়েছ · ':''}তারিখ: ${fmtD(d)}। এই ফলাফলের স্ক্রিনশট শিক্ষককে দেখাও।</p>
+    <div class="row"><button class="btn alt" id="finAgain">আবার চূড়ান্ত যাচাই দাও</button></div></div>`;
+  $('#finAgain').onclick=()=>{startFinal();$('#finWrap').scrollIntoView({behavior:'smooth'})};
+  advance(6,false);sched();
+}
+
+/* ================= section 6 ================= */
+$('#sumList').innerHTML=IDEAS.map(t=>`<li>${t}</li>`).join('');
+let deck=shuf(FC.map((c,i)=>i)),flip=false;
+function fcShow(){const c=$('#fc');if(!deck.length){c.className='fc';c.textContent='সব কার্ড পেরেছ! আবার খেলতে চাপো।';$('#fcLeft').textContent='';return}
+  const x=FC[deck[0]];c.className='fc'+(flip?' back':'');c.textContent=flip?x[1]:x[0];$('#fcLeft').textContent='বাকি কার্ড: '+bn(deck.length)}
+$('#fc').onclick=()=>{if(!deck.length){deck=shuf(FC.map((c,i)=>i));flip=false}else flip=!flip;fcShow()};
+$('#fcYes').onclick=()=>{if(deck.length){deck.shift();flip=false;fcShow()}};
+$('#fcNo').onclick=()=>{if(deck.length){deck.push(deck.shift());flip=false;fcShow()}};
+fcShow();
+function sched(){
+  if(!S.done){$('#sched').innerHTML='';return}
+  const td=today();
+  $('#sched').innerHTML=[[1,'১ দিন পর'],[7,'৭ দিন পর'],[21,'২১ দিন পর']].map(([n,l])=>{const d=addD(S.done,n);const done=S.rev.some(r=>r.d>=d);const due=!done&&d<=td;
+    return `<div class="${done?'done':due?'due':''}"><b>${l}</b>${fmtD(d)}<br>${done?'সম্পন্ন ✔':due?'আজই দাও':'আসছে'}</div>`}).join('');
+}
+const POOL=ALL.filter(q=>!q.cq&&['mcq','tf','num',undefined].includes(q.type));
+$('#revBtn').onclick=()=>{
+  $('#revRes').innerHTML='';
+  const pick=[...shuf(POOL.filter(q=>!q.type)).slice(0,2),...shuf(POOL.filter(q=>q.type==='tf')).slice(0,2),...shuf(POOL.filter(q=>q.type==='num')).slice(0,2)];
+  const n=pick.length;
+  block($('#rev'),shuf(pick),'rev',r=>{const sc=r.filter(x=>x.ok).length;S.rev.push({d:today(),sc});save();sched();
+    $('#revRes').innerHTML=`<div class="res"><div class="lbl">রিভিউ ফল</div><div class="score">${bn(sc)}/${bn(n)}</div><p>${sc>=n-1?'ভালো মনে আছে!':'যেগুলো ভুল হয়েছে, সেই অংশ আরেকবার পড়ে নাও।'} প্রতিবার রিভিউতে প্রশ্নগুলো আলাদা আসবে।</p></div>`});
+  $('#rev').scrollIntoView({behavior:'smooth',block:'start'});
+};
+sched();
+if(S.step>=6&&S.done){$('#frOut').classList.remove('hide');$('#finWrap').classList.remove('hide');startFinal()}
+}
+</script>
+
+<script>
+/* Montola: iframe-এ বসলে নিজের উচ্চতা বাইরে জানায়।
+   body মাপি, documentElement নয় — documentElement কখনো iframe-এর
+   নিজের উচ্চতার চেয়ে ছোট হয় না, তাই পাঠ ছোট হলেও কমত না। */
+(function(){
+  if(window.parent===window)return;
+  function tell(){
+    var b=document.body,cs=getComputedStyle(b);
+    var h=b.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);
+    parent.postMessage({montolaLessonHeight:Math.ceil(h)},'*');
+  }
+  new ResizeObserver(tell).observe(document.body);
+  addEventListener('load',tell);
+  tell();
+})();
+</script>
+</body>
+</html>

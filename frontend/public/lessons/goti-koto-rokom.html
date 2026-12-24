@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>গতি কত রকম</title>
+<meta name="lesson:class" content="৬">
+<meta name="lesson:subject" content="বিজ্ঞান">
+<meta name="lesson:chapter" content="অধ্যায় ১০ · গতি">
+<meta name="lesson:summary" content="চলন, ঘূর্ণন আর জটিল গতি: বাক্স ঠেলে, ফ্যান ঘুরিয়ে আর চাকা গড়িয়ে নিজেই আলাদা করে দেখো।">
+<meta name="lesson:order" content="2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* বাংলা অঙ্কের জন্য Noto Sans Bengali (OFL) — Hind Siliguri-তে ১ ও ৯ প্রায় একরকম দেখায় */
+@font-face{font-family:'BnNum';src:url(/lesson-assets/bn-digits.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+09E6-09EF}
+svg text{font-family:'BnNum','Hind Siliguri',sans-serif}
+:root{color-scheme:light;--g:#2E7D32;--gd:#1B5E20;--gs:#E8F5E9;--ink:#1A1A1A;--mut:#5b6b5d;--bad:#B71C1C;--bads:#FDECEA;--org:#E65100;--orgs:#FFF3E0;--line:#d7e5d8;--pr:#E53935;--ne:#78909C;--el:#1E88E5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#F4F8F4;color:var(--ink);font:500 17px/1.8 'BnNum','Hind Siliguri',sans-serif;overflow-x:clip}
+h1,h2,h3,b,strong,.lbl{font-weight:700}
+button{font:inherit;cursor:pointer;color:var(--ink);-webkit-text-fill-color:currentColor}
+input,select,textarea{color:var(--ink);background-color:#fff}
+.cf,.chip,.ordpick button,.sorter .bins button{color:var(--ink)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #F9A825;outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(max-width:600px){.wrap{padding:0 14px}}
+.t{display:inline;border:0;background:none;padding:0;margin:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline dotted var(--g) 2px;text-underline-offset:4px;cursor:help}
+.t:hover,.t.on{color:var(--gd);background:var(--gs);border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* হেডার এক সারিতে, পুরো প্রস্থ জুড়ে — শুধু শ্রেণি, বিষয়, অধ্যায় আর পাঠের নাম */
+.crumb{color:var(--g);font-weight:700;font-size:14px;line-height:1.5}
+@media(max-width:600px){.crumb{font-size:12.5px}}
+</style>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--gd);color:#fff;font-size:13px}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-top:7px;padding-bottom:7px}
+.steps{display:flex;gap:4px;flex:1}
+.steps i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}
+.steps i.on{background:#A5D6A7}
+.steps i.now{background:#F9A825}
+#barTxt{white-space:nowrap;font-weight:700}
+</style>
+<div class="bar"><div class="wrap"><div class="steps" id="steps"></div><span id="barTxt"></span></div></div>
+
+<style>
+.hero{background:var(--g);color:#fff;padding:26px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center}
+.hero h1{font-size:clamp(30px,7vw,44px);line-height:1.12;margin:0 0 10px}
+.hero p{margin:0 0 10px;color:#E8F5E9}
+.goals{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.goals ul{margin:4px 0 0;padding-left:20px}
+@media(max-width:560px){.hero .wrap{grid-template-columns:1fr}.hero svg{width:120px;justify-self:center;order:-1}}
+</style>
+<section class="hero">
+  <div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <p class="crumb">শ্রেণি ৬ · বিজ্ঞান · অধ্যায় ১০ · গতি</p>
+      <h1>গতি কত রকম</h1>
+      <p class="sub">বাক্স ঠেলা, সিলিং ফ্যান ঘোরা, সাইকেলের চাকা গড়ানো। তিনটেই গতি, অথচ তিনটে আলাদা রকম।</p>
+      <div class="goals">
+        <b>এই পাঠ শেষে তুমি পারবে</b>
+        <ul><li>বইয়ের পাঁচ রকম গতির নাম বলতে</li><li>চলন গতিকে সরল আর বক্র গতিতে আলাদা করতে</li><li>ঘূর্ণন গতি আর ঘূর্ণন চলন গতির পার্থক্য দেখাতে</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+main{padding:18px 0 10px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 20px;overflow:hidden}
+.sec>h2{margin:0;background:var(--gs);color:var(--gd);font-size:20px;line-height:1.35;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sec>h2 small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.bd{padding:6px 16px 16px}
+.lockmsg{display:none;padding:14px 16px;color:var(--mut);font-size:15px}
+.sec.locked .bd{display:none}.sec.locked .lockmsg{display:block}.sec.locked>h2{background:#f1f3f1;color:#8a968b}
+p{margin:10px 0}
+.box{border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.box.tip{background:var(--gs);border-left:5px solid var(--g)}
+.box.warn{background:var(--orgs);border-left:5px solid var(--org)}
+.box.big{background:#FFFDE7;border-left:5px solid #F9A825}
+h3{font-size:18px;color:var(--gd);margin:20px 0 4px}
+.lbl{font-size:14px;color:var(--gd)}
+.btn{min-height:44px;border:0;border-radius:10px;background:var(--g);color:#fff;padding:8px 16px;font-weight:700}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn:disabled{background:#c9d3ca;color:#fff;border-color:#c9d3ca;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:100px;font:500 16px/1.7 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:10px}
+.hide{display:none!important}
+.fig{margin:14px 0;background:#FAFCFA;border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:13.5px;color:var(--mut);text-align:center;margin-top:6px;line-height:1.5}
+.flow{display:flex;flex-direction:column;margin:4px 0}
+.flow .n{border:2px solid var(--g);border-radius:10px;padding:7px 12px;background:#fff;font-size:15.5px;line-height:1.6}
+.flow .n.q{background:var(--gd);color:#fff;border-color:var(--gd)}
+.flow .n.x{border-color:var(--org);background:var(--orgs)}
+.flow .n.ok{background:#C8E6C9}
+.flow .ar{text-align:center;color:var(--g);font-weight:700;font-size:13.5px;line-height:1.35;padding:2px 0}
+.flow .ar::before{content:'↓';display:block;font-size:20px;line-height:1.1}
+.flow .br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.flow .br .n{height:100%}
+</style>
+<style>
+/* ---- শ্রেণি ৬ · অধ্যায় ১০ গতি ---- */
+.sec .bd>p,.sec .bd>ul,.sec .bd>ol{max-width:34em}
+.big{font-size:18.5px;line-height:1.75;font-weight:600;color:#1B4D23;
+  background:#EEF6EE;border-left:5px solid var(--g);border-radius:0 10px 10px 0;
+  padding:12px 15px;margin:0 0 18px!important;max-width:none!important}
+/* পাঁচ রকম গতির মানচিত্র */
+.tmap{margin:0 0 18px;padding:12px 13px 10px;background:#fff;border:1px solid #DCE8DC;border-radius:12px}
+.tmt{margin:0 0 9px!important;font-size:14px!important;font-weight:600;color:#3d5440;line-height:1.5!important}
+.tmt i{font-weight:400;color:#7a8a7c;font-style:normal}
+.tmap ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.tmap li{display:flex;flex-direction:column;align-items:center;gap:5px;
+  font-size:12.5px!important;line-height:1.3!important;text-align:center;font-weight:600}
+.tmap li span{display:grid;place-items:center;width:40px;height:40px;border-radius:11px}
+.tmap li.on{color:var(--tc)}
+.tmap li.on span{background:color-mix(in srgb,var(--tc) 13%,#fff);
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 42%,#fff)}
+.tmap li.off{color:#AEB8AF}
+.tmap li.off span{background:#F2F5F2;box-shadow:inset 0 0 0 1.5px #E2E8E2}
+.tmap li[data-k=cholon]{--tc:#1F5FA8}.tmap li[data-k=ghurnon]{--tc:#2F7D46}
+.tmap li[data-k=jotil]{--tc:#B5840A}.tmap li[data-k=porjab]{--tc:#6A51A3}
+.tmap li[data-k=spondon]{--tc:#C2622E}
+@media(max-width:470px){.tmap ul{grid-template-columns:repeat(3,1fr);gap:9px}}
+/* ছবির গায়েই নাম */
+.scene{position:relative;margin:4px 0 12px;background:#FAFCFA;border:1px solid var(--line);
+  border-radius:12px;padding:8px;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.slbl{position:absolute;transform:translate(-50%,-50%);font-size:15px;font-weight:600;
+  background:#fff;padding:2px 8px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.hot{cursor:pointer}
+/* স্লাইডারের সারি */
+.ctrls{display:grid;gap:9px;margin:2px 0 12px}
+.cr{display:grid;grid-template-columns:minmax(96px,auto) minmax(90px,1fr) auto auto;
+  align-items:center;gap:9px;font-size:15px}
+.cr .crl{font-weight:600}
+.cr input[type=range]{width:100%;min-height:34px;accent-color:var(--g)}
+.cr output{font-weight:700;font-size:17px;min-width:2.4em;text-align:right;color:var(--gd)}
+.cr i{font-style:normal;color:var(--mut);font-size:14px}
+@media(max-width:470px){.cr{grid-template-columns:1fr auto auto;grid-template-areas:'l v u' 's s s'}
+  .cr .crl{grid-area:l}.cr output{grid-area:v}.cr i{grid-area:u}.cr input[type=range]{grid-area:s}}
+/* পড়ার ঘর */
+.rd{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:2px 0 12px}
+.rd div{border:1.5px solid var(--line);border-radius:11px;background:#fff;padding:9px 11px}
+.rd b{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.rd span{font-size:20px;font-weight:700;color:var(--gd)}
+.rd div.hi{border-color:var(--g);background:var(--gs)}
+/* মোড বোতাম */
+.modes{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 10px}
+.modes button{min-height:42px;border:2px solid var(--line);background:#fff;border-radius:11px;
+  padding:5px 14px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+.modes button.on{border-color:var(--g);background:var(--gs);color:var(--gd);font-weight:700}
+/* ধাপে ধাপে সমাধান */
+.svq{border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:11px 13px;margin:0 0 9px}
+.svq.done{border-color:var(--g);background:var(--gs)}
+.svq>p{margin:0 0 8px!important;font-size:16px!important;line-height:1.7!important}
+.svq .modes{margin-bottom:0}
+.svq .sf{margin:7px 0 0!important;font-size:15px!important;line-height:1.65!important;min-height:1.1em}
+.svq .sf.ok{color:#1B5E20;font-weight:600}
+.svq .sf.bad{color:#9A2B20}
+.svq .nrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.svq .nrow input{width:120px;min-height:42px;font:600 17px 'BnNum','Hind Siliguri',sans-serif;
+  border:2px solid var(--line);border-radius:10px;padding:5px 10px;color:var(--ink)}
+/* ছোট ছক */
+.tt{width:100%;border-collapse:collapse;font-size:15px;margin:2px 0 12px;background:#fff}
+.tt th,.tt td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.tt th{background:var(--gs);color:var(--gd);font-size:14px}
+.tt td.new{background:#FFF8E1}
+.say{min-height:1.7em}
+</style><main><div class="wrap">
+
+<style>
+.q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#fff}
+.qs{margin:0 0 8px;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--g);border-radius:10px;padding:0 8px;margin-right:4px;vertical-align:2px}
+.tag.tf{background:#6A1B9A}.tag.nm{background:#1565C0}.tag.op{background:var(--org)}.tag.er{background:var(--bad)}.tag.fl{background:#00838F}
+.opts{display:grid;gap:8px}
+.op{text-align:left;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:var(--ink)}
+.op.sel{border-color:var(--g);background:var(--gs)}
+.op.ok{border-color:var(--g);background:#C8E6C9}
+.op.bad{border-color:var(--bad);background:var(--bads)}
+.op:disabled{cursor:default;color:var(--ink)}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.tfrow .op{text-align:center;font-weight:700}
+.t2 .lbl{margin:4px 0}
+.conf{margin:10px 0 6px;font-size:14px;color:var(--mut)}
+.cf{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:14px;margin:4px 4px 0 0}
+.cf.sel{border-color:var(--gd);background:var(--gd);color:#fff}
+.ni{width:150px;min-height:44px;font:600 18px 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:6px 10px}
+.ni.ok{border-color:var(--g);background:#C8E6C9}.ni.bad{border-color:var(--bad);background:var(--bads)}
+.fflow{display:grid;gap:8px;margin:8px 0}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.3fr);gap:6px;align-items:center}
+.frow .fn{border:2px solid var(--g);border-radius:10px;padding:6px 10px;font-size:15px;background:#fff}
+.frow .far{text-align:center;color:var(--g);font-weight:700}
+.fs{width:100%;min-height:44px;font:500 15px 'BnNum','Hind Siliguri',sans-serif;border:2px dashed #00838F;border-radius:10px;padding:4px 6px;background:#E0F7FA}
+.fs.ok{border:2px solid var(--g);background:#C8E6C9}.fs.bad{border:2px solid var(--bad);background:var(--bads)}
+.fix{grid-column:1/-1;font-size:14px;color:var(--bad)}
+@media(max-width:480px){.frow{grid-template-columns:1fr}.frow .far{transform:rotate(90deg)}}
+.fb{margin-top:8px;font-size:15.5px;border-radius:10px}
+.fb:not(:empty){padding:10px 12px}
+.fb.ok{background:#E8F5E9;border-left:5px solid var(--g)}
+.fb.bad{background:var(--bads);border-left:5px solid var(--bad)}
+.tag.bl{background:#E8F0FB;color:#2F74C0}.tag.mt{background:#F0EAF7;color:#7B5EA7}
+.slot{display:inline-block;min-width:92px;border-bottom:3px solid var(--g);margin:0 4px;text-align:center;font-weight:700;line-height:1.3}
+.slot.ok{color:#1B5E20;border-color:#1B5E20}.slot.bad{color:#B3261E;border-color:#B3261E}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bank .bw{flex:0 1 auto;padding:9px 16px;border-radius:999px}
+.mhint{margin:2px 0 8px;font-size:.88em;color:#5a6b5c}
+.mt2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mcol .op{width:100%;text-align:left;margin:0}
+.mcol .op.sel{outline:3px solid var(--g);outline-offset:1px}
+@media(max-width:430px){.mt2{gap:6px}.mcol .op{padding:9px 10px;font-size:.93em}}
+.fb.neu{background:#F3F6F3}
+.fb .sol{display:block;margin-top:6px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.cphead{display:flex;align-items:center;gap:8px;margin-top:20px;background:var(--gd);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.cpnote{font-size:14px;color:var(--mut);margin:6px 0 0}
+.chk label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:16px}
+.chk input{width:22px;height:22px;margin-top:5px;flex:none;accent-color:var(--g)}
+</style>
+<style>
+.sorter .it{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.sorter .it p{margin:0 0 6px}
+.sorter .bins{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bins button{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 14px;font-size:15px}
+.sorter .bins button.ok{background:#C8E6C9;border-color:var(--g)}
+.sorter .bins button.bad{background:var(--bads);border-color:var(--bad)}
+.sorter .sf{font-size:14.5px;margin-top:6px}
+</style>
+<section class="sec" id="s0">
+  <h2>শুরুর আগে: তোমার অনুমান<small>৩টি প্রশ্ন · নম্বর নেই</small></h2>
+  <div class="bd">
+    <p>পড়া শুরুর আগে নিচের তিনটি প্রশ্নের উত্তর আন্দাজ করো। ভুল হলে কিছু যায় আসে না। উত্তর এখন দেখাব না; পাঠের শেষে নিজের আন্দাজের সাথে মিলিয়ে দেখবে।</p>
+    <div id="pre"></div>
+  </div>
+</section>
+
+<style>
+.atomwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;margin:12px 0}
+@media(max-width:620px){.atomwrap{grid-template-columns:1fr}}
+.atombox{border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px;display:flex;justify-content:center}
+.atombox svg{width:100%;max-width:280px;height:auto}
+.cfg{font:900 30px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd);letter-spacing:2px;text-align:center;margin:6px 0}
+.cfgrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:10px 0}
+.cfgrow div{border:1px solid var(--line);border-radius:10px;padding:7px 8px;text-align:center;background:#fff}
+.cfgrow b{display:block;font:900 22px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.cfgrow span{font-size:13px;color:var(--mut)}
+.cfgrow .full{background:#E8F5E9;border-color:var(--g)}
+.zpick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.zpick button{min-width:46px;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:9px;font-weight:700;color:var(--ink)}
+.zpick button.on{border-color:var(--gd);background:var(--gd);color:#fff}
+.ncalc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.ncalc button{min-height:60px;border:2px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);font-size:15px;line-height:1.4}
+.ncalc button.on{border-color:var(--gd);background:#E8F5E9}
+.ncalc b{display:block;font:900 20px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.t18{width:100%;border-collapse:collapse;font-size:15px}
+.t18 th,.t18 td{border:1px solid var(--line);padding:6px 7px;text-align:center}
+.t18 th{background:var(--gs);color:var(--gd);font-size:14px}
+.t18 td:first-child{text-align:left}
+.t18 input{width:100%;min-width:62px;min-height:38px;border:2px solid var(--line);border-radius:7px;text-align:center;font:600 15px 'Hind Siliguri',sans-serif;color:var(--ink);background:#FAFCFA}
+.t18 input.ok{border-color:var(--g);background:#C8E6C9}
+.t18 input.bad{border-color:var(--bad);background:var(--bads)}
+.t18 tr.given td{background:#F4FAF4;font-weight:700;color:var(--gd)}
+.wrapx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+</style>
+<section class="sec locked" id="s1">
+  <h2>অংশ ১ · চলন গতি<small>বাক্সের সব বিন্দু কতটা করে সরল, নিজে মেপে দেখো</small></h2>
+  <div class="lockmsg">ওপরের অনুমান-প্রশ্নগুলোর উত্তর দিলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<div class="tmap"><p class="tmt">বইয়ের পাঁচ রকম গতি <i>০/৫ চেনা হয়েছে</i></p><ul><li class="off" data-k="cholon"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h12"/><path d="M12 7.6 16.5 12 12 16.4"/><rect x="3" y="6" width="5.6" height="5.2" rx="1" fill="currentColor" stroke="none" opacity=".28"/></svg></span>চলন</li><li class="off" data-k="ghurnon"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.4 3.6V8h-4.4"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></span>ঘূর্ণন</li><li class="off" data-k="jotil"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="13.6" r="5.4"/><path d="M9 8.2v5.4h4.2"/><path d="M16.4 6.4h4.8M18.8 4v4.8"/><path d="M3 20.6h18"/></svg></span>জটিল</li><li class="off" data-k="porjab"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><path d="M12 6.8V12l3.4 2.1"/><path d="M4.6 4.8 6.9 7"/></svg></span>পর্যাবৃত্ত</li><li class="off" data-k="spondon"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4v6.2"/><circle cx="12" cy="14.6" r="4"/><path d="M4.6 14.6a7.4 7.4 0 0 0 2.2 5.2M19.4 14.6a7.4 7.4 0 0 1-2.2 5.2"/></svg></span>স্পন্দন</li></ul></div><p class="big">বস্তুর সব বিন্দু একই সময়ে একই দিকে সমান দূরত্ব গেলে সেই গতিকে বলে চলন গতি।</p>
+<p>আগের পাঠে ঠিক হয়েছিল, গতি মানে পর্যবেক্ষকের সাপেক্ষে অবস্থান বদলানো। কিন্তু সব গতি এক রকম নয়। বই গতির একটা <button class="t" data-g="shrenikoron">শ্রেণিকরণ</button> করেছে, পাঁচ ভাগে।</p>
+<p>(ক) <button class="t" data-g="cholongoti">চলন গতি</button> &nbsp;(খ) <button class="t" data-g="ghurnongoti">ঘূর্ণন গতি</button> &nbsp;(গ) <button class="t" data-g="jotilgoti">জটিল গতি</button> &nbsp;(ঘ) <button class="t" data-g="porjabritto">পর্যাবৃত্ত গতি</button> &nbsp;(ঙ) <button class="t" data-g="spondongoti">স্পন্দন গতি</button> বা দোলন গতি।</p>
+<p>এই পাঠে প্রথম তিনটা চিনব। শেষ দুটো পরের পাঠে।</p>
+<p>শুরু করি চলন গতি দিয়ে। মনে করো, একটা বাক্স AC-কে কাঠের মেঝের উপর দিয়ে ঠেলে নিয়ে যাওয়া হচ্ছে। বাক্সের A <button class="t" data-g="bindu">বিন্দু</button> সরে গেল B বিন্দুতে, আর C বিন্দু চলে গেল D বিন্দুর উপর। নিচের স্লাইডার ধরে বাক্সটা ঠেলো।</p>
+<div class="scene">
+<svg viewBox="0 0 520 200" role="img" aria-label="মেঝের উপর বাক্স ঠেলে নেওয়ার ছবি, আগের আর পরের অবস্থান">
+ <rect width="520" height="200" fill="#F7FAF7"/>
+ <line x1="20" y1="150" x2="500" y2="150" stroke="#8A9A8C" stroke-width="3"/>
+ <line x1="40" y1="145" x2="40" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="60" y1="145" x2="60" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="80" y1="145" x2="80" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="100" y1="145" x2="100" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="120" y1="145" x2="120" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="140" y1="145" x2="140" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="160" y1="145" x2="160" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="180" y1="145" x2="180" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="200" y1="145" x2="200" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="220" y1="145" x2="220" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="240" y1="145" x2="240" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="260" y1="145" x2="260" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="280" y1="145" x2="280" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="300" y1="145" x2="300" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="320" y1="145" x2="320" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="340" y1="145" x2="340" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="360" y1="145" x2="360" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="380" y1="145" x2="380" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="400" y1="145" x2="400" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="420" y1="145" x2="420" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="440" y1="145" x2="440" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="460" y1="145" x2="460" y2="155" stroke="#BCC9BE" stroke-width="2"/><line x1="480" y1="145" x2="480" y2="155" stroke="#BCC9BE" stroke-width="2"/>
+ <rect x="60" y="96" width="80" height="54" fill="none" stroke="#9AA89C" stroke-width="2.4" stroke-dasharray="5 4"/>
+ <g id="pbBox" transform="translate(0,0)">
+   <rect x="60" y="96" width="80" height="54" rx="3" fill="#C9A079" stroke="#8A6340" stroke-width="2.4"/>
+   <line x1="60" y1="123" x2="140" y2="123" stroke="#8A6340" stroke-width="1.4" opacity=".45"/>
+   <circle cx="100" cy="123" r="3.6" fill="#1B5E20"/>
+ </g>
+ <circle cx="60" cy="150" r="4.2" fill="#1F5FA8"/><text x="60" y="173" text-anchor="middle" font-size="15" font-weight="700" fill="#1F5FA8">A</text>
+ <circle cx="140" cy="150" r="4.2" fill="#B5840A"/><text x="140" y="173" text-anchor="middle" font-size="15" font-weight="700" fill="#B5840A">C</text>
+ <g id="pbMB"><circle cx="60" cy="150" r="4.2" fill="#1F5FA8"/><text x="60" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#1F5FA8">B</text></g>
+ <g id="pbMD"><circle cx="140" cy="150" r="4.2" fill="#B5840A"/><text x="140" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#B5840A">D</text></g>
+ <line id="pbLA" x1="60" y1="181" x2="60" y2="181" stroke="#1F5FA8" stroke-width="3"/>
+ <line id="pbLC" x1="140" y1="86" x2="140" y2="86" stroke="#B5840A" stroke-width="3"/>
+</svg>
+</div>
+<div class="ctrls"><label class="cr" for="pbD"><span class="crl">কত ঘর ঠেলবে</span><input type="range" id="pbD" min="0" max="10" value="5" step="1"><output id="pbD_o">৫</output><i>ঘর</i></label></div>
+<div class="rd">
+ <div><b>A থেকে B</b><span id="pbRA">৫ ঘর</span></div>
+ <div><b>C থেকে D</b><span id="pbRC">৫ ঘর</span></div>
+ <div><b>মাঝের সবুজ বিন্দু</b><span id="pbRM">৫ ঘর</span></div>
+</div>
+<p id="pbSay" class="stim say">স্লাইডার নাড়িয়ে তিনটে ঘর মিলিয়ে দেখো।</p>
+<p>বই একটা কাজ দিয়েছে। একটা ইট টেবিলে রেখে চক দিয়ে তার সামনের আর পিছনের প্রান্ত দাগ দাও। এবার ইটটা খানিকটা ঠেলে নিয়ে গিয়ে আবার মাপো। দেখবে, দুটো দূরত্ব সমান। মধ্যবিন্দু থেকে মধ্যবিন্দু মাপলেও একই।</p>
+<p>বাক্সের প্রতিটা <button class="t" data-g="kona">কণা</button> সমান দূরত্ব গেছে বলেই এটা চলন গতি। টেবিলের ড্রয়ার টানা, <button class="t" data-g="dhalutol">ঢালু তল</button> দিয়ে বাক্স পিছলে পড়া, লেখার সময় হাতের চলা, এগুলোও চলন গতি।</p>
+
+  <div class="chkbox"><b>যাচাই ১</b><div id="cp1"></div></div>
+  </div>
+</section><section class="sec locked" id="s2">
+  <h2>অংশ ২ · সরল গতি আর বক্র গতি<small>একই চলন গতি, শুধু পথটা আলাদা</small></h2>
+  <div class="lockmsg">যাচাই ১ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="big">সরলরেখা বরাবর চললে সরল রৈখিক গতি। বাঁকা পথে চললে বক্র গতি।</p>
+<p>চলন গতিকে আবার দুই ভাগ করা যায়। এক ভাগ <button class="t" data-g="sorolgoti">সরল গতি</button>, আরেক ভাগ <button class="t" data-g="bokrogoti">বক্র গতি</button>।</p>
+<p>কখন কোনটা হয়, সেটা ঠিক করে দেয় পথের চেহারা। বস্তু যখন <button class="t" data-g="sorolrekha">সরলরেখা</button> বরাবর চলে, তখন তাকে বলে সরল রৈখিক গতি। বস্তু যখন বক্রপথে চলে, তখন তার গতি হয় বক্রগতি।</p>
+<p>বইয়ের কাজটা শ্রেণিকক্ষে করার। এক বন্ধুকে এক প্রান্ত থেকে অন্য প্রান্তে সোজা হেঁটে যেতে বলো, আরেক বন্ধুকে আঁকাবাঁকা পথে। নিচের স্লাইডারে বাঁক বাড়িয়ে-কমিয়ে সেই দুটো পথই বানাতে পারবে।</p>
+<div class="scene">
+<svg viewBox="0 0 520 170" role="img" aria-label="শ্রেণিকক্ষের এক প্রান্ত থেকে অন্য প্রান্তে হাঁটার পথ">
+ <rect width="520" height="170" fill="#F4F8FB"/>
+ <rect x="18" y="20" width="484" height="132" rx="8" fill="#FBFDFF" stroke="#C7D7E3" stroke-width="2"/>
+ <text x="44" y="42" font-size="15" fill="#6C8198">শুরু</text>
+ <text x="452" y="42" font-size="15" fill="#6C8198">শেষ</text>
+ <path id="wkPath" d="M50 92 L470 92" fill="none" stroke="#1F5FA8" stroke-width="3" stroke-dasharray="7 6"/>
+ <circle id="wkDot" cx="50" cy="92" r="9" fill="#C25B4E" stroke="#8E3A30" stroke-width="2"/>
+</svg>
+</div>
+<div class="ctrls"><label class="cr" for="wkB"><span class="crl">পথের বাঁক</span><input type="range" id="wkB" min="0" max="10" value="0" step="1"><output id="wkB_o">০</output><i></i></label></div>
+<div class="modes"><button id="wkGo" type="button">হেঁটে দেখাও</button></div>
+<p id="wkSay" class="stim say">বাঁক এখন শূন্য। পথটা একদম সোজা।</p>
+<p>ঢালু তল দিয়ে বাক্স পিছলে পড়লেও সেটা সরলরেখা ধরেই নিচে নামে। নিচের বাক্সটা ছেড়ে দিয়ে দেখো।</p>
+<div class="scene">
+<svg viewBox="0 0 400 180" role="img" aria-label="ঢালু তল দিয়ে বাক্স পিছলে পড়ছে">
+ <rect width="400" height="180" fill="#FBF8F2"/>
+ <path d="M40 30 L40 150 L360 150 Z" fill="#EDE2CE" stroke="#A9906A" stroke-width="2.5"/>
+ <line x1="40" y1="30" x2="360" y2="150" stroke="#A9906A" stroke-width="3"/>
+ <g id="slBox"><rect x="-19" y="-30" width="38" height="28" rx="3" fill="#8FA3B5" stroke="#55707F" stroke-width="2.2"/></g>
+</svg>
+</div>
+<div class="modes"><button id="slGo" type="button">বাক্স ছেড়ে দাও</button><button id="slRe" type="button">আবার</button></div>
+<p id="slSay" class="stim say">বাক্সটা ঢালের মাথায় রাখা আছে।</p>
+<p>লেখার সময় তোমার হাত কখনো সোজা <button class="t" data-g="ogrosor">অগ্রসর</button> হয়, কখনো বাঁকা পথে। তাই একই হাতের চলায় দুই রকম গতিই পাওয়া যায়।</p>
+
+  <div class="chkbox"><b>যাচাই ২</b><div id="cp2"></div></div>
+  </div>
+</section><section class="sec locked" id="s3">
+  <h2>অংশ ৩ · ঘূর্ণন গতি<small>ফ্যানের তিনটে বিন্দু, তিনটে আলাদা মাপের বৃত্ত</small></h2>
+  <div class="lockmsg">যাচাই ২ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<div class="tmap"><p class="tmt">বইয়ের পাঁচ রকম গতি <i>১/৫ চেনা হয়েছে</i></p><ul><li class="on" data-k="cholon"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h12"/><path d="M12 7.6 16.5 12 12 16.4"/><rect x="3" y="6" width="5.6" height="5.2" rx="1" fill="currentColor" stroke="none" opacity=".28"/></svg></span>চলন</li><li class="off" data-k="ghurnon"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.4 3.6V8h-4.4"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></span>ঘূর্ণন</li><li class="off" data-k="jotil"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="13.6" r="5.4"/><path d="M9 8.2v5.4h4.2"/><path d="M16.4 6.4h4.8M18.8 4v4.8"/><path d="M3 20.6h18"/></svg></span>জটিল</li><li class="off" data-k="porjab"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><path d="M12 6.8V12l3.4 2.1"/><path d="M4.6 4.8 6.9 7"/></svg></span>পর্যাবৃত্ত</li><li class="off" data-k="spondon"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4v6.2"/><circle cx="12" cy="14.6" r="4"/><path d="M4.6 14.6a7.4 7.4 0 0 0 2.2 5.2M19.4 14.6a7.4 7.4 0 0 1-2.2 5.2"/></svg></span>স্পন্দন</li></ul></div><p class="big">ঘূর্ণন গতিতে বস্তুর প্রতিটি বিন্দু কেন্দ্রের চারদিকে বৃত্তাকার পথে ঘোরে, ভিন্ন ভিন্ন ব্যাসার্ধে।</p>
+<p>শ্রেণিকক্ষের সিলিং ফ্যানের দিকে তাকাও। ফ্যানটা ঘুরছে, অথচ এক জায়গা থেকে নড়ছে না। এই গতিই <button class="t" data-g="ghurnongoti">ঘূর্ণন গতি</button>।</p>
+<p>বইয়ের ছবিতে পাখার ব্লেডে তিনটে বিন্দু ধরা হয়েছে, ক খ আর গ। পাখা ঘুরলে ক বিন্দু চলে যায় ক′ বিন্দুতে, খ যায় খ′-তে, গ যায় গ′-তে। নিচের পাখাটা ঘুরিয়ে দেখো, আর যেকোনো বিন্দুর নামে চাপ দিয়ে তার নিজের পথটা দেখে নাও।</p>
+<div class="scene">
+<svg viewBox="0 0 400 270" role="img" aria-label="উপর থেকে দেখা সিলিং ফ্যান, ব্লেডের তিনটি বিন্দু">
+ <rect width="400" height="270" fill="#F6F9F6"/>
+ <circle id="fnPathK" cx="200" cy="135" r="32" fill="none" stroke="#2F7D46" stroke-width="2" stroke-dasharray="5 5" opacity="0"/>
+ <circle id="fnPathKh" cx="200" cy="135" r="62" fill="none" stroke="#B5840A" stroke-width="2" stroke-dasharray="5 5" opacity="0"/>
+ <circle id="fnPathG" cx="200" cy="135" r="92" fill="none" stroke="#6A51A3" stroke-width="2" stroke-dasharray="5 5" opacity="0"/>
+ <g id="fnBlades">
+  <g>
+   <ellipse cx="200" cy="80" rx="15" ry="52" fill="#9FB3C4" stroke="#5F7686" stroke-width="2"/>
+   <ellipse cx="247" cy="162" rx="15" ry="52" fill="#9FB3C4" stroke="#5F7686" stroke-width="2" transform="rotate(120 247 162)"/>
+   <ellipse cx="153" cy="162" rx="15" ry="52" fill="#9FB3C4" stroke="#5F7686" stroke-width="2" transform="rotate(240 153 162)"/>
+  </g>
+  <circle cx="200" cy="103" r="6" fill="#2F7D46"/><text x="214" y="108" font-size="15" font-weight="700" fill="#2F7D46">ক</text>
+  <circle cx="200" cy="73" r="6" fill="#B5840A"/><text x="214" y="78" font-size="15" font-weight="700" fill="#B5840A">খ</text>
+  <circle cx="200" cy="43" r="6" fill="#6A51A3"/><text x="214" y="48" font-size="15" font-weight="700" fill="#6A51A3">গ</text>
+ </g>
+ <circle cx="200" cy="135" r="12" fill="#55707F"/>
+ <circle cx="200" cy="135" r="3.5" fill="#fff"/>
+ <text x="200" y="258" text-anchor="middle" font-size="15" fill="#6a7a6c">কেন্দ্রবিন্দু ফ্যানের মাঝখানে</text>
+</svg>
+</div>
+<div class="modes"><button id="fnRun" type="button">ফ্যান ঘোরাও</button><button id="fnP" data-fp="k" type="button">ক-র পথ</button><button id="fnP2" data-fp="kh" type="button">খ-র পথ</button><button id="fnP3" data-fp="g" type="button">গ-র পথ</button></div>
+<p id="fnSay" class="stim say">ফ্যান এখন থেমে আছে। চালিয়ে দেখো তিনটে বিন্দু কী করে।</p>
+<p>তিনটে বিন্দুই <button class="t" data-g="kendro">কেন্দ্রবিন্দু</button>র চারদিকে ঘুরছে। কিন্তু প্রতিটার <button class="t" data-g="besardho">ব্যাসার্ধ</button> আলাদা, তাই <button class="t" data-g="britto">বৃত্তাকার পথ</button>ও আলাদা মাপের। চলন গতিতে যেমন সব বিন্দু সমান দূরত্ব যেত, এখানে তেমন হচ্ছে না।</p>
+<p>বই আরেকটা কাজ দিয়েছে। স্কুলের মাঠে একটা বাঁশের খুঁটি শক্ত করে মাটিতে পোঁতো। এক হাতে বাঁশটা ধরে বাঁশের চারদিকে ঘুরতে থাকো। এটাও ঘূর্ণন গতি।</p>
+
+  <div class="chkbox"><b>যাচাই ৩</b><div id="cp3"></div></div>
+  </div>
+</section><section class="sec locked" id="s4">
+  <h2>অংশ ৪ · ঘূর্ণন চলন গতি বা জটিল গতি<small>চাকা ঘোরেও, আবার এগোয়ও</small></h2>
+  <div class="lockmsg">যাচাই ৩ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="big">যে গতিতে ঘূর্ণন আর চলন দুটোই আছে, তাকে বলে ঘূর্ণন চলন গতি বা জটিল গতি।</p>
+<p>সাইকেলের চাকার গতি নিশ্চয়ই লক্ষ করেছ। চাকা ঘুরতে ঘুরতে অগ্রসর হয়, পথ চলে। এই গতির যেমন ঘূর্ণন আছে, তেমন চলনও আছে। একেই বলে <button class="t" data-g="jotilgoti">জটিল গতি</button>।</p>
+<p>নিচের চাকাটায় তিন রকম চালানোর ব্যবস্থা আছে। তিনটেই চালিয়ে দেখো, পার্থক্যটা চোখে পড়বে।</p>
+<div class="scene">
+<svg viewBox="0 0 520 190" role="img" aria-label="রাস্তার উপর চাকা, ঘোরা আর এগোনো আলাদা করে দেখানো">
+ <rect width="520" height="190" fill="#F7F9FB"/>
+ <rect x="0" y="152" width="520" height="38" fill="#CDD5DA"/>
+ <g stroke="#fff" stroke-width="3" stroke-dasharray="16 14"><line x1="0" y1="171" x2="520" y2="171"/></g>
+ <g id="whG" transform="translate(0,0)">
+  <g id="whSpin">
+   <circle cx="80" cy="112" r="40" fill="#EDF1F4" stroke="#44586A" stroke-width="5"/>
+   <g stroke="#7D909F" stroke-width="3">
+    <line x1="80" y1="72" x2="80" y2="152"/><line x1="40" y1="112" x2="120" y2="112"/>
+    <line x1="52" y1="84" x2="108" y2="140"/><line x1="108" y1="84" x2="52" y2="140"/></g>
+   <circle cx="80" cy="112" r="8" fill="#44586A"/>
+   <circle cx="80" cy="80" r="7" fill="#C25B4E"/>
+  </g>
+ </g>
+ <text x="80" y="185" text-anchor="middle" font-size="15" fill="#6a7a8c">শুরুর জায়গা</text>
+</svg>
+</div>
+<div class="modes"><button id="whM1" data-wm="spin" type="button">শুধু ঘোরাও</button><button id="whM2" data-wm="slide" type="button">শুধু এগোও</button><button id="whM3" data-wm="roll" type="button">ঘুরিয়ে এগোও</button><button id="whRe" type="button">আবার</button></div>
+<p id="whSay" class="stim say">একটা একটা করে তিনটেই চালিয়ে দেখো। লাল ফোঁটাটার দিকে চোখ রাখো।</p>
+<p>সাইকেল চালানোর সময় চাকা দুটো কী করে? ঘোরে। কিসের চারদিকে ঘোরে? নিজের কেন্দ্রবিন্দুর চারদিকে। আর প্রতিবারই খানিকটা দূরত্ব অতিক্রম করে। এখানে ঘূর্ণন গতি আর চলন গতি একসাথে কাজ করছে।</p>
+<p>গড়িয়ে যাওয়া বলের গতি আর <button class="t" data-g="drill">ড্রিল মেশিন</button>ের গতিও ঘূর্ণন চলন গতির উদাহরণ।</p>
+<div class="tmap"><p class="tmt">এই পাঠে যে তিনটা চিনলে <i>৩/৫ চেনা হয়েছে</i></p><ul><li class="on" data-k="cholon"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h12"/><path d="M12 7.6 16.5 12 12 16.4"/><rect x="3" y="6" width="5.6" height="5.2" rx="1" fill="currentColor" stroke="none" opacity=".28"/></svg></span>চলন</li><li class="on" data-k="ghurnon"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.4 3.6V8h-4.4"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></span>ঘূর্ণন</li><li class="on" data-k="jotil"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="13.6" r="5.4"/><path d="M9 8.2v5.4h4.2"/><path d="M16.4 6.4h4.8M18.8 4v4.8"/><path d="M3 20.6h18"/></svg></span>জটিল</li><li class="off" data-k="porjab"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><path d="M12 6.8V12l3.4 2.1"/><path d="M4.6 4.8 6.9 7"/></svg></span>পর্যাবৃত্ত</li><li class="off" data-k="spondon"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4v6.2"/><circle cx="12" cy="14.6" r="4"/><path d="M4.6 14.6a7.4 7.4 0 0 0 2.2 5.2M19.4 14.6a7.4 7.4 0 0 1-2.2 5.2"/></svg></span>স্পন্দন</li></ul></div>
+
+  <div class="chkbox"><b>যাচাই ৪</b><div id="cp4"></div></div>
+  </div>
+</section>
+
+<style>
+.ordpick{display:flex;flex-wrap:wrap;gap:6px}
+.ordpick button{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 12px}
+.ordpick button:disabled{opacity:.35}
+.ordline{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:6px 10px;font-weight:700;color:var(--gd);margin-top:8px}
+.stim{background:#FFFDE7;border:2px solid #F9A825;border-radius:12px;padding:10px 14px;margin:12px 0}
+.res{border-radius:14px;padding:14px;margin:16px 0;border:2px solid var(--g);background:#fff}
+.res .score{font-size:40px;font-weight:700;color:var(--gd);line-height:1.1}
+.res h3{margin-top:14px}
+.res ul{margin:6px 0;padding-left:20px}
+.pv{display:grid;gap:6px}
+.pv div{background:#F3F6F3;border-radius:10px;padding:8px 10px;font-size:15px}
+.brk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.brk div{background:#F3F6F3;border-radius:10px;padding:6px 10px;font-size:14px}
+.brk b{display:block;font-size:18px;color:var(--gd)}
+</style>
+<section class="sec locked" id="s5">
+  <h2>চূড়ান্ত যাচাই<small>আগে মনে করে লেখো, তারপর সব ধরনের প্রশ্ন</small></h2>
+  <div class="lockmsg">যাচাই ৪ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>ধাপ ১ · বই না দেখে মনে করে লেখো</h3>
+    <p>পাতা ওপরের দিকে না গিয়ে এই পাঠ থেকে যা যা মনে আছে, সব লিখে ফেলো: পাঁচ রকম গতির নাম, চলন গতির দুই ভাগ, আর জটিল গতিতে কোন দুটো একসাথে থাকে। দেখে নিয়ো না, আগে নিজে লেখো।</p>
+    <textarea id="frTxt" placeholder="যা মনে আছে লেখো…"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="frBtn">লেখা শেষ, মিলিয়ে দেখো</button></div>
+    <div id="frOut" class="hide">
+      <div class="chk" id="frList"><b>নিচের কোনগুলো তুমি লিখতে পেরেছ? সৎভাবে টিক দাও:</b></div>
+      <p class="lbl" id="frCount"></p>
+    </div>
+    <div id="finWrap" class="hide">
+      <h3>ধাপ ২ · মিশ্র প্রশ্ন</h3>
+      <p class="cpnote">এখানে প্রশ্নগুলো ইচ্ছা করে এলোমেলো করে সাজানো, যাতে প্রতিটি প্রশ্নে তোমাকে নিজেকেই বুঝতে হয় কোন ধারণা লাগবে।</p>
+      <div id="fin"></div>
+      <h3>ধাপ ৩ · সৃজনশীল প্রশ্ন</h3>
+      <div class="stim"><b>উদ্দীপক:</b> পানছড়ির হাটে যাওয়ার পথে মংপ্রু সাইকেলের প্যাডেল মারছে, চাকা ঘুরতে ঘুরতে এগিয়ে চলছে। হাটের চায়ের দোকানে সিলিং ফ্যানটা এক জায়গায় থেকেই ঘুরছে। পৌঁছে সে একটা বাক্স ঠেলে দোকানের ভিতরে ঢোকাল।</div>
+      <div id="cq"></div>
+      <div id="finRes"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sum li{margin:4px 0}
+.fc{border-radius:14px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:19px;font-weight:700;border:2px solid var(--g);background:var(--gs);color:var(--gd);cursor:pointer;width:100%}
+.fc.back{background:var(--g);color:#fff}
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sched div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:14px}
+.sched b{display:block;font-size:16px;color:var(--gd)}
+.sched .due{border-color:var(--org);background:var(--orgs)}
+.sched .done{border-color:var(--g);background:#C8E6C9}
+</style>
+<section class="sec locked" id="s6">
+  <h2>মনে রাখো · আর কিছুদিন পর আবার যাচাই<small>সারসংক্ষেপ, ফ্ল্যাশকার্ড ও রিভিউ</small></h2>
+  <div class="lockmsg">চূড়ান্ত যাচাই শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>মনে রাখো</h3>
+    <ul class="sum" id="sumList"></ul>
+
+    <h3>ফ্ল্যাশকার্ড</h3>
+    <p class="cpnote">কার্ডের প্রশ্নটা পড়ে আগে মুখে বা খাতায় উত্তর বলো, তারপর কার্ডে চাপ দিয়ে উল্টাও। না পারলে "পারিনি" চাপলে কার্ডটা আবার পরে আসবে।</p>
+    <button class="fc" id="fc"></button>
+    <div class="row" style="margin-top:8px;justify-content:space-between"><span class="lbl" id="fcLeft"></span><span class="row"><button class="btn alt" id="fcNo">পারিনি</button><button class="btn" id="fcYes">পেরেছি</button></span></div>
+
+    <h3>কিছুদিন পর আবার যাচাই</h3>
+    <p>আজ যা শিখলে, কয়েক দিনের মধ্যে তার অনেকটা ভুলে যাওয়াই স্বাভাবিক। কিন্তু ঠিক ভুলে যাওয়ার মুখে আবার মনে করলে স্মৃতি অনেক পাকা হয়। নিচের দিনগুলোয় ফিরে এসে রিভিউ দাও।</p>
+    <div class="sched" id="sched"></div>
+    <div class="row"><button class="btn" id="revBtn">এখন রিভিউ দাও</button></div>
+    <div id="rev"></div>
+    <div id="revRes"></div>
+  </div>
+</section>
+
+</div></main>
+
+<style>
+#pop{position:absolute;z-index:50;width:min(340px,calc(100vw - 16px));background:#fff;border:2px solid var(--g);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 14px 14px;font-size:15.5px;line-height:1.7}
+#pop.sheet{position:fixed;left:0;right:0;bottom:0;top:auto!important;width:auto;max-height:62vh;overflow-y:auto;border-radius:16px 16px 0 0;border-width:2px 0 0}
+#pop .pt{font-size:19px;font-weight:700;color:var(--gd);padding-right:36px;line-height:1.35}
+#pop .ps{font-size:13px;color:var(--mut);margin-bottom:6px}
+#pop .pd p{margin:6px 0}
+#pop .px{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:var(--gs);color:var(--gd);font-size:22px;line-height:1}
+#pop svg{width:100%;height:auto;max-height:120px;margin:6px 0}
+</style>
+<div id="pop" role="dialog" aria-live="polite" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const bn=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='montola-c6-sci-ch10-p2-v1';
+let S={step:0,pre:{},res:{},fin:[],done:null,rev:[]};
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const MON=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const addD=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return bn(d)+' '+MON[m-1]};
+
+/* ================= glossary ================= */
+const G={
+shrenikoron:['শ্রেণিকরণ','Classification','মিল দেখে আলাদা আলাদা ভাগে সাজানো।<p>বই গতিকে পাঁচ ভাগে শ্রেণিকরণ করেছে: চলন, ঘূর্ণন, জটিল, পর্যাবৃত্ত আর স্পন্দন।</p>'],
+cholongoti:['চলন গতি','Translational motion','যে গতিতে বস্তুর সকল কণা বা বিন্দু একই সময়ে একই দিকে সমান দূরত্ব অতিক্রম করে।<p>টেবিলের ড্রয়ার টানা, ঢালু তলে বাক্স পিছলে পড়া, লেখার সময় হাতের চলা।</p>'],
+ghurnongoti:['ঘূর্ণন গতি','Rotational motion','যে গতিতে বস্তুর প্রতিটি বিন্দু কেন্দ্রের চারদিকে ভিন্ন ভিন্ন ব্যাসার্ধের বৃত্তাকার পথে চলে।<p>সিলিং ফ্যানের গতি এর উদাহরণ।</p>'],
+jotilgoti:['জটিল গতি','Rolling motion','যে গতিতে ঘূর্ণন আর চলন দুটোই আছে। আরেক নাম ঘূর্ণন চলন গতি।<p>সাইকেলের চাকা, গড়িয়ে যাওয়া বল, ড্রিল মেশিন।</p>'],
+porjabritto:['পর্যাবৃত্ত গতি','Periodic motion','কোনো গতিশীল বস্তু যদি নির্দিষ্ট সময় পর পর একই পথ বারবার অতিক্রম করে, তাহলে সে গতিকে পর্যাবৃত্ত গতি বলে।<p>ঘড়ির কাঁটার গতি। এটা পরের পাঠের বিষয়।</p>'],
+spondongoti:['স্পন্দন গতি','Vibratory motion','যে গতিতে বস্তু একটা অবস্থানের দুই পাশে সমানভাবে চলে। আরেক নাম দোলন গতি।<p>দেয়ালঘড়ির দোলকের গতি। এটাও পরের পাঠের বিষয়।</p>'],
+bindu:['বিন্দু','Point','বস্তুর উপরকার একটা নির্দিষ্ট জায়গা, যেটা চিহ্ন দিয়ে আলাদা করে দেখানো যায়।<p>বাক্সের A বিন্দু ঠেলার পর B বিন্দুতে চলে যায়।</p>'],
+kona:['কণা','Particle','বস্তুর খুব ছোট্ট একটা অংশ।<p>চলন গতিতে বস্তুর সকল কণা সমান দূরত্ব অতিক্রম করে।</p>'],
+dhalutol:['ঢালু তল','Inclined plane','যে তল একদিকে হেলে আছে।<p>ঢালু তল দিয়ে বাক্স পিছলে পড়ার গতি চলন গতি, আর পথটা সরলরেখা।</p>'],
+sorolgoti:['সরল গতি','Rectilinear motion','যখন কোনো বস্তু সরলরেখা বরাবর চলে, তখন তার গতিকে সরল রৈখিক গতি বলে।<p>চলন গতির দুই ভাগের একটা।</p>'],
+bokrogoti:['বক্র গতি','Curvilinear motion','যখন কোনো বস্তু বক্রপথে চলে, তখন তার গতি হয় বক্রগতি।<p>চলন গতির দ্বিতীয় ভাগ।</p>'],
+sorolrekha:['সরলরেখা','Straight line','একদম সোজা রেখা, কোথাও বাঁক নেই।<p>সরলরেখা বরাবর চললে সেই গতির নাম সরল রৈখিক গতি।</p>'],
+ogrosor:['অগ্রসর','Advance','সামনের দিকে এগিয়ে যাওয়া।<p>লেখার সময় হাত কখনো সরলরেখায় অগ্রসর হয়, কখনো বক্ররেখায়।</p>'],
+kendro:['কেন্দ্রবিন্দু','Centre','যে বিন্দুর চারদিকে ঘূর্ণন ঘটে।<p>সিলিং ফ্যানের কেন্দ্রবিন্দু ফ্যানের মাঝখানে। সাইকেলের চাকার কেন্দ্রবিন্দু চাকার মাঝখানে।</p>'],
+besardho:['ব্যাসার্ধ','Radius','কেন্দ্র থেকে বৃত্তের গায়ের দূরত্ব।<p>ফ্যানের ডগার বিন্দুর ব্যাসার্ধ বড়, গোড়ার বিন্দুর ব্যাসার্ধ ছোট।</p>'],
+britto:['বৃত্তাকার পথ','Circular path','বৃত্তের মতো গোল পথ।<p>ঘূর্ণন গতিতে প্রতিটি বিন্দু বৃত্তাকার পথেই চলে।</p>'],
+drill:['ড্রিল মেশিন','Drill machine','দেয়ালে বা কাঠে ফুটো করার যন্ত্র, যার মাথাটা ঘুরতে ঘুরতে ভিতরে ঢোকে।<p>বই ড্রিল মেশিনের গতিকে ঘূর্ণন চলন গতির উদাহরণ বলেছে।</p>']
+};
+const pop=$('#pop');let popFor=null,popT=null;
+const hoverOK=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function openPop(el){
+  const g=G[el.dataset.g];if(!g)return;
+  if(popFor)popFor.classList.remove('on');
+  popFor=el;el.classList.add('on');el.setAttribute('aria-expanded','true');
+  pop.innerHTML=`<button class="px" aria-label="বন্ধ করো">×</button><div class="pt">${g[0]}</div>${g[1]?`<div class="ps">${g[1]}</div>`:''}<div class="pd">${g[2]}</div>`;
+  pop.hidden=false;
+  if(innerWidth<700){pop.className='sheet';pop.style.left='';pop.style.top=''}
+  else{pop.className='';const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+    let x=r.left+scrollX;x=Math.max(8+scrollX,Math.min(x,scrollX+innerWidth-w-12));
+    let y=r.bottom+scrollY+8;if(r.bottom+h+16>innerHeight&&r.top>h+16)y=r.top+scrollY-h-8;
+    pop.style.left=x+'px';pop.style.top=y+'px'}
+}
+function closePop(){pop.hidden=true;if(popFor){popFor.classList.remove('on');popFor.setAttribute('aria-expanded','false')}popFor=null}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.t[data-g]');
+  if(t){e.preventDefault();if(popFor===t&&!pop.hidden)closePop();else openPop(t);return}
+  if(e.target.closest('.px')||!e.target.closest('#pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+if(hoverOK){
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('.t[data-g]');if(t){clearTimeout(popT);if(popFor!==t)openPop(t)}else if(e.target.closest('#pop'))clearTimeout(popT)});
+  document.addEventListener('mouseout',e=>{if(e.target.closest('.t[data-g]')||e.target.closest('#pop')){clearTimeout(popT);popT=setTimeout(()=>{if(!pop.matches(':hover'))closePop()},300)}});
+}
+document.querySelectorAll('.t[data-g]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.type='button'});
+
+/* ================= item banks =================
+ types: mcq (o[0] correct) · tf (v, r[0] correct reason) · num (a, tol, u, h, sol) · open (model, pts) · err (l, bad, ex) · fill (rows: [left,[opts... first correct]], ex) */
+const SEC={s1:'অংশ ১ · চলন গতি',s2:'অংশ ২ · সরল গতি আর বক্র গতি',s3:'অংশ ৩ · ঘূর্ণন গতি',s4:'অংশ ৪ · ঘূর্ণন চলন গতি বা জটিল গতি'};
+const PRE=[
+{id:'p1',q:'সাইকেল চলার সময় তার চাকা দুটো ঠিক কী করে?',
+ o:[['ঘোরে, আবার এগিয়েও যায়'],['শুধু ঘোরে, জায়গা বদলায় না'],['শুধু এগোয়, মোটেই ঘোরে না'],['প্রথমে ঘোরে, তারপর আলাদা করে এগোয়']]},
+{id:'p2',q:'একটা বাক্স ঠেলে নিয়ে গেলে তার সামনের প্রান্ত আর পিছনের প্রান্ত কতটা করে সরে?',
+ o:[['দুটোই সমান'],['সামনের প্রান্ত বেশি সরে, পিছনেরটা কম'],['পিছনের প্রান্ত বেশি সরে, সামনেরটা কম'],['প্রতিবার আলাদা আলাদা হয়, নিয়ম নেই']]},
+{id:'p3',q:'সিলিং ফ্যানের ব্লেডের গোড়ার বিন্দু আর ডগার বিন্দু কোন পথে ঘোরে?',
+ o:[['দুটোই বৃত্তে, তবে আলাদা মাপের'],['দুটোই একই মাপের বৃত্তে ঘোরে'],['গোড়ার বিন্দুটা আসলে ঘোরেই না'],['দুটোই সরলরেখা বরাবর ছুটে চলে যায়']]}
+];
+const CP1=[
+{id:'c11',t:'s1',q:'বাক্স AC-কে ঠেলে নেওয়ার পর A বিন্দু গেল B-তে, আর C বিন্দু গেল D-তে। এতে কী বোঝা যায়?',
+ o:[['বাক্সের সব বিন্দু সমান দূরত্ব সরেছে'],
+    ['সামনের প্রান্তটাই বেশি সরেছে, পিছনেরটা কম','ঠেলা বাক্সে এমন হয় না। সামনের প্রান্ত যত সরে, পিছনের প্রান্তও ঠিক তত সরে।'],
+    ['বাক্সটা ঘুরে গেছে, সেজন্যই বিন্দুর নাম বদলেছে','বাক্সটা ঘোরেনি। সোজা ঠেলে নেওয়া হয়েছে, প্রতিটা বিন্দু একই দিকে সরেছে।'],
+    ['মাঝের বিন্দু একদম সরেনি, শুধু দুই প্রান্ত সরেছে','মাঝের বিন্দুও ঠিক ততটাই সরেছে। মধ্যবিন্দু থেকে মধ্যবিন্দু মেপে দেখলেই পাওয়া যায়।']],
+ ex:'সব বিন্দু একই সময়ে একই দিকে সমান দূরত্ব গেছে বলেই এটা চলন গতি।'},
+{id:'t11',t:'s1',type:'tf',s:'ঢালু তল দিয়ে বাক্স পিছলে পড়ার গতি চলন গতি।',v:true,
+ r:[['বাক্সের সব বিন্দু একই দিকে সমান দূরত্ব যাচ্ছে'],
+    ['বাক্সটা নিচের দিকে নামছে বলে','নিচে নামা না উপরে ওঠা, তা দিয়ে গতির নাম ঠিক হয় না। সব বিন্দু সমান দূরত্ব যাচ্ছে কি না, সেটাই দেখার।'],
+    ['বাক্সটা ঢালের উপর গড়াতে গড়াতে নামছে বলে','পিছলে পড়া আর গড়িয়ে পড়া এক নয়। পিছলে পড়ায় কোনো ঘূর্ণন নেই।']],
+ ex:'বই ঢালু তলে বাক্স পিছলে পড়াকে চলন গতির উদাহরণ বলেছে।'},
+{id:'b11',t:'s1',type:'blank',q:'বই গতিকে মোট ___ ভাগে শ্রেণিকরণ করেছে।',
+ bank:['পাঁচ','তিন','চার','সাত'],
+ ex:'চলন, ঘূর্ণন, জটিল, পর্যাবৃত্ত আর স্পন্দন। মোট পাঁচ রকম।'}
+];
+const CP2=[
+{id:'c21',t:'s2',q:'শ্রেণিকক্ষের এক প্রান্ত থেকে অন্য প্রান্তে এক বন্ধু সোজা হেঁটে গেল, আরেক বন্ধু আঁকাবাঁকা পথে। দুজনের গতি যথাক্রমে কী?',
+ o:[['সরল রৈখিক গতি আর বক্রগতি'],
+    ['বক্রগতি আর সরল রৈখিক গতি','উল্টো হয়ে গেছে। সোজা পথে যে গেল, তার গতিই সরল রৈখিক।'],
+    ['দুজনেরই ঘূর্ণন গতি, কারণ দুজনেই চলছে','চলা মানেই ঘূর্ণন নয়। ঘূর্ণনে বস্তু কেন্দ্রের চারদিকে ঘোরে।'],
+    ['প্রথমজনের চলন গতি, দ্বিতীয়জনের কোনো গতিই নয়','দুজনেরই চলন গতি। পথের চেহারা দেখে তবে সরল না বক্র ঠিক হয়।']],
+ ex:'চলন গতির দুই ভাগ। পথ সরলরেখা হলে সরল, বাঁকা হলে বক্র।'},
+{id:'e21',t:'s2',type:'err',q:'চারটি কথার একটিতে ভুল আছে। কোনটি?',
+ l:['চলন গতিকে সরল গতি আর বক্র গতি, এই দুই ভাগে ভাগ করা যায়।',
+    'বস্তু সরলরেখা বরাবর চললে তার গতিকে সরল রৈখিক গতি বলে।',
+    'বক্রগতি চলন গতির বাইরের একটা আলাদা শ্রেণি।',
+    'লেখার সময় হাত কখনো সোজা, কখনো বাঁকা পথে অগ্রসর হয়।'],
+ bad:2,
+ ex:'বক্রগতি চলন গতিরই একটা ভাগ। আলাদা শ্রেণি নয়।'},
+{id:'t21',t:'s2',type:'tf',s:'টেবিলের ড্রয়ার টেনে বের করার গতি বক্রগতি।',v:false,
+ r:[['ড্রয়ার সোজা সরলরেখা ধরে বেরিয়ে আসে, তাই গতিটা সরল'],
+    ['ড্রয়ার টানলে সেটা ঘুরতে থাকে, তাই ওটা ঘূর্ণন গতি','ড্রয়ার ঘোরে না। সোজা টেনে বের করা হয়।'],
+    ['ড্রয়ারের গতি আসলে কোনো চলন গতিই নয়','বই ড্রয়ারের গতিকে চলন গতির উদাহরণই বলেছে।']],
+ ex:'বই ড্রয়ারের গতিকে চলন গতির উদাহরণ বলেছে, আর তার পথ সরলরেখা।'}
+];
+const CP3=[
+{id:'c31',t:'s3',q:'ঘূর্ণায়মান ফ্যানের ব্লেডের ক, খ আর গ বিন্দু কীভাবে চলে?',
+ o:[['কেন্দ্রের চারদিকে, ভিন্ন ভিন্ন ব্যাসার্ধের বৃত্তে'],
+    ['কেন্দ্রের চারদিকে, তবে তিনটেই একই বৃত্তে','একই বৃত্তে নয়। কেন্দ্র থেকে তিনটের দূরত্ব আলাদা, তাই বৃত্তও আলাদা।'],
+    ['তিনটেই সরলরেখা বরাবর একই দিকে ছুটে যায়','ফ্যানের বিন্দু সরলরেখায় চলে না, বৃত্তাকার পথে ঘোরে।'],
+    ['ডগার বিন্দুটা ঘোরে, গোড়ার বিন্দুটা স্থির থাকে','গোড়ার বিন্দুও ঘোরে। শুধু তার বৃত্তটা ছোট।']],
+ ex:'প্রতিটি বিন্দু কেন্দ্রের চারদিকে ঘোরে, কিন্তু ব্যাসার্ধ আলাদা বলে পথও আলাদা।'},
+{id:'m31',t:'s3',type:'match',q:'বাম পাশের সাথে ডান পাশের মিল করো।',
+ pairs:[['সিলিং ফ্যানের গতি','ঘূর্ণন গতি'],['টেবিলের ড্রয়ারের গতি','চলন গতি'],['আঁকাবাঁকা পথে হাঁটা','বক্রগতি'],['ঢালু তলে বাক্স পিছলে পড়া','সরল গতি']],
+ ex:'চারটেই বইয়ের নিজের উদাহরণ।'},
+{id:'t31',t:'s3',type:'tf',s:'ঘূর্ণন গতিতে বস্তুটা তার জায়গা ছেড়ে এগিয়ে যায়।',v:false,
+ r:[['ঘূর্ণনে বস্তু নিজের কেন্দ্রের চারদিকে ঘোরে, জায়গা ছাড়ে না'],
+    ['বস্তু এগোয় ঠিকই, তবে খুব ধীরে বলে চোখে পড়ে না','ধীরে বা দ্রুত নয়। ঘূর্ণনে এগোনোর ব্যাপারটাই নেই।'],
+    ['ঘূর্ণন আর চলন আসলে একই জিনিসের দুই নাম','এক নয়। দুটো একসাথে হলে তার নাম ঘূর্ণন চলন গতি।']],
+ ex:'সিলিং ফ্যান ঘুরছে, অথচ ছাদের একই জায়গাতেই আছে।'}
+];
+const CP4=[
+{id:'c41',t:'s4',q:'সাইকেলের চাকার গতিকে জটিল গতি বলা হয় কেন?',
+ o:[['এতে ঘূর্ণন আর চলন দুটোই আছে'],
+    ['চাকাটা দেখতে জটিল, তাই নামটাও জটিল','নামটা চেহারা থেকে আসেনি। দুরকম গতি একসাথে থাকে বলেই এই নাম।'],
+    ['চাকা খুব দ্রুত ঘোরে, তাই ধরা কঠিন','দ্রুত না ধীরে, তাতে গতির শ্রেণি বদলায় না।'],
+    ['চাকার কোনো নির্দিষ্ট কেন্দ্রবিন্দু নেই বলে','চাকার কেন্দ্রবিন্দু আছে। তার চারদিকেই চাকা ঘোরে।']],
+ ex:'ঘূর্ণন আর চলন একসাথে কাজ করে, তাই এর আরেক নাম ঘূর্ণন চলন গতি।'},
+{id:'c42',t:'s4',q:'ঘূর্ণন গতি আর ঘূর্ণন চলন গতির মূল পার্থক্য কোথায়?',
+ o:[['ঘূর্ণন চলন গতিতে বস্তু দূরত্বও অতিক্রম করে'],
+    ['ঘূর্ণন গতিতে বস্তু অনেক বেশি দ্রুত ঘোরে','দ্রুতির কথা এখানে আসছেই না। পার্থক্যটা দূরত্ব অতিক্রম করা নিয়ে।'],
+    ['ঘূর্ণন চলন গতিতে বস্তু মোটেই ঘোরে না, শুধু এগোয়','ঘোরে, আর ঘোরার সাথে এগোয়ও। দুটোই আছে।'],
+    ['ঘূর্ণন গতির জন্য কোনো কেন্দ্রবিন্দু লাগে না','লাগে। প্রতিটি বিন্দু সেই কেন্দ্রের চারদিকেই ঘোরে।']],
+ ex:'সিলিং ফ্যান ঘোরে, জায়গা ছাড়ে না। সাইকেলের চাকা ঘোরে, আবার পথও চলে।'},
+{id:'b41',t:'s4',type:'blank',q:'গড়িয়ে যাওয়া বলের গতি আর ড্রিল মেশিনের গতি ___ গতির উদাহরণ।',
+ bank:['ঘূর্ণন চলন','শুধু ঘূর্ণন','শুধু চলন','স্পন্দন'],
+ ex:'দুটোতেই ঘোরা আর এগোনো একসাথে ঘটছে।'}
+];
+const FIN=[
+{id:'f1',t:'s1',q:'চলন গতির সংজ্ঞায় কোন কথাটা থাকতেই হবে?',
+ o:[['সব বিন্দু একই সময়ে একই দিকে সমান দূরত্ব যায়'],
+    ['বস্তুটা সবসময় সরলরেখা ধরে চলে','সরলরেখাতেই চলতে হবে এমন নয়। বক্রপথেও চলন গতি হয়।'],
+    ['বস্তুটা নিজের কেন্দ্রের চারদিকে ঘোরে','এটা ঘূর্ণন গতির কথা।'],
+    ['বস্তুর গতির একটা অংশ বারবার ফিরে আসে','এটা পর্যাবৃত্ত গতির কথা।']],
+ ex:'একই সময়, একই দিক, সমান দূরত্ব। তিনটে শর্তই লাগে।'},
+{id:'f2',t:'s2',type:'blank',q:'বস্তু বক্রপথে চললে তার গতিকে বলে ___ গতি।',
+ bank:['বক্র','সরল','ঘূর্ণন','পর্যাবৃত্ত'],
+ ex:'পথ বাঁকা হলেই বক্রগতি।'},
+{id:'f3',t:'s3',type:'tf',s:'ফ্যানের ব্লেডের প্রতিটি বিন্দু একই ব্যাসার্ধের বৃত্তে ঘোরে।',v:false,
+ r:[['কেন্দ্র থেকে প্রতিটি বিন্দুর দূরত্ব আলাদা, তাই বৃত্তগুলোও আলাদা'],
+    ['ব্লেডগুলো একসাথে ঘোরে, তাই বৃত্তটাও একটাই','একসাথে ঘোরা আর একই বৃত্তে ঘোরা এক কথা নয়।'],
+    ['বিন্দুগুলো আসলে বৃত্তে নয়, সরলরেখায় চলে','ঘূর্ণনে পথটা বৃত্তাকারই হয়।']],
+ ex:'ডগার বিন্দুর বৃত্ত বড়, গোড়ার বিন্দুর বৃত্ত ছোট।'},
+{id:'f4',t:'s4',q:'নিচের কোনটি ঘূর্ণন চলন গতির উদাহরণ?',
+ o:[['গড়িয়ে যাওয়া বল'],
+    ['সিলিং ফ্যান','ফ্যান ঘোরে, কিন্তু জায়গা ছাড়ে না। ওটা ঘূর্ণন গতি।'],
+    ['টেবিলের ড্রয়ার','ড্রয়ার সোজা বেরিয়ে আসে, ঘোরে না। ওটা চলন গতি।'],
+    ['ঢালু তলে পিছলে পড়া বাক্স','পিছলে পড়ায় ঘূর্ণন নেই, তাই ওটাও চলন গতি।']],
+ ex:'বই গড়িয়ে যাওয়া বল আর ড্রিল মেশিনকে ঘূর্ণন চলন গতির উদাহরণ বলেছে।'},
+{id:'f5',t:'s1',type:'err',q:'চারটি কথার একটিতে ভুল আছে। কোনটি?',
+ l:['বই গতিকে পাঁচ ভাগে শ্রেণিকরণ করেছে।',
+    'টেবিলের ড্রয়ারের গতি চলন গতির উদাহরণ।',
+    'চলন গতিতে বস্তুর প্রতিটি বিন্দু আলাদা আলাদা দূরত্ব যায়।',
+    'লেখার সময় হাতের গতি চলন গতির উদাহরণ।'],
+ bad:2,
+ ex:'চলন গতিতে প্রতিটি বিন্দু সমান দূরত্ব যায়। আলাদা নয়।'},
+{id:'f6',t:'s3',q:'মাঠে বাঁশের খুঁটি ধরে তার চারদিকে ঘুরতে থাকলে তোমার গতি কী হবে?',
+ o:[['ঘূর্ণন গতি'],
+    ['চলন গতি','চলন গতিতে সব বিন্দু সমান দূরত্ব যায়। এখানে তা হচ্ছে না।'],
+    ['সরল রৈখিক গতি','পথটা একটা বৃত্ত, সরলরেখা নয়।'],
+    ['স্পন্দন গতি','স্পন্দনে বস্তু একটা অবস্থানের দুই পাশে দোলে। এটা তা নয়।']],
+ ex:'বই এই কাজটাকেই ঘূর্ণন গতির উদাহরণ বলেছে।'},
+{id:'f7',t:'s2',type:'match',q:'বাম পাশের সাথে ডান পাশের মিল করো।',
+ pairs:[['সোজা হেঁটে যাওয়া','সরল রৈখিক গতি'],['আঁকাবাঁকা পথে যাওয়া','বক্রগতি'],['ঢালু তলে বাক্স পিছলানো','সরল গতি'],['সাইকেলের চাকা','ঘূর্ণন চলন গতি']],
+ ex:'পথের চেহারা দেখলেই সরল না বক্র, সেটা বলা যায়।'},
+{id:'f8',t:'s4',type:'tf',s:'ঘূর্ণন চলন গতিতে চাকা নিজের কেন্দ্রবিন্দুর চারদিকে ঘোরে, আর প্রতিবারই কিছুটা দূরত্ব অতিক্রম করে।',v:true,
+ r:[['ঘূর্ণন আর চলন এখানে একসাথে কাজ করছে'],
+    ['চাকা শুধু ঘোরে, দূরত্বটা সাইকেলের কাঠামো যায়','চাকাটাও এগোয়। না এগোলে সাইকেল চলত না।'],
+    ['চাকা শুধু এগোয়, ঘোরাটা চোখের ভুল','চাকা সত্যিই ঘোরে। রিমে একটা দাগ দিলেই চোখে পড়ে।']],
+ ex:'বই বলেছে, এখানে ঘূর্ণন গতি আর চলন গতি একসাথে কাজ করে।'},
+{id:'f9',t:'s1',type:'num',q:'অংশ ১-এর স্লাইডারে বাক্সটা ৬ ঘর ঠেললে বাক্সের পিছনের প্রান্ত কত ঘর সরবে?',a:6,u:'ঘর',
+ h:'চলন গতিতে সব বিন্দু সমান দূরত্ব যায়।',
+ sol:'সামনের প্রান্ত ৬ ঘর গেলে পিছনের প্রান্তও যায় <b>৬ ঘর</b>। মাঝের বিন্দুও ৬ ঘর।'}
+];
+const CQ=[
+{id:'q1',t:'s1',cq:1,lab:'ক.',q:'(জ্ঞান) চলন গতি কাকে বলে?',
+ o:[['যে গতিতে বস্তুর সকল কণা একই সময়ে একই দিকে সমান দূরত্ব অতিক্রম করে'],
+    ['যে গতিতে বস্তু নিজের কেন্দ্রের চারদিকে ঘোরে','এটা ঘূর্ণন গতির সংজ্ঞা।'],
+    ['যে গতিতে ঘূর্ণন আর চলন দুটোই থাকে','এটা জটিল গতির কথা।'],
+    ['যে গতিতে বস্তু একই পথ বারবার অতিক্রম করে','এটা পর্যাবৃত্ত গতির কথা।']],
+ ex:'বইয়ের সংজ্ঞাটা ঠিক এই রকমই।'},
+{id:'q2',t:'s4',cq:1,lab:'খ.',type:'open',q:'(অনুধাবন) চায়ের দোকানের সিলিং ফ্যানের গতি আর মংপ্রুর সাইকেলের চাকার গতি এক নয় কেন, ব্যাখ্যা করো।',
+ pts:['ফ্যান শুধু ঘোরে, জায়গা ছাড়ে না, এটা লিখেছি',
+      'চাকা ঘোরে, আবার দূরত্বও অতিক্রম করে, এটা লিখেছি',
+      'ফ্যানেরটা ঘূর্ণন গতি আর চাকারটা ঘূর্ণন চলন গতি, দুটো নামই লিখেছি'],
+ model:'সিলিং ফ্যান ছাদের একই জায়গায় থেকে শুধু ঘোরে। তার কোনো বিন্দুই জায়গা ছেড়ে এগিয়ে যায় না। এই গতির নাম ঘূর্ণন গতি। সাইকেলের চাকা নিজের কেন্দ্রবিন্দুর চারদিকে ঘোরে ঠিকই, কিন্তু প্রতিবারই কিছুটা দূরত্বও অতিক্রম করে। এখানে ঘূর্ণন গতি আর চলন গতি একসাথে কাজ করে, তাই এর নাম ঘূর্ণন চলন গতি বা জটিল গতি।'},
+{id:'q3',t:'s1',cq:1,lab:'গ.',type:'open',q:'(প্রয়োগ) মংপ্রু বাক্সটা ঠেলে দোকানে ঢোকানোর সময় বাক্সের সামনের প্রান্ত আর পিছনের প্রান্ত কতটা করে সরল? কারণসহ লেখো।',
+ pts:['দুটো প্রান্তই সমান দূরত্ব সরেছে, এটা লিখেছি',
+      'বস্তুর সব বিন্দু একই দিকে সমান দূরত্ব যায়, এই কারণটা লিখেছি',
+      'গতিটার নাম চলন গতি, সেটা লিখেছি'],
+ model:'বাক্সের সামনের প্রান্ত যতটা সরেছে, পিছনের প্রান্তও ঠিক ততটাই সরেছে। মাঝের বিন্দু ধরলেও একই মাপ পাওয়া যাবে। কারণ ঠেলা বাক্সের সকল কণা একই সময়ে একই দিকে সমান দূরত্ব অতিক্রম করে। এই কারণেই বাক্স ঠেলে নেওয়ার গতিকে বলা হয় চলন গতি। বইয়ের ইট-মাপার কাজটাতেও ঠিক এই ফলই পাওয়া যায়।'},
+{id:'q4',t:'s3',cq:1,lab:'ঘ.',type:'open',q:'(উচ্চতর দক্ষতা) উদ্দীপকের তিনটি গতিকে বইয়ের শ্রেণিকরণ অনুযায়ী সাজাও, আর প্রতিটির পক্ষে একটা করে কারণ দাও।',
+ pts:['বাক্স ঠেলাকে চলন গতি বলে কারণসহ দেখিয়েছি',
+      'সিলিং ফ্যানকে ঘূর্ণন গতি বলে কারণসহ দেখিয়েছি',
+      'সাইকেলের চাকাকে ঘূর্ণন চলন গতি বলে কারণসহ দেখিয়েছি',
+      'তিনটের মধ্যে কোনটায় ঘূর্ণন আছে আর কোনটায় নেই, তা আলাদা করে বলেছি'],
+ model:'বাক্স ঠেলাটা চলন গতি, কারণ বাক্সের সব বিন্দু একই সময়ে একই দিকে সমান দূরত্ব গেছে। সিলিং ফ্যানেরটা ঘূর্ণন গতি, কারণ ব্লেডের প্রতিটি বিন্দু কেন্দ্রের চারদিকে ভিন্ন ভিন্ন ব্যাসার্ধের বৃত্তাকার পথে ঘুরছে, আর ফ্যানটা জায়গা ছাড়ছে না। সাইকেলের চাকারটা ঘূর্ণন চলন গতি বা জটিল গতি, কারণ চাকা কেন্দ্রের চারদিকে ঘুরছে আর সেই সাথে দূরত্বও অতিক্রম করছে। বাক্সে ঘূর্ণন নেই, ফ্যানে চলন নেই, আর চাকায় দুটোই আছে।'}
+];
+const ALL=[...CP1,...CP2,...CP3,...CP4,...FIN,...CQ];
+const IT={};ALL.forEach(q=>IT[q.id]=q);
+
+/* ================= progress & gating ================= */
+const NAMES=['অনুমান','অংশ ১','অংশ ২','অংশ ৩','অংশ ৪','চূড়ান্ত','রিভিউ'];
+$('#steps').innerHTML=NAMES.map(()=>'<i></i>').join('');
+function paint(){
+  [...$('#steps').children].forEach((el,i)=>el.className=i<S.step?'on':i===S.step?'now':'');
+  $('#barTxt').textContent=bn(Math.min(S.step+1,7))+'/৭ · '+NAMES[Math.min(S.step,6)];
+  for(let i=0;i<=6;i++)document.getElementById('s'+i).classList.toggle('locked',i>S.step);
+}
+function advance(to,scroll){
+  if(S.step<to){S.step=to;save();paint();
+    if(scroll){const el=document.getElementById('s'+to);setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),350)}}
+}
+paint();
+
+/* ================= pretest ================= */
+(function(){
+  const el=$('#pre');let fired=false;
+  el.innerHTML=PRE.map((q,i)=>`<div class="q" data-id="${q.id}"><p class="qs"><b>${bn(i+1)}.</b> ${q.q}</p><div class="opts">${shuf(q.o.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op${S.pre[q.id]===o.k?' sel':''}" data-k="${o.k}">${o.t}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+  el.onclick=ev=>{const op=ev.target.closest('.op');if(!op)return;const c=op.closest('.q');
+    c.querySelectorAll('.op').forEach(b=>b.classList.remove('sel'));op.classList.add('sel');S.pre[c.dataset.id]=+op.dataset.k;save();
+    const f=c.querySelector('.fb');f.className='fb neu';f.textContent='অনুমান জমা হয়েছে। চাইলে বদলাতে পারো।';
+    if(!fired&&PRE.every(p=>S.pre[p.id]!==undefined)){fired=true;advance(1,true)}};
+})();
+/* ================= assessment engine ================= */
+const CONF=[['sure','নিশ্চিত'],['mid','মোটামুটি'],['guess','আন্দাজে']];
+const confH=()=>`<div class="conf">তুমি কতটা নিশ্চিত? ${CONF.map(c=>`<button class="cf" data-c="${c[0]}">${c[1]}</button>`).join('')}</div><button class="btn sub" disabled>জমা দাও</button>`;
+const opsH=(arr,cls)=>shuf(arr.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op ${cls}" data-k="${o.k}">${o.t}</button>`).join('');
+function cardH(it,i,start){
+  const T=it.type||'mcq',n=it.lab||bn(i+start)+'.';
+  let h=`<div class="q" data-id="${it.id}" data-type="${T}"><p class="qs"><b>${n}</b> `;
+  if(T==='mcq')h+=`${it.q}</p><div class="opts">${opsH(it.o,'mo')}</div>${confH()}`;
+  else if(T==='tf')h+=`<span class="tag tf">সত্য/মিথ্যা</span> "${it.s}"</p><div class="tfrow"><button class="op tfv" data-v="1">সত্য</button><button class="op tfv" data-v="0">মিথ্যা</button></div><div class="t2"><p class="lbl">কেন? সবচেয়ে ভালো কারণটি বাছো:</p><div class="opts">${opsH(it.r,'rs')}</div></div>${confH()}`;
+  else if(T==='num')h+=`<span class="tag nm">গণিত</span> ${it.q}</p><div class="row"><input class="ni" inputmode="decimal" autocomplete="off" aria-label="উত্তর"><span>${it.u||''}</span><button class="btn nsub">যাচাই করো</button></div>`;
+  else if(T==='open')h+=`<span class="tag op">ভেবে লেখো</span> ${it.q}</p><textarea class="ot" placeholder="নিজের ভাষায় লেখো…"></textarea><div class="row" style="margin-top:6px"><button class="btn osub">জমা দাও ও মিলিয়ে দেখো</button></div>`;
+  else if(T==='err')h+=`<span class="tag er">ভুল ধরো</span> ${it.q}</p><div class="opts">${it.l.map((t,k)=>`<button class="op el" data-k="${k}">${bn(k+1)}) ${t}</button>`).join('')}</div>`;
+  else if(T==='blank')h+=`<span class="tag bl">শূন্যস্থান</span> ${it.q.replace('___','<span class="slot">\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0</span>')}</p><div class="bank">${shuf(it.bank.map((w,k)=>({w,k}))).map(x=>`<button class="op bw" data-k="${x.k}">${x.w}</button>`).join('')}</div>`;
+  else if(T==='match')h+=`<span class="tag mt">মিল করো</span> ${it.q}</p><p class="mhint">বাঁ পাশের একটা চাপো, তারপর ডান পাশের মিলটা চাপো।</p><div class="mt2"><div class="mcol">${it.pairs.map((p,k)=>`<button class="op ml" data-k="${k}">${p[0]}</button>`).join('')}</div><div class="mcol">${(()=>{let r,n=0;do{r=shuf(it.pairs.map((p,k)=>({t:p[1],k})))}while(++n<20&&r.every((x,i)=>x.k===i));return r})().map(x=>`<button class="op mr" data-k="${x.k}">${x.t}</button>`).join('')}</div></div>`;
+  else if(T==='fill')h+=`<span class="tag fl">ফ্লোচার্ট পূরণ</span> ${it.q}</p><div class="fflow">${it.rows.map((r,k)=>`<div class="frow"><div class="fn">${r[0]}</div><span class="far">→</span><select class="fs" data-k="${k}" aria-label="সিদ্ধান্ত বাছো"><option value="">বেছে নাও</option>${shuf(r[1].map((o,j)=>({o,j}))).map(x=>`<option value="${x.j}">${x.o}</option>`).join('')}</select></div>`).join('')}</div><button class="btn fsub">যাচাই করো</button>`;
+  return h+`<div class="fb"></div></div>`;
+}
+const parseNum=s=>{s=String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[,\s%]/g,'').replace(/^\+/,'').replace(/[−–]/g,'-');return s===''?NaN:Number(s)};
+function block(el,items,mode,onDone,start){
+  start=start||1;let fired=false;
+  el.innerHTML=items.map((it,i)=>cardH(it,i,start)).join('');
+  const results=()=>[...el.querySelectorAll('.q')].map(c=>({id:c.dataset.id,type:c.dataset.type,ok:c.dataset.ok===''?null:c.dataset.ok==='1',c:c.dataset.conf}));
+  const check=()=>{if(fired)return;if([...el.querySelectorAll('.q')].every(c=>c.dataset.done)){fired=true;onDone&&onDone(results())}};
+  const finish=(c,ok)=>{c.dataset.done=1;c.dataset.ok=ok===null?'':(ok?'1':'0');c.querySelectorAll('.op,.cf,.sub,.nsub,.osub,.fsub,.ni,.ot,.fs').forEach(x=>x.disabled=true);const s=c.querySelector('.sub');if(s)s.classList.add('hide');check()};
+  const rec=(c,it,ok)=>{c.dataset.conf=(c.querySelector('.cf.sel')||{dataset:{}}).dataset.c||'mid';const cf=c.querySelector('.conf');if(cf)cf.classList.add('hide');if(mode!=='rev'){S.res[it.id]={ok,c:c.dataset.conf};save()}};
+  const sureNote=c=>c.dataset.conf==='sure'?'<br><i>তুমি নিশ্চিত ছিলে, তবু ভুল। এটা একটা ভুল ধারণা হতে পারে। মন দিয়ে ব্যাখ্যাটা পড়ো।</i>':'';
+  const ready=c=>{const s=c.querySelector('.sub');if(!s)return;const T=c.dataset.type;const pick=T==='mcq'?c.querySelector('.mo.sel'):(c.querySelector('.tfv.sel')&&c.querySelector('.rs.sel'));s.disabled=!(pick&&(c.dataset.tries||c.querySelector('.cf.sel')))};
+  el.onclick=ev=>{
+    if(ev.target.closest('.t[data-g]'))return;
+    const c=ev.target.closest('.q');if(!c||c.dataset.done)return;
+    const it=IT[c.dataset.id],T=c.dataset.type,tg=ev.target,fb=c.querySelector('.fb');
+    if(T==='mcq'||T==='tf'){
+      const op=tg.closest('.op'),cf=tg.closest('.cf'),sb=tg.closest('.sub');
+      if(op&&!op.disabled){const grp=op.classList.contains('tfv')?'.tfv':op.classList.contains('rs')?'.rs':'.mo';c.querySelectorAll(grp).forEach(b=>b.classList.remove('sel'));op.classList.add('sel');ready(c)}
+      else if(cf){c.querySelectorAll('.cf').forEach(b=>b.classList.remove('sel'));cf.classList.add('sel');ready(c)}
+      else if(sb&&!sb.disabled){
+        if(T==='mcq'){
+          const sel=c.querySelector('.mo.sel'),k=+sel.dataset.k,ok=k===0,first=!c.dataset.tries;
+          if(first){c.dataset.first=ok?'1':'0';rec(c,it,ok)}
+          c.dataset.tries=(+c.dataset.tries||0)+1;
+          if(ok){sel.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> '+it.ex+(first&&c.dataset.conf==='guess'?'<br><i>আন্দাজে ঠিক হয়েছে। ব্যাখ্যাটা আরেকবার পড়ে নাও।</i>':'')}
+          else if(c.dataset.tries==1){sel.classList.add('bad');sel.disabled=true;sel.classList.remove('sel');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> '+(it.o[k][1]||'')+sureNote(c)+'<br>আরেকবার চেষ্টা করো।';sb.disabled=true;return}
+          else{sel.classList.add('bad');c.querySelector('.mo[data-k="0"]').classList.add('ok');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি।</b> '+(it.o[k][1]||'')+'<br><b>সঠিক উত্তর:</b> '+it.o[0][0]+'। '+it.ex}
+          finish(c,c.dataset.first==='1');
+        }else{
+          const tv=c.querySelector('.tfv.sel'),rs=c.querySelector('.rs.sel'),v=tv.dataset.v==='1',k=+rs.dataset.k,okT=v===it.v,okR=k===0,ok=okT&&okR;
+          rec(c,it,ok);
+          tv.classList.add(okT?'ok':'bad');c.querySelector(`.tfv[data-v="${it.v?1:0}"]`).classList.add('ok');rs.classList.add(okR?'ok':'bad');c.querySelector('.rs[data-k="0"]').classList.add('ok');
+          const vt=it.v?'সত্য':'মিথ্যা';
+          if(ok){fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> বাক্যটি '+vt+', আর কারণটিও ঠিক বেছেছ। '+it.ex}
+          else{fb.className='fb bad';fb.innerHTML=(okT?'<b>সত্য/মিথ্যা ঠিক বলেছ, কিন্তু কারণটা ঠিক হয়নি।</b> '+(it.r[k][1]||''):'<b>বাক্যটি আসলে '+vt+'।</b> '+(okR?'কারণটা ঠিক বেছেছ, কিন্তু সিদ্ধান্ত উল্টো দিয়েছ। কারণটা আবার পড়ে মিলিয়ে দেখো।':(it.r[k][1]||'')))+sureNote(c)+'<br><b>সঠিক কারণ:</b> '+it.r[0][0]+'। '+it.ex}
+          finish(c,ok);
+        }
+      }
+    }
+    else if(T==='num'&&tg.closest('.nsub'))subNum(c,it);
+    else if(T==='open'&&tg.closest('.osub')){
+      const txt=c.querySelector('.ot').value.trim();
+      if(txt.length<15){fb.className='fb neu';fb.textContent='আগে নিজে অন্তত এক-দুই বাক্য লেখো। লেখার চেষ্টাটাই আসল শেখা।';return}
+      fb.className='fb neu';fb.innerHTML='<b>নমুনা উত্তর:</b> '+it.model+'<div class="chk" style="margin-top:8px"><b>তোমার উত্তরে কি এগুলো আছে? সৎভাবে টিক দাও:</b>'+it.pts.map(p=>`<label><input type="checkbox">${p}</label>`).join('')+'</div>';
+      finish(c,null);
+    }
+    else if(T==='err'&&tg.closest('.el')){
+      const b=tg.closest('.el'),k=+b.dataset.k,ok=k===it.bad;
+      b.classList.add(ok?'ok':'bad');c.querySelector(`.el[data-k="${it.bad}"]`).classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>ঠিক ধরেছ!</b> ':'<b>এই লাইনটা ঠিক আছে। ভুল আছে '+bn(it.bad+1)+' নম্বর লাইনে।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='blank'&&tg.closest('.bw')){
+      const b=tg.closest('.bw'),k=+b.dataset.k,ok=k===0,sl=c.querySelector('.slot');
+      sl.textContent=it.bank[k];sl.classList.add(ok?'ok':'bad');
+      b.classList.add(ok?'ok':'bad');
+      if(!ok)c.querySelector('.bw[data-k="0"]').classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');
+      fb.innerHTML=(ok?'<b>ঠিক!</b> ':'<b>হয়নি। সঠিক শব্দ: </b>'+it.bank[0]+'। ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='match'&&(tg.closest('.ml')||tg.closest('.mr'))){
+      const b=tg.closest('.op');if(b.disabled||b.classList.contains('ok'))return;
+      if(b.classList.contains('ml')){c.querySelectorAll('.ml').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');return}
+      const L=c.querySelector('.ml.sel');
+      if(!L){fb.className='fb neu';fb.textContent='আগে বাঁ পাশের একটা চাপো।';return}
+      const ok=L.dataset.k===b.dataset.k;
+      if(ok){L.classList.remove('sel');L.classList.add('ok');b.classList.add('ok');L.disabled=b.disabled=true;
+        const left=[...c.querySelectorAll('.ml')].filter(x=>!x.classList.contains('ok')).length;
+        if(left){fb.className='fb ok';fb.innerHTML='<b>মিলেছে!</b> আর '+bn(left)+'টা বাকি।';return}
+        const w=+c.dataset.wrong||0,good=w===0;
+        fb.className='fb '+(good?'ok':'neu');
+        fb.innerHTML=(good?'<b>সবগুলো মিলেছে, একবারেই!</b> ':'<b>সবগুলো মিলেছে।</b> ')+it.ex;
+        if(mode!=='rev'){S.res[it.id]={ok:good,c:'mid'};save()}
+        finish(c,good);
+      }else{
+        c.dataset.wrong=(+c.dataset.wrong||0)+1;
+        b.classList.add('bad');L.classList.remove('sel');
+        setTimeout(()=>b.classList.remove('bad'),600);
+        fb.className='fb bad';fb.innerHTML='<b>এই দুটো মেলে না।</b> আবার দেখো, ‘'+it.pairs[+L.dataset.k][0]+'’-র সাথে কোনটা যায়?';
+      }
+    }
+    else if(T==='fill'&&tg.closest('.fsub')){
+      const ss=[...c.querySelectorAll('.fs')];
+      if(ss.some(s=>s.value==='')){fb.className='fb neu';fb.textContent='আগে সবগুলো ঘর পূরণ করো।';return}
+      let ok=true;
+      ss.forEach(s=>{const r=s.value==='0';s.classList.add(r?'ok':'bad');if(!r){ok=false;s.closest('.frow').insertAdjacentHTML('beforeend',`<div class="fix">সঠিক: ${it.rows[+s.dataset.k][1][0]}</div>`)}});
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>সবগুলো ঠিক!</b> ':'<b>কিছু ঘর ভুল হয়েছে। লাল ঘরের নিচে সঠিক উত্তর দেখো।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+  };
+  el.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target.classList.contains('ni')){const c=ev.target.closest('.q');if(!c.dataset.done)subNum(c,IT[c.dataset.id])}};
+  function subNum(c,it){
+    const inp=c.querySelector('.ni'),x=parseNum(inp.value),fb=c.querySelector('.fb');
+    if(isNaN(x)){fb.className='fb neu';fb.textContent='উত্তর হিসেবে একটা সংখ্যা লেখো (বাংলা বা ইংরেজি অঙ্ক, দুটোই চলবে)।';return}
+    const ok=Math.abs(x-it.a)<=(it.tol||Math.max(1e-6,Math.abs(it.a)*1e-4));
+    const first=!c.dataset.tries;c.dataset.tries=(+c.dataset.tries||0)+1;
+    if(first){c.dataset.first=ok?'1':'0';if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}}
+    if(ok){inp.classList.remove('bad');inp.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b><span class="sol">'+it.sol+'</span>';finish(c,c.dataset.first==='1')}
+    else if(c.dataset.tries==1){inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> <b>সংকেত:</b> '+it.h+'<br>আবার হিসাব করে লেখো।'}
+    else{inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি। ধাপে ধাপে সমাধান দেখো:</b><span class="sol">'+it.sol+'</span>';finish(c,false)}
+  }
+}
+/* ================= sorter ================= */
+function sorter(el,items,bins){
+  el.innerHTML=items.map((it,i)=>`<div class="it" data-i="${i}"><p>${it[0]}</p><div class="bins">${bins.map((b,j)=>`<button data-j="${j}">${b}</button>`).join('')}</div><div class="sf"></div></div>`).join('');
+  el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const it=b.closest('.it');if(it.dataset.done)return;
+    const x=items[+it.dataset.i],j=+b.dataset.j,f=it.querySelector('.sf');
+    if(j===x[1]){b.classList.add('ok');it.dataset.done=1;f.textContent='ঠিক। '+(x[2]||'')}
+    else{b.classList.add('bad');f.textContent='হয়নি। আবার ভাবো। '+(x[3]||'')}};
+}
+
+/* ================= পাঠের নিজস্ব অংশ ================= */
+
+/* ---- পাঠ ২ · গতি কত রকম — নিজস্ব অংশ ---- */
+/* উচ্চতা নিজে জানাতে হয় না: body-র ResizeObserver সেটা করে দেয়।
+   tell() এখান থেকে পাওয়াই যায় না, ডাকলে পুরো ইঞ্জিন মরে যায়। */
+const say = (id, t) => { const e = $('#' + id); if (e) e.innerHTML = t };
+const onSlide = (id, fn) => {
+  const r = $('#' + id), o = $('#' + id + '_o'); if (!r) return null;
+  const run = () => { if (o) o.textContent = bn(r.value); fn(+r.value) };
+  r.addEventListener('input', run); run(); return r;
+};
+
+/* অংশ ১ — বাক্স ঠেলা: A→B আর C→D সবসময় সমান */
+(() => {
+  const box = $('#pbBox'), mb = $('#pbMB'), md = $('#pbMD'), la = $('#pbLA'), lc = $('#pbLC');
+  if (!box) return;
+  onSlide('pbD', v => {
+    const px = v * 20;
+    box.setAttribute('transform', 'translate(' + px + ',0)');
+    mb.setAttribute('transform', 'translate(' + px + ',0)');
+    md.setAttribute('transform', 'translate(' + px + ',0)');
+    la.setAttribute('x2', 60 + px); lc.setAttribute('x2', 140 + px);
+    $('#pbRA').textContent = bn(v) + ' ঘর';
+    $('#pbRC').textContent = bn(v) + ' ঘর';
+    $('#pbRM').textContent = bn(v) + ' ঘর';
+    say('pbSay', v === 0
+      ? 'বাক্সটা এখনো শুরুর জায়গাতেই। স্লাইডার ডানে টানো।'
+      : '<b>তিনটে মাপই ' + bn(v) + ' ঘর।</b> সামনের প্রান্ত, পিছনের প্রান্ত, মাঝের বিন্দু, সবাই সমান দূরত্ব গেছে। এটাই চলন গতি।');
+  });
+})();
+
+/* অংশ ২ক — পথের বাঁক: ০ হলে সরলরেখা, বাড়ালে বক্রপথ */
+(() => {
+  const p = $('#wkPath'), dot = $('#wkDot'), go = $('#wkGo');
+  if (!p) return;
+  let bend = 0, raf = null;
+  const yAt = t => 92 - bend * 4.6 * Math.sin(t * Math.PI * 3);
+  const draw = () => {
+    let d = 'M50 92';
+    for (let i = 1; i <= 42; i++) { const t = i / 42; d += ' L' + (50 + t * 420).toFixed(1) + ' ' + yAt(t).toFixed(1) }
+    p.setAttribute('d', d);
+    dot.setAttribute('cx', 50); dot.setAttribute('cy', 92);
+  };
+  onSlide('wkB', v => {
+    bend = v; draw();
+    say('wkSay', v === 0
+      ? 'বাঁক এখন শূন্য। পথটা একদম সোজা।'
+      : 'পথটা এখন বাঁকা। এই পথে হাঁটলে গতিটা হবে বক্রগতি।');
+  });
+  go.onclick = () => {
+    if (raf) return;
+    const t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / 2600);
+      dot.setAttribute('cx', (50 + t * 420).toFixed(1));
+      dot.setAttribute('cy', yAt(t).toFixed(1));
+      if (t < 1) { raf = requestAnimationFrame(step) }
+      else {
+        raf = null;
+        say('wkSay', bend === 0
+          ? '<b>সোজা পথে পৌঁছে গেল।</b> সরলরেখা বরাবর চলা, তাই এটা সরল রৈখিক গতি।'
+          : '<b>বাঁকা পথে পৌঁছাল।</b> বক্রপথে চলা, তাই এটা বক্রগতি।');
+      }
+    };
+    raf = requestAnimationFrame(step);
+  };
+})();
+
+/* অংশ ২খ — ঢালু তলে বাক্স পিছলে পড়া */
+(() => {
+  const b = $('#slBox'), go = $('#slGo'), re = $('#slRe');
+  if (!b) return;
+  const home = 'translate(56,36) rotate(20.6)', end = 'translate(348,146) rotate(20.6)';
+  const reset = () => { b.style.transition = 'none'; b.setAttribute('transform', home); go.disabled = false; say('slSay', 'বাক্সটা ঢালের মাথায় রাখা আছে।') };
+  go.onclick = () => {
+    go.disabled = true;
+    b.style.transition = 'transform 1.4s cubic-bezier(.5,0,.9,.6)';
+    b.setAttribute('transform', end);
+    setTimeout(() => say('slSay', '<b>নিচে নেমে এল।</b> পথটা একটা সরলরেখা, তাই এটাও সরল গতি।'), 1450);
+  };
+  re.onclick = reset;
+  reset();
+})();
+
+/* অংশ ৩ — সিলিং ফ্যান: তিন বিন্দু, তিন ব্যাসার্ধ */
+(() => {
+  const bl = $('#fnBlades'), run = $('#fnRun');
+  if (!bl) return;
+  const paths = { k: $('#fnPathK'), kh: $('#fnPathKh'), g: $('#fnPathG') };
+  const NAME = { k: 'ক', kh: 'খ', g: 'গ' }, RAD = { k: 'সবচেয়ে ছোট', kh: 'মাঝারি', g: 'সবচেয়ে বড়' };
+  let on = false, raf = null, ang = 0;
+  const spin = () => { ang = (ang + 3.4) % 360; bl.setAttribute('transform', 'rotate(' + ang.toFixed(1) + ' 200 135)'); raf = requestAnimationFrame(spin) };
+  run.onclick = () => {
+    on = !on;
+    run.textContent = on ? 'ফ্যান থামাও' : 'ফ্যান ঘোরাও';
+    run.classList.toggle('on', on);
+    if (on) { if (!raf) spin(); say('fnSay', '<b>ঘুরছে।</b> ফ্যানটা এক জায়গাতেই আছে, অথচ ব্লেডের প্রতিটা বিন্দু ঘুরে চলেছে।') }
+    else { cancelAnimationFrame(raf); raf = null; say('fnSay', 'থামল। এবার যেকোনো বিন্দুর পথ দেখে নাও।') }
+  };
+  document.querySelectorAll('[data-fp]').forEach(btn => {
+    btn.onclick = () => {
+      const k = btn.dataset.fp;
+      document.querySelectorAll('[data-fp]').forEach(x => x.classList.toggle('on', x === btn));
+      Object.keys(paths).forEach(j => paths[j].setAttribute('opacity', j === k ? '1' : '0'));
+      say('fnSay', '<b>' + NAME[k] + ' বিন্দুর পথ</b> একটা বৃত্ত, আর এই বৃত্তটা ' + RAD[k] + '। তিনটে বিন্দু তিন ব্যাসার্ধের বৃত্তে ঘুরছে।');
+    };
+  });
+})();
+
+/* অংশ ৪ — চাকা: ঘূর্ণন, চলন, আর দুটো একসাথে */
+(() => {
+  const g = $('#whG'), sp = $('#whSpin'), re = $('#whRe');
+  if (!g) return;
+  const R = 40, MAX = 360, SPEED = 95;
+  let mode = null, raf = null, x = 0, a = 0, t0 = 0;
+  const TXT = {
+    spin: '<b>শুধু ঘুরছে।</b> লাল ফোঁটাটা ঘুরছে, কিন্তু চাকাটা এক জায়গাতেই আছে। এটা ঘূর্ণন গতি।',
+    slide: '<b>শুধু এগোচ্ছে।</b> লাল ফোঁটাটা মোটেই ঘুরছে না, চাকার সব বিন্দু সমান দূরত্ব যাচ্ছে। এটা চলন গতি।',
+    roll: '<b>ঘুরছে, আবার এগোচ্ছেও।</b> সাইকেলের চাকা ঠিক এভাবেই চলে। ঘূর্ণন আর চলন একসাথে, নাম ঘূর্ণন চলন গতি।'
+  };
+  const paint = () => {
+    g.setAttribute('transform', 'translate(' + x.toFixed(1) + ',0)');
+    sp.setAttribute('transform', 'rotate(' + a.toFixed(1) + ' 80 112)');
+  };
+  const loop = now => {
+    const dt = Math.min(0.05, (now - t0) / 1000); t0 = now;
+    if (mode === 'spin') a += SPEED * dt * 2.1;
+    else if (mode === 'slide') { x += SPEED * dt; if (x > MAX) x = 0 }
+    else if (mode === 'roll') { x += SPEED * dt; a += (SPEED * dt) / R * 180 / Math.PI; if (x > MAX) x = 0 }
+    paint(); raf = requestAnimationFrame(loop);
+  };
+  const stop = () => { if (raf) cancelAnimationFrame(raf); raf = null };
+  document.querySelectorAll('[data-wm]').forEach(btn => {
+    btn.onclick = () => {
+      mode = btn.dataset.wm;
+      document.querySelectorAll('[data-wm]').forEach(x2 => x2.classList.toggle('on', x2 === btn));
+      if (mode !== 'spin') { x = 0 }
+      a = 0; paint(); stop(); t0 = performance.now(); raf = requestAnimationFrame(loop);
+      say('whSay', TXT[mode]);
+    };
+  });
+  re.onclick = () => {
+    stop(); mode = null; x = 0; a = 0; paint();
+    document.querySelectorAll('[data-wm]').forEach(x2 => x2.classList.remove('on'));
+    say('whSay', 'চাকাটা শুরুর জায়গায় ফিরে এল। আবার চালিয়ে দেখো।');
+  };
+})();
+
+/* ---- যাচাই ১–৪ বসানো (এই চারটি লাইন মুছো না) ---- */
+block($('#cp1'),CP1,'cp',()=>advance(2,true));
+block($('#cp2'),CP2,'cp',()=>advance(3,true));
+block($('#cp3'),CP3,'cp',()=>advance(4,true));
+block($('#cp4'),CP4,'cp',()=>advance(5,true));
+
+
+const IDEAS=[
+ "বই গতিকে পাঁচ ভাগে শ্রেণিকরণ করেছে: চলন, ঘূর্ণন, জটিল, পর্যাবৃত্ত আর স্পন্দন",
+ "চলন গতিতে বস্তুর সকল কণা একই সময়ে একই দিকে সমান দূরত্ব অতিক্রম করে",
+ "টেবিলের ড্রয়ার, ঢালু তলে পিছলে পড়া বাক্স আর লেখার সময় হাত, সবই চলন গতি",
+ "চলন গতির দুই ভাগ: সরল গতি আর বক্র গতি",
+ "সরলরেখা বরাবর চললে সরল রৈখিক গতি, বক্রপথে চললে বক্রগতি",
+ "ঘূর্ণন গতিতে প্রতিটি বিন্দু কেন্দ্রের চারদিকে ভিন্ন ভিন্ন ব্যাসার্ধের বৃত্তাকার পথে চলে",
+ "সিলিং ফ্যানের গতি আর বাঁশের খুঁটি ধরে ঘোরা, দুটোই ঘূর্ণন গতি",
+ "যে গতিতে ঘূর্ণন আর চলন দুটোই আছে, সেটাই ঘূর্ণন চলন গতি বা জটিল গতি",
+ "সাইকেলের চাকা, গড়িয়ে যাওয়া বল আর ড্রিল মেশিন, তিনটেই জটিল গতির উদাহরণ"
+];
+const FC=[
+ ["বই গতিকে কয় ভাগে ভাগ করেছে? কী কী?","পাঁচ ভাগে: চলন, ঘূর্ণন, জটিল, পর্যাবৃত্ত আর স্পন্দন গতি।"],
+ ["চলন গতি কাকে বলে?","যে গতিতে বস্তুর সকল কণা একই সময়ে একই দিকে সমান দূরত্ব অতিক্রম করে।"],
+ ["চলন গতির দুটো উদাহরণ বলো।","টেবিলের ড্রয়ারের গতি, আর ঢালু তল দিয়ে বাক্স পিছলে পড়ার গতি।"],
+ ["চলন গতির দুই ভাগ কী কী?","সরল গতি আর বক্র গতি।"],
+ ["সরল রৈখিক গতি কাকে বলে?","বস্তু সরলরেখা বরাবর চললে তার গতিকে সরল রৈখিক গতি বলে।"],
+ ["বক্রগতি কাকে বলে?","বস্তু বক্রপথে চললে তার গতি হয় বক্রগতি।"],
+ ["ঘূর্ণন গতি কাকে বলে?","বস্তুর প্রতিটি বিন্দু কেন্দ্রের চারদিকে ভিন্ন ভিন্ন ব্যাসার্ধের বৃত্তাকার পথে চললে তাকে ঘূর্ণন গতি বলে।"],
+ ["সিলিং ফ্যানের গতি কোন ধরনের?","ঘূর্ণন গতি।"],
+ ["ঘূর্ণন চলন গতি বা জটিল গতি কাকে বলে?","যে গতির ঘূর্ণন ও চলন উভয়ই আছে, সেই গতিকে ঘূর্ণন চলন গতি বলে।"],
+ ["জটিল গতির তিনটে উদাহরণ বলো।","সাইকেলের চাকা, গড়িয়ে যাওয়া বল আর ড্রিল মেশিনের গতি।"]
+];
+/* ================= section 5: free recall + final ================= */
+$('#frList').insertAdjacentHTML('beforeend',IDEAS.map(t=>`<label><input type="checkbox">${t}</label>`).join(''));
+const frCount=()=>{const n=$('#frList').querySelectorAll('input:checked').length;$('#frCount').textContent='তুমি '+bn(IDEAS.length)+'টি মূল কথার মধ্যে '+bn(n)+'টি মনে করে লিখতে পেরেছ।'+(n<Math.ceil(IDEAS.length/2)?' যেগুলো বাদ পড়েছে, প্রশ্নের উত্তর দেওয়ার সময় সেগুলোয় বিশেষ নজর দাও।':'')};
+$('#frList').onchange=frCount;
+$('#frBtn').onclick=()=>{$('#frOut').classList.remove('hide');frCount();if($('#finWrap').classList.contains('hide')){$('#finWrap').classList.remove('hide');startFinal()}};
+
+let finR=null,cqR=null,finDone=false;
+function startFinal(){
+  finR=cqR=null;finDone=false;$('#finRes').innerHTML='';
+  block($('#fin'),shuf(FIN),'fin',r=>{finR=r;finCheck()},1);
+  block($('#cq'),CQ,'fin',r=>{cqR=r;finCheck()});
+}
+const TYPEN={mcq:'বহুনির্বাচনি',tf:'সত্য/মিথ্যা (কারণসহ)',num:'গণিত',blank:'শূন্যস্থান পূরণ',match:'মিলকরণ',err:'ভুল ধরা',fill:'ছক পূরণ'};
+function finCheck(){
+  if(!finR||!cqR||finDone)return;finDone=true;
+  const auto=[...finR,...cqR].filter(r=>r.ok!==null);
+  const tot=auto.length,sc=auto.filter(r=>r.ok).length,need=Math.ceil(tot*0.8);
+  const d=today();S.fin.push({d,sc,tot});if(!S.done)S.done=d;save();
+  const by={};auto.forEach(r=>{const k=r.type in TYPEN?r.type:'mcq';by[k]=by[k]||[0,0];by[k][1]++;if(r.ok)by[k][0]++});
+  const miss=[...new Set(auto.filter(r=>!r.ok).map(r=>IT[r.id].t))].sort();
+  const sureWrong=Object.entries(S.res).filter(([id,v])=>v.c==='sure'&&!v.ok&&IT[id]).map(([id])=>IT[id].q||IT[id].s);
+  const preRows=PRE.map(p=>{const k=S.pre[p.id];return `<div><b>${p.q}</b><br>শুরুতে তোমার অনুমান: ${k===undefined?'দাওনি':p.o[k][0]} ${k===0?'✔':'✘'}<br>সঠিক উত্তর: ${p.o[0][0]}</div>`}).join('');
+  $('#finRes').innerHTML=`<div class="res">
+    <div class="lbl">তোমার ফল (প্রথম চেষ্টায়, নম্বর পাওয়া প্রশ্নগুলো)</div>
+    <div class="score">${bn(sc)}/${bn(tot)}</div>
+    <div class="brk">${Object.entries(by).map(([k,v])=>`<div><b>${bn(v[0])}/${bn(v[1])}</b>${TYPEN[k]}</div>`).join('')}</div>
+    <p>${sc>=need?'<b>অভিনন্দন! এই পাঠে তুমি দক্ষ।</b> এবার নিচের "মনে রাখো" অংশে যাও, আর রিভিউয়ের দিনগুলো মনে রেখো।':'<b>এখনও পুরোপুরি পাকা হয়নি।</b> দক্ষ হতে লাগবে অন্তত '+bn(need)+'টি। নিচের অংশগুলো আরেকবার পড়ে আবার চেষ্টা করো।'}</p>
+    <p class="cpnote">"ভেবে লেখো" প্রশ্নগুলোর নম্বর তুমি নিজে নমুনা উত্তরের সাথে মিলিয়ে দিয়েছ — খাতায় লিখে শিক্ষককে দেখালে আরও ভালো।</p>
+    ${miss.length?`<h3>আরেকবার পড়ো</h3><ul>${miss.map(t=>`<li><a href="#${t}">${SEC[t]}</a></li>`).join('')}</ul>`:''}
+    ${sureWrong.length?`<h3>যেগুলোতে নিশ্চিত ছিলে, তবু ভুল হয়েছে</h3><p class="cpnote">এগুলোই সবচেয়ে জেদি ভুল ধারণা। প্রতিটির সঠিক উত্তর খাতায় নিজের ভাষায় লিখে রাখো।</p><ul>${sureWrong.map(q=>`<li>${q}</li>`).join('')}</ul>`:''}
+    <h3>শুরুর অনুমান বনাম এখন</h3><div class="pv">${preRows}</div>
+    <p class="cpnote">${S.fin.length>1?'এ পর্যন্ত '+bn(S.fin.length)+' বার দিয়েছ · ':''}তারিখ: ${fmtD(d)}। এই ফলাফলের স্ক্রিনশট শিক্ষককে দেখাও।</p>
+    <div class="row"><button class="btn alt" id="finAgain">আবার চূড়ান্ত যাচাই দাও</button></div></div>`;
+  $('#finAgain').onclick=()=>{startFinal();$('#finWrap').scrollIntoView({behavior:'smooth'})};
+  advance(6,false);sched();
+}
+
+/* ================= section 6 ================= */
+$('#sumList').innerHTML=IDEAS.map(t=>`<li>${t}</li>`).join('');
+let deck=shuf(FC.map((c,i)=>i)),flip=false;
+function fcShow(){const c=$('#fc');if(!deck.length){c.className='fc';c.textContent='সব কার্ড পেরেছ! আবার খেলতে চাপো।';$('#fcLeft').textContent='';return}
+  const x=FC[deck[0]];c.className='fc'+(flip?' back':'');c.textContent=flip?x[1]:x[0];$('#fcLeft').textContent='বাকি কার্ড: '+bn(deck.length)}
+$('#fc').onclick=()=>{if(!deck.length){deck=shuf(FC.map((c,i)=>i));flip=false}else flip=!flip;fcShow()};
+$('#fcYes').onclick=()=>{if(deck.length){deck.shift();flip=false;fcShow()}};
+$('#fcNo').onclick=()=>{if(deck.length){deck.push(deck.shift());flip=false;fcShow()}};
+fcShow();
+function sched(){
+  if(!S.done){$('#sched').innerHTML='';return}
+  const td=today();
+  $('#sched').innerHTML=[[1,'১ দিন পর'],[7,'৭ দিন পর'],[21,'২১ দিন পর']].map(([n,l])=>{const d=addD(S.done,n);const done=S.rev.some(r=>r.d>=d);const due=!done&&d<=td;
+    return `<div class="${done?'done':due?'due':''}"><b>${l}</b>${fmtD(d)}<br>${done?'সম্পন্ন ✔':due?'আজই দাও':'আসছে'}</div>`}).join('');
+}
+const POOL=ALL.filter(q=>!q.cq&&['mcq','tf','num',undefined].includes(q.type));
+$('#revBtn').onclick=()=>{
+  $('#revRes').innerHTML='';
+  const pick=[...shuf(POOL.filter(q=>!q.type)).slice(0,2),...shuf(POOL.filter(q=>q.type==='tf')).slice(0,2),...shuf(POOL.filter(q=>q.type==='num')).slice(0,2)];
+  const n=pick.length;
+  block($('#rev'),shuf(pick),'rev',r=>{const sc=r.filter(x=>x.ok).length;S.rev.push({d:today(),sc});save();sched();
+    $('#revRes').innerHTML=`<div class="res"><div class="lbl">রিভিউ ফল</div><div class="score">${bn(sc)}/${bn(n)}</div><p>${sc>=n-1?'ভালো মনে আছে!':'যেগুলো ভুল হয়েছে, সেই অংশ আরেকবার পড়ে নাও।'} প্রতিবার রিভিউতে প্রশ্নগুলো আলাদা আসবে।</p></div>`});
+  $('#rev').scrollIntoView({behavior:'smooth',block:'start'});
+};
+sched();
+if(S.step>=6&&S.done){$('#frOut').classList.remove('hide');$('#finWrap').classList.remove('hide');startFinal()}
+}
+</script>
+
+<script>
+/* Montola: iframe-এ বসলে নিজের উচ্চতা বাইরে জানায়।
+   body মাপি, documentElement নয় — documentElement কখনো iframe-এর
+   নিজের উচ্চতার চেয়ে ছোট হয় না, তাই পাঠ ছোট হলেও কমত না। */
+(function(){
+  if(window.parent===window)return;
+  function tell(){
+    var b=document.body,cs=getComputedStyle(b);
+    var h=b.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);
+    parent.postMessage({montolaLessonHeight:Math.ceil(h)},'*');
+  }
+  new ResizeObserver(tell).observe(document.body);
+  addEventListener('load',tell);
+  tell();
+})();
+</script>
+</body>
+</html>

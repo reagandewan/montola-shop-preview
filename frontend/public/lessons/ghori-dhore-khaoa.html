@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ঘড়ি ধরে খাওয়া</title>
+<meta name="lesson:class" content="৫">
+<meta name="lesson:subject" content="বিজ্ঞান">
+<meta name="lesson:chapter" content="অধ্যায় ৩ · খাদ্য">
+<meta name="lesson:summary" content="সকাল আটটা, বেলা সাড়ে বারোটা, সন্ধ্যা সাতটা আর মাঝে চার ঘণ্টার বিরতি। সময় মেনে খাওয়ার পাঠ।">
+<meta name="lesson:order" content="3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* বাংলা অঙ্কের জন্য Noto Sans Bengali (OFL) — Hind Siliguri-তে ১ ও ৯ প্রায় একরকম দেখায় */
+@font-face{font-family:'BnNum';src:url(/lesson-assets/bn-digits.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+09E6-09EF}
+svg text{font-family:'BnNum','Hind Siliguri',sans-serif}
+:root{color-scheme:light;--g:#2E7D32;--gd:#1B5E20;--gs:#E8F5E9;--ink:#1A1A1A;--mut:#5b6b5d;--bad:#B71C1C;--bads:#FDECEA;--org:#E65100;--orgs:#FFF3E0;--line:#d7e5d8;--pr:#E53935;--ne:#78909C;--el:#1E88E5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#F4F8F4;color:var(--ink);font:500 17px/1.8 'BnNum','Hind Siliguri',sans-serif;overflow-x:clip}
+h1,h2,h3,b,strong,.lbl{font-weight:700}
+button{font:inherit;cursor:pointer;color:var(--ink);-webkit-text-fill-color:currentColor}
+input,select,textarea{color:var(--ink);background-color:#fff}
+.cf,.chip,.ordpick button,.sorter .bins button{color:var(--ink)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #F9A825;outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(max-width:600px){.wrap{padding:0 14px}}
+.t{display:inline;border:0;background:none;padding:0;margin:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline dotted var(--g) 2px;text-underline-offset:4px;cursor:help}
+.t:hover,.t.on{color:var(--gd);background:var(--gs);border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* হেডার এক সারিতে, পুরো প্রস্থ জুড়ে — শুধু শ্রেণি, বিষয়, অধ্যায় আর পাঠের নাম */
+.crumb{color:var(--g);font-weight:700;font-size:14px;line-height:1.5}
+@media(max-width:600px){.crumb{font-size:12.5px}}
+</style>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--gd);color:#fff;font-size:13px}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-top:7px;padding-bottom:7px}
+.steps{display:flex;gap:4px;flex:1}
+.steps i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}
+.steps i.on{background:#A5D6A7}
+.steps i.now{background:#F9A825}
+#barTxt{white-space:nowrap;font-weight:700}
+</style>
+<div class="bar"><div class="wrap"><div class="steps" id="steps"></div><span id="barTxt"></span></div></div>
+
+<style>
+.hero{background:var(--g);color:#fff;padding:26px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center}
+.hero h1{font-size:clamp(30px,7vw,44px);line-height:1.12;margin:0 0 10px}
+.hero p{margin:0 0 10px;color:#E8F5E9}
+.goals{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.goals ul{margin:4px 0 0;padding-left:20px}
+@media(max-width:560px){.hero .wrap{grid-template-columns:1fr}.hero svg{width:120px;justify-self:center;order:-1}}
+</style>
+<section class="hero">
+  <div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <p class="crumb">শ্রেণি ৫ · বিজ্ঞান · অধ্যায় ৩ · খাদ্য · পাঠ ৩</p>
+      <h1>ঘড়ি ধরে খাওয়া</h1>
+      <p class="sub">কী খাচ্ছ সেটা তো আছেই। কখন খাচ্ছ, কত পরপর খাচ্ছ, বই বলছে সেটাও ঠিক ততটাই দরকারি।</p>
+      <div class="goals">
+        <b>এই পাঠ শেষে তুমি পারবে</b>
+        <ul><li>তিন বেলার খাবারের সঠিক সময় বলতে</li><li>দুই বেলার মাঝে কত বিরতি লাগে আর কেন লাগে তা বলতে</li><li>নিয়মিত আর অনিয়মিত খাওয়ার ফল আলাদা করে দেখাতে</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+main{padding:18px 0 10px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 20px;overflow:hidden}
+.sec>h2{margin:0;background:var(--gs);color:var(--gd);font-size:20px;line-height:1.35;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sec>h2 small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.bd{padding:6px 16px 16px}
+.lockmsg{display:none;padding:14px 16px;color:var(--mut);font-size:15px}
+.sec.locked .bd{display:none}.sec.locked .lockmsg{display:block}.sec.locked>h2{background:#f1f3f1;color:#8a968b}
+p{margin:10px 0}
+.box{border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.box.tip{background:var(--gs);border-left:5px solid var(--g)}
+.box.warn{background:var(--orgs);border-left:5px solid var(--org)}
+.box.big{background:#FFFDE7;border-left:5px solid #F9A825}
+h3{font-size:18px;color:var(--gd);margin:20px 0 4px}
+.lbl{font-size:14px;color:var(--gd)}
+.btn{min-height:44px;border:0;border-radius:10px;background:var(--g);color:#fff;padding:8px 16px;font-weight:700}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn:disabled{background:#c9d3ca;color:#fff;border-color:#c9d3ca;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:100px;font:500 16px/1.7 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:10px}
+.hide{display:none!important}
+.fig{margin:14px 0;background:#FAFCFA;border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:13.5px;color:var(--mut);text-align:center;margin-top:6px;line-height:1.5}
+.flow{display:flex;flex-direction:column;margin:4px 0}
+.flow .n{border:2px solid var(--g);border-radius:10px;padding:7px 12px;background:#fff;font-size:15.5px;line-height:1.6}
+.flow .n.q{background:var(--gd);color:#fff;border-color:var(--gd)}
+.flow .n.x{border-color:var(--org);background:var(--orgs)}
+.flow .n.ok{background:#C8E6C9}
+.flow .ar{text-align:center;color:var(--g);font-weight:700;font-size:13.5px;line-height:1.35;padding:2px 0}
+.flow .ar::before{content:'↓';display:block;font-size:20px;line-height:1.1}
+.flow .br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.flow .br .n{height:100%}
+</style>
+<style>
+/* ---- শ্রেণি ৫ · খাদ্য ---- */
+:root{--n-shorkora:#A8761C;--n-amish:#A4463B;--n-sneho:#8A6334;--n-bhitamin:#3C7A42;--n-khonij:#51708C;--n-pani:#2A7C91;}
+.sec .bd p,.sec .bd li{font-size:18px;line-height:1.9}
+.sec .bd>p,.sec .bd>ul,.sec .bd>ol{max-width:33em}
+.sec .bd p{margin:0 0 14px}
+.big{font-size:20px;line-height:1.72;font-weight:600;color:#1B4D23;
+  background:#EEF6EE;border-left:5px solid var(--g);border-radius:0 10px 10px 0;
+  padding:13px 16px;margin:0 0 18px!important;max-width:none!important}
+.chkbox{margin-top:24px;border-top:2px solid var(--line);padding-top:12px}
+.chkbox>b{display:inline-block;background:var(--gd);color:#fff;border-radius:999px;
+  padding:3px 15px;font-size:14.5px;margin-bottom:6px}
+/* ছয় উপাদানের চিহ্ন */
+.nc{display:inline-flex;align-items:center;gap:5px;vertical-align:-4px;
+  padding:1px 9px 1px 6px;border-radius:999px;white-space:nowrap;
+  color:var(--nc,#333);background:color-mix(in srgb,var(--nc,#333) 10%,#fff);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--nc,#333) 26%,#fff)}
+.nc b{font-weight:600;font-size:.92em;color:inherit}
+.nc .ng{flex:0 0 auto}
+.nc[data-n=shorkora],.nmap li[data-n=shorkora]{--nc:var(--n-shorkora)}.nc[data-n=amish],.nmap li[data-n=amish]{--nc:var(--n-amish)}.nc[data-n=sneho],.nmap li[data-n=sneho]{--nc:var(--n-sneho)}.nc[data-n=bhitamin],.nmap li[data-n=bhitamin]{--nc:var(--n-bhitamin)}.nc[data-n=khonij],.nmap li[data-n=khonij]{--nc:var(--n-khonij)}.nc[data-n=pani],.nmap li[data-n=pani]{--nc:var(--n-pani)}
+.nmap{margin:0 0 20px;padding:13px 14px 11px;background:#fff;border:1px solid #DCE8DC;border-radius:12px}
+.nmt{margin:0 0 10px!important;font-size:14.5px!important;font-weight:600;color:#3d5440;line-height:1.5!important}
+.nmt i{font-weight:400;color:#7a8a7c;font-style:normal}
+.nmap ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.nmap li{display:flex;flex-direction:column;align-items:center;gap:5px;
+  font-size:12.5px!important;line-height:1.3!important;text-align:center;font-weight:600}
+.nmap li span{display:grid;place-items:center;width:40px;height:40px;border-radius:11px}
+.nmap li.on{color:var(--nc)}
+.nmap li.on span{background:color-mix(in srgb,var(--nc) 12%,#fff);
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--nc) 40%,#fff)}
+.nmap li.off{color:#AEB8AF}
+.nmap li.off span{background:#F2F5F2;box-shadow:inset 0 0 0 1.5px #E2E8E2}
+@media(max-width:560px){.nmap ul{grid-template-columns:repeat(3,1fr);gap:9px}}
+/* সিমুলেশনের জবাব */
+.fbk{background:#F7FAF7;border:1px solid var(--line);border-left:4px solid var(--g);
+  border-radius:0 10px 10px 0;padding:10px 13px;margin:6px 0 16px!important;
+  font-size:16.5px!important;line-height:1.7!important;min-height:1.7em;max-width:none!important}
+/* বেছে নেওয়ার বোতাম */
+.pbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.pb{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:999px;
+  padding:6px 16px;font:inherit;color:var(--ink);line-height:1.4}
+.pb.on{border-color:var(--gd);background:var(--gd);color:#fff}
+.pb:disabled{opacity:.45}
+/* কার্ড */
+.cdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:10px;margin:6px 0 14px}
+.cd{display:flex;flex-direction:column;gap:6px;text-align:left;padding:12px 13px;
+  border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:inherit}
+.cd b{font-size:16px;font-weight:600;line-height:1.45}
+.cd span{font-size:13.5px;color:#8a968b;line-height:1.5}
+.cd.on{border-color:var(--g);background:#F3F8F3}
+.cd.on span{color:#39643d}
+/* স্লাইডার */
+.rngrow{display:flex;align-items:center;gap:12px;margin:10px 0 2px}
+.rngrow input[type=range]{flex:1;min-width:110px;height:36px;accent-color:var(--g)}
+.rngv{font-weight:700;color:var(--gd);min-width:6.4em;text-align:right;font-size:17px}
+.rngc{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:0 0 8px!important}
+/* মাপকাঠি */
+.mtr{display:grid;gap:8px;margin:8px 0 14px}
+.mrow{display:grid;grid-template-columns:8em minmax(0,1fr) 3.6em;gap:9px;align-items:center;font-size:15px}
+.mbar{height:14px;border-radius:7px;background:#ECF0EC;overflow:hidden}
+.mbar i{display:block;height:100%;width:0;background:var(--g);border-radius:7px;transition:width .45s,background .45s}
+.mrow em{font-style:normal;text-align:right;font-weight:700;color:var(--gd);font-size:14.5px}
+@media(max-width:430px){.mrow{grid-template-columns:7em minmax(0,1fr) 3.2em;font-size:14px}}
+/* ছবি আর তার গায়ের নাম */
+.scene{position:relative;margin:4px 0 14px}
+.scene svg{display:block;width:100%;height:auto;border-radius:12px}
+.scene .slb{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:700;
+  background:#fff;padding:3px 9px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.hot{cursor:pointer}
+/* ধারণাচিত্র */
+.cmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin:8px 0 12px}
+.cmap .hub{grid-column:1/-1;text-align:center;background:var(--gd);color:#fff;
+  border-radius:12px;padding:10px 12px;font-weight:700;font-size:17px}
+.cmap .bx{border:1.5px dashed #c6d3c7;border-radius:12px;padding:11px 12px;min-height:66px;
+  font:inherit;font-size:15px;line-height:1.5;background:#fff;color:#9aa69b;cursor:pointer;text-align:left}
+.cmap .bx.on{border-style:solid;border-color:var(--g);background:#F3F8F3;color:var(--ink);font-weight:600}
+/* বইয়ের ছক */
+.t18 td .pb{min-height:38px;padding:3px 13px;font-size:14.5px}
+.tnote{font-size:14.5px!important;color:var(--mut);margin:4px 0 14px!important}
+.sec .bd .q p,.sec .bd .qs{font-size:17.5px;line-height:1.75}
+.op{font-size:16.5px}
+@media(max-width:430px){.sec .bd p,.sec .bd li{font-size:17px;line-height:1.85}
+  .big{font-size:18.5px;padding:11px 13px}.op{font-size:16px}}
+</style><main><div class="wrap">
+
+<style>
+.q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#fff}
+.qs{margin:0 0 8px;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--g);border-radius:10px;padding:0 8px;margin-right:4px;vertical-align:2px}
+.tag.tf{background:#6A1B9A}.tag.nm{background:#1565C0}.tag.op{background:var(--org)}.tag.er{background:var(--bad)}.tag.fl{background:#00838F}
+.opts{display:grid;gap:8px}
+.op{text-align:left;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:var(--ink)}
+.op.sel{border-color:var(--g);background:var(--gs)}
+.op.ok{border-color:var(--g);background:#C8E6C9}
+.op.bad{border-color:var(--bad);background:var(--bads)}
+.op:disabled{cursor:default;color:var(--ink)}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.tfrow .op{text-align:center;font-weight:700}
+.t2 .lbl{margin:4px 0}
+.conf{margin:10px 0 6px;font-size:14px;color:var(--mut)}
+.cf{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:14px;margin:4px 4px 0 0}
+.cf.sel{border-color:var(--gd);background:var(--gd);color:#fff}
+.ni{width:150px;min-height:44px;font:600 18px 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:6px 10px}
+.ni.ok{border-color:var(--g);background:#C8E6C9}.ni.bad{border-color:var(--bad);background:var(--bads)}
+.fflow{display:grid;gap:8px;margin:8px 0}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.3fr);gap:6px;align-items:center}
+.frow .fn{border:2px solid var(--g);border-radius:10px;padding:6px 10px;font-size:15px;background:#fff}
+.frow .far{text-align:center;color:var(--g);font-weight:700}
+.fs{width:100%;min-height:44px;font:500 15px 'BnNum','Hind Siliguri',sans-serif;border:2px dashed #00838F;border-radius:10px;padding:4px 6px;background:#E0F7FA}
+.fs.ok{border:2px solid var(--g);background:#C8E6C9}.fs.bad{border:2px solid var(--bad);background:var(--bads)}
+.fix{grid-column:1/-1;font-size:14px;color:var(--bad)}
+@media(max-width:480px){.frow{grid-template-columns:1fr}.frow .far{transform:rotate(90deg)}}
+.fb{margin-top:8px;font-size:15.5px;border-radius:10px}
+.fb:not(:empty){padding:10px 12px}
+.fb.ok{background:#E8F5E9;border-left:5px solid var(--g)}
+.fb.bad{background:var(--bads);border-left:5px solid var(--bad)}
+.tag.bl{background:#E8F0FB;color:#2F74C0}.tag.mt{background:#F0EAF7;color:#7B5EA7}
+.slot{display:inline-block;min-width:92px;border-bottom:3px solid var(--g);margin:0 4px;text-align:center;font-weight:700;line-height:1.3}
+.slot.ok{color:#1B5E20;border-color:#1B5E20}.slot.bad{color:#B3261E;border-color:#B3261E}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bank .bw{flex:0 1 auto;padding:9px 16px;border-radius:999px}
+.mhint{margin:2px 0 8px;font-size:.88em;color:#5a6b5c}
+.mt2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mcol .op{width:100%;text-align:left;margin:0}
+.mcol .op.sel{outline:3px solid var(--g);outline-offset:1px}
+@media(max-width:430px){.mt2{gap:6px}.mcol .op{padding:9px 10px;font-size:.93em}}
+.fb.neu{background:#F3F6F3}
+.fb .sol{display:block;margin-top:6px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.cphead{display:flex;align-items:center;gap:8px;margin-top:20px;background:var(--gd);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.cpnote{font-size:14px;color:var(--mut);margin:6px 0 0}
+.chk label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:16px}
+.chk input{width:22px;height:22px;margin-top:5px;flex:none;accent-color:var(--g)}
+</style>
+<style>
+.sorter .it{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.sorter .it p{margin:0 0 6px}
+.sorter .bins{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bins button{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 14px;font-size:15px}
+.sorter .bins button.ok{background:#C8E6C9;border-color:var(--g)}
+.sorter .bins button.bad{background:var(--bads);border-color:var(--bad)}
+.sorter .sf{font-size:14.5px;margin-top:6px}
+</style>
+<section class="sec" id="s0">
+  <h2>শুরুর আগে: তোমার অনুমান<small>৩টি প্রশ্ন · নম্বর নেই</small></h2>
+  <div class="bd">
+    <p>পড়া শুরুর আগে নিচের তিনটি প্রশ্নের উত্তর আন্দাজ করো। ভুল হলে কিছু যায় আসে না। উত্তর এখন দেখাব না; পাঠের শেষে নিজের আন্দাজের সাথে মিলিয়ে দেখবে।</p>
+    <div id="pre"></div>
+  </div>
+</section>
+
+<style>
+.atomwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;margin:12px 0}
+@media(max-width:620px){.atomwrap{grid-template-columns:1fr}}
+.atombox{border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px;display:flex;justify-content:center}
+.atombox svg{width:100%;max-width:280px;height:auto}
+.cfg{font:900 30px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd);letter-spacing:2px;text-align:center;margin:6px 0}
+.cfgrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:10px 0}
+.cfgrow div{border:1px solid var(--line);border-radius:10px;padding:7px 8px;text-align:center;background:#fff}
+.cfgrow b{display:block;font:900 22px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.cfgrow span{font-size:13px;color:var(--mut)}
+.cfgrow .full{background:#E8F5E9;border-color:var(--g)}
+.zpick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.zpick button{min-width:46px;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:9px;font-weight:700;color:var(--ink)}
+.zpick button.on{border-color:var(--gd);background:var(--gd);color:#fff}
+.ncalc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.ncalc button{min-height:60px;border:2px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);font-size:15px;line-height:1.4}
+.ncalc button.on{border-color:var(--gd);background:#E8F5E9}
+.ncalc b{display:block;font:900 20px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.t18{width:100%;border-collapse:collapse;font-size:15px}
+.t18 th,.t18 td{border:1px solid var(--line);padding:6px 7px;text-align:center}
+.t18 th{background:var(--gs);color:var(--gd);font-size:14px}
+.t18 td:first-child{text-align:left}
+.t18 input{width:100%;min-width:62px;min-height:38px;border:2px solid var(--line);border-radius:7px;text-align:center;font:600 15px 'Hind Siliguri',sans-serif;color:var(--ink);background:#FAFCFA}
+.t18 input.ok{border-color:var(--g);background:#C8E6C9}
+.t18 input.bad{border-color:var(--bad);background:var(--bads)}
+.t18 tr.given td{background:#F4FAF4;font-weight:700;color:var(--gd)}
+.wrapx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+</style>
+<section class="sec locked" id="s1">
+  <h2>অংশ ১ · নিয়ম না মানলে<small>কখন খাচ্ছি, শরীর সেটাও টের পায়</small></h2>
+  <div class="lockmsg">ওপরের অনুমান-প্রশ্নগুলোর উত্তর দিলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="big">ভালো খাবার খেলেই হলো না। কখন খাচ্ছ, কত পরপর খাচ্ছ, সেটাও শরীরের কাছে বড়ো কথা।</p>
+<p>সুস্থ থাকার জন্য শুধু সুষম আর পুষ্টিকর খাবার খেলেই চলবে না। সেগুলো কখন খাই, কতক্ষণ পরপর খাই, দিনে কতবার খাই, সেটাও দেখার বিষয়।</p>
+<p>আমরা অনেকেই খাবার গ্রহণের কোনো নিয়ম মানি না। যখন মনে হয় তখন খাই, বা একেক দিন একেক সময়ে খাই। আবার অনেকক্ষণ না খেয়েও থাকি।</p>
+<p>নিচে দুটো দিন পাশাপাশি চালিয়ে দেখো।</p>
+<div class="scene">
+<svg viewBox="0 0 360 150" role="img" aria-label="একটি দিনের সময়রেখায় খাবারের সময়">
+ <rect width="360" height="150" fill="#F7FAF7"/>
+ <path d="M28 96 H334" stroke="#B9C6BA" stroke-width="4" stroke-linecap="round"/>
+ <g font-size="11" fill="#7a8a7c" text-anchor="middle">
+  <text x="30" y="118">ভোর ৬টা</text><text x="105" y="118">সকাল ১০টা</text>
+  <text x="181" y="118">দুপুর ২টা</text><text x="257" y="118">সন্ধ্যা ৬টা</text><text x="332" y="118">রাত ১০টা</text>
+ </g>
+ <g id="dayDots"></g>
+ <text id="dayTitle" x="180" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#3d5440">কোনো দিন এখনো চালানো হয়নি</text>
+</svg>
+</div>
+<div class="row"><button class="btn" id="runGood">নিয়ম মেনে দিন</button><button class="btn alt" id="runBad">এলোমেলো দিন</button></div>
+<p class="fbk" id="runSay">দুটো বোতামের একটা চেপে দিনটা চালাও।</p>
+<p>বিদ্যালয়ের যেমন নির্দিষ্ট <button class="t" data-g="somoyshuchi">সময়সূচি</button> আছে, খাদ্য গ্রহণেরও তেমনি নির্দিষ্ট সময় আছে। সেই সময়সূচি মেনে খেলে শরীর সুস্থ থাকে।</p>
+<p>গবেষণায় দেখা গেছে, <button class="t" data-g="oporimito">অপরিমিত</button> আর <button class="t" data-g="bishrinkhol">বিশৃঙ্খল</button> খাদ্যাভ্যাস নানা রকম <button class="t" data-g="shastthojhuki">স্বাস্থ্যঝুঁকি</button> বাড়ায়।</p>
+
+  <div class="chkbox"><b>যাচাই ১</b><div id="cp1"></div></div>
+  </div>
+</section><section class="sec locked" id="s2">
+  <h2>অংশ ২ · তিন বেলার সময়<small>সকাল আটটা, সাড়ে বারোটা, সন্ধ্যা সাতটা</small></h2>
+  <div class="lockmsg">যাচাই ১ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="big">সকালের খাবার ৮টার মধ্যে, দুপুরের খাবার সাড়ে ১২টা থেকে ১টা, রাতের খাবার সন্ধ্যা ৭টার মধ্যে।</p>
+<p>বই তিন বেলার সময় ধরে ধরে বলে দিয়েছে। নিচের ঘড়িতে একটা বেলা বেছে নাও, তারপর কাঁটা ঘুরিয়ে সময় ঠিক করো। ঘড়ি বলে দেবে সময়টা ঠিক হলো কি না।</p>
+<div class="pbs" id="mealBtns">
+ <button class="pb on" data-m="0">সকালের খাবার</button>
+ <button class="pb" data-m="1">দুপুরের খাবার</button>
+ <button class="pb" data-m="2">রাতের খাবার</button>
+</div>
+<div class="scene" style="max-width:260px;margin-inline:auto">
+<svg viewBox="0 0 220 220" role="img" aria-label="ঘড়িতে খাবারের সময়">
+ <rect width="220" height="220" fill="#F7FAF7"/>
+ <circle cx="110" cy="110" r="78" fill="#fff" stroke="#8E9D8F" stroke-width="3"/><path d="M110.0 44.0 L110.0 37.0" stroke="#8E9D8F" stroke-width="3.5" stroke-linecap="round"/><path d="M143.0 52.8 L146.5 46.8" stroke="#8E9D8F" stroke-width="2" stroke-linecap="round"/><path d="M167.2 77.0 L173.2 73.5" stroke="#8E9D8F" stroke-width="2" stroke-linecap="round"/><path d="M176.0 110.0 L183.0 110.0" stroke="#8E9D8F" stroke-width="3.5" stroke-linecap="round"/><path d="M167.2 143.0 L173.2 146.5" stroke="#8E9D8F" stroke-width="2" stroke-linecap="round"/><path d="M143.0 167.2 L146.5 173.2" stroke="#8E9D8F" stroke-width="2" stroke-linecap="round"/><path d="M110.0 176.0 L110.0 183.0" stroke="#8E9D8F" stroke-width="3.5" stroke-linecap="round"/><path d="M77.0 167.2 L73.5 173.2" stroke="#8E9D8F" stroke-width="2" stroke-linecap="round"/><path d="M52.8 143.0 L46.8 146.5" stroke="#8E9D8F" stroke-width="2" stroke-linecap="round"/><path d="M44.0 110.0 L37.0 110.0" stroke="#8E9D8F" stroke-width="3.5" stroke-linecap="round"/><path d="M52.8 77.0 L46.8 73.5" stroke="#8E9D8F" stroke-width="2" stroke-linecap="round"/><path d="M77.0 52.8 L73.5 46.8" stroke="#8E9D8F" stroke-width="2" stroke-linecap="round"/>
+ <path id="hHand" d="M110 110 L110 68" stroke="#3d5440" stroke-width="7" stroke-linecap="round"/>
+ <path id="mHand" d="M110 110 L110 50" stroke="#2F7D46" stroke-width="4.5" stroke-linecap="round"/>
+ <circle cx="110" cy="110" r="6" fill="#3d5440"/>
+ <text id="clkTxt" x="110" y="200" text-anchor="middle" font-size="17" font-weight="700" fill="#3d5440">সকাল ৭:০০</text>
+</svg>
+</div>
+<div class="rngrow"><input type="range" id="clkRng" min="10" max="46" step="1" value="14" aria-label="সময়"><span class="rngv" id="clkV">সকাল ৭:০০</span></div>
+<p class="rngc"><span>ভোর ৫টা</span><span>রাত ১১টা</span></p>
+<p class="fbk" id="clkSay">সকালের খাবারের জন্য সময়টা ঠিক আছে।</p>
+<p>সকালের <button class="t" data-g="nashta">নাশতা</button> মোটামুটি পেট ভরে খেলে দুপুরের খাবার মাঝারি পরিমাণের হওয়া উচিত।</p>
+<p>রাতে দেরি করে খেলে <button class="t" data-g="sthulota">স্থূলতা</button> বা মোটা হয়ে যাওয়ার সম্ভাবনা বাড়ে। কোনো কারণে সন্ধ্যা সাতটার মধ্যে খাওয়া সম্ভব না হলে ঘুমানোর ঘণ্টা তিনেক আগে রাতের খাবার খেয়ে নেওয়া উচিত। রাতে <button class="t" data-g="sohojpachyo">সহজপাচ্য</button> খাবার খাওয়াই ভালো।</p>
+
+  <div class="chkbox"><b>যাচাই ২</b><div id="cp2"></div></div>
+  </div>
+</section><section class="sec locked" id="s3">
+  <h2>অংশ ৩ · মাঝে কত বিরতি<small>হজমের জন্য শরীর যত সময় নেয়</small></h2>
+  <div class="lockmsg">যাচাই ২ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="big">খাবার হজম হতে লাগে ৩-৪ ঘণ্টা। তাই দুই বেলার মাঝে অন্তত ৪ ঘণ্টা বিরতি চাই।</p>
+<p>খেয়ে নেওয়ার পরই <button class="t" data-g="poripak">পরিপাকের</button> কাজ শুরু হয়ে যায়। সেই কাজ শেষ হওয়ার আগেই আবার খেলে পেটের উপর চাপ পড়ে।</p>
+<p>নিচের স্লাইডারটা সরিয়ে দুই বেলার মাঝে বিরতি বাড়াও-কমাও, দেখো আগের খাবারটা কতটা হজম হলো।</p>
+<div class="rngrow"><input type="range" id="gapRng" min="1" max="6" step="1" value="2" aria-label="বিরতির ঘণ্টা"><span class="rngv" id="gapV">২ ঘণ্টা</span></div>
+<div class="mtr"><div class="mrow"><span>হজম হয়েছে</span><span class="mbar"><i id="gapBar"></i></span><em id="gapNum">৫০%</em></div></div>
+<p class="fbk" id="gapSay">দুই ঘণ্টায় আগের খাবার অর্ধেকও হজম হয়নি।</p>
+<p>বিরতি ঠিক থাকলে হজম ভালো হয়, <button class="t" data-g="poripaktontro">পরিপাকতন্ত্র</button> সুস্থ ও কর্মক্ষম থাকে, আর অতিরিক্ত মোটা হওয়ার সম্ভাবনাও কমে যায়।</p>
+
+  <div class="chkbox"><b>যাচাই ৩</b><div id="cp3"></div></div>
+  </div>
+</section><section class="sec locked" id="s4">
+  <h2>অংশ ৪ · নিয়মিত আর অনিয়মিত<small>দুই পাশের ফল পাশাপাশি</small></h2>
+  <div class="lockmsg">যাচাই ৩ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="big">সময়মতো না খেলে পাকস্থলীতে ক্ষত, বদহজম আর ওজনের গোলমাল দেখা দেয়।</p>
+<p>সময়মতো খাবার না খেলে পাকস্থলীতে <button class="t" data-g="alsar">আলসার</button> বা ক্ষত, <button class="t" data-g="bodhojom">বদহজম</button>, ওজন কমে যাওয়া বা বেড়ে যাওয়ার মতো সমস্যা দেখা দেয়। রোগ প্রতিরোধ ক্ষমতাও কমে যায়, শরীর দুর্বল হয়ে পড়ে।</p>
+<p>সঠিক সময়ে খেলে উলটো ছবিটা পাওয়া যায়। শরীর সুস্থ ও কর্মক্ষম থাকে, মাথার <button class="t" data-g="kormokkhomota">কর্মক্ষমতা</button> বাড়ে, আর শিশুর শারীরিক ও মানসিক বিকাশ ঠিকভাবে হয়।</p>
+<p>নিচের আটটা কথা <button class="t" data-g="niyomito">নিয়মিত</button> আর <button class="t" data-g="oniyomito">অনিয়মিত</button>, এই দুই ঘরে ভাগ করো। বইয়ের ছকটাই এভাবে পূরণ হবে।</p>
+<div class="sorter" id="regSort"></div>
+<p class="fbk" id="regSay">আটটার মধ্যে ০টা ঠিক হয়েছে।</p>
+<p>খাওয়ার সময় মেনে চললে এত কিছু একসাথে পাওয়া যায়। অথচ কাজটা সহজ: রোজ একই সময়ে পাতে বসা।</p>
+
+  <div class="chkbox"><b>যাচাই ৪</b><div id="cp4"></div></div>
+  </div>
+</section>
+
+<style>
+.ordpick{display:flex;flex-wrap:wrap;gap:6px}
+.ordpick button{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 12px}
+.ordpick button:disabled{opacity:.35}
+.ordline{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:6px 10px;font-weight:700;color:var(--gd);margin-top:8px}
+.stim{background:#FFFDE7;border:2px solid #F9A825;border-radius:12px;padding:10px 14px;margin:12px 0}
+.res{border-radius:14px;padding:14px;margin:16px 0;border:2px solid var(--g);background:#fff}
+.res .score{font-size:40px;font-weight:700;color:var(--gd);line-height:1.1}
+.res h3{margin-top:14px}
+.res ul{margin:6px 0;padding-left:20px}
+.pv{display:grid;gap:6px}
+.pv div{background:#F3F6F3;border-radius:10px;padding:8px 10px;font-size:15px}
+.brk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.brk div{background:#F3F6F3;border-radius:10px;padding:6px 10px;font-size:14px}
+.brk b{display:block;font-size:18px;color:var(--gd)}
+</style>
+<section class="sec locked" id="s5">
+  <h2>চূড়ান্ত যাচাই<small>আগে মনে করে লেখো, তারপর সব ধরনের প্রশ্ন</small></h2>
+  <div class="lockmsg">যাচাই ৪ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>ধাপ ১ · বই না দেখে মনে করে লেখো</h3>
+    <p>পাতা ওপরের দিকে না গিয়ে এই পাঠ থেকে যা যা মনে আছে, সব লিখে ফেলো: তিন বেলার সময়, চার ঘণ্টার বিরতি আর নিয়মিত-অনিয়মিত খাওয়ার ফল। বই খুলে দেখে নেওয়ার চেয়ে এই চেষ্টাটা অনেক বেশি কাজে দেয়।</p>
+    <textarea id="frTxt" placeholder="যা মনে আছে লেখো…"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="frBtn">লেখা শেষ, মিলিয়ে দেখো</button></div>
+    <div id="frOut" class="hide">
+      <div class="chk" id="frList"><b>নিচের কোনগুলো তুমি লিখতে পেরেছ? সৎভাবে টিক দাও:</b></div>
+      <p class="lbl" id="frCount"></p>
+    </div>
+    <div id="finWrap" class="hide">
+      <h3>ধাপ ২ · মিশ্র প্রশ্ন</h3>
+      <p class="cpnote">এখানে প্রশ্নগুলো ইচ্ছা করে এলোমেলো করে সাজানো, যাতে প্রতিটি প্রশ্নে তোমাকে নিজেকেই বুঝতে হয় কোন ধারণা লাগবে।</p>
+      <div id="fin"></div>
+      <h3>ধাপ ৩ · বর্ণনামূলক প্রশ্ন</h3>
+      <div class="stim"><b>উদ্দীপক:</b> চেঙ্গী নদীর পাড়ের স্কুলে পড়ে মারমা ছেলে থোয়াই। সকালে কিছু না খেয়ে বেরিয়ে যায়, দুপুরে টিফিনও খায় না, ঘরে ফিরে বিকেলে একবারে পেট ভরে খায়। রাতে ঘুমের ঠিক আগে আবার ভাত খেয়ে শুয়ে পড়ে।</div>
+      <div id="cq"></div>
+      <div id="finRes"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sum li{margin:4px 0}
+.fc{border-radius:14px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:19px;font-weight:700;border:2px solid var(--g);background:var(--gs);color:var(--gd);cursor:pointer;width:100%}
+.fc.back{background:var(--g);color:#fff}
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sched div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:14px}
+.sched b{display:block;font-size:16px;color:var(--gd)}
+.sched .due{border-color:var(--org);background:var(--orgs)}
+.sched .done{border-color:var(--g);background:#C8E6C9}
+</style>
+<section class="sec locked" id="s6">
+  <h2>মনে রাখো · আর কিছুদিন পর আবার যাচাই<small>সারসংক্ষেপ, ফ্ল্যাশকার্ড ও রিভিউ</small></h2>
+  <div class="lockmsg">চূড়ান্ত যাচাই শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>মনে রাখো</h3>
+    <ul class="sum" id="sumList"></ul>
+
+    <h3>ফ্ল্যাশকার্ড</h3>
+    <p class="cpnote">কার্ডের প্রশ্নটা পড়ে আগে মুখে বা খাতায় উত্তর বলো, তারপর কার্ডে চাপ দিয়ে উল্টাও। না পারলে "পারিনি" চাপলে কার্ডটা আবার পরে আসবে।</p>
+    <button class="fc" id="fc"></button>
+    <div class="row" style="margin-top:8px;justify-content:space-between"><span class="lbl" id="fcLeft"></span><span class="row"><button class="btn alt" id="fcNo">পারিনি</button><button class="btn" id="fcYes">পেরেছি</button></span></div>
+
+    <h3>কিছুদিন পর আবার যাচাই</h3>
+    <p>আজ যা শিখলে, কয়েক দিনের মধ্যে তার অনেকটা ভুলে যাওয়াই স্বাভাবিক। কিন্তু ঠিক ভুলে যাওয়ার মুখে আবার মনে করলে স্মৃতি অনেক পাকা হয়। নিচের দিনগুলোয় ফিরে এসে রিভিউ দাও।</p>
+    <div class="sched" id="sched"></div>
+    <div class="row"><button class="btn" id="revBtn">এখন রিভিউ দাও</button></div>
+    <div id="rev"></div>
+    <div id="revRes"></div>
+  </div>
+</section>
+
+</div></main>
+
+<style>
+#pop{position:absolute;z-index:50;width:min(340px,calc(100vw - 16px));background:#fff;border:2px solid var(--g);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 14px 14px;font-size:15.5px;line-height:1.7}
+#pop.sheet{position:fixed;left:0;right:0;bottom:0;top:auto!important;width:auto;max-height:62vh;overflow-y:auto;border-radius:16px 16px 0 0;border-width:2px 0 0}
+#pop .pt{font-size:19px;font-weight:700;color:var(--gd);padding-right:36px;line-height:1.35}
+#pop .ps{font-size:13px;color:var(--mut);margin-bottom:6px}
+#pop .pd p{margin:6px 0}
+#pop .px{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:var(--gs);color:var(--gd);font-size:22px;line-height:1}
+#pop svg{width:100%;height:auto;max-height:120px;margin:6px 0}
+</style>
+<div id="pop" role="dialog" aria-live="polite" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const bn=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='montola-c5-sci-ch3-p3-v1';
+let S={step:0,pre:{},res:{},fin:[],done:null,rev:[]};
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const MON=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const addD=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return bn(d)+' '+MON[m-1]};
+
+/* ================= glossary ================= */
+const G={
+somoyshuchi:['সময়সূচি','Schedule','কোন কাজ কখন, তার আগে থেকে ঠিক করা তালিকা।<p>বিদ্যালয়ের যেমন সময়সূচি আছে, খাদ্য গ্রহণেরও তেমনি নির্দিষ্ট সময় আছে।</p>'],
+oporimito:['অপরিমিত','Immoderate','পরিমাণের কোনো হিসাব না রাখা।<p>কখনো খুব বেশি, কখনো কিছুই না। এমন খাদ্যাভ্যাস স্বাস্থ্যঝুঁকি বাড়ায়।</p>'],
+bishrinkhol:['বিশৃঙ্খল','Disorderly','নিয়মকানুন ছাড়া, এলোমেলো।<p>গবেষণায় প্রমাণ হয়েছে, বিশৃঙ্খল খাদ্যাভ্যাস নানা ধরনের স্বাস্থ্যঝুঁকি বাড়ায়।</p>'],
+shastthojhuki:['স্বাস্থ্যঝুঁকি','Health risk','স্বাস্থ্য খারাপ হওয়ার আশঙ্কা।<p>সময়মতো না খেলে এই ঝুঁকি বেড়ে যায়।</p>'],
+nashta:['নাশতা','Breakfast','সকালের খাবার।<p>সকালের নাশতা মোটামুটি পেট ভরে খেলে দুপুরের খাবার মাঝারি পরিমাণের হওয়া উচিত।</p>'],
+sthulota:['স্থূলতা','Obesity','প্রয়োজনের চেয়ে অনেক বেশি মোটা হয়ে যাওয়া।<p>দেরিতে রাতের খাবার খেলে এর সম্ভাবনা বেড়ে যায়।</p>'],
+sohojpachyo:['সহজপাচ্য','Easily digestible','যে খাবার সহজে হজম হয়ে যায়।<p>রাতে এমন খাবার খাওয়াই ভালো।</p>'],
+poripak:['পরিপাক','Digestion','খাবার ভেঙে শরীরের কাজে লাগার মতো করে তোলা।<p>আমাদের শরীরে খাদ্য পরিপাকের জন্য নানা ধরনের উপাদান কাজ করে।</p>'],
+poripaktontro:['পরিপাকতন্ত্র','Digestive system','শরীরের যে অংশগুলো মিলে খাবার হজম করে।<p>বেলার মাঝে ঠিক বিরতি দিলে পরিপাকতন্ত্র সুস্থ ও কর্মক্ষম থাকে।</p>'],
+alsar:['আলসার','Ulcer','পাকস্থলীতে হওয়া ক্ষত।<p>সময়মতো খাবার না খেলে পাকস্থলীতে আলসার বা ক্ষত দেখা দেয়।</p>'],
+bodhojom:['বদহজম','Indigestion','খাবার ঠিকমতো হজম না হওয়া।<p>হজমের কাজ শেষ হওয়ার আগেই আবার খেলে এমন হতে পারে।</p>'],
+kormokkhomota:['কর্মক্ষমতা','Capacity to work','কাজ করার ক্ষমতা।<p>সঠিক সময়ে খাবার খেলে মস্তিষ্কের কর্মক্ষমতা বৃদ্ধি পায়, বই এই কথাই লিখেছে।</p>'],
+niyomito:['নিয়মিত','Regular','রোজ একই নিয়মে, একই সময়ে।<p>নিয়মিত খাদ্যগ্রহণে শরীর সুস্থ ও কর্মক্ষম থাকে।</p>'],
+oniyomito:['অনিয়মিত','Irregular','নিয়ম ছাড়া, একেক দিন একেক রকম।<p>অনিয়মিত খাদ্যগ্রহণে শরীরের কর্মক্ষমতা হ্রাস পায়।</p>']
+};
+const pop=$('#pop');let popFor=null,popT=null;
+const hoverOK=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function openPop(el){
+  const g=G[el.dataset.g];if(!g)return;
+  if(popFor)popFor.classList.remove('on');
+  popFor=el;el.classList.add('on');el.setAttribute('aria-expanded','true');
+  pop.innerHTML=`<button class="px" aria-label="বন্ধ করো">×</button><div class="pt">${g[0]}</div>${g[1]?`<div class="ps">${g[1]}</div>`:''}<div class="pd">${g[2]}</div>`;
+  pop.hidden=false;
+  if(innerWidth<700){pop.className='sheet';pop.style.left='';pop.style.top=''}
+  else{pop.className='';const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+    let x=r.left+scrollX;x=Math.max(8+scrollX,Math.min(x,scrollX+innerWidth-w-12));
+    let y=r.bottom+scrollY+8;if(r.bottom+h+16>innerHeight&&r.top>h+16)y=r.top+scrollY-h-8;
+    pop.style.left=x+'px';pop.style.top=y+'px'}
+}
+function closePop(){pop.hidden=true;if(popFor){popFor.classList.remove('on');popFor.setAttribute('aria-expanded','false')}popFor=null}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.t[data-g]');
+  if(t){e.preventDefault();if(popFor===t&&!pop.hidden)closePop();else openPop(t);return}
+  if(e.target.closest('.px')||!e.target.closest('#pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+if(hoverOK){
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('.t[data-g]');if(t){clearTimeout(popT);if(popFor!==t)openPop(t)}else if(e.target.closest('#pop'))clearTimeout(popT)});
+  document.addEventListener('mouseout',e=>{if(e.target.closest('.t[data-g]')||e.target.closest('#pop')){clearTimeout(popT);popT=setTimeout(()=>{if(!pop.matches(':hover'))closePop()},300)}});
+}
+document.querySelectorAll('.t[data-g]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.type='button'});
+
+/* ================= item banks =================
+ types: mcq (o[0] correct) · tf (v, r[0] correct reason) · num (a, tol, u, h, sol) · open (model, pts) · err (l, bad, ex) · fill (rows: [left,[opts... first correct]], ex) */
+const SEC={s1:'অংশ ১ · নিয়ম না মানলে',s2:'অংশ ২ · তিন বেলার সময়',s3:'অংশ ৩ · মাঝে কত বিরতি',s4:'অংশ ৪ · নিয়মিত আর অনিয়মিত'};
+const PRE=[
+{id:'p1',q:'সকালের খাবার কখনের মধ্যে খেয়ে নেওয়া ভালো বলে তোমার মনে হয়?',o:[['সকাল ৮টার মধ্যে'],['বেলা ১১টার মধ্যে'],['দুপুর ১২টার মধ্যে'],['যখন ইচ্ছা, সময়ের কিছু নেই']]},
+{id:'p2',q:'দুই বেলার খাবারের মাঝে কতটা বিরতি দেওয়া ভালো?',o:[['অন্তত ৪ ঘণ্টা'],['১ ঘণ্টা হলেই চলে'],['১০ মিনিট'],['বিরতির কোনো দরকারই নেই']]},
+{id:'p3',q:'রাতে ঘুমের ঠিক আগে পেট ভরে খেলে কী হতে পারে?',o:[['মোটা হয়ে যাওয়ার সম্ভাবনা বাড়ে'],['ঘুম আরও ভালো হয়'],['কিছুই হয় না'],['পরদিন শরীর আরও বেশি চাঙা থাকে']]}
+];
+const CP1=[
+{id:'c11',t:'s1',q:'সুস্থ থাকার জন্য খাবার নিয়ে বই কোন কথাটা বলছে?',
+ o:[['কী খাচ্ছি আর কখন খাচ্ছি, দুটোই দেখতে হবে'],
+    ['শুধু পুষ্টিকর খাবার খেলেই হলো','সময়ের কথাটাও বই আলাদা করে বলেছে।'],
+    ['শুধু সময় মানলেই হলো','খাবারটা সুষম না হলে সময় মেনেও লাভ নেই।'],
+    ['খাবারের সময় নিয়ে ভাবার কিছু নেই','বইয়ের গোটা একটা অংশই এই সময় নিয়ে।']],
+ ex:'কখন খাই, কতক্ষণ পরপর খাই, দিনে কতবার খাই, সবই দেখার বিষয়।'},
+{id:'c12',t:'s1',type:'tf',s:'বিদ্যালয়ের সময়সূচি থাকে, কিন্তু খাওয়ার কোনো নির্দিষ্ট সময় নেই।',v:false,
+ r:[['খাদ্য গ্রহণেরও নির্দিষ্ট সময় আছে, মেনে চললে শরীর সুস্থ থাকে'],
+    ['খাওয়ার সময় একেক জনের একেক রকম','বই সবার জন্য একই সময় বলে দিয়েছে।'],
+    ['স্কুলে না গেলে সময় লাগে না','স্কুলে যাওয়া না-যাওয়ার সাথে এর সম্পর্ক নেই।']],
+ ex:'বিদ্যালয়ের মতোই খাওয়ারও একটা সময়সূচি আছে।'},
+{id:'c13',t:'s1',type:'blank',q:'অপরিমিত আর ___ খাদ্যাভ্যাস নানা ধরনের স্বাস্থ্যঝুঁকি বাড়ায়।',
+ bank:['বিশৃঙ্খল','নিয়মিত','সুষম','পরিমিত'],
+ ex:'গবেষণায় এটাই প্রমাণ হয়েছে বলে বই লিখেছে।'}
+];
+const CP2=[
+{id:'c21',t:'s2',q:'দুপুরের খাবার গ্রহণের সঠিক সময় কোনটি?',
+ o:[['বেলা সাড়ে ১২টা থেকে ১টা'],
+    ['সকাল ১০টা থেকে ১১টা','ওটা সকালের খাবারের সময় পেরিয়ে যাওয়া সময়।'],
+    ['বিকেল ৩টা থেকে ৪টা','এত দেরি হলে রাতের খাবারের বিরতি কমে যায়।'],
+    ['যখনই খিদে পায়, সময় যা-ই হোক','বই নির্দিষ্ট সময় বলে দিয়েছে।']],
+ ex:'সকালের নাশতা পেট ভরে খেলে দুপুরের খাবার মাঝারি পরিমাণের হওয়া উচিত।'},
+{id:'c22',t:'s2',q:'রাতের খাবার সন্ধ্যা ৭টার মধ্যে খাওয়া সম্ভব না হলে কী করা উচিত?',
+ o:[['ঘুমানোর অন্তত তিন ঘণ্টা আগে খেয়ে নেওয়া'],
+    ['রাতের খাবার বাদ দেওয়া','বাদ দেওয়ার কথা বই বলেনি।'],
+    ['ঘুমের ঠিক আগে খেয়ে নেওয়া','দেরিতে খেলে মোটা হয়ে যাওয়ার সম্ভাবনা বাড়ে।'],
+    ['পরদিন সকালে দুই বেলার খাবার একসাথে খাওয়া','বই এমন কোনো নিয়ম দেয়নি।']],
+ ex:'রাতে সহজপাচ্য খাবার খাওয়াই ভালো।'},
+{id:'c23',t:'s2',type:'blank',q:'রাতে ___ খাবার খাওয়া ভালো।',
+ bank:['সহজপাচ্য','ভারী','মসলাদার','ঠান্ডা'],
+ ex:'সহজে হজম হয়, এমন খাবারই রাতের জন্য ভালো।'}
+];
+const CP3=[
+{id:'c31',t:'s3',q:'খাবার হজম হতে সাধারণত কত সময় লাগে?',
+ o:[['৩-৪ ঘণ্টা'],
+    ['১০ মিনিট','এত অল্প সময়ে হজমের কাজ শেষ হয় না।'],
+    ['৮-১০ ঘণ্টা','বই এত সময়ের কথা বলেনি।'],
+    ['সারা দিন লেগে যায়','তাহলে তো দিনে একবারের বেশি খাওয়াই যেত না।']],
+ ex:'সেজন্যই প্রতি বেলার মাঝে কমপক্ষে ৪ ঘণ্টা বিরতি দরকার।'},
+{id:'c32',t:'s3',type:'tf',s:'খাওয়ার দুই ঘণ্টা পরেই আবার পেট ভরে খেয়ে নেওয়া ভালো।',v:false,
+ r:[['আগের খাবারই তখনো হজম হয়নি, তাই অন্তত ৪ ঘণ্টা বিরতি চাই'],
+    ['দুই ঘণ্টায় খিদেই পায় না','খিদের কথা নয়, কথাটা হজমের।'],
+    ['বারবার খেলে খাবার নষ্ট হয়','খাবার নষ্টের কথা এখানে আসছে না।']],
+ ex:'বিরতি ঠিক থাকলে হজম ভালো হয়, পরিপাকতন্ত্র সুস্থ থাকে।'},
+{id:'c33',t:'s3',q:'প্রতি বেলার মাঝে ঠিকমতো বিরতি দিলে কী হয়?',
+ o:[['হজম ভালো হয়, পরিপাকতন্ত্র কর্মক্ষম থাকে'],
+    ['খিদে একেবারে মরে যায়','বই এমন কিছু বলেনি।'],
+    ['খাবারের স্বাদ অনেক বেড়ে যায়','স্বাদের কথা এখানে আসছে না।'],
+    ['অতিরিক্ত মোটা হওয়ার সম্ভাবনা বেড়ে যায়','উলটো, সম্ভাবনাটা কমে যায়।']],
+ ex:'অতিরিক্ত মোটা হওয়ার সম্ভাবনাও কমে যায়।'}
+];
+const CP4=[
+{id:'c41',t:'s4',q:'অনিয়মিত খাদ্যাভ্যাসের ফলে কী হতে পারে?',
+ o:[['স্থূলতা ও বিষণ্নতা দেখা দিতে পারে'],
+    ['রোগের সংক্রমণ হলেও দ্রুত সুস্থ হওয়া যায়','রোগ প্রতিরোধ ক্ষমতা তো উলটো কমে যায়।'],
+    ['পাকস্থলীতে ক্ষত হওয়ার সম্ভাবনা কমে','উলটো, আলসার বা ক্ষতের সম্ভাবনা বাড়ে।'],
+    ['মন সবসময় ভালো ও উৎফুল্ল থাকে','অনিয়মে মন ভালো থাকার কথা বই বলেনি।']],
+ ex:'সময়মতো না খেলে আলসার বা ক্ষত, বদহজম, ওজন কমা বা বাড়ার মতো সমস্যা হয়।'},
+{id:'c42',t:'s4',type:'match',q:'কোন বেলা কখন, মিলিয়ে দেখো।',
+ pairs:[['সকালের খাবার','৮টার মধ্যে'],['দুপুরের খাবার','সাড়ে ১২টা থেকে ১টা'],['রাতের খাবার','সন্ধ্যা ৭টার মধ্যে'],['দুই বেলার বিরতি','অন্তত ৪ ঘণ্টা']],
+ ex:'সময়গুলো মুখস্থ নয়, বুঝে নাও। প্রতিটির পিছনে হজমের হিসাব আছে।'},
+{id:'c43',t:'s4',type:'err',q:'চারটি কথার একটিতে ভুল আছে। কোনটি?',
+ l:['সময়মতো না খেলে পাকস্থলীতে ক্ষত হতে পারে।',
+    'সঠিক সময়ে খেলে শরীর সুস্থ ও কর্মক্ষম থাকে।',
+    'দেরি করে রাতের খাবার খেলে ওজন কমে যায়।',
+    'সময়মতো না খেলে বদহজম হতে পারে।'],
+ bad:2,
+ ex:'বই বলছে, দেরিতে রাতের খাবার খেলে স্থূলতা বা মোটা হয়ে যাওয়ার সম্ভাবনা বাড়ে।'}
+];
+const FIN=[
+{id:'f1',q:'সঠিক সময়ে খাবার খেলে কোনটি হয়?',
+ o:[['শরীর সুস্থ ও কর্মক্ষম থাকে'],
+    ['রোগ প্রতিরোধ ক্ষমতা কমে যায়','ওটা সময়মতো না খাওয়ার ফল।'],
+    ['পাকস্থলীতে ক্ষত হয়','ওটাও অনিয়মের ফল।'],
+    ['শরীর দুর্বল হয়ে পড়ে','বই উলটো কথাই বলছে।']],
+ ex:'মাথার কর্মক্ষমতাও বাড়ে, আর শিশুর বিকাশ ঠিকভাবে হয়।'},
+{id:'f2',type:'blank',q:'প্রতি বেলার খাদ্য গ্রহণের মাঝে কমপক্ষে ___ ঘণ্টা বিরতি দেওয়া প্রয়োজন।',
+ bank:['৪','১','২','৮'],
+ ex:'খাবার হজম হতে ৩-৪ ঘণ্টা লাগে, সেখান থেকেই এই হিসাব।'},
+{id:'f3',type:'match',q:'বাম পাশের সাথে ডান পাশের মিল করো।',
+ pairs:[['আলসার বা ক্ষত','পাকস্থলীতে হয়'],['বদহজম','হজমের গোলমাল'],['স্থূলতা','দেরিতে রাতের খাবার'],['ভালো ঘুম','সময়মতো খাওয়া']],
+ ex:'সময়ের হেরফের শরীরের নানা জায়গায় গিয়ে লাগে।'},
+{id:'f4',type:'open',q:'(সংক্ষিপ্ত) সঠিক সময়ে খাবার খেলে কী কী উপকার হয়? তিনটি লেখো।',
+ model:'সঠিক সময়ে খাবার খেলে শরীর সুস্থ ও কর্মক্ষম থাকে। মস্তিষ্কের কর্মক্ষমতা বৃদ্ধি পায়, মানে পড়াশোনায় মন বসে। আর শিশুর শারীরিক ও মানসিক বিকাশ সঠিকভাবে হয়। এছাড়া হজম ভালো হয় আর অতিরিক্ত মোটা হওয়ার সম্ভাবনা কমে যায়।',
+ pts:['শরীর সুস্থ ও কর্মক্ষম থাকার কথা লিখেছি','মাথা বা মস্তিষ্কের কর্মক্ষমতার কথা লিখেছি','শিশুর বিকাশের কথা লিখেছি']}
+];
+const CQ=[
+{id:'q1',type:'open',q:'থোয়াইয়ের দিনটা বইয়ের নিয়মের সাথে মিলিয়ে দেখো। কোথায় কোথায় সে নিয়ম ভাঙছে, আর তাতে তার শরীরে কী হতে পারে, লেখো।',
+ model:'থোয়াই সকালে কিছু না খেয়ে বেরিয়ে যায়, অথচ সকাল ৮টার মধ্যে সকালের খাবার খেয়ে নেওয়া ভালো। দুপুরে সাড়ে ১২টা থেকে ১টার মধ্যে খাওয়ার কথা, সেটাও সে খায় না। ফলে সকাল থেকে বিকেল পর্যন্ত অনেকক্ষণ তার পেট খালি থাকে। এরপর একবারে পেট ভরে খায়, মানে পরিমাণেরও কোনো হিসাব থাকে না। রাতে ঘুমের ঠিক আগে আবার ভাত খায়, অথচ রাতের খাবার সন্ধ্যা ৭টার মধ্যে বা অন্তত ঘুমের তিন ঘণ্টা আগে খাওয়া উচিত। এমন অনিয়মে তার পাকস্থলীতে আলসার বা ক্ষত হতে পারে, বদহজম হতে পারে, ওজন কমে বা বেড়ে যেতে পারে। রোগ প্রতিরোধ ক্ষমতা কমে গিয়ে শরীর দুর্বল হয়ে পড়তে পারে, আর দেরিতে রাতের খাবারে মোটা হয়ে যাওয়ার সম্ভাবনাও বাড়ে।',
+ pts:['সকালের খাবার বাদ পড়ার কথা লিখেছি','অনেকক্ষণ খালি পেটে থাকার কথা লিখেছি','রাতে দেরিতে খাওয়ার কথা লিখেছি','শরীরে কী কী সমস্যা হতে পারে তা লিখেছি']},
+{id:'q2',type:'open',q:'থোয়াইয়ের জন্য একদিনের খাওয়ার সময়সূচি বানাও। প্রতিটি বেলার সময় লিখে কেন ওই সময় বেছে নিলে তাও বুঝিয়ে লেখো।',
+ model:'সকালের খাবার সকাল ৮টার মধ্যে, কারণ বই এই সময়টাই বলেছে। এটা মোটামুটি পেট ভরে খেতে হবে, তাহলে স্কুলের সময়টা ভালো কাটবে। দুপুরের খাবার বেলা সাড়ে ১২টা থেকে ১টার মধ্যে, সকালের বেলা থেকে সাড়ে চার ঘণ্টার বেশি বিরতি পড়ছে, তাই আগের খাবার হজম হয়ে যাবে। সকালে পেট ভরে খেলে দুপুরের খাবার মাঝারি পরিমাণের হবে। রাতের খাবার সন্ধ্যা ৭টার মধ্যে, কারণ দেরি করলে মোটা হয়ে যাওয়ার সম্ভাবনা বাড়ে। দুপুর থেকে সন্ধ্যার মধ্যেও ছয় ঘণ্টার ব্যবধান থাকছে। রাতে খাবারটা সহজপাচ্য হওয়া ভালো, আর খাওয়ার অন্তত তিন ঘণ্টা পরে ঘুমাতে যাওয়া উচিত।',
+ pts:['তিন বেলার সময় বইয়ের নিয়ম মেনে লিখেছি','দুই বেলার মাঝে অন্তত ৪ ঘণ্টা বিরতি রেখেছি','কেন ওই সময়, তার কারণ লিখেছি','রাতের খাবার আর ঘুমের ব্যবধানের কথা লিখেছি']}
+];
+const ALL=[...CP1,...CP2,...CP3,...CP4,...FIN,...CQ];
+const IT={};ALL.forEach(q=>IT[q.id]=q);
+
+/* ================= progress & gating ================= */
+const NAMES=['অনুমান','অংশ ১','অংশ ২','অংশ ৩','অংশ ৪','চূড়ান্ত','রিভিউ'];
+$('#steps').innerHTML=NAMES.map(()=>'<i></i>').join('');
+function paint(){
+  [...$('#steps').children].forEach((el,i)=>el.className=i<S.step?'on':i===S.step?'now':'');
+  $('#barTxt').textContent=bn(Math.min(S.step+1,7))+'/৭ · '+NAMES[Math.min(S.step,6)];
+  for(let i=0;i<=6;i++)document.getElementById('s'+i).classList.toggle('locked',i>S.step);
+}
+function advance(to,scroll){
+  if(S.step<to){S.step=to;save();paint();
+    if(scroll){const el=document.getElementById('s'+to);setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),350)}}
+}
+paint();
+
+/* ================= pretest ================= */
+(function(){
+  const el=$('#pre');let fired=false;
+  el.innerHTML=PRE.map((q,i)=>`<div class="q" data-id="${q.id}"><p class="qs"><b>${bn(i+1)}.</b> ${q.q}</p><div class="opts">${shuf(q.o.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op${S.pre[q.id]===o.k?' sel':''}" data-k="${o.k}">${o.t}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+  el.onclick=ev=>{const op=ev.target.closest('.op');if(!op)return;const c=op.closest('.q');
+    c.querySelectorAll('.op').forEach(b=>b.classList.remove('sel'));op.classList.add('sel');S.pre[c.dataset.id]=+op.dataset.k;save();
+    const f=c.querySelector('.fb');f.className='fb neu';f.textContent='অনুমান জমা হয়েছে। চাইলে বদলাতে পারো।';
+    if(!fired&&PRE.every(p=>S.pre[p.id]!==undefined)){fired=true;advance(1,true)}};
+})();
+/* ================= assessment engine ================= */
+const CONF=[['sure','নিশ্চিত'],['mid','মোটামুটি'],['guess','আন্দাজে']];
+const confH=()=>`<div class="conf">তুমি কতটা নিশ্চিত? ${CONF.map(c=>`<button class="cf" data-c="${c[0]}">${c[1]}</button>`).join('')}</div><button class="btn sub" disabled>জমা দাও</button>`;
+const opsH=(arr,cls)=>shuf(arr.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op ${cls}" data-k="${o.k}">${o.t}</button>`).join('');
+function cardH(it,i,start){
+  const T=it.type||'mcq',n=it.lab||bn(i+start)+'.';
+  let h=`<div class="q" data-id="${it.id}" data-type="${T}"><p class="qs"><b>${n}</b> `;
+  if(T==='mcq')h+=`${it.q}</p><div class="opts">${opsH(it.o,'mo')}</div>${confH()}`;
+  else if(T==='tf')h+=`<span class="tag tf">সত্য/মিথ্যা</span> "${it.s}"</p><div class="tfrow"><button class="op tfv" data-v="1">সত্য</button><button class="op tfv" data-v="0">মিথ্যা</button></div><div class="t2"><p class="lbl">কেন? সবচেয়ে ভালো কারণটি বাছো:</p><div class="opts">${opsH(it.r,'rs')}</div></div>${confH()}`;
+  else if(T==='num')h+=`<span class="tag nm">গণিত</span> ${it.q}</p><div class="row"><input class="ni" inputmode="decimal" autocomplete="off" aria-label="উত্তর"><span>${it.u||''}</span><button class="btn nsub">যাচাই করো</button></div>`;
+  else if(T==='open')h+=`<span class="tag op">ভেবে লেখো</span> ${it.q}</p><textarea class="ot" placeholder="নিজের ভাষায় লেখো…"></textarea><div class="row" style="margin-top:6px"><button class="btn osub">জমা দাও ও মিলিয়ে দেখো</button></div>`;
+  else if(T==='err')h+=`<span class="tag er">ভুল ধরো</span> ${it.q}</p><div class="opts">${it.l.map((t,k)=>`<button class="op el" data-k="${k}">${bn(k+1)}) ${t}</button>`).join('')}</div>`;
+  else if(T==='blank')h+=`<span class="tag bl">শূন্যস্থান</span> ${it.q.replace('___','<span class="slot">\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0</span>')}</p><div class="bank">${shuf(it.bank.map((w,k)=>({w,k}))).map(x=>`<button class="op bw" data-k="${x.k}">${x.w}</button>`).join('')}</div>`;
+  else if(T==='match')h+=`<span class="tag mt">মিল করো</span> ${it.q}</p><p class="mhint">বাঁ পাশের একটা চাপো, তারপর ডান পাশের মিলটা চাপো।</p><div class="mt2"><div class="mcol">${it.pairs.map((p,k)=>`<button class="op ml" data-k="${k}">${p[0]}</button>`).join('')}</div><div class="mcol">${(()=>{let r,n=0;do{r=shuf(it.pairs.map((p,k)=>({t:p[1],k})))}while(++n<20&&r.every((x,i)=>x.k===i));return r})().map(x=>`<button class="op mr" data-k="${x.k}">${x.t}</button>`).join('')}</div></div>`;
+  else if(T==='fill')h+=`<span class="tag fl">ফ্লোচার্ট পূরণ</span> ${it.q}</p><div class="fflow">${it.rows.map((r,k)=>`<div class="frow"><div class="fn">${r[0]}</div><span class="far">→</span><select class="fs" data-k="${k}" aria-label="সিদ্ধান্ত বাছো"><option value="">বেছে নাও</option>${shuf(r[1].map((o,j)=>({o,j}))).map(x=>`<option value="${x.j}">${x.o}</option>`).join('')}</select></div>`).join('')}</div><button class="btn fsub">যাচাই করো</button>`;
+  return h+`<div class="fb"></div></div>`;
+}
+const parseNum=s=>{s=String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[,\s%]/g,'').replace(/^\+/,'').replace(/[−–]/g,'-');return s===''?NaN:Number(s)};
+function block(el,items,mode,onDone,start){
+  start=start||1;let fired=false;
+  el.innerHTML=items.map((it,i)=>cardH(it,i,start)).join('');
+  const results=()=>[...el.querySelectorAll('.q')].map(c=>({id:c.dataset.id,type:c.dataset.type,ok:c.dataset.ok===''?null:c.dataset.ok==='1',c:c.dataset.conf}));
+  const check=()=>{if(fired)return;if([...el.querySelectorAll('.q')].every(c=>c.dataset.done)){fired=true;onDone&&onDone(results())}};
+  const finish=(c,ok)=>{c.dataset.done=1;c.dataset.ok=ok===null?'':(ok?'1':'0');c.querySelectorAll('.op,.cf,.sub,.nsub,.osub,.fsub,.ni,.ot,.fs').forEach(x=>x.disabled=true);const s=c.querySelector('.sub');if(s)s.classList.add('hide');check()};
+  const rec=(c,it,ok)=>{c.dataset.conf=(c.querySelector('.cf.sel')||{dataset:{}}).dataset.c||'mid';const cf=c.querySelector('.conf');if(cf)cf.classList.add('hide');if(mode!=='rev'){S.res[it.id]={ok,c:c.dataset.conf};save()}};
+  const sureNote=c=>c.dataset.conf==='sure'?'<br><i>তুমি নিশ্চিত ছিলে, তবু ভুল। এটা একটা ভুল ধারণা হতে পারে। মন দিয়ে ব্যাখ্যাটা পড়ো।</i>':'';
+  const ready=c=>{const s=c.querySelector('.sub');if(!s)return;const T=c.dataset.type;const pick=T==='mcq'?c.querySelector('.mo.sel'):(c.querySelector('.tfv.sel')&&c.querySelector('.rs.sel'));s.disabled=!(pick&&(c.dataset.tries||c.querySelector('.cf.sel')))};
+  el.onclick=ev=>{
+    if(ev.target.closest('.t[data-g]'))return;
+    const c=ev.target.closest('.q');if(!c||c.dataset.done)return;
+    const it=IT[c.dataset.id],T=c.dataset.type,tg=ev.target,fb=c.querySelector('.fb');
+    if(T==='mcq'||T==='tf'){
+      const op=tg.closest('.op'),cf=tg.closest('.cf'),sb=tg.closest('.sub');
+      if(op&&!op.disabled){const grp=op.classList.contains('tfv')?'.tfv':op.classList.contains('rs')?'.rs':'.mo';c.querySelectorAll(grp).forEach(b=>b.classList.remove('sel'));op.classList.add('sel');ready(c)}
+      else if(cf){c.querySelectorAll('.cf').forEach(b=>b.classList.remove('sel'));cf.classList.add('sel');ready(c)}
+      else if(sb&&!sb.disabled){
+        if(T==='mcq'){
+          const sel=c.querySelector('.mo.sel'),k=+sel.dataset.k,ok=k===0,first=!c.dataset.tries;
+          if(first){c.dataset.first=ok?'1':'0';rec(c,it,ok)}
+          c.dataset.tries=(+c.dataset.tries||0)+1;
+          if(ok){sel.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> '+it.ex+(first&&c.dataset.conf==='guess'?'<br><i>আন্দাজে ঠিক হয়েছে। ব্যাখ্যাটা আরেকবার পড়ে নাও।</i>':'')}
+          else if(c.dataset.tries==1){sel.classList.add('bad');sel.disabled=true;sel.classList.remove('sel');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> '+(it.o[k][1]||'')+sureNote(c)+'<br>আরেকবার চেষ্টা করো।';sb.disabled=true;return}
+          else{sel.classList.add('bad');c.querySelector('.mo[data-k="0"]').classList.add('ok');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি।</b> '+(it.o[k][1]||'')+'<br><b>সঠিক উত্তর:</b> '+it.o[0][0]+'। '+it.ex}
+          finish(c,c.dataset.first==='1');
+        }else{
+          const tv=c.querySelector('.tfv.sel'),rs=c.querySelector('.rs.sel'),v=tv.dataset.v==='1',k=+rs.dataset.k,okT=v===it.v,okR=k===0,ok=okT&&okR;
+          rec(c,it,ok);
+          tv.classList.add(okT?'ok':'bad');c.querySelector(`.tfv[data-v="${it.v?1:0}"]`).classList.add('ok');rs.classList.add(okR?'ok':'bad');c.querySelector('.rs[data-k="0"]').classList.add('ok');
+          const vt=it.v?'সত্য':'মিথ্যা';
+          if(ok){fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> বাক্যটি '+vt+', আর কারণটিও ঠিক বেছেছ। '+it.ex}
+          else{fb.className='fb bad';fb.innerHTML=(okT?'<b>সত্য/মিথ্যা ঠিক বলেছ, কিন্তু কারণটা ঠিক হয়নি।</b> '+(it.r[k][1]||''):'<b>বাক্যটি আসলে '+vt+'।</b> '+(okR?'কারণটা ঠিক বেছেছ, কিন্তু সিদ্ধান্ত উল্টো দিয়েছ। কারণটা আবার পড়ে মিলিয়ে দেখো।':(it.r[k][1]||'')))+sureNote(c)+'<br><b>সঠিক কারণ:</b> '+it.r[0][0]+'। '+it.ex}
+          finish(c,ok);
+        }
+      }
+    }
+    else if(T==='num'&&tg.closest('.nsub'))subNum(c,it);
+    else if(T==='open'&&tg.closest('.osub')){
+      const txt=c.querySelector('.ot').value.trim();
+      if(txt.length<15){fb.className='fb neu';fb.textContent='আগে নিজে অন্তত এক-দুই বাক্য লেখো। লেখার চেষ্টাটাই আসল শেখা।';return}
+      fb.className='fb neu';fb.innerHTML='<b>নমুনা উত্তর:</b> '+it.model+'<div class="chk" style="margin-top:8px"><b>তোমার উত্তরে কি এগুলো আছে? সৎভাবে টিক দাও:</b>'+it.pts.map(p=>`<label><input type="checkbox">${p}</label>`).join('')+'</div>';
+      finish(c,null);
+    }
+    else if(T==='err'&&tg.closest('.el')){
+      const b=tg.closest('.el'),k=+b.dataset.k,ok=k===it.bad;
+      b.classList.add(ok?'ok':'bad');c.querySelector(`.el[data-k="${it.bad}"]`).classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>ঠিক ধরেছ!</b> ':'<b>এই লাইনটা ঠিক আছে। ভুল আছে '+bn(it.bad+1)+' নম্বর লাইনে।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='blank'&&tg.closest('.bw')){
+      const b=tg.closest('.bw'),k=+b.dataset.k,ok=k===0,sl=c.querySelector('.slot');
+      sl.textContent=it.bank[k];sl.classList.add(ok?'ok':'bad');
+      b.classList.add(ok?'ok':'bad');
+      if(!ok)c.querySelector('.bw[data-k="0"]').classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');
+      fb.innerHTML=(ok?'<b>ঠিক!</b> ':'<b>হয়নি। সঠিক শব্দ: </b>'+it.bank[0]+'। ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='match'&&(tg.closest('.ml')||tg.closest('.mr'))){
+      const b=tg.closest('.op');if(b.disabled||b.classList.contains('ok'))return;
+      if(b.classList.contains('ml')){c.querySelectorAll('.ml').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');return}
+      const L=c.querySelector('.ml.sel');
+      if(!L){fb.className='fb neu';fb.textContent='আগে বাঁ পাশের একটা চাপো।';return}
+      const ok=L.dataset.k===b.dataset.k;
+      if(ok){L.classList.remove('sel');L.classList.add('ok');b.classList.add('ok');L.disabled=b.disabled=true;
+        const left=[...c.querySelectorAll('.ml')].filter(x=>!x.classList.contains('ok')).length;
+        if(left){fb.className='fb ok';fb.innerHTML='<b>মিলেছে!</b> আর '+bn(left)+'টা বাকি।';return}
+        const w=+c.dataset.wrong||0,good=w===0;
+        fb.className='fb '+(good?'ok':'neu');
+        fb.innerHTML=(good?'<b>সবগুলো মিলেছে, একবারেই!</b> ':'<b>সবগুলো মিলেছে।</b> ')+it.ex;
+        if(mode!=='rev'){S.res[it.id]={ok:good,c:'mid'};save()}
+        finish(c,good);
+      }else{
+        c.dataset.wrong=(+c.dataset.wrong||0)+1;
+        b.classList.add('bad');L.classList.remove('sel');
+        setTimeout(()=>b.classList.remove('bad'),600);
+        fb.className='fb bad';fb.innerHTML='<b>এই দুটো মেলে না।</b> আবার দেখো, ‘'+it.pairs[+L.dataset.k][0]+'’-র সাথে কোনটা যায়?';
+      }
+    }
+    else if(T==='fill'&&tg.closest('.fsub')){
+      const ss=[...c.querySelectorAll('.fs')];
+      if(ss.some(s=>s.value==='')){fb.className='fb neu';fb.textContent='আগে সবগুলো ঘর পূরণ করো।';return}
+      let ok=true;
+      ss.forEach(s=>{const r=s.value==='0';s.classList.add(r?'ok':'bad');if(!r){ok=false;s.closest('.frow').insertAdjacentHTML('beforeend',`<div class="fix">সঠিক: ${it.rows[+s.dataset.k][1][0]}</div>`)}});
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>সবগুলো ঠিক!</b> ':'<b>কিছু ঘর ভুল হয়েছে। লাল ঘরের নিচে সঠিক উত্তর দেখো।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+  };
+  el.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target.classList.contains('ni')){const c=ev.target.closest('.q');if(!c.dataset.done)subNum(c,IT[c.dataset.id])}};
+  function subNum(c,it){
+    const inp=c.querySelector('.ni'),x=parseNum(inp.value),fb=c.querySelector('.fb');
+    if(isNaN(x)){fb.className='fb neu';fb.textContent='উত্তর হিসেবে একটা সংখ্যা লেখো (বাংলা বা ইংরেজি অঙ্ক, দুটোই চলবে)।';return}
+    const ok=Math.abs(x-it.a)<=(it.tol||Math.max(1e-6,Math.abs(it.a)*1e-4));
+    const first=!c.dataset.tries;c.dataset.tries=(+c.dataset.tries||0)+1;
+    if(first){c.dataset.first=ok?'1':'0';if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}}
+    if(ok){inp.classList.remove('bad');inp.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b><span class="sol">'+it.sol+'</span>';finish(c,c.dataset.first==='1')}
+    else if(c.dataset.tries==1){inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> <b>সংকেত:</b> '+it.h+'<br>আবার হিসাব করে লেখো।'}
+    else{inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি। ধাপে ধাপে সমাধান দেখো:</b><span class="sol">'+it.sol+'</span>';finish(c,false)}
+  }
+}
+/* ================= sorter ================= */
+function sorter(el,items,bins){
+  el.innerHTML=items.map((it,i)=>`<div class="it" data-i="${i}"><p>${it[0]}</p><div class="bins">${bins.map((b,j)=>`<button data-j="${j}">${b}</button>`).join('')}</div><div class="sf"></div></div>`).join('');
+  el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const it=b.closest('.it');if(it.dataset.done)return;
+    const x=items[+it.dataset.i],j=+b.dataset.j,f=it.querySelector('.sf');
+    if(j===x[1]){b.classList.add('ok');it.dataset.done=1;f.textContent='ঠিক। '+(x[2]||'')}
+    else{b.classList.add('bad');f.textContent='হয়নি। আবার ভাবো। '+(x[3]||'')}};
+}
+
+/* ================= পাঠের নিজস্ব অংশ ================= */
+
+/* ---- পাঠ ৩-এর নিজস্ব অংশ ---- */
+const say=(id,t)=>{const e=$('#'+id);if(e)e.innerHTML=t};
+const X=h=>28+(h-6)*19.125;
+
+/* অংশ ১ — দুটো দিন পাশাপাশি */
+(()=>{const g=$('#runGood');if(!g)return;
+ const b=$('#runBad'),dots=$('#dayDots'),ttl=$('#dayTitle');
+ const GOOD=[[7.5,'সকালের খাবার','সকাল সাড়ে ৭টা। সকালের খাবার সময়মতো হলো।'],
+  [12.75,'দুপুরের খাবার','পৌনে ১টা। আগের বেলা থেকে পাঁচ ঘণ্টা পার, হজমের সময়টুকু পাওয়া গেছে।'],
+  [18.75,'রাতের খাবার','পৌনে ৭টা। রাতের খাবার সন্ধ্যা ৭টার আগেই শেষ।']];
+ const BAD=[[11,'প্রথম খাবার','বেলা ১১টা। সকালের খাবারটাই বাদ পড়ল।'],
+  [17.5,'দ্বিতীয় খাবার','সাড়ে ৫টা। মাঝে সাড়ে ছয় ঘণ্টা কিছুই পেটে পড়েনি।'],
+  [22,'তৃতীয় খাবার','রাত ১০টা। খেয়েই ঘুম। বই বলছে, দেরিতে রাতের খাবারে মোটা হয়ে যাওয়ার সম্ভাবনা বাড়ে।']];
+ let t=[];
+ const run=(SET,good)=>{t.forEach(clearTimeout);t=[];dots.innerHTML='';
+  ttl.textContent=good?'নিয়ম মেনে একটি দিন':'এলোমেলো একটি দিন';
+  g.disabled=b.disabled=true;
+  SET.forEach((m,i)=>{t.push(setTimeout(()=>{
+   const x=X(m[0]),col=good?'#2F7D46':'#B5362C';
+   dots.insertAdjacentHTML('beforeend','<g><path d="M'+x+' 96 L'+x+' 62" stroke="'+col+'" stroke-width="3"/>'
+    +'<circle cx="'+x+'" cy="56" r="11" fill="'+col+'"/>'
+    +'<text x="'+x+'" y="61" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">'+bn(i+1)+'</text></g>');
+   say('runSay','<b>'+m[1]+':</b> '+m[2]);
+   if(i===SET.length-1)t.push(setTimeout(()=>{g.disabled=b.disabled=false;
+    say('runSay',good
+     ?'<b>তিন বেলাই সময়মতো।</b> বিদ্যালয়ের সময়সূচির মতো খাওয়ারও একটা সময়সূচি হলো।'
+     :'<b>দিনটা এলোমেলো গেল।</b> কখনো অনেকক্ষণ খালি পেট, কখনো ঘুমের মুখে ভারী খাবার।')},1500))
+  },i*1400))})};
+ g.onclick=()=>run(GOOD,true);b.onclick=()=>run(BAD,false);
+})();
+
+/* অংশ ২ — ঘড়িতে তিন বেলার সময় */
+(()=>{const r=$('#clkRng');if(!r)return;
+ const row=$('#mealBtns'),hH=$('#hHand'),mH=$('#mHand'),v=$('#clkV'),tx=$('#clkTxt');
+ let meal=0;
+ const per=h=>h<6?'ভোর':h<12?'সকাল':h<15?'দুপুর':h<18?'বিকেল':h<20?'সন্ধ্যা':'রাত';
+ const fmt=h=>{const H=Math.floor(h),M=(h-H)*60,h12=H%12===0?12:H%12;
+  return per(h)+' '+bn(h12)+':'+(M?'৩০':'০০')};
+ const judge=h=>{
+  if(meal===0)return h<=8?[1,'সকাল ৮টার মধ্যে সকালের খাবার খেয়ে নেওয়া ভালো। সময়টা ঠিক আছে।']
+   :[0,'দেরি হয়ে গেল। বই বলছে, প্রতিদিন সকাল ৮টার মধ্যে সকালের খাবার খেয়ে নেওয়া ভালো।'];
+  if(meal===1)return (h>=12.5&&h<=13)?[1,'দুপুরের খাবারের সঠিক সময় বেলা সাড়ে ১২টা থেকে ১টা। ঠিক ধরেছ।']
+   :[0,'বইয়ের সময় বেলা সাড়ে ১২টা থেকে ১টা। কাঁটা সেদিকে নাও।'];
+  return h<=19?[1,'রাতের খাবার সন্ধ্যা সাতটার মধ্যে খেয়ে ফেলা ভালো। সময়টা ঠিক আছে।']
+   :[0,'দেরি হয়ে গেল। দেরিতে রাতের খাবার খেলে মোটা হয়ে যাওয়ার সম্ভাবনা বাড়ে। না পারলে অন্তত ঘুমানোর তিন ঘণ্টা আগে খেয়ে নিতে হয়।'];
+ };
+ const draw=()=>{const h=r.value/2,H=Math.floor(h),M=(h-H)*60;
+  hH.setAttribute('transform','rotate('+((H%12)*30+M*.5)+' 110 110)');
+  mH.setAttribute('transform','rotate('+(M*6)+' 110 110)');
+  v.textContent=tx.textContent=fmt(h);
+  const j=judge(h);
+  say('clkSay',(j[0]?'<b>ঠিক সময়।</b> ':'<b>এই সময়ে নয়।</b> ')+j[1])};
+ [hH,mH].forEach(e=>e.style.transition='transform .3s');
+ r.oninput=draw;
+ row.onclick=ev=>{const b=ev.target.closest('.pb');if(!b)return;meal=+b.dataset.m;
+  row.querySelectorAll('.pb').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw()};
+ draw();
+})();
+
+/* অংশ ৩ — দুই বেলার মাঝে বিরতি */
+(()=>{const r=$('#gapRng');if(!r)return;
+ const bar=$('#gapBar'),num=$('#gapNum'),v=$('#gapV');
+ const M={1:'এক ঘণ্টায় আগের খাবার সবে হজম হতে শুরু করেছে। এর উপরে আরেক বেলা পড়লে পেটে চাপ পড়ে।',
+  2:'দুই ঘণ্টায় আগের খাবার অর্ধেকও হজম হয়নি।',
+  3:'তিন ঘণ্টায় হজম প্রায় শেষের পথে। তবু বই বলছে, কমপক্ষে ৪ ঘণ্টা বিরতি চাই।',
+  4:'চার ঘণ্টা হলো। আগের খাবার হজম হয়ে গেছে, এখন পরের বেলা বসা যায়।',
+  5:'পাঁচ ঘণ্টা বিরতি। হজমের দিক থেকে সমস্যা নেই।',
+  6:'ছয় ঘণ্টা বিরতি। হজম হয়ে গেছে ঠিকই, তবে এত দেরি করে অনেকক্ষণ না খেয়ে থাকাটাও বইয়ের বারণ।'};
+ bar.style.transition='width .4s,background .4s';
+ const draw=()=>{const g=+r.value,p=Math.min(100,Math.round(g/4*100));
+  v.textContent=bn(g)+' ঘণ্টা';bar.style.width=p+'%';
+  bar.style.background=g>=4?'#2F7D46':g===3?'#C9A227':'#B5362C';
+  num.textContent=bn(p)+'%';
+  say('gapSay',(g>=4?'<b>বিরতি ঠিক আছে।</b> ':'<b>বিরতি কম।</b> ')+M[g])};
+ r.oninput=draw;draw();
+})();
+
+/* অংশ ৪ — নিয়মিত আর অনিয়মিত */
+(()=>{const el=$('#regSort');if(!el)return;
+ const BINS=['নিয়মিত খাদ্যগ্রহণে','অনিয়মিত খাদ্যগ্রহণে'];
+ const IT=[['শরীর সুস্থ ও কর্মক্ষম থাকে',0,'বইয়ের ছকে এই ঘরটা আগে থেকেই ভরা ছিল।','সময় মেনে খেলেই শরীর এমন থাকে।'],
+  ['শরীরের কর্মক্ষমতা হ্রাস পায়',1,'এটাও বইয়ের ছকে দেওয়া আছে।','কর্মক্ষমতা কমে যাওয়া তো ভালো দিক নয়।'],
+  ['মাথা আরও ভালোভাবে কাজ করে',0,'সঠিক সময়ে খেলে মাথার কর্মক্ষমতা বাড়ে।','এটা ভালো দিক, তাই নিয়মিতের ঘরে।'],
+  ['শিশুর শারীরিক ও মানসিক বিকাশ ঠিকভাবে হয়',0,'সঠিক সময়ে খাওয়ার তিন নম্বর ফল এটাই।','বিকাশ ঠিকভাবে হওয়া ভালো দিক।'],
+  ['ভালো ঘুম হয়, মানসিক চাপ কমে',0,'সঠিক অনুপাতে আর সময়মতো খেলে এটাই হয়।','ঘুম ভালো হওয়া ভালো দিক।'],
+  ['পাকস্থলীতে আলসার বা ক্ষত হয়',1,'সময়মতো না খাওয়ার সবচেয়ে চেনা ফল।','ক্ষত হওয়া নিশ্চয়ই ভালো দিক নয়।'],
+  ['বদহজম হয়',1,'হজমের কাজ শেষ হওয়ার আগেই চাপ পড়লে এমন হয়।','বদহজম অনিয়মের ফল।'],
+  ['রোগ প্রতিরোধ ক্ষমতা কমে যায়',1,'তখন শরীর দুর্বল হয়ে পড়ে।','এটা ক্ষতির দিক।']];
+ sorter(el,IT,BINS);
+ el.addEventListener('click',()=>{const n=el.querySelectorAll('.it[data-done]').length;
+  say('regSay',n===IT.length
+   ?'<b>আটটাই বসে গেল।</b> বাঁ পাশটা নিয়মিত খাওয়ার ফল, ডান পাশটা অনিয়মের। বইয়ের ছকটা এভাবেই পূরণ হয়।'
+   :'আটটার মধ্যে '+bn(n)+'টা ঠিক হয়েছে।')});
+})();
+
+/* ---- যাচাই ১–৪ বসানো (এই চারটি লাইন মুছো না) ---- */
+block($('#cp1'),CP1,'cp',()=>advance(2,true));
+block($('#cp2'),CP2,'cp',()=>advance(3,true));
+block($('#cp3'),CP3,'cp',()=>advance(4,true));
+block($('#cp4'),CP4,'cp',()=>advance(5,true));
+
+
+const IDEAS=[
+ "কী খাচ্ছি তার সাথে কখন খাচ্ছি, কত পরপর খাচ্ছি, সেটাও দেখতে হয়",
+ "বিদ্যালয়ের সময়সূচির মতো খাদ্য গ্রহণেরও নির্দিষ্ট সময় আছে",
+ "সকালের খাবার সকাল ৮টার মধ্যে খেয়ে নেওয়া ভালো",
+ "দুপুরের খাবারের সঠিক সময় বেলা সাড়ে ১২টা থেকে ১টা",
+ "রাতের খাবার সন্ধ্যা ৭টার মধ্যে, না পারলে ঘুমের অন্তত তিন ঘণ্টা আগে",
+ "খাবার হজম হতে ৩-৪ ঘণ্টা লাগে, তাই দুই বেলার মাঝে অন্তত ৪ ঘণ্টা বিরতি",
+ "সময়মতো না খেলে আলসার বা ক্ষত, বদহজম, ওজন কমা বা বাড়া দেখা দেয়",
+ "সঠিক সময়ে খেলে শরীর কর্মক্ষম থাকে, মাথা ভালো কাজ করে, শিশুর বিকাশ ঠিকভাবে হয়",
+ "অপরিমিত আর বিশৃঙ্খল খাদ্যাভ্যাস স্বাস্থ্যঝুঁকি বাড়ায়"
+];
+const FC=[
+ ["সকালের খাবার কখন?","সকাল ৮টার মধ্যে।"],
+ ["দুপুরের খাবার কখন?","বেলা সাড়ে ১২টা থেকে ১টা।"],
+ ["রাতের খাবার কখন?","সন্ধ্যা সাতটার মধ্যে।"],
+ ["সন্ধ্যা ৭টায় না পারলে?","ঘুমানোর অন্তত তিন ঘণ্টা আগে।"],
+ ["খাবার হজম হতে কত সময়?","সাধারণত ৩-৪ ঘণ্টা।"],
+ ["দুই বেলার মাঝে কত বিরতি?","কমপক্ষে ৪ ঘণ্টা।"],
+ ["বিরতি ঠিক থাকলে কী হয়?","হজম ভালো হয়, পরিপাকতন্ত্র সুস্থ ও কর্মক্ষম থাকে, মোটা হওয়ার সম্ভাবনা কমে।"],
+ ["সময়মতো না খেলে কী কী হয়?","পাকস্থলীতে আলসার বা ক্ষত, বদহজম, ওজন হ্রাস বা বৃদ্ধি।"],
+ ["সঠিক সময়ে খেলে কী কী হয়?","শরীর সুস্থ ও কর্মক্ষম থাকে, মস্তিষ্কের কর্মক্ষমতা বাড়ে, শিশুর বিকাশ ঠিকভাবে হয়।"],
+ ["রাতে কেমন খাবার ভালো?","সহজপাচ্য খাবার।"],
+ ["দেরিতে রাতের খাবার খেলে?","স্থূলতা বা মোটা হয়ে যাওয়ার সম্ভাবনা বাড়ে।"]
+];
+/* ================= section 5: free recall + final ================= */
+$('#frList').insertAdjacentHTML('beforeend',IDEAS.map(t=>`<label><input type="checkbox">${t}</label>`).join(''));
+const frCount=()=>{const n=$('#frList').querySelectorAll('input:checked').length;$('#frCount').textContent='তুমি '+bn(IDEAS.length)+'টি মূল কথার মধ্যে '+bn(n)+'টি মনে করে লিখতে পেরেছ।'+(n<Math.ceil(IDEAS.length/2)?' যেগুলো বাদ পড়েছে, প্রশ্নের উত্তর দেওয়ার সময় সেগুলোয় বিশেষ নজর দাও।':'')};
+$('#frList').onchange=frCount;
+$('#frBtn').onclick=()=>{$('#frOut').classList.remove('hide');frCount();if($('#finWrap').classList.contains('hide')){$('#finWrap').classList.remove('hide');startFinal()}};
+
+let finR=null,cqR=null,finDone=false;
+function startFinal(){
+  finR=cqR=null;finDone=false;$('#finRes').innerHTML='';
+  block($('#fin'),shuf(FIN),'fin',r=>{finR=r;finCheck()},1);
+  block($('#cq'),CQ,'fin',r=>{cqR=r;finCheck()});
+}
+const TYPEN={mcq:'বহুনির্বাচনি',tf:'সত্য/মিথ্যা (কারণসহ)',num:'গণিত',blank:'শূন্যস্থান পূরণ',match:'মিলকরণ',err:'ভুল ধরা',fill:'ছক পূরণ'};
+function finCheck(){
+  if(!finR||!cqR||finDone)return;finDone=true;
+  const auto=[...finR,...cqR].filter(r=>r.ok!==null);
+  const tot=auto.length,sc=auto.filter(r=>r.ok).length,need=Math.ceil(tot*0.8);
+  const d=today();S.fin.push({d,sc,tot});if(!S.done)S.done=d;save();
+  const by={};auto.forEach(r=>{const k=r.type in TYPEN?r.type:'mcq';by[k]=by[k]||[0,0];by[k][1]++;if(r.ok)by[k][0]++});
+  const miss=[...new Set(auto.filter(r=>!r.ok).map(r=>IT[r.id].t))].sort();
+  const sureWrong=Object.entries(S.res).filter(([id,v])=>v.c==='sure'&&!v.ok&&IT[id]).map(([id])=>IT[id].q||IT[id].s);
+  const preRows=PRE.map(p=>{const k=S.pre[p.id];return `<div><b>${p.q}</b><br>শুরুতে তোমার অনুমান: ${k===undefined?'দাওনি':p.o[k][0]} ${k===0?'✔':'✘'}<br>সঠিক উত্তর: ${p.o[0][0]}</div>`}).join('');
+  $('#finRes').innerHTML=`<div class="res">
+    <div class="lbl">তোমার ফল (প্রথম চেষ্টায়, নম্বর পাওয়া প্রশ্নগুলো)</div>
+    <div class="score">${bn(sc)}/${bn(tot)}</div>
+    <div class="brk">${Object.entries(by).map(([k,v])=>`<div><b>${bn(v[0])}/${bn(v[1])}</b>${TYPEN[k]}</div>`).join('')}</div>
+    <p>${sc>=need?'<b>অভিনন্দন! এই পাঠে তুমি দক্ষ।</b> এবার নিচের "মনে রাখো" অংশে যাও, আর রিভিউয়ের দিনগুলো মনে রেখো।':'<b>এখনও পুরোপুরি পাকা হয়নি।</b> দক্ষ হতে লাগবে অন্তত '+bn(need)+'টি। নিচের অংশগুলো আরেকবার পড়ে আবার চেষ্টা করো।'}</p>
+    <p class="cpnote">"ভেবে লেখো" প্রশ্নগুলোর নম্বর তুমি নিজে নমুনা উত্তরের সাথে মিলিয়ে দিয়েছ — খাতায় লিখে শিক্ষককে দেখালে আরও ভালো।</p>
+    ${miss.length?`<h3>আরেকবার পড়ো</h3><ul>${miss.map(t=>`<li><a href="#${t}">${SEC[t]}</a></li>`).join('')}</ul>`:''}
+    ${sureWrong.length?`<h3>যেগুলোতে নিশ্চিত ছিলে, তবু ভুল হয়েছে</h3><p class="cpnote">এগুলোই সবচেয়ে জেদি ভুল ধারণা। প্রতিটির সঠিক উত্তর খাতায় নিজের ভাষায় লিখে রাখো।</p><ul>${sureWrong.map(q=>`<li>${q}</li>`).join('')}</ul>`:''}
+    <h3>শুরুর অনুমান বনাম এখন</h3><div class="pv">${preRows}</div>
+    <p class="cpnote">${S.fin.length>1?'এ পর্যন্ত '+bn(S.fin.length)+' বার দিয়েছ · ':''}তারিখ: ${fmtD(d)}। এই ফলাফলের স্ক্রিনশট শিক্ষককে দেখাও।</p>
+    <div class="row"><button class="btn alt" id="finAgain">আবার চূড়ান্ত যাচাই দাও</button></div></div>`;
+  $('#finAgain').onclick=()=>{startFinal();$('#finWrap').scrollIntoView({behavior:'smooth'})};
+  advance(6,false);sched();
+}
+
+/* ================= section 6 ================= */
+$('#sumList').innerHTML=IDEAS.map(t=>`<li>${t}</li>`).join('');
+let deck=shuf(FC.map((c,i)=>i)),flip=false;
+function fcShow(){const c=$('#fc');if(!deck.length){c.className='fc';c.textContent='সব কার্ড পেরেছ! আবার খেলতে চাপো।';$('#fcLeft').textContent='';return}
+  const x=FC[deck[0]];c.className='fc'+(flip?' back':'');c.textContent=flip?x[1]:x[0];$('#fcLeft').textContent='বাকি কার্ড: '+bn(deck.length)}
+$('#fc').onclick=()=>{if(!deck.length){deck=shuf(FC.map((c,i)=>i));flip=false}else flip=!flip;fcShow()};
+$('#fcYes').onclick=()=>{if(deck.length){deck.shift();flip=false;fcShow()}};
+$('#fcNo').onclick=()=>{if(deck.length){deck.push(deck.shift());flip=false;fcShow()}};
+fcShow();
+function sched(){
+  if(!S.done){$('#sched').innerHTML='';return}
+  const td=today();
+  $('#sched').innerHTML=[[1,'১ দিন পর'],[7,'৭ দিন পর'],[21,'২১ দিন পর']].map(([n,l])=>{const d=addD(S.done,n);const done=S.rev.some(r=>r.d>=d);const due=!done&&d<=td;
+    return `<div class="${done?'done':due?'due':''}"><b>${l}</b>${fmtD(d)}<br>${done?'সম্পন্ন ✔':due?'আজই দাও':'আসছে'}</div>`}).join('');
+}
+const POOL=ALL.filter(q=>!q.cq&&['mcq','tf','num',undefined].includes(q.type));
+$('#revBtn').onclick=()=>{
+  $('#revRes').innerHTML='';
+  const pick=[...shuf(POOL.filter(q=>!q.type)).slice(0,2),...shuf(POOL.filter(q=>q.type==='tf')).slice(0,2),...shuf(POOL.filter(q=>q.type==='num')).slice(0,2)];
+  const n=pick.length;
+  block($('#rev'),shuf(pick),'rev',r=>{const sc=r.filter(x=>x.ok).length;S.rev.push({d:today(),sc});save();sched();
+    $('#revRes').innerHTML=`<div class="res"><div class="lbl">রিভিউ ফল</div><div class="score">${bn(sc)}/${bn(n)}</div><p>${sc>=n-1?'ভালো মনে আছে!':'যেগুলো ভুল হয়েছে, সেই অংশ আরেকবার পড়ে নাও।'} প্রতিবার রিভিউতে প্রশ্নগুলো আলাদা আসবে।</p></div>`});
+  $('#rev').scrollIntoView({behavior:'smooth',block:'start'});
+};
+sched();
+if(S.step>=6&&S.done){$('#frOut').classList.remove('hide');$('#finWrap').classList.remove('hide');startFinal()}
+}
+</script>
+
+<script>
+/* Montola: iframe-এ বসলে নিজের উচ্চতা বাইরে জানায়।
+   body মাপি, documentElement নয় — documentElement কখনো iframe-এর
+   নিজের উচ্চতার চেয়ে ছোট হয় না, তাই পাঠ ছোট হলেও কমত না। */
+(function(){
+  if(window.parent===window)return;
+  function tell(){
+    var b=document.body,cs=getComputedStyle(b);
+    var h=b.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);
+    parent.postMessage({montolaLessonHeight:Math.ceil(h)},'*');
+  }
+  new ResizeObserver(tell).observe(document.body);
+  addEventListener('load',tell);
+  tell();
+})();
+</script>
+</body>
+</html>

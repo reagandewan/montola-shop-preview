@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সুষম খাবার কেন দরকার</title>
+<meta name="lesson:class" content="৫">
+<meta name="lesson:subject" content="বিজ্ঞান">
+<meta name="lesson:chapter" content="অধ্যায় ৩ · খাদ্য">
+<meta name="lesson:summary" content="খাদ্যের চারটি কাজ, পুষ্টির ভারসাম্য, পুষ্টিহীনতা আর স্থূলতা। সুষম খাবার কেন বাদ দেওয়া চলে না।">
+<meta name="lesson:order" content="2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* বাংলা অঙ্কের জন্য Noto Sans Bengali (OFL) — Hind Siliguri-তে ১ ও ৯ প্রায় একরকম দেখায় */
+@font-face{font-family:'BnNum';src:url(/lesson-assets/bn-digits.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+09E6-09EF}
+svg text{font-family:'BnNum','Hind Siliguri',sans-serif}
+:root{color-scheme:light;--g:#2E7D32;--gd:#1B5E20;--gs:#E8F5E9;--ink:#1A1A1A;--mut:#5b6b5d;--bad:#B71C1C;--bads:#FDECEA;--org:#E65100;--orgs:#FFF3E0;--line:#d7e5d8;--pr:#E53935;--ne:#78909C;--el:#1E88E5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#F4F8F4;color:var(--ink);font:500 17px/1.8 'BnNum','Hind Siliguri',sans-serif;overflow-x:clip}
+h1,h2,h3,b,strong,.lbl{font-weight:700}
+button{font:inherit;cursor:pointer;color:var(--ink);-webkit-text-fill-color:currentColor}
+input,select,textarea{color:var(--ink);background-color:#fff}
+.cf,.chip,.ordpick button,.sorter .bins button{color:var(--ink)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #F9A825;outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(max-width:600px){.wrap{padding:0 14px}}
+.t{display:inline;border:0;background:none;padding:0;margin:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline dotted var(--g) 2px;text-underline-offset:4px;cursor:help}
+.t:hover,.t.on{color:var(--gd);background:var(--gs);border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* হেডার এক সারিতে, পুরো প্রস্থ জুড়ে — শুধু শ্রেণি, বিষয়, অধ্যায় আর পাঠের নাম */
+.crumb{color:var(--g);font-weight:700;font-size:14px;line-height:1.5}
+@media(max-width:600px){.crumb{font-size:12.5px}}
+</style>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--gd);color:#fff;font-size:13px}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-top:7px;padding-bottom:7px}
+.steps{display:flex;gap:4px;flex:1}
+.steps i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}
+.steps i.on{background:#A5D6A7}
+.steps i.now{background:#F9A825}
+#barTxt{white-space:nowrap;font-weight:700}
+</style>
+<div class="bar"><div class="wrap"><div class="steps" id="steps"></div><span id="barTxt"></span></div></div>
+
+<style>
+.hero{background:var(--g);color:#fff;padding:26px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center}
+.hero h1{font-size:clamp(30px,7vw,44px);line-height:1.12;margin:0 0 10px}
+.hero p{margin:0 0 10px;color:#E8F5E9}
+.goals{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.goals ul{margin:4px 0 0;padding-left:20px}
+@media(max-width:560px){.hero .wrap{grid-template-columns:1fr}.hero svg{width:120px;justify-self:center;order:-1}}
+</style>
+<section class="hero">
+  <div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <p class="crumb">শ্রেণি ৫ · বিজ্ঞান · অধ্যায় ৩ · খাদ্য · পাঠ ২</p>
+      <h1>সুষম খাবার কেন দরকার</h1>
+      <p class="sub">খেলতে গিয়ে হাঁটু ছড়ে গেল, কয়েক দিনেই সেরে গেল। সারাল কে? বইয়ের উত্তর খাবারের ভিতরে।</p>
+      <div class="goals">
+        <b>এই পাঠ শেষে তুমি পারবে</b>
+        <ul><li>খাদ্যের উপাদান দেহে কোন চারটি কাজ করে তা বলতে</li><li>খাবার সুষম না হলে শরীরে কী কী ঘটে তা বলতে</li><li>কম খাওয়া আর বেশি খাওয়া, দুটোরই ফল আলাদা করে দেখাতে</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+main{padding:18px 0 10px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 20px;overflow:hidden}
+.sec>h2{margin:0;background:var(--gs);color:var(--gd);font-size:20px;line-height:1.35;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sec>h2 small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.bd{padding:6px 16px 16px}
+.lockmsg{display:none;padding:14px 16px;color:var(--mut);font-size:15px}
+.sec.locked .bd{display:none}.sec.locked .lockmsg{display:block}.sec.locked>h2{background:#f1f3f1;color:#8a968b}
+p{margin:10px 0}
+.box{border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.box.tip{background:var(--gs);border-left:5px solid var(--g)}
+.box.warn{background:var(--orgs);border-left:5px solid var(--org)}
+.box.big{background:#FFFDE7;border-left:5px solid #F9A825}
+h3{font-size:18px;color:var(--gd);margin:20px 0 4px}
+.lbl{font-size:14px;color:var(--gd)}
+.btn{min-height:44px;border:0;border-radius:10px;background:var(--g);color:#fff;padding:8px 16px;font-weight:700}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn:disabled{background:#c9d3ca;color:#fff;border-color:#c9d3ca;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:100px;font:500 16px/1.7 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:10px}
+.hide{display:none!important}
+.fig{margin:14px 0;background:#FAFCFA;border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:13.5px;color:var(--mut);text-align:center;margin-top:6px;line-height:1.5}
+.flow{display:flex;flex-direction:column;margin:4px 0}
+.flow .n{border:2px solid var(--g);border-radius:10px;padding:7px 12px;background:#fff;font-size:15.5px;line-height:1.6}
+.flow .n.q{background:var(--gd);color:#fff;border-color:var(--gd)}
+.flow .n.x{border-color:var(--org);background:var(--orgs)}
+.flow .n.ok{background:#C8E6C9}
+.flow .ar{text-align:center;color:var(--g);font-weight:700;font-size:13.5px;line-height:1.35;padding:2px 0}
+.flow .ar::before{content:'↓';display:block;font-size:20px;line-height:1.1}
+.flow .br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.flow .br .n{height:100%}
+</style>
+<style>
+/* ---- শ্রেণি ৫ · খাদ্য ---- */
+:root{--n-shorkora:#A8761C;--n-amish:#A4463B;--n-sneho:#8A6334;--n-bhitamin:#3C7A42;--n-khonij:#51708C;--n-pani:#2A7C91;}
+.sec .bd p,.sec .bd li{font-size:18px;line-height:1.9}
+.sec .bd>p,.sec .bd>ul,.sec .bd>ol{max-width:33em}
+.sec .bd p{margin:0 0 14px}
+.big{font-size:20px;line-height:1.72;font-weight:600;color:#1B4D23;
+  background:#EEF6EE;border-left:5px solid var(--g);border-radius:0 10px 10px 0;
+  padding:13px 16px;margin:0 0 18px!important;max-width:none!important}
+.chkbox{margin-top:24px;border-top:2px solid var(--line);padding-top:12px}
+.chkbox>b{display:inline-block;background:var(--gd);color:#fff;border-radius:999px;
+  padding:3px 15px;font-size:14.5px;margin-bottom:6px}
+/* ছয় উপাদানের চিহ্ন */
+.nc{display:inline-flex;align-items:center;gap:5px;vertical-align:-4px;
+  padding:1px 9px 1px 6px;border-radius:999px;white-space:nowrap;
+  color:var(--nc,#333);background:color-mix(in srgb,var(--nc,#333) 10%,#fff);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--nc,#333) 26%,#fff)}
+.nc b{font-weight:600;font-size:.92em;color:inherit}
+.nc .ng{flex:0 0 auto}
+.nc[data-n=shorkora],.nmap li[data-n=shorkora]{--nc:var(--n-shorkora)}.nc[data-n=amish],.nmap li[data-n=amish]{--nc:var(--n-amish)}.nc[data-n=sneho],.nmap li[data-n=sneho]{--nc:var(--n-sneho)}.nc[data-n=bhitamin],.nmap li[data-n=bhitamin]{--nc:var(--n-bhitamin)}.nc[data-n=khonij],.nmap li[data-n=khonij]{--nc:var(--n-khonij)}.nc[data-n=pani],.nmap li[data-n=pani]{--nc:var(--n-pani)}
+.nmap{margin:0 0 20px;padding:13px 14px 11px;background:#fff;border:1px solid #DCE8DC;border-radius:12px}
+.nmt{margin:0 0 10px!important;font-size:14.5px!important;font-weight:600;color:#3d5440;line-height:1.5!important}
+.nmt i{font-weight:400;color:#7a8a7c;font-style:normal}
+.nmap ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.nmap li{display:flex;flex-direction:column;align-items:center;gap:5px;
+  font-size:12.5px!important;line-height:1.3!important;text-align:center;font-weight:600}
+.nmap li span{display:grid;place-items:center;width:40px;height:40px;border-radius:11px}
+.nmap li.on{color:var(--nc)}
+.nmap li.on span{background:color-mix(in srgb,var(--nc) 12%,#fff);
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--nc) 40%,#fff)}
+.nmap li.off{color:#AEB8AF}
+.nmap li.off span{background:#F2F5F2;box-shadow:inset 0 0 0 1.5px #E2E8E2}
+@media(max-width:560px){.nmap ul{grid-template-columns:repeat(3,1fr);gap:9px}}
+/* সিমুলেশনের জবাব */
+.fbk{background:#F7FAF7;border:1px solid var(--line);border-left:4px solid var(--g);
+  border-radius:0 10px 10px 0;padding:10px 13px;margin:6px 0 16px!important;
+  font-size:16.5px!important;line-height:1.7!important;min-height:1.7em;max-width:none!important}
+/* বেছে নেওয়ার বোতাম */
+.pbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.pb{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:999px;
+  padding:6px 16px;font:inherit;color:var(--ink);line-height:1.4}
+.pb.on{border-color:var(--gd);background:var(--gd);color:#fff}
+.pb:disabled{opacity:.45}
+/* কার্ড */
+.cdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:10px;margin:6px 0 14px}
+.cd{display:flex;flex-direction:column;gap:6px;text-align:left;padding:12px 13px;
+  border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:inherit}
+.cd b{font-size:16px;font-weight:600;line-height:1.45}
+.cd span{font-size:13.5px;color:#8a968b;line-height:1.5}
+.cd.on{border-color:var(--g);background:#F3F8F3}
+.cd.on span{color:#39643d}
+/* স্লাইডার */
+.rngrow{display:flex;align-items:center;gap:12px;margin:10px 0 2px}
+.rngrow input[type=range]{flex:1;min-width:110px;height:36px;accent-color:var(--g)}
+.rngv{font-weight:700;color:var(--gd);min-width:6.4em;text-align:right;font-size:17px}
+.rngc{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:0 0 8px!important}
+/* মাপকাঠি */
+.mtr{display:grid;gap:8px;margin:8px 0 14px}
+.mrow{display:grid;grid-template-columns:8em minmax(0,1fr) 3.6em;gap:9px;align-items:center;font-size:15px}
+.mbar{height:14px;border-radius:7px;background:#ECF0EC;overflow:hidden}
+.mbar i{display:block;height:100%;width:0;background:var(--g);border-radius:7px;transition:width .45s,background .45s}
+.mrow em{font-style:normal;text-align:right;font-weight:700;color:var(--gd);font-size:14.5px}
+@media(max-width:430px){.mrow{grid-template-columns:7em minmax(0,1fr) 3.2em;font-size:14px}}
+/* ছবি আর তার গায়ের নাম */
+.scene{position:relative;margin:4px 0 14px}
+.scene svg{display:block;width:100%;height:auto;border-radius:12px}
+.scene .slb{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:700;
+  background:#fff;padding:3px 9px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.hot{cursor:pointer}
+/* ধারণাচিত্র */
+.cmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin:8px 0 12px}
+.cmap .hub{grid-column:1/-1;text-align:center;background:var(--gd);color:#fff;
+  border-radius:12px;padding:10px 12px;font-weight:700;font-size:17px}
+.cmap .bx{border:1.5px dashed #c6d3c7;border-radius:12px;padding:11px 12px;min-height:66px;
+  font:inherit;font-size:15px;line-height:1.5;background:#fff;color:#9aa69b;cursor:pointer;text-align:left}
+.cmap .bx.on{border-style:solid;border-color:var(--g);background:#F3F8F3;color:var(--ink);font-weight:600}
+/* বইয়ের ছক */
+.t18 td .pb{min-height:38px;padding:3px 13px;font-size:14.5px}
+.tnote{font-size:14.5px!important;color:var(--mut);margin:4px 0 14px!important}
+.sec .bd .q p,.sec .bd .qs{font-size:17.5px;line-height:1.75}
+.op{font-size:16.5px}
+@media(max-width:430px){.sec .bd p,.sec .bd li{font-size:17px;line-height:1.85}
+  .big{font-size:18.5px;padding:11px 13px}.op{font-size:16px}}
+</style><main><div class="wrap">
+
+<style>
+.q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#fff}
+.qs{margin:0 0 8px;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--g);border-radius:10px;padding:0 8px;margin-right:4px;vertical-align:2px}
+.tag.tf{background:#6A1B9A}.tag.nm{background:#1565C0}.tag.op{background:var(--org)}.tag.er{background:var(--bad)}.tag.fl{background:#00838F}
+.opts{display:grid;gap:8px}
+.op{text-align:left;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:var(--ink)}
+.op.sel{border-color:var(--g);background:var(--gs)}
+.op.ok{border-color:var(--g);background:#C8E6C9}
+.op.bad{border-color:var(--bad);background:var(--bads)}
+.op:disabled{cursor:default;color:var(--ink)}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.tfrow .op{text-align:center;font-weight:700}
+.t2 .lbl{margin:4px 0}
+.conf{margin:10px 0 6px;font-size:14px;color:var(--mut)}
+.cf{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:14px;margin:4px 4px 0 0}
+.cf.sel{border-color:var(--gd);background:var(--gd);color:#fff}
+.ni{width:150px;min-height:44px;font:600 18px 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:6px 10px}
+.ni.ok{border-color:var(--g);background:#C8E6C9}.ni.bad{border-color:var(--bad);background:var(--bads)}
+.fflow{display:grid;gap:8px;margin:8px 0}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.3fr);gap:6px;align-items:center}
+.frow .fn{border:2px solid var(--g);border-radius:10px;padding:6px 10px;font-size:15px;background:#fff}
+.frow .far{text-align:center;color:var(--g);font-weight:700}
+.fs{width:100%;min-height:44px;font:500 15px 'BnNum','Hind Siliguri',sans-serif;border:2px dashed #00838F;border-radius:10px;padding:4px 6px;background:#E0F7FA}
+.fs.ok{border:2px solid var(--g);background:#C8E6C9}.fs.bad{border:2px solid var(--bad);background:var(--bads)}
+.fix{grid-column:1/-1;font-size:14px;color:var(--bad)}
+@media(max-width:480px){.frow{grid-template-columns:1fr}.frow .far{transform:rotate(90deg)}}
+.fb{margin-top:8px;font-size:15.5px;border-radius:10px}
+.fb:not(:empty){padding:10px 12px}
+.fb.ok{background:#E8F5E9;border-left:5px solid var(--g)}
+.fb.bad{background:var(--bads);border-left:5px solid var(--bad)}
+.tag.bl{background:#E8F0FB;color:#2F74C0}.tag.mt{background:#F0EAF7;color:#7B5EA7}
+.slot{display:inline-block;min-width:92px;border-bottom:3px solid var(--g);margin:0 4px;text-align:center;font-weight:700;line-height:1.3}
+.slot.ok{color:#1B5E20;border-color:#1B5E20}.slot.bad{color:#B3261E;border-color:#B3261E}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bank .bw{flex:0 1 auto;padding:9px 16px;border-radius:999px}
+.mhint{margin:2px 0 8px;font-size:.88em;color:#5a6b5c}
+.mt2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mcol .op{width:100%;text-align:left;margin:0}
+.mcol .op.sel{outline:3px solid var(--g);outline-offset:1px}
+@media(max-width:430px){.mt2{gap:6px}.mcol .op{padding:9px 10px;font-size:.93em}}
+.fb.neu{background:#F3F6F3}
+.fb .sol{display:block;margin-top:6px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.cphead{display:flex;align-items:center;gap:8px;margin-top:20px;background:var(--gd);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.cpnote{font-size:14px;color:var(--mut);margin:6px 0 0}
+.chk label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:16px}
+.chk input{width:22px;height:22px;margin-top:5px;flex:none;accent-color:var(--g)}
+</style>
+<style>
+.sorter .it{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.sorter .it p{margin:0 0 6px}
+.sorter .bins{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bins button{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 14px;font-size:15px}
+.sorter .bins button.ok{background:#C8E6C9;border-color:var(--g)}
+.sorter .bins button.bad{background:var(--bads);border-color:var(--bad)}
+.sorter .sf{font-size:14.5px;margin-top:6px}
+</style>
+<section class="sec" id="s0">
+  <h2>শুরুর আগে: তোমার অনুমান<small>৩টি প্রশ্ন · নম্বর নেই</small></h2>
+  <div class="bd">
+    <p>পড়া শুরুর আগে নিচের তিনটি প্রশ্নের উত্তর আন্দাজ করো। ভুল হলে কিছু যায় আসে না। উত্তর এখন দেখাব না; পাঠের শেষে নিজের আন্দাজের সাথে মিলিয়ে দেখবে।</p>
+    <div id="pre"></div>
+  </div>
+</section>
+
+<style>
+.atomwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;margin:12px 0}
+@media(max-width:620px){.atomwrap{grid-template-columns:1fr}}
+.atombox{border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px;display:flex;justify-content:center}
+.atombox svg{width:100%;max-width:280px;height:auto}
+.cfg{font:900 30px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd);letter-spacing:2px;text-align:center;margin:6px 0}
+.cfgrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:10px 0}
+.cfgrow div{border:1px solid var(--line);border-radius:10px;padding:7px 8px;text-align:center;background:#fff}
+.cfgrow b{display:block;font:900 22px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.cfgrow span{font-size:13px;color:var(--mut)}
+.cfgrow .full{background:#E8F5E9;border-color:var(--g)}
+.zpick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.zpick button{min-width:46px;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:9px;font-weight:700;color:var(--ink)}
+.zpick button.on{border-color:var(--gd);background:var(--gd);color:#fff}
+.ncalc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.ncalc button{min-height:60px;border:2px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);font-size:15px;line-height:1.4}
+.ncalc button.on{border-color:var(--gd);background:#E8F5E9}
+.ncalc b{display:block;font:900 20px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.t18{width:100%;border-collapse:collapse;font-size:15px}
+.t18 th,.t18 td{border:1px solid var(--line);padding:6px 7px;text-align:center}
+.t18 th{background:var(--gs);color:var(--gd);font-size:14px}
+.t18 td:first-child{text-align:left}
+.t18 input{width:100%;min-width:62px;min-height:38px;border:2px solid var(--line);border-radius:7px;text-align:center;font:600 15px 'Hind Siliguri',sans-serif;color:var(--ink);background:#FAFCFA}
+.t18 input.ok{border-color:var(--g);background:#C8E6C9}
+.t18 input.bad{border-color:var(--bad);background:var(--bads)}
+.t18 tr.given td{background:#F4FAF4;font-weight:700;color:var(--gd)}
+.wrapx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+</style>
+<section class="sec locked" id="s1">
+  <h2>অংশ ১ · কাটা জায়গা সারে কীভাবে<small>সুষম খাবার কেন বাদ দেওয়া চলে না</small></h2>
+  <div class="lockmsg">ওপরের অনুমান-প্রশ্নগুলোর উত্তর দিলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="big">দেহকে সুস্থ, সবল আর কর্মক্ষম রাখতে সুষম খাদ্য গ্রহণ করা অপরিহার্য।</p>
+<p>খেলতে গিয়ে হাঁটু ছড়ে গেল। কেউ কোনো ওষুধ লাগাল না। অথচ কয়েক দিনের মধ্যে জায়গাটা ভরে গেল। সারাল কে?</p>
+<p>নিচের ছবিতে দিনের পর দিন এগিয়ে দেখো।</p>
+<div class="scene" style="max-width:380px;margin-inline:auto">
+<svg viewBox="0 0 320 200" role="img" aria-label="ছড়ে যাওয়া হাঁটু কয়েক দিনে ভরে উঠছে">
+ <rect width="320" height="200" fill="#F7FAF7"/>
+ <path d="M104 34c28-8 60-6 82 10 20 15 26 44 18 72-8 28-34 48-64 50-30 2-56-14-64-40-9-28-2-62 28-92Z" fill="#F3D3B3" stroke="#D8AE86" stroke-width="2.5"/>
+ <path id="cutLine" d="M112 96 L132 118 L152 94 L172 118 L192 94" fill="none" stroke="#B5362C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+ <g id="healMark" opacity="0"><path d="M126 132 q28 18 58 0" fill="none" stroke="#2F7D46" stroke-width="4" stroke-linecap="round"/></g>
+ <text id="dayLbl" x="160" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#3d5440">প্রথম দিন</text>
+</svg>
+</div>
+<div class="row"><button class="btn" id="hNext">পরের দিন</button><button class="btn alt" id="hReset">আবার প্রথম দিন</button></div>
+<p class="fbk" id="healSay">প্রথম দিন। কাটা জায়গাটা টাটকা, লাল।</p>
+<p>এই ভরে ওঠার নাম <button class="t" data-g="khoypuron">ক্ষয়পূরণ</button>। বই বলছে, এর মূলে রয়েছে সুষম খাদ্য। শরীর গড়ার উপকরণ খাবার থেকেই আসে।</p>
+<p>সুষম খাদ্য শিশুদের ঠিকভাবে শারীরিক বৃদ্ধি ও <button class="t" data-g="bikash">বিকাশে</button> সাহায্য করে, মাথা সুস্থ রাখে। এতে শরীরের <button class="t" data-g="pushtichahida">পুষ্টি চাহিদা</button> ঠিকভাবে পূরণ হয়। সেজন্যই সুষম খাদ্য <button class="t" data-g="oporihary">অপরিহার্য</button>।</p>
+
+  <div class="chkbox"><b>যাচাই ১</b><div id="cp1"></div></div>
+  </div>
+</section><section class="sec locked" id="s2">
+  <h2>অংশ ২ · খাবার দেহে কী কী কাজ করে<small>বইয়ের বলা চারটি কাজ</small></h2>
+  <div class="lockmsg">যাচাই ১ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="big">খাদ্যের উপাদান দেহে চারটি কাজ করে। শুধু পেট ভরানো তার একটিও নয়।</p>
+<p>খাবার শুধু ক্ষিধে মেটায় না। ভিতরে ঢোকার পর তার উপাদানগুলো আলাদা আলাদা কাজে লাগে। বই চারটি কাজের কথা বলেছে।</p>
+<p>নিচের চারটি কার্ডে একে একে চাপ দাও, দেখো কোনটা শরীরের কোথায় কাজ করছে।</p>
+<div class="scene" style="max-width:300px;margin-inline:auto">
+<svg viewBox="0 0 260 220" role="img" aria-label="দেহের ছবিতে খাদ্যের চারটি কাজ">
+ <rect width="260" height="220" fill="#F7FAF7"/>
+ <circle cx="130" cy="44" r="21" fill="#F3D3B3" stroke="#D8AE86" stroke-width="2.5"/>
+ <path d="M130 66c-22 0-34 14-34 34v44c0 6 4 10 10 10h4l4 50h32l4-50h4c6 0 10-4 10-10v-44c0-20-12-34-34-34Z" fill="#9CC6E8" stroke="#6E9BC2" stroke-width="2.5"/>
+ <g id="jb-0" opacity="0"><path d="M214 48 L214 150" stroke="#2F7D46" stroke-width="4" stroke-linecap="round"/><path d="M214 42 L206 56 M214 42 L222 56" stroke="#2F7D46" stroke-width="4" stroke-linecap="round"/><text x="214" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#2F7D46">বৃদ্ধি</text></g>
+ <g id="jb-1" opacity="0" stroke="#C2622E" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M34 70c0 10 8 10 8 20s-8 10-8 20"/><path d="M54 70c0 10 8 10 8 20s-8 10-8 20"/><text x="46" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#C2622E" stroke="none">তাপ</text></g>
+ <g id="jb-2" opacity="0"><path d="M30 168 h42 M64 160 l10 8 -10 8" stroke="#1F5FA8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="46" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="#1F5FA8">কর্মশক্তি</text></g>
+ <g id="jb-3" opacity="0"><path d="M214 182 l22-8 22 8c0 18-12 28-22 32-10-4-22-14-22-32Z" transform="translate(-40,-10) scale(.86) translate(30,20)" fill="#E8F1E8" stroke="#2F7D46" stroke-width="3"/><text x="214" y="208" text-anchor="middle" font-size="15" font-weight="700" fill="#2F7D46">প্রতিরোধ</text></g>
+</svg>
+</div>
+<div class="cdg" id="jobCards"></div>
+<p class="fbk" id="jobSay">চারটির একটিও এখনো দেখা হয়নি।</p>
+<p>তিন নম্বর কাজটার নাম একটু কঠিন: <button class="t" data-g="sharirbrittiyo">শারীরবৃত্তীয়</button> <button class="t" data-g="kormoshokti">কর্মশক্তি</button> প্রদান। শ্বাস নেওয়া, হৃৎপিণ্ড চলা, খাবার হজম হওয়া, এসব কাজ দিনরাত চলতে থাকে। তাদের জন্যও শক্তি লাগে।</p>
+
+  <div class="chkbox"><b>যাচাই ২</b><div id="cp2"></div></div>
+  </div>
+</section><section class="sec locked" id="s3">
+  <h2>অংশ ৩ · কম হলে, বেশি হলে<small>পুষ্টির ভারসাম্য নষ্ট হয় যেভাবে</small></h2>
+  <div class="lockmsg">যাচাই ২ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="big">প্রয়োজনের চেয়ে কম খেলে পুষ্টিহীনতা, আর বেশি খেলে স্থূলতা। দুই দিকেই বিপদ।</p>
+<p>প্রতিদিন দরকারি পরিমাণে সুষম খাদ্য না পেলে শরীরে পুষ্টির <button class="t" data-g="bharshamyo">ভারসাম্য</button> নষ্ট হয়। নিচের দাঁড়িপাল্লাটা নিজে সরিয়ে দেখো।</p>
+<div class="scene" style="max-width:360px;margin-inline:auto">
+<svg viewBox="0 0 320 180" role="img" aria-label="খাবার আর শরীরের চাহিদার দাঁড়িপাল্লা">
+ <rect width="320" height="180" fill="#F7FAF7"/>
+ <path d="M160 60 L132 150 L188 150 Z" fill="#B9C6BA"/>
+ <rect x="104" y="150" width="112" height="9" rx="4" fill="#8E9D8F"/>
+ <g id="beam">
+  <rect x="48" y="54" width="224" height="10" rx="5" fill="#6E7F70"/>
+  <path d="M68 64 v22 M252 64 v22" stroke="#6E7F70" stroke-width="3"/>
+  <rect x="34" y="86" width="68" height="30" rx="7" fill="#fff" stroke="#6E7F70" stroke-width="2.5"/>
+  <text x="68" y="106" text-anchor="middle" font-size="15" font-weight="700" fill="#3d5440">খাবার</text>
+  <rect x="218" y="86" width="68" height="30" rx="7" fill="#fff" stroke="#6E7F70" stroke-width="2.5"/>
+  <text x="252" y="106" text-anchor="middle" font-size="15" font-weight="700" fill="#3d5440">চাহিদা</text>
+ </g>
+</svg>
+</div>
+<div class="rngrow"><input type="range" id="balRng" min="0" max="2" step="1" value="1" aria-label="খাবারের পরিমাণ"><span class="rngv" id="balV">পরিমিত</span></div>
+<p class="rngc"><span>কম</span><span>পরিমিত</span><span>বেশি</span></p>
+<p class="fbk" id="balSay">পাল্লা সমান। খাবার আর চাহিদা মিলে গেছে।</p>
+<p>একটা মজার কথা আছে। একটি খাদ্য উপাদানের অভাবে আরেকটি উপাদান <button class="t" data-g="shoshito">শোষিত</button> হয় না, বা ঠিকমতো কাজ করে না। এজন্যই অনেকে যথেষ্ট পুষ্টিকর খাবার খেয়েও <button class="t" data-g="pushtihinota">পুষ্টিহীনতায়</button> ভোগে।</p>
+<p>উলটো দিকটাও আছে। কোনো উপাদান প্রয়োজনের অতিরিক্ত খেলে <button class="t" data-g="sthulota">স্থূলতাসহ</button> নানারকম শারীরিক সমস্যা তৈরি হয়।</p>
+
+  <div class="chkbox"><b>যাচাই ৩</b><div id="cp3"></div></div>
+  </div>
+</section><section class="sec locked" id="s4">
+  <h2>অংশ ৪ · সাত দিনের খবর<small>সুষম খেলে আর না খেলে শরীরে যা ঘটে</small></h2>
+  <div class="lockmsg">যাচাই ৩ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="big">খাবার সুষম না হলে শরীর দুর্বল হয়, রোগ প্রতিরোধ ক্ষমতা কমে যায়।</p>
+<p>এক দিনের খাবারে শরীরের চেহারা বদলায় না। কিন্তু দিনের পর দিন চললে বদলায়। নিচে সাত দিন ধরে নিজে চালিয়ে দেখো, রোজ কী খাওয়াবে তা তুমিই ঠিক করবে।</p>
+<div class="mtr">
+ <div class="mrow"><span>শরীরের শক্তি</span><span class="mbar"><i id="mb0"></i></span><em id="mn0">৬০%</em></div>
+ <div class="mrow"><span><button class="t" data-g="rogprotirodh">রোগ প্রতিরোধ</button></span><span class="mbar"><i id="mb1"></i></span><em id="mn1">৬০%</em></div>
+ <div class="mrow"><span>ঘুম</span><span class="mbar"><i id="mb2"></i></span><em id="mn2">৬০%</em></div>
+</div>
+<div class="row"><button class="btn" id="dSu">আজ সুষম খাবার</button><button class="btn" id="dOn">আজ শুধু ভাত</button><button class="btn alt" id="dRs">আবার শুরু</button></div>
+<p class="fbk" id="weekSay">দিন ০। দুটো বোতামের একটা চেপে সপ্তাহ শুরু করো।</p>
+<p>খাবার সুষম না হলে শিশুদের স্বাভাবিক বৃদ্ধি <button class="t" data-g="bebahoto">ব্যাহত</button> হয়। রোগ প্রতিরোধ ক্ষমতা কমে গেলে সহজেই শরীরে রোগের আক্রমণ হতে পারে।</p>
+<p>অন্য দিকের খবরটাও বইয়ে আছে। সঠিক <button class="t" data-g="onupat">অনুপাতে</button> ও সময়মতো খাদ্য গ্রহণে ভালো ঘুম হয়, আর <button class="t" data-g="manoshikchap">মানসিক চাপ</button> কমে।</p>
+<p>খাবার বাছার সময় বয়স, লিঙ্গ আর শারীরিক পরিশ্রমের কথা মনে রাখতে হয়। এগুলো মাথায় রেখে খেলে শরীর <button class="t" data-g="kormokkhom">কর্মক্ষম</button> থাকে।</p>
+
+  <div class="chkbox"><b>যাচাই ৪</b><div id="cp4"></div></div>
+  </div>
+</section>
+
+<style>
+.ordpick{display:flex;flex-wrap:wrap;gap:6px}
+.ordpick button{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 12px}
+.ordpick button:disabled{opacity:.35}
+.ordline{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:6px 10px;font-weight:700;color:var(--gd);margin-top:8px}
+.stim{background:#FFFDE7;border:2px solid #F9A825;border-radius:12px;padding:10px 14px;margin:12px 0}
+.res{border-radius:14px;padding:14px;margin:16px 0;border:2px solid var(--g);background:#fff}
+.res .score{font-size:40px;font-weight:700;color:var(--gd);line-height:1.1}
+.res h3{margin-top:14px}
+.res ul{margin:6px 0;padding-left:20px}
+.pv{display:grid;gap:6px}
+.pv div{background:#F3F6F3;border-radius:10px;padding:8px 10px;font-size:15px}
+.brk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.brk div{background:#F3F6F3;border-radius:10px;padding:6px 10px;font-size:14px}
+.brk b{display:block;font-size:18px;color:var(--gd)}
+</style>
+<section class="sec locked" id="s5">
+  <h2>চূড়ান্ত যাচাই<small>আগে মনে করে লেখো, তারপর সব ধরনের প্রশ্ন</small></h2>
+  <div class="lockmsg">যাচাই ৪ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>ধাপ ১ · বই না দেখে মনে করে লেখো</h3>
+    <p>পাতা ওপরের দিকে না গিয়ে এই পাঠ থেকে যা যা মনে আছে, সব লিখে ফেলো: খাদ্যের চারটি কাজ, পুষ্টিহীনতা, স্থূলতা আর সুষম খেলে শরীরে কী হয়। বই খুলে দেখে নেওয়ার চেয়ে এই চেষ্টাটা অনেক বেশি কাজে দেয়।</p>
+    <textarea id="frTxt" placeholder="যা মনে আছে লেখো…"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="frBtn">লেখা শেষ, মিলিয়ে দেখো</button></div>
+    <div id="frOut" class="hide">
+      <div class="chk" id="frList"><b>নিচের কোনগুলো তুমি লিখতে পেরেছ? সৎভাবে টিক দাও:</b></div>
+      <p class="lbl" id="frCount"></p>
+    </div>
+    <div id="finWrap" class="hide">
+      <h3>ধাপ ২ · মিশ্র প্রশ্ন</h3>
+      <p class="cpnote">এখানে প্রশ্নগুলো ইচ্ছা করে এলোমেলো করে সাজানো, যাতে প্রতিটি প্রশ্নে তোমাকে নিজেকেই বুঝতে হয় কোন ধারণা লাগবে।</p>
+      <div id="fin"></div>
+      <h3>ধাপ ৩ · বর্ণনামূলক প্রশ্ন</h3>
+      <div class="stim"><b>উদ্দীপক:</b> ত্রিপুরা পাড়ার দশ বছরের অয়ন রোজ শুধু ভাত আর আলুভর্তা খায়। মাছ, ডিম, শাক কিছুই ছুঁয়ে দেখে না। ইদানীং সে অল্পেই হাঁপিয়ে পড়ে, আর ঘন ঘন সর্দিজ্বরে ভোগে।</div>
+      <div id="cq"></div>
+      <div id="finRes"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sum li{margin:4px 0}
+.fc{border-radius:14px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:19px;font-weight:700;border:2px solid var(--g);background:var(--gs);color:var(--gd);cursor:pointer;width:100%}
+.fc.back{background:var(--g);color:#fff}
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sched div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:14px}
+.sched b{display:block;font-size:16px;color:var(--gd)}
+.sched .due{border-color:var(--org);background:var(--orgs)}
+.sched .done{border-color:var(--g);background:#C8E6C9}
+</style>
+<section class="sec locked" id="s6">
+  <h2>মনে রাখো · আর কিছুদিন পর আবার যাচাই<small>সারসংক্ষেপ, ফ্ল্যাশকার্ড ও রিভিউ</small></h2>
+  <div class="lockmsg">চূড়ান্ত যাচাই শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>মনে রাখো</h3>
+    <ul class="sum" id="sumList"></ul>
+
+    <h3>ফ্ল্যাশকার্ড</h3>
+    <p class="cpnote">কার্ডের প্রশ্নটা পড়ে আগে মুখে বা খাতায় উত্তর বলো, তারপর কার্ডে চাপ দিয়ে উল্টাও। না পারলে "পারিনি" চাপলে কার্ডটা আবার পরে আসবে।</p>
+    <button class="fc" id="fc"></button>
+    <div class="row" style="margin-top:8px;justify-content:space-between"><span class="lbl" id="fcLeft"></span><span class="row"><button class="btn alt" id="fcNo">পারিনি</button><button class="btn" id="fcYes">পেরেছি</button></span></div>
+
+    <h3>কিছুদিন পর আবার যাচাই</h3>
+    <p>আজ যা শিখলে, কয়েক দিনের মধ্যে তার অনেকটা ভুলে যাওয়াই স্বাভাবিক। কিন্তু ঠিক ভুলে যাওয়ার মুখে আবার মনে করলে স্মৃতি অনেক পাকা হয়। নিচের দিনগুলোয় ফিরে এসে রিভিউ দাও।</p>
+    <div class="sched" id="sched"></div>
+    <div class="row"><button class="btn" id="revBtn">এখন রিভিউ দাও</button></div>
+    <div id="rev"></div>
+    <div id="revRes"></div>
+  </div>
+</section>
+
+</div></main>
+
+<style>
+#pop{position:absolute;z-index:50;width:min(340px,calc(100vw - 16px));background:#fff;border:2px solid var(--g);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 14px 14px;font-size:15.5px;line-height:1.7}
+#pop.sheet{position:fixed;left:0;right:0;bottom:0;top:auto!important;width:auto;max-height:62vh;overflow-y:auto;border-radius:16px 16px 0 0;border-width:2px 0 0}
+#pop .pt{font-size:19px;font-weight:700;color:var(--gd);padding-right:36px;line-height:1.35}
+#pop .ps{font-size:13px;color:var(--mut);margin-bottom:6px}
+#pop .pd p{margin:6px 0}
+#pop .px{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:var(--gs);color:var(--gd);font-size:22px;line-height:1}
+#pop svg{width:100%;height:auto;max-height:120px;margin:6px 0}
+</style>
+<div id="pop" role="dialog" aria-live="polite" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const bn=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='montola-c5-sci-ch3-p2-v1';
+let S={step:0,pre:{},res:{},fin:[],done:null,rev:[]};
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const MON=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const addD=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return bn(d)+' '+MON[m-1]};
+
+/* ================= glossary ================= */
+const G={
+oporihary:['অপরিহার্য','Essential','যা বাদ দেওয়ার কোনো উপায় নেই।<p>দেহকে সুস্থ, সবল ও কর্মক্ষম রাখতে সুষম খাদ্য গ্রহণ করা অপরিহার্য।</p>'],
+bikash:['বিকাশ','Development','শুধু বড়ো হওয়া নয়, ভিতরে ভিতরে গড়ে ওঠাও।<p>সুষম খাদ্য শিশুদের শারীরিক বৃদ্ধি ও বিকাশে সাহায্য করে।</p>'],
+pushtichahida:['পুষ্টি চাহিদা','Nutritional need','শরীরের কোন উপাদান কতটুকু দরকার, তার হিসাব।<p>সুষম খাদ্য গ্রহণে এই চাহিদা ঠিকভাবে পূরণ হয়।</p>'],
+khoypuron:['ক্ষয়পূরণ','Repair','শরীরের যেটুকু ক্ষয় হয়ে যায়, তা ভরে তোলা।<p>কেটে যাওয়া জায়গা কয়েক দিনে ভরে ওঠে। এটাই ক্ষয়পূরণ।</p>'],
+sharirbrittiyo:['শারীরবৃত্তীয়','Physiological','শরীরের ভিতরে যেসব কাজ নিজে নিজে চলতে থাকে, তাদের নিয়ে।<p>শ্বাস নেওয়া, হৃৎপিণ্ড চলা, খাবার হজম হওয়া।</p>'],
+kormoshokti:['কর্মশক্তি','Working energy','কাজ করার শক্তি।<p>হাত-পা নাড়ানোর শক্তি যেমন লাগে, ভিতরের কাজগুলোর জন্যও তেমনই লাগে।</p>'],
+rogprotirodh:['রোগ প্রতিরোধ ক্ষমতা','Immunity','রোগের সাথে লড়ার ক্ষমতা।<p>খাবার সুষম না হলে এই ক্ষমতা কমে যায়, তখন সহজেই রোগ ধরে।</p>'],
+bharshamyo:['ভারসাম্য','Balance','কোনোটা বেশি নয়, কোনোটা কম নয়, এমন অবস্থা।<p>দরকারি পরিমাণে সুষম খাদ্য না পেলে শরীরে পুষ্টির ভারসাম্য নষ্ট হয়।</p>'],
+shoshito:['শোষিত','Absorbed','খাবারের উপাদান শরীরের ভিতরে টেনে নেওয়া।<p>একটি উপাদানের অভাবে আরেকটি উপাদান শোষিত না-ও হতে পারে।</p>'],
+pushtihinota:['পুষ্টিহীনতা','Malnutrition','শরীরে দরকারি পুষ্টি না পৌঁছানো।<p>যথেষ্ট পুষ্টিকর খাবার খেয়েও কারও পুষ্টিহীনতা দেখা দিতে পারে।</p>'],
+sthulota:['স্থূলতা','Obesity','প্রয়োজনের চেয়ে অনেক বেশি মোটা হয়ে যাওয়া।<p>কোনো উপাদান অতিরিক্ত খেলে স্থূলতাসহ নানারকম শারীরিক সমস্যা হয়।</p>'],
+bebahoto:['ব্যাহত','Hindered','থেমে যাওয়া বা আটকে যাওয়া।<p>প্রতিদিনের খাদ্য সুষম না হলে শিশুদের স্বাভাবিক বৃদ্ধি ব্যাহত হয়।</p>'],
+onupat:['অনুপাত','Proportion','কোনটার তুলনায় কোনটা কতটুকু।<p>সঠিক অনুপাতে ও সময়মতো খাদ্য গ্রহণে ভালো ঘুম হয়।</p>'],
+manoshikchap:['মানসিক চাপ','Mental stress','মনের উপর চাপ, অস্থির লাগা।<p>সঠিক অনুপাতে ও সময়মতো খেলে এই চাপ কমে।</p>'],
+kormokkhom:['কর্মক্ষম','Able to work','কাজ করার মতো অবস্থায় থাকা।<p>বয়স, লিঙ্গ আর পরিশ্রমের কথা মাথায় রেখে খেলে শরীর কর্মক্ষম থাকে।</p>']
+};
+const pop=$('#pop');let popFor=null,popT=null;
+const hoverOK=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function openPop(el){
+  const g=G[el.dataset.g];if(!g)return;
+  if(popFor)popFor.classList.remove('on');
+  popFor=el;el.classList.add('on');el.setAttribute('aria-expanded','true');
+  pop.innerHTML=`<button class="px" aria-label="বন্ধ করো">×</button><div class="pt">${g[0]}</div>${g[1]?`<div class="ps">${g[1]}</div>`:''}<div class="pd">${g[2]}</div>`;
+  pop.hidden=false;
+  if(innerWidth<700){pop.className='sheet';pop.style.left='';pop.style.top=''}
+  else{pop.className='';const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+    let x=r.left+scrollX;x=Math.max(8+scrollX,Math.min(x,scrollX+innerWidth-w-12));
+    let y=r.bottom+scrollY+8;if(r.bottom+h+16>innerHeight&&r.top>h+16)y=r.top+scrollY-h-8;
+    pop.style.left=x+'px';pop.style.top=y+'px'}
+}
+function closePop(){pop.hidden=true;if(popFor){popFor.classList.remove('on');popFor.setAttribute('aria-expanded','false')}popFor=null}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.t[data-g]');
+  if(t){e.preventDefault();if(popFor===t&&!pop.hidden)closePop();else openPop(t);return}
+  if(e.target.closest('.px')||!e.target.closest('#pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+if(hoverOK){
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('.t[data-g]');if(t){clearTimeout(popT);if(popFor!==t)openPop(t)}else if(e.target.closest('#pop'))clearTimeout(popT)});
+  document.addEventListener('mouseout',e=>{if(e.target.closest('.t[data-g]')||e.target.closest('#pop')){clearTimeout(popT);popT=setTimeout(()=>{if(!pop.matches(':hover'))closePop()},300)}});
+}
+document.querySelectorAll('.t[data-g]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.type='button'});
+
+/* ================= item banks =================
+ types: mcq (o[0] correct) · tf (v, r[0] correct reason) · num (a, tol, u, h, sol) · open (model, pts) · err (l, bad, ex) · fill (rows: [left,[opts... first correct]], ex) */
+const SEC={s1:'অংশ ১ · কাটা জায়গা সারে কীভাবে',s2:'অংশ ২ · খাবার দেহে কী কী কাজ করে',s3:'অংশ ৩ · কম হলে, বেশি হলে',s4:'অংশ ৪ · সাত দিনের খবর'};
+const PRE=[
+{id:'p1',q:'খেলতে গিয়ে হাত কেটে গেল, কয়েক দিনে ওষুধ ছাড়াই সেরে গেল। কাজটা কে করল?',o:[['শরীর নিজেই, খাবারের উপকরণ দিয়ে'],['এমনিতেই সারে, কিছু লাগে না'],['বাতাস লেগে শুকিয়ে যায়'],['সময় পেরোলেই যেকোনো ক্ষত মিলিয়ে যায়']]},
+{id:'p2',q:'যথেষ্ট পুষ্টিকর খাবার খেয়েও কি কারও পুষ্টিহীনতা থাকতে পারে?',o:[['পারে'],['কখনোই পারে না'],['শুধু ছোটোদের বেলায় পারে'],['শুধু বয়স্কদের বেলায় পারে']]},
+{id:'p3',q:'প্রয়োজনের চেয়ে অনেক বেশি খেলে কী হতে পারে?',o:[['স্থূলতা, সাথে শারীরিক সমস্যা'],['কিছুই হয় না'],['শরীর আরও শক্তিশালী হয়'],['রোগ প্রতিরোধ ক্ষমতা অনেক বেড়ে যায়']]}
+];
+const CP1=[
+{id:'c11',t:'s1',q:'কেটে যাওয়া জায়গা কয়েক দিনে ভরে ওঠে। খাদ্যের কোন কাজটা এখানে ঘটছে?',
+ o:[['ক্ষয়পূরণ'],
+    ['তাপ উৎপাদন','তাপ উৎপাদন আলাদা কাজ, এতে শরীর গরম থাকে।'],
+    ['রোগ প্রতিরোধ ক্ষমতা তৈরি','রোগের সাথে লড়া আর ক্ষয় ভরে তোলা এক কাজ নয়।'],
+    ['শারীরবৃত্তীয় কর্মশক্তি প্রদান','ওটা শ্বাস নেওয়া বা হজমের মতো ভিতরের কাজের শক্তি।']],
+ ex:'ক্ষয়ে যাওয়া অংশ ভরে তোলাই ক্ষয়পূরণ। বই বলছে, এর মূলে রয়েছে সুষম খাদ্য।'},
+{id:'c12',t:'s1',type:'tf',s:'সুষম খাদ্য কেবল বড়োদের জন্য দরকার।',v:false,
+ r:[['শিশুদের শারীরিক বৃদ্ধি ও বিকাশের জন্যই সুষম খাদ্য বিশেষভাবে দরকার'],
+    ['বড়োরা বেশি পরিশ্রম করেন বলে','পরিশ্রমের কথা এখানে নয়। বই শিশুদের কথাই আলাদা করে বলেছে।'],
+    ['শিশুরা কম খায় বলে','কম-বেশির কথা নয়, কথাটা বৃদ্ধি আর বিকাশের।']],
+ ex:'সুষম খাদ্য শিশুদের ঠিকভাবে শারীরিক বৃদ্ধি ও বিকাশে সাহায্য করে।'},
+{id:'c13',t:'s1',type:'blank',q:'দেহকে সুস্থ, সবল ও কর্মক্ষম রাখতে সুষম খাদ্য গ্রহণ করা ___।',
+ bank:['অপরিহার্য','অপ্রয়োজনীয়','ক্ষতিকর','ঐচ্ছিক'],
+ ex:'বইয়ের শব্দটাই অপরিহার্য, মানে বাদ দেওয়ার উপায় নেই।'}
+];
+const CP2=[
+{id:'c21',t:'s2',q:'শ্বাস নেওয়া আর খাবার হজম হওয়ার জন্যও শক্তি লাগে। একে বই কী বলেছে?',
+ o:[['শারীরবৃত্তীয় কর্মশক্তি'],
+    ['ক্ষয়পূরণ ও সুরক্ষা প্রদান','ক্ষয়পূরণ মানে ক্ষয়ে যাওয়া অংশ ভরে তোলা, ভিতরের চলতি কাজ নয়।'],
+    ['রোগ প্রতিরোধ','ওটা রোগের সাথে লড়ার ক্ষমতা।'],
+    ['দেহের বৃদ্ধিসাধন','বৃদ্ধিসাধন মানে শরীর বড়ো হওয়া।']],
+ ex:'শ্বাস, হৃৎপিণ্ড, হজম, ভিতরের এসব কাজের শক্তিই শারীরবৃত্তীয় কর্মশক্তি।'},
+{id:'c22',t:'s2',type:'match',q:'খাদ্যের কাজ আর তার উদাহরণ মেলাও।',
+ pairs:[['বৃদ্ধিসাধন','শিশু ধীরে ধীরে বড়ো হচ্ছে'],['ক্ষয়পূরণ','কাটা জায়গা ভরে উঠছে'],['তাপ উৎপাদন','শরীর গরম থাকছে'],['রোগ প্রতিরোধ','রোগের আক্রমণ ঠেকাচ্ছে']],
+ ex:'চারটি কাজই খাদ্যের উপাদান থেকে আসে।'},
+{id:'c23',t:'s2',type:'err',q:'চারটি কথার একটিতে ভুল আছে। কোনটি?',
+ l:['খাদ্য দেহের বৃদ্ধিসাধন ও ক্ষয়পূরণ করে।',
+    'খাদ্য দেহে তাপ উৎপাদন করে।',
+    'খাদ্যের একমাত্র কাজ পেট ভরানো।',
+    'খাদ্য দেহে রোগ প্রতিরোধ ক্ষমতা তৈরি করে।'],
+ bad:2,
+ ex:'বই চারটি কাজের কথা বলেছে, পেট ভরানো তার একটিও নয়।'}
+];
+const CP3=[
+{id:'c31',t:'s3',q:'একটি খাদ্য উপাদানের অভাবে আরেকটি উপাদানের কী হতে পারে?',
+ o:[['শোষিত হয় না বা ঠিকমতো কাজ করে না'],
+    ['দ্বিগুণ কাজ করে','বই এমন কিছু বলেনি।'],
+    ['শরীর থেকে বেরিয়ে যায়','বেরিয়ে যাওয়ার কথা বইয়ে নেই।'],
+    ['নিজেই অন্য উপাদানে বদলে যায়','একটা উপাদান আরেকটায় বদলায় না।']],
+ ex:'এজন্যই যথেষ্ট পুষ্টিকর খাবার খেয়েও অনেকের পুষ্টিহীনতা দেখা দেয়।'},
+{id:'c32',t:'s3',type:'tf',s:'বেশি করে খেলে শরীরের কোনো ক্ষতি নেই।',v:false,
+ r:[['প্রয়োজনের অতিরিক্ত খেলে স্থূলতাসহ নানারকম শারীরিক সমস্যা হয়'],
+    ['বেশি খেলে শুধু ঘুম পায়','ঘুমের কথা বই বলেনি, বলেছে স্থূলতার কথা।'],
+    ['বেশি খেলে টাকা বেশি লাগে','খরচের কথা নয়, কথাটা শরীরের।']],
+ ex:'কম হলে পুষ্টিহীনতা, বেশি হলে স্থূলতা। দুই দিকেই বিপদ।'},
+{id:'c33',t:'s3',type:'blank',q:'দরকারি পরিমাণে সুষম খাদ্য না পেলে শরীরে পুষ্টির ___ নষ্ট হয়।',
+ bank:['ভারসাম্য','স্বাদ','রং','গন্ধ'],
+ ex:'ভারসাম্য মানে কোনোটা বেশি নয়, কোনোটা কম নয়।'}
+];
+const CP4=[
+{id:'c41',t:'s4',q:'প্রতিদিনের খাবার সুষম না হলে কী ঘটে?',
+ o:[['শরীর দুর্বল হয়, রোগ প্রতিরোধ ক্ষমতা কমে'],
+    ['শরীর আরও শক্ত হয়ে ওঠে','বই উলটো কথাই বলছে।'],
+    ['কেবল ওজন বেড়ে যায়','ওজন বাড়া তো বেশি খাওয়ার ফল।'],
+    ['কয়েক দিনেই শরীর অভ্যস্ত হয়ে যায়','অভ্যস্ত হওয়ার কথা বইয়ে নেই। ক্ষতি জমতেই থাকে।']],
+ ex:'রোগ প্রতিরোধ ক্ষমতা কমলে সহজেই শরীরে রোগের আক্রমণ হতে পারে।'},
+{id:'c42',t:'s4',q:'সঠিক অনুপাতে ও সময়মতো খাদ্য গ্রহণে কী হয়?',
+ o:[['ভালো ঘুম হয়, মানসিক চাপ কমে'],
+    ['ঘুম কমে যায়','বই উলটোটাই বলছে।'],
+    ['মানসিক চাপ বেড়ে যায়','বই বলছে চাপ কমে।'],
+    ['শরীরে এর কোনো বদলই দেখা যায় না','বদল হয়, আর সেটা ভালো দিকেই।']],
+ ex:'সঠিক অনুপাত আর সঠিক সময়, দুটোই লাগে।'},
+{id:'c43',t:'s4',type:'tf',s:'খাবার বাছার সময় বয়স আর কাজের ধরন দেখার দরকার নেই।',v:false,
+ r:[['বয়স, লিঙ্গ আর শারীরিক পরিশ্রম দেখেই খাবার বাছতে হয়'],
+    ['শুধু বয়স দেখলেই চলে','বই তিনটি কথাই একসাথে বলেছে।'],
+    ['খাবার সবার জন্য একই রকম','এক তালিকা সবার জন্য নয়।']],
+ ex:'এসব বিবেচনায় রেখে খাদ্য গ্রহণ করলে শরীর সুস্থ থাকে।'}
+];
+const FIN=[
+{id:'f1',q:'যথেষ্ট আমিষ আর তেল সমৃদ্ধ খাবার খেয়েও কারও পুষ্টিহীনতা থাকতে পারে কেন?',
+ o:[['এক উপাদানের অভাবে আরেকটি ঠিকমতো কাজ করে না'],
+    ['আমিষ শরীরের কোনো কাজে লাগে না','আমিষ তো শরীর গঠন করে।'],
+    ['তেল খেলে পুষ্টি নষ্ট হয়ে যায়','বই এমন কথা বলেনি।'],
+    ['পুষ্টিহীনতা আসলে খাবারের উপর নির্ভরই করে না','পুষ্টিহীনতার সাথে খাবারের সরাসরি সম্পর্ক আছে।']],
+ ex:'একটি উপাদানের অভাবে আরেকটি শোষিত হয় না, বা যথাযথ কাজ করে না।'},
+{id:'f2',type:'blank',q:'প্রয়োজনের অতিরিক্ত খেলে ___ সহ নানারকম শারীরিক সমস্যা তৈরি হয়।',
+ bank:['স্থূলতা','দুর্বলতা','পুষ্টিহীনতা','ক্ষয়পূরণ'],
+ ex:'কম খেলে পুষ্টিহীনতা, বেশি খেলে স্থূলতা।'},
+{id:'f3',type:'match',q:'বাম পাশের সাথে ডান পাশের মিল করো।',
+ pairs:[['বৃদ্ধিসাধন ও ক্ষয়পূরণ','দেহ গড়া আর ভাঙা জোড়া'],['তাপ উৎপাদন','কাজ করার শক্তি'],['পুষ্টির ভারসাম্য নষ্ট','পুষ্টিহীনতা'],['প্রয়োজনের অতিরিক্ত','স্থূলতা']],
+ ex:'কাজ আর ফল, দুই দিকই মনে রাখতে হবে।'},
+{id:'f4',type:'open',q:'(সংক্ষিপ্ত) সুষম খাদ্য গ্রহণের উপকারিতা লেখো।',
+ model:'সুষম খাদ্য দেহকে সুস্থ, সবল ও কর্মক্ষম রাখে। এটি শিশুদের শারীরিক বৃদ্ধি ও বিকাশে সাহায্য করে, আর শরীরের পুষ্টি চাহিদা ঠিকভাবে পূরণ করে। এতে দেহের ক্ষয়পূরণ হয়, কাজ করার শক্তি মেলে, আর রোগ প্রতিরোধ ক্ষমতা তৈরি হয়। সময় মেনে সুষম খাবার খেলে ভালো ঘুম হয় আর মানসিক চাপও কমে।',
+ pts:['দেহ সুস্থ, সবল ও কর্মক্ষম থাকে, এটা লিখেছি','বৃদ্ধি, বিকাশ বা ক্ষয়পূরণের কথা লিখেছি','রোগ প্রতিরোধ ক্ষমতার কথা লিখেছি']}
+];
+const CQ=[
+{id:'q1',type:'open',q:'অয়নের শরীরে এমন হচ্ছে কেন? তার পাতে কী কী বাদ পড়ছে, আর তার ফলে শরীরে কী ঘটছে, বুঝিয়ে লেখো।',
+ model:'অয়ন রোজ শুধু ভাত আর আলুভর্তা খায়। ভাত আর আলু দুটোই শর্করা, তাই তার পাতে শুধু একটিমাত্র খাদ্যদল পড়ছে। মাছ, ডিম বাদ পড়ায় আমিষ মিলছে না, আর শাক বাদ পড়ায় ভিটামিন ও খনিজ লবণও মিলছে না। এতে তার শরীরে পুষ্টির ভারসাম্য নষ্ট হয়েছে। খাবার সুষম না হলে শরীর দুর্বল হয়ে যায়, সেজন্যই সে অল্পেই হাঁপিয়ে পড়ে। রোগ প্রতিরোধ ক্ষমতা কমে যাওয়ায় সহজেই রোগের আক্রমণ হচ্ছে, তাই ঘন ঘন সর্দিজ্বর হচ্ছে।',
+ pts:['ভাত আর আলু দুটোই শর্করা, এটা ধরেছি','আমিষ, ভিটামিন আর খনিজ বাদ পড়ছে, এটা লিখেছি','শরীর দুর্বল হওয়ার কারণ লিখেছি','রোগ প্রতিরোধ ক্ষমতা কমে যাওয়ার কথা লিখেছি']},
+{id:'q2',type:'open',q:'অয়নের মা তোমার কাছে পরামর্শ চাইলেন। তার পাতে কী কী যোগ করতে বলবে আর কেন, খাদ্যদল ধরে লেখো।',
+ model:'প্রথমে আমিষ যোগ করতে বলব, মানে মাছ, ডিম বা ডাল। আমিষ শরীর গঠন করে, আর অয়নের শরীর এখনো বাড়ছে। এরপর শাকসবজি আর মৌসুমি ফল যোগ করতে বলব, কারণ এগুলো থেকেই ভিটামিন আর খনিজ লবণ পাওয়া যায়। দুধ বা দই রাখতে বলব, সাথে অল্প তেল বা ঘি, যাতে স্নেহ জাতীয় উপাদানও পড়ে। ভাত থাকুক, কিন্তু একা নয়। ছয়টি উপাদান পরিমিত পরিমাণে পড়লে তার পাত সুষম হবে, তখন শরীর আবার কর্মক্ষম হয়ে উঠবে আর রোগ প্রতিরোধ ক্ষমতাও বাড়বে।',
+ pts:['আমিষ জাতীয় খাবারের নাম লিখেছি','শাকসবজি আর ফলের কথা লিখেছি','কোন খাবারে কোন উপাদান, তা ধরে লিখেছি','যোগ করলে শরীরের কী উপকার হবে, তা লিখেছি']}
+];
+const ALL=[...CP1,...CP2,...CP3,...CP4,...FIN,...CQ];
+const IT={};ALL.forEach(q=>IT[q.id]=q);
+
+/* ================= progress & gating ================= */
+const NAMES=['অনুমান','অংশ ১','অংশ ২','অংশ ৩','অংশ ৪','চূড়ান্ত','রিভিউ'];
+$('#steps').innerHTML=NAMES.map(()=>'<i></i>').join('');
+function paint(){
+  [...$('#steps').children].forEach((el,i)=>el.className=i<S.step?'on':i===S.step?'now':'');
+  $('#barTxt').textContent=bn(Math.min(S.step+1,7))+'/৭ · '+NAMES[Math.min(S.step,6)];
+  for(let i=0;i<=6;i++)document.getElementById('s'+i).classList.toggle('locked',i>S.step);
+}
+function advance(to,scroll){
+  if(S.step<to){S.step=to;save();paint();
+    if(scroll){const el=document.getElementById('s'+to);setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),350)}}
+}
+paint();
+
+/* ================= pretest ================= */
+(function(){
+  const el=$('#pre');let fired=false;
+  el.innerHTML=PRE.map((q,i)=>`<div class="q" data-id="${q.id}"><p class="qs"><b>${bn(i+1)}.</b> ${q.q}</p><div class="opts">${shuf(q.o.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op${S.pre[q.id]===o.k?' sel':''}" data-k="${o.k}">${o.t}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+  el.onclick=ev=>{const op=ev.target.closest('.op');if(!op)return;const c=op.closest('.q');
+    c.querySelectorAll('.op').forEach(b=>b.classList.remove('sel'));op.classList.add('sel');S.pre[c.dataset.id]=+op.dataset.k;save();
+    const f=c.querySelector('.fb');f.className='fb neu';f.textContent='অনুমান জমা হয়েছে। চাইলে বদলাতে পারো।';
+    if(!fired&&PRE.every(p=>S.pre[p.id]!==undefined)){fired=true;advance(1,true)}};
+})();
+/* ================= assessment engine ================= */
+const CONF=[['sure','নিশ্চিত'],['mid','মোটামুটি'],['guess','আন্দাজে']];
+const confH=()=>`<div class="conf">তুমি কতটা নিশ্চিত? ${CONF.map(c=>`<button class="cf" data-c="${c[0]}">${c[1]}</button>`).join('')}</div><button class="btn sub" disabled>জমা দাও</button>`;
+const opsH=(arr,cls)=>shuf(arr.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op ${cls}" data-k="${o.k}">${o.t}</button>`).join('');
+function cardH(it,i,start){
+  const T=it.type||'mcq',n=it.lab||bn(i+start)+'.';
+  let h=`<div class="q" data-id="${it.id}" data-type="${T}"><p class="qs"><b>${n}</b> `;
+  if(T==='mcq')h+=`${it.q}</p><div class="opts">${opsH(it.o,'mo')}</div>${confH()}`;
+  else if(T==='tf')h+=`<span class="tag tf">সত্য/মিথ্যা</span> "${it.s}"</p><div class="tfrow"><button class="op tfv" data-v="1">সত্য</button><button class="op tfv" data-v="0">মিথ্যা</button></div><div class="t2"><p class="lbl">কেন? সবচেয়ে ভালো কারণটি বাছো:</p><div class="opts">${opsH(it.r,'rs')}</div></div>${confH()}`;
+  else if(T==='num')h+=`<span class="tag nm">গণিত</span> ${it.q}</p><div class="row"><input class="ni" inputmode="decimal" autocomplete="off" aria-label="উত্তর"><span>${it.u||''}</span><button class="btn nsub">যাচাই করো</button></div>`;
+  else if(T==='open')h+=`<span class="tag op">ভেবে লেখো</span> ${it.q}</p><textarea class="ot" placeholder="নিজের ভাষায় লেখো…"></textarea><div class="row" style="margin-top:6px"><button class="btn osub">জমা দাও ও মিলিয়ে দেখো</button></div>`;
+  else if(T==='err')h+=`<span class="tag er">ভুল ধরো</span> ${it.q}</p><div class="opts">${it.l.map((t,k)=>`<button class="op el" data-k="${k}">${bn(k+1)}) ${t}</button>`).join('')}</div>`;
+  else if(T==='blank')h+=`<span class="tag bl">শূন্যস্থান</span> ${it.q.replace('___','<span class="slot">\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0</span>')}</p><div class="bank">${shuf(it.bank.map((w,k)=>({w,k}))).map(x=>`<button class="op bw" data-k="${x.k}">${x.w}</button>`).join('')}</div>`;
+  else if(T==='match')h+=`<span class="tag mt">মিল করো</span> ${it.q}</p><p class="mhint">বাঁ পাশের একটা চাপো, তারপর ডান পাশের মিলটা চাপো।</p><div class="mt2"><div class="mcol">${it.pairs.map((p,k)=>`<button class="op ml" data-k="${k}">${p[0]}</button>`).join('')}</div><div class="mcol">${(()=>{let r,n=0;do{r=shuf(it.pairs.map((p,k)=>({t:p[1],k})))}while(++n<20&&r.every((x,i)=>x.k===i));return r})().map(x=>`<button class="op mr" data-k="${x.k}">${x.t}</button>`).join('')}</div></div>`;
+  else if(T==='fill')h+=`<span class="tag fl">ফ্লোচার্ট পূরণ</span> ${it.q}</p><div class="fflow">${it.rows.map((r,k)=>`<div class="frow"><div class="fn">${r[0]}</div><span class="far">→</span><select class="fs" data-k="${k}" aria-label="সিদ্ধান্ত বাছো"><option value="">বেছে নাও</option>${shuf(r[1].map((o,j)=>({o,j}))).map(x=>`<option value="${x.j}">${x.o}</option>`).join('')}</select></div>`).join('')}</div><button class="btn fsub">যাচাই করো</button>`;
+  return h+`<div class="fb"></div></div>`;
+}
+const parseNum=s=>{s=String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[,\s%]/g,'').replace(/^\+/,'').replace(/[−–]/g,'-');return s===''?NaN:Number(s)};
+function block(el,items,mode,onDone,start){
+  start=start||1;let fired=false;
+  el.innerHTML=items.map((it,i)=>cardH(it,i,start)).join('');
+  const results=()=>[...el.querySelectorAll('.q')].map(c=>({id:c.dataset.id,type:c.dataset.type,ok:c.dataset.ok===''?null:c.dataset.ok==='1',c:c.dataset.conf}));
+  const check=()=>{if(fired)return;if([...el.querySelectorAll('.q')].every(c=>c.dataset.done)){fired=true;onDone&&onDone(results())}};
+  const finish=(c,ok)=>{c.dataset.done=1;c.dataset.ok=ok===null?'':(ok?'1':'0');c.querySelectorAll('.op,.cf,.sub,.nsub,.osub,.fsub,.ni,.ot,.fs').forEach(x=>x.disabled=true);const s=c.querySelector('.sub');if(s)s.classList.add('hide');check()};
+  const rec=(c,it,ok)=>{c.dataset.conf=(c.querySelector('.cf.sel')||{dataset:{}}).dataset.c||'mid';const cf=c.querySelector('.conf');if(cf)cf.classList.add('hide');if(mode!=='rev'){S.res[it.id]={ok,c:c.dataset.conf};save()}};
+  const sureNote=c=>c.dataset.conf==='sure'?'<br><i>তুমি নিশ্চিত ছিলে, তবু ভুল। এটা একটা ভুল ধারণা হতে পারে। মন দিয়ে ব্যাখ্যাটা পড়ো।</i>':'';
+  const ready=c=>{const s=c.querySelector('.sub');if(!s)return;const T=c.dataset.type;const pick=T==='mcq'?c.querySelector('.mo.sel'):(c.querySelector('.tfv.sel')&&c.querySelector('.rs.sel'));s.disabled=!(pick&&(c.dataset.tries||c.querySelector('.cf.sel')))};
+  el.onclick=ev=>{
+    if(ev.target.closest('.t[data-g]'))return;
+    const c=ev.target.closest('.q');if(!c||c.dataset.done)return;
+    const it=IT[c.dataset.id],T=c.dataset.type,tg=ev.target,fb=c.querySelector('.fb');
+    if(T==='mcq'||T==='tf'){
+      const op=tg.closest('.op'),cf=tg.closest('.cf'),sb=tg.closest('.sub');
+      if(op&&!op.disabled){const grp=op.classList.contains('tfv')?'.tfv':op.classList.contains('rs')?'.rs':'.mo';c.querySelectorAll(grp).forEach(b=>b.classList.remove('sel'));op.classList.add('sel');ready(c)}
+      else if(cf){c.querySelectorAll('.cf').forEach(b=>b.classList.remove('sel'));cf.classList.add('sel');ready(c)}
+      else if(sb&&!sb.disabled){
+        if(T==='mcq'){
+          const sel=c.querySelector('.mo.sel'),k=+sel.dataset.k,ok=k===0,first=!c.dataset.tries;
+          if(first){c.dataset.first=ok?'1':'0';rec(c,it,ok)}
+          c.dataset.tries=(+c.dataset.tries||0)+1;
+          if(ok){sel.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> '+it.ex+(first&&c.dataset.conf==='guess'?'<br><i>আন্দাজে ঠিক হয়েছে। ব্যাখ্যাটা আরেকবার পড়ে নাও।</i>':'')}
+          else if(c.dataset.tries==1){sel.classList.add('bad');sel.disabled=true;sel.classList.remove('sel');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> '+(it.o[k][1]||'')+sureNote(c)+'<br>আরেকবার চেষ্টা করো।';sb.disabled=true;return}
+          else{sel.classList.add('bad');c.querySelector('.mo[data-k="0"]').classList.add('ok');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি।</b> '+(it.o[k][1]||'')+'<br><b>সঠিক উত্তর:</b> '+it.o[0][0]+'। '+it.ex}
+          finish(c,c.dataset.first==='1');
+        }else{
+          const tv=c.querySelector('.tfv.sel'),rs=c.querySelector('.rs.sel'),v=tv.dataset.v==='1',k=+rs.dataset.k,okT=v===it.v,okR=k===0,ok=okT&&okR;
+          rec(c,it,ok);
+          tv.classList.add(okT?'ok':'bad');c.querySelector(`.tfv[data-v="${it.v?1:0}"]`).classList.add('ok');rs.classList.add(okR?'ok':'bad');c.querySelector('.rs[data-k="0"]').classList.add('ok');
+          const vt=it.v?'সত্য':'মিথ্যা';
+          if(ok){fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> বাক্যটি '+vt+', আর কারণটিও ঠিক বেছেছ। '+it.ex}
+          else{fb.className='fb bad';fb.innerHTML=(okT?'<b>সত্য/মিথ্যা ঠিক বলেছ, কিন্তু কারণটা ঠিক হয়নি।</b> '+(it.r[k][1]||''):'<b>বাক্যটি আসলে '+vt+'।</b> '+(okR?'কারণটা ঠিক বেছেছ, কিন্তু সিদ্ধান্ত উল্টো দিয়েছ। কারণটা আবার পড়ে মিলিয়ে দেখো।':(it.r[k][1]||'')))+sureNote(c)+'<br><b>সঠিক কারণ:</b> '+it.r[0][0]+'। '+it.ex}
+          finish(c,ok);
+        }
+      }
+    }
+    else if(T==='num'&&tg.closest('.nsub'))subNum(c,it);
+    else if(T==='open'&&tg.closest('.osub')){
+      const txt=c.querySelector('.ot').value.trim();
+      if(txt.length<15){fb.className='fb neu';fb.textContent='আগে নিজে অন্তত এক-দুই বাক্য লেখো। লেখার চেষ্টাটাই আসল শেখা।';return}
+      fb.className='fb neu';fb.innerHTML='<b>নমুনা উত্তর:</b> '+it.model+'<div class="chk" style="margin-top:8px"><b>তোমার উত্তরে কি এগুলো আছে? সৎভাবে টিক দাও:</b>'+it.pts.map(p=>`<label><input type="checkbox">${p}</label>`).join('')+'</div>';
+      finish(c,null);
+    }
+    else if(T==='err'&&tg.closest('.el')){
+      const b=tg.closest('.el'),k=+b.dataset.k,ok=k===it.bad;
+      b.classList.add(ok?'ok':'bad');c.querySelector(`.el[data-k="${it.bad}"]`).classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>ঠিক ধরেছ!</b> ':'<b>এই লাইনটা ঠিক আছে। ভুল আছে '+bn(it.bad+1)+' নম্বর লাইনে।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='blank'&&tg.closest('.bw')){
+      const b=tg.closest('.bw'),k=+b.dataset.k,ok=k===0,sl=c.querySelector('.slot');
+      sl.textContent=it.bank[k];sl.classList.add(ok?'ok':'bad');
+      b.classList.add(ok?'ok':'bad');
+      if(!ok)c.querySelector('.bw[data-k="0"]').classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');
+      fb.innerHTML=(ok?'<b>ঠিক!</b> ':'<b>হয়নি। সঠিক শব্দ: </b>'+it.bank[0]+'। ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='match'&&(tg.closest('.ml')||tg.closest('.mr'))){
+      const b=tg.closest('.op');if(b.disabled||b.classList.contains('ok'))return;
+      if(b.classList.contains('ml')){c.querySelectorAll('.ml').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');return}
+      const L=c.querySelector('.ml.sel');
+      if(!L){fb.className='fb neu';fb.textContent='আগে বাঁ পাশের একটা চাপো।';return}
+      const ok=L.dataset.k===b.dataset.k;
+      if(ok){L.classList.remove('sel');L.classList.add('ok');b.classList.add('ok');L.disabled=b.disabled=true;
+        const left=[...c.querySelectorAll('.ml')].filter(x=>!x.classList.contains('ok')).length;
+        if(left){fb.className='fb ok';fb.innerHTML='<b>মিলেছে!</b> আর '+bn(left)+'টা বাকি।';return}
+        const w=+c.dataset.wrong||0,good=w===0;
+        fb.className='fb '+(good?'ok':'neu');
+        fb.innerHTML=(good?'<b>সবগুলো মিলেছে, একবারেই!</b> ':'<b>সবগুলো মিলেছে।</b> ')+it.ex;
+        if(mode!=='rev'){S.res[it.id]={ok:good,c:'mid'};save()}
+        finish(c,good);
+      }else{
+        c.dataset.wrong=(+c.dataset.wrong||0)+1;
+        b.classList.add('bad');L.classList.remove('sel');
+        setTimeout(()=>b.classList.remove('bad'),600);
+        fb.className='fb bad';fb.innerHTML='<b>এই দুটো মেলে না।</b> আবার দেখো, ‘'+it.pairs[+L.dataset.k][0]+'’-র সাথে কোনটা যায়?';
+      }
+    }
+    else if(T==='fill'&&tg.closest('.fsub')){
+      const ss=[...c.querySelectorAll('.fs')];
+      if(ss.some(s=>s.value==='')){fb.className='fb neu';fb.textContent='আগে সবগুলো ঘর পূরণ করো।';return}
+      let ok=true;
+      ss.forEach(s=>{const r=s.value==='0';s.classList.add(r?'ok':'bad');if(!r){ok=false;s.closest('.frow').insertAdjacentHTML('beforeend',`<div class="fix">সঠিক: ${it.rows[+s.dataset.k][1][0]}</div>`)}});
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>সবগুলো ঠিক!</b> ':'<b>কিছু ঘর ভুল হয়েছে। লাল ঘরের নিচে সঠিক উত্তর দেখো।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+  };
+  el.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target.classList.contains('ni')){const c=ev.target.closest('.q');if(!c.dataset.done)subNum(c,IT[c.dataset.id])}};
+  function subNum(c,it){
+    const inp=c.querySelector('.ni'),x=parseNum(inp.value),fb=c.querySelector('.fb');
+    if(isNaN(x)){fb.className='fb neu';fb.textContent='উত্তর হিসেবে একটা সংখ্যা লেখো (বাংলা বা ইংরেজি অঙ্ক, দুটোই চলবে)।';return}
+    const ok=Math.abs(x-it.a)<=(it.tol||Math.max(1e-6,Math.abs(it.a)*1e-4));
+    const first=!c.dataset.tries;c.dataset.tries=(+c.dataset.tries||0)+1;
+    if(first){c.dataset.first=ok?'1':'0';if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}}
+    if(ok){inp.classList.remove('bad');inp.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b><span class="sol">'+it.sol+'</span>';finish(c,c.dataset.first==='1')}
+    else if(c.dataset.tries==1){inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> <b>সংকেত:</b> '+it.h+'<br>আবার হিসাব করে লেখো।'}
+    else{inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি। ধাপে ধাপে সমাধান দেখো:</b><span class="sol">'+it.sol+'</span>';finish(c,false)}
+  }
+}
+/* ================= sorter ================= */
+function sorter(el,items,bins){
+  el.innerHTML=items.map((it,i)=>`<div class="it" data-i="${i}"><p>${it[0]}</p><div class="bins">${bins.map((b,j)=>`<button data-j="${j}">${b}</button>`).join('')}</div><div class="sf"></div></div>`).join('');
+  el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const it=b.closest('.it');if(it.dataset.done)return;
+    const x=items[+it.dataset.i],j=+b.dataset.j,f=it.querySelector('.sf');
+    if(j===x[1]){b.classList.add('ok');it.dataset.done=1;f.textContent='ঠিক। '+(x[2]||'')}
+    else{b.classList.add('bad');f.textContent='হয়নি। আবার ভাবো। '+(x[3]||'')}};
+}
+
+/* ================= পাঠের নিজস্ব অংশ ================= */
+
+/* ---- পাঠ ২-এর নিজস্ব অংশ ---- */
+const say=(id,t)=>{const e=$('#'+id);if(e)e.innerHTML=t};
+
+/* অংশ ১ — কাটা জায়গা দিনে দিনে ভরে ওঠা */
+(()=>{const nx=$('#hNext');if(!nx)return;
+ const cut=$('#cutLine'),hm=$('#healMark'),lb=$('#dayLbl');
+ const D=[['M112 96 L132 118 L152 94 L172 118 L192 94','#B5362C',7,'প্রথম দিন',
+   'প্রথম দিন। কাটা জায়গাটা টাটকা, লাল।'],
+  ['M118 98 L134 116 L152 96 L170 116 L186 96','#A4463B',5.5,'দ্বিতীয় দিন',
+   'দ্বিতীয় দিন। রক্ত বন্ধ হয়ে গেছে, জায়গাটা শুকোতে শুরু করেছে।'],
+  ['M126 100 L140 114 L152 100 L166 114 L178 100','#7A4A2E',4,'চতুর্থ দিন',
+   'চতুর্থ দিন। উপরে খয়েরি আবরণ পড়েছে। নিচে নতুন চামড়া তৈরি হচ্ছে।'],
+  ['M140 106 L152 112 L164 106','#C9A98A',3,'সপ্তম দিন',
+   'সপ্তম দিন। জায়গাটা ভরে গেছে, কোনো ওষুধ লাগেনি। শরীর নিজেই ক্ষয়পূরণ করেছে, আর তার উপকরণ এসেছে খাবার থেকে।']];
+ let i=0;
+ cut.style.transition='all .5s';
+ const show=()=>{const d=D[i];cut.setAttribute('d',d[0]);cut.setAttribute('stroke',d[1]);
+  cut.setAttribute('stroke-width',d[2]);lb.textContent=d[3];
+  hm.setAttribute('opacity',i===3?'1':'0');
+  nx.disabled=i===D.length-1;say('healSay',(i===3?'<b>':'')+d[4]+(i===3?'</b>':''))};
+ nx.onclick=()=>{if(i<D.length-1){i++;show()}};
+ $('#hReset').onclick=()=>{i=0;show()};
+ show();
+})();
+
+/* অংশ ২ — খাদ্যের চারটি কাজ */
+(()=>{const g=$('#jobCards');if(!g)return;
+ const J=[['বৃদ্ধি, ক্ষয়পূরণ ও সুরক্ষা','দেহ গড়ে, ভাঙা জোড়া দেয়','শরীর বড়ো হয়, ক্ষয়ে যাওয়া অংশ ভরে ওঠে, আর দেহ সুরক্ষা পায়।'],
+  ['তাপ ও কাজের শক্তি','ভিতরে তাপ, হাতে-পায়ে বল','খাদ্য দেহে তাপ উৎপাদন করে, আর কাজ করার শক্তি জোগায়।'],
+  ['শারীরবৃত্তীয় কর্মশক্তি','শ্বাস, হৃৎপিণ্ড, হজম','ভিতরের যে কাজগুলো দিনরাত চলতে থাকে, তাদের জন্যও শক্তি লাগে।'],
+  ['রোগ প্রতিরোধ ক্ষমতা','রোগের সাথে লড়ার ঢাল','দেহের রোগ প্রতিরোধ ক্ষমতা তৈরি হয় খাদ্য থেকেই।']];
+ g.innerHTML=J.map((j,i)=>'<button class="cd" data-i="'+i+'"><b>'+j[0]+'</b><span>'+j[1]+'</span></button>').join('');
+ g.onclick=ev=>{const b=ev.target.closest('.cd');if(!b)return;const i=+b.dataset.i;
+  for(let k=0;k<4;k++)$('#jb-'+k).setAttribute('opacity',k===i?'1':'0');
+  b.classList.add('on');
+  const n=g.querySelectorAll('.cd.on').length;
+  say('jobSay','<b>'+J[i][0]+':</b> '+J[i][2]+(n===4?' <b>চারটিই দেখা হলো।</b>':' ('+bn(n)+'/৪)'))};
+})();
+
+/* অংশ ৩ — পুষ্টির ভারসাম্য */
+(()=>{const r=$('#balRng');if(!r)return;
+ const beam=$('#beam'),v=$('#balV');
+ const T=[['কম',9,'খাবার কম পড়ল। পুষ্টির ভারসাম্য নষ্ট হলো। এভাবে চললে পুষ্টিহীনতা দেখা দেয়।'],
+  ['পরিমিত',0,'পাল্লা সমান। শরীর ঠিক যতটুকু চেয়েছে, ততটুকুই পেল।'],
+  ['বেশি',-9,'প্রয়োজনের অতিরিক্ত হয়ে গেল। এর ফল স্থূলতা, সাথে নানারকম শারীরিক সমস্যা।']];
+ beam.style.transition='transform .45s';beam.style.transformOrigin='160px 59px';
+ const draw=()=>{const t=T[+r.value];beam.setAttribute('transform','rotate('+t[1]+' 160 59)');
+  v.textContent=t[0];say('balSay',t[2])};
+ r.oninput=draw;draw();
+})();
+
+/* অংশ ৪ — সাত দিনের খবর */
+(()=>{const su=$('#dSu');if(!su)return;
+ const on=$('#dOn'),rs=$('#dRs');
+ let v=[60,60,60],day=0;
+ const NM=['শরীরের শক্তি','রোগ প্রতিরোধ','ঘুম'];
+ const paint=()=>{v.forEach((x,i)=>{const b=$('#mb'+i);b.style.width=x+'%';
+   b.style.background=x>70?'#2F7D46':x>45?'#C9A227':'#B5362C';
+   $('#mn'+i).textContent=bn(Math.round(x))+'%'});
+  su.disabled=on.disabled=day>=7};
+ const step=(good)=>{day++;
+  const up=[7,8,6],dn=[9,10,7];
+  v=v.map((x,i)=>Math.max(6,Math.min(100,x+(good?up[i]:-dn[i]))));
+  paint();
+  let m=good?'দিন '+bn(day)+'। সুষম পাত পেল শরীর, তিনটি ঘরই উপরে উঠল।'
+            :'দিন '+bn(day)+'। শুধু শর্করা পড়ল পাতে, বাকি উপাদান বাদ। ঘরগুলো নামছে।';
+  if(day>=7){const avg=(v[0]+v[1]+v[2])/3;
+   m=avg>70?'<b>সাত দিন শেষ।</b> শরীর সুস্থ আর কর্মক্ষম আছে, ঘুমও ভালো হচ্ছে।'
+    :avg>45?'<b>সাত দিন শেষ।</b> কিছু দিন সুষম, কিছু দিন নয়। শরীর টেনেটুনে চলছে।'
+    :'<b>সাত দিন শেষ।</b> শরীর দুর্বল হয়ে পড়েছে, রোগ প্রতিরোধ ক্ষমতাও নেমে গেছে। এখন সামান্য সর্দিজ্বরও সহজে ধরে ফেলবে।';
+   m+=' আবার শুরু করে অন্যভাবে চালিয়ে দেখতে পারো।'}
+  say('weekSay',m)};
+ su.onclick=()=>step(true);on.onclick=()=>step(false);
+ rs.onclick=()=>{v=[60,60,60];day=0;paint();say('weekSay','দিন ০। দুটো বোতামের একটা চেপে সপ্তাহ শুরু করো।')};
+ [0,1,2].forEach(i=>$('#mb'+i).style.transition='width .4s,background .4s');
+ paint();
+})();
+
+/* ---- যাচাই ১–৪ বসানো (এই চারটি লাইন মুছো না) ---- */
+block($('#cp1'),CP1,'cp',()=>advance(2,true));
+block($('#cp2'),CP2,'cp',()=>advance(3,true));
+block($('#cp3'),CP3,'cp',()=>advance(4,true));
+block($('#cp4'),CP4,'cp',()=>advance(5,true));
+
+
+const IDEAS=[
+ "দেহকে সুস্থ, সবল আর কর্মক্ষম রাখতে সুষম খাদ্য গ্রহণ অপরিহার্য",
+ "সুষম খাদ্য শিশুদের শারীরিক বৃদ্ধি ও বিকাশে সাহায্য করে",
+ "খাদ্যের কাজ চারটি: বৃদ্ধিসাধন ও ক্ষয়পূরণ, তাপ ও কাজের শক্তি, শারীরবৃত্তীয় কর্মশক্তি, রোগ প্রতিরোধ ক্ষমতা",
+ "দরকারি পরিমাণে সুষম খাদ্য না পেলে শরীরে পুষ্টির ভারসাম্য নষ্ট হয়",
+ "একটি উপাদানের অভাবে আরেকটি শোষিত হয় না বা যথাযথ কাজ করে না",
+ "প্রয়োজনের অতিরিক্ত খেলে স্থূলতাসহ নানারকম শারীরিক সমস্যা হয়",
+ "খাবার সুষম না হলে শরীর দুর্বল হয়, রোগ প্রতিরোধ ক্ষমতা কমে, শিশুদের বৃদ্ধি ব্যাহত হয়",
+ "সঠিক অনুপাতে ও সময়মতো খেলে ভালো ঘুম হয় আর মানসিক চাপ কমে",
+ "বয়স, লিঙ্গ আর শারীরিক পরিশ্রম বুঝে খাদ্য গ্রহণ করলে শরীর সুস্থ থাকে"
+];
+const FC=[
+ ["সুষম খাদ্য গ্রহণ কেমন জরুরি?","দেহকে সুস্থ, সবল ও কর্মক্ষম রাখতে এটি অপরিহার্য।"],
+ ["খাদ্যের উপাদান দেহে কয়টি কাজ করে?","চারটি: বৃদ্ধিসাধন ও ক্ষয়পূরণ, তাপ ও কাজের শক্তি, শারীরবৃত্তীয় কর্মশক্তি, রোগ প্রতিরোধ ক্ষমতা।"],
+ ["ক্ষয়পূরণ কাকে বলে?","শরীরের ক্ষয়ে যাওয়া অংশ ভরে তোলা।"],
+ ["শারীরবৃত্তীয় কর্মশক্তি কোথায় লাগে?","শ্বাস নেওয়া, হৃৎপিণ্ড চলা, খাবার হজম হওয়ার মতো ভিতরের কাজে।"],
+ ["সুষম খাদ্য না পেলে প্রথমে কী নষ্ট হয়?","শরীরে পুষ্টির ভারসাম্য।"],
+ ["পুষ্টিকর খাবার খেয়েও পুষ্টিহীনতা হয় কেন?","একটি উপাদানের অভাবে আরেকটি শোষিত হয় না বা ঠিকমতো কাজ করে না।"],
+ ["অতিরিক্ত খেলে কী হয়?","স্থূলতাসহ নানারকম শারীরিক সমস্যা।"],
+ ["খাবার সুষম না হলে শিশুদের কী হয়?","স্বাভাবিক বৃদ্ধি ব্যাহত হয়।"],
+ ["রোগ প্রতিরোধ ক্ষমতা কমলে কী হয়?","সহজেই শরীরে রোগের আক্রমণ হতে পারে।"],
+ ["সঠিক অনুপাতে ও সময়মতো খেলে কী হয়?","ভালো ঘুম হয় আর মানসিক চাপ কমে।"],
+ ["খাদ্য বাছার সময় কোন তিনটি দেখতে হয়?","বয়স, লিঙ্গ আর শারীরিক পরিশ্রম।"]
+];
+/* ================= section 5: free recall + final ================= */
+$('#frList').insertAdjacentHTML('beforeend',IDEAS.map(t=>`<label><input type="checkbox">${t}</label>`).join(''));
+const frCount=()=>{const n=$('#frList').querySelectorAll('input:checked').length;$('#frCount').textContent='তুমি '+bn(IDEAS.length)+'টি মূল কথার মধ্যে '+bn(n)+'টি মনে করে লিখতে পেরেছ।'+(n<Math.ceil(IDEAS.length/2)?' যেগুলো বাদ পড়েছে, প্রশ্নের উত্তর দেওয়ার সময় সেগুলোয় বিশেষ নজর দাও।':'')};
+$('#frList').onchange=frCount;
+$('#frBtn').onclick=()=>{$('#frOut').classList.remove('hide');frCount();if($('#finWrap').classList.contains('hide')){$('#finWrap').classList.remove('hide');startFinal()}};
+
+let finR=null,cqR=null,finDone=false;
+function startFinal(){
+  finR=cqR=null;finDone=false;$('#finRes').innerHTML='';
+  block($('#fin'),shuf(FIN),'fin',r=>{finR=r;finCheck()},1);
+  block($('#cq'),CQ,'fin',r=>{cqR=r;finCheck()});
+}
+const TYPEN={mcq:'বহুনির্বাচনি',tf:'সত্য/মিথ্যা (কারণসহ)',num:'গণিত',blank:'শূন্যস্থান পূরণ',match:'মিলকরণ',err:'ভুল ধরা',fill:'ছক পূরণ'};
+function finCheck(){
+  if(!finR||!cqR||finDone)return;finDone=true;
+  const auto=[...finR,...cqR].filter(r=>r.ok!==null);
+  const tot=auto.length,sc=auto.filter(r=>r.ok).length,need=Math.ceil(tot*0.8);
+  const d=today();S.fin.push({d,sc,tot});if(!S.done)S.done=d;save();
+  const by={};auto.forEach(r=>{const k=r.type in TYPEN?r.type:'mcq';by[k]=by[k]||[0,0];by[k][1]++;if(r.ok)by[k][0]++});
+  const miss=[...new Set(auto.filter(r=>!r.ok).map(r=>IT[r.id].t))].sort();
+  const sureWrong=Object.entries(S.res).filter(([id,v])=>v.c==='sure'&&!v.ok&&IT[id]).map(([id])=>IT[id].q||IT[id].s);
+  const preRows=PRE.map(p=>{const k=S.pre[p.id];return `<div><b>${p.q}</b><br>শুরুতে তোমার অনুমান: ${k===undefined?'দাওনি':p.o[k][0]} ${k===0?'✔':'✘'}<br>সঠিক উত্তর: ${p.o[0][0]}</div>`}).join('');
+  $('#finRes').innerHTML=`<div class="res">
+    <div class="lbl">তোমার ফল (প্রথম চেষ্টায়, নম্বর পাওয়া প্রশ্নগুলো)</div>
+    <div class="score">${bn(sc)}/${bn(tot)}</div>
+    <div class="brk">${Object.entries(by).map(([k,v])=>`<div><b>${bn(v[0])}/${bn(v[1])}</b>${TYPEN[k]}</div>`).join('')}</div>
+    <p>${sc>=need?'<b>অভিনন্দন! এই পাঠে তুমি দক্ষ।</b> এবার নিচের "মনে রাখো" অংশে যাও, আর রিভিউয়ের দিনগুলো মনে রেখো।':'<b>এখনও পুরোপুরি পাকা হয়নি।</b> দক্ষ হতে লাগবে অন্তত '+bn(need)+'টি। নিচের অংশগুলো আরেকবার পড়ে আবার চেষ্টা করো।'}</p>
+    <p class="cpnote">"ভেবে লেখো" প্রশ্নগুলোর নম্বর তুমি নিজে নমুনা উত্তরের সাথে মিলিয়ে দিয়েছ — খাতায় লিখে শিক্ষককে দেখালে আরও ভালো।</p>
+    ${miss.length?`<h3>আরেকবার পড়ো</h3><ul>${miss.map(t=>`<li><a href="#${t}">${SEC[t]}</a></li>`).join('')}</ul>`:''}
+    ${sureWrong.length?`<h3>যেগুলোতে নিশ্চিত ছিলে, তবু ভুল হয়েছে</h3><p class="cpnote">এগুলোই সবচেয়ে জেদি ভুল ধারণা। প্রতিটির সঠিক উত্তর খাতায় নিজের ভাষায় লিখে রাখো।</p><ul>${sureWrong.map(q=>`<li>${q}</li>`).join('')}</ul>`:''}
+    <h3>শুরুর অনুমান বনাম এখন</h3><div class="pv">${preRows}</div>
+    <p class="cpnote">${S.fin.length>1?'এ পর্যন্ত '+bn(S.fin.length)+' বার দিয়েছ · ':''}তারিখ: ${fmtD(d)}। এই ফলাফলের স্ক্রিনশট শিক্ষককে দেখাও।</p>
+    <div class="row"><button class="btn alt" id="finAgain">আবার চূড়ান্ত যাচাই দাও</button></div></div>`;
+  $('#finAgain').onclick=()=>{startFinal();$('#finWrap').scrollIntoView({behavior:'smooth'})};
+  advance(6,false);sched();
+}
+
+/* ================= section 6 ================= */
+$('#sumList').innerHTML=IDEAS.map(t=>`<li>${t}</li>`).join('');
+let deck=shuf(FC.map((c,i)=>i)),flip=false;
+function fcShow(){const c=$('#fc');if(!deck.length){c.className='fc';c.textContent='সব কার্ড পেরেছ! আবার খেলতে চাপো।';$('#fcLeft').textContent='';return}
+  const x=FC[deck[0]];c.className='fc'+(flip?' back':'');c.textContent=flip?x[1]:x[0];$('#fcLeft').textContent='বাকি কার্ড: '+bn(deck.length)}
+$('#fc').onclick=()=>{if(!deck.length){deck=shuf(FC.map((c,i)=>i));flip=false}else flip=!flip;fcShow()};
+$('#fcYes').onclick=()=>{if(deck.length){deck.shift();flip=false;fcShow()}};
+$('#fcNo').onclick=()=>{if(deck.length){deck.push(deck.shift());flip=false;fcShow()}};
+fcShow();
+function sched(){
+  if(!S.done){$('#sched').innerHTML='';return}
+  const td=today();
+  $('#sched').innerHTML=[[1,'১ দিন পর'],[7,'৭ দিন পর'],[21,'২১ দিন পর']].map(([n,l])=>{const d=addD(S.done,n);const done=S.rev.some(r=>r.d>=d);const due=!done&&d<=td;
+    return `<div class="${done?'done':due?'due':''}"><b>${l}</b>${fmtD(d)}<br>${done?'সম্পন্ন ✔':due?'আজই দাও':'আসছে'}</div>`}).join('');
+}
+const POOL=ALL.filter(q=>!q.cq&&['mcq','tf','num',undefined].includes(q.type));
+$('#revBtn').onclick=()=>{
+  $('#revRes').innerHTML='';
+  const pick=[...shuf(POOL.filter(q=>!q.type)).slice(0,2),...shuf(POOL.filter(q=>q.type==='tf')).slice(0,2),...shuf(POOL.filter(q=>q.type==='num')).slice(0,2)];
+  const n=pick.length;
+  block($('#rev'),shuf(pick),'rev',r=>{const sc=r.filter(x=>x.ok).length;S.rev.push({d:today(),sc});save();sched();
+    $('#revRes').innerHTML=`<div class="res"><div class="lbl">রিভিউ ফল</div><div class="score">${bn(sc)}/${bn(n)}</div><p>${sc>=n-1?'ভালো মনে আছে!':'যেগুলো ভুল হয়েছে, সেই অংশ আরেকবার পড়ে নাও।'} প্রতিবার রিভিউতে প্রশ্নগুলো আলাদা আসবে।</p></div>`});
+  $('#rev').scrollIntoView({behavior:'smooth',block:'start'});
+};
+sched();
+if(S.step>=6&&S.done){$('#frOut').classList.remove('hide');$('#finWrap').classList.remove('hide');startFinal()}
+}
+</script>
+
+<script>
+/* Montola: iframe-এ বসলে নিজের উচ্চতা বাইরে জানায়।
+   body মাপি, documentElement নয় — documentElement কখনো iframe-এর
+   নিজের উচ্চতার চেয়ে ছোট হয় না, তাই পাঠ ছোট হলেও কমত না। */
+(function(){
+  if(window.parent===window)return;
+  function tell(){
+    var b=document.body,cs=getComputedStyle(b);
+    var h=b.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);
+    parent.postMessage({montolaLessonHeight:Math.ceil(h)},'*');
+  }
+  new ResizeObserver(tell).observe(document.body);
+  addEventListener('load',tell);
+  tell();
+})();
+</script>
+</body>
+</html>

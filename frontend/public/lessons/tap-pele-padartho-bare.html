@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>তাপ পেলে পদার্থ বাড়ে</title>
+<meta name="lesson:class" content="৭">
+<meta name="lesson:subject" content="বিজ্ঞান">
+<meta name="lesson:chapter" content="অধ্যায় ৯ · তাপ ও তাপমাত্রা">
+<meta name="lesson:summary" content="বল ও রিং, রেললাইনের ফাঁক, বোতলের বেলুন। তাপে কঠিন-তরল-বায়বীয় পদার্থের প্রসারণ আর তার ফলে বায়ুচাপ ও আর্দ্রতার বদল।">
+<meta name="lesson:order" content="3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* বাংলা অঙ্কের জন্য Noto Sans Bengali (OFL) — Hind Siliguri-তে ১ ও ৯ প্রায় একরকম দেখায় */
+@font-face{font-family:'BnNum';src:url(/lesson-assets/bn-digits.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+09E6-09EF}
+svg text{font-family:'BnNum','Hind Siliguri',sans-serif}
+:root{color-scheme:light;--g:#2E7D32;--gd:#1B5E20;--gs:#E8F5E9;--ink:#1A1A1A;--mut:#5b6b5d;--bad:#B71C1C;--bads:#FDECEA;--org:#E65100;--orgs:#FFF3E0;--line:#d7e5d8;--pr:#E53935;--ne:#78909C;--el:#1E88E5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#F4F8F4;color:var(--ink);font:500 17px/1.8 'BnNum','Hind Siliguri',sans-serif;overflow-x:clip}
+h1,h2,h3,b,strong,.lbl{font-weight:700}
+button{font:inherit;cursor:pointer;color:var(--ink);-webkit-text-fill-color:currentColor}
+input,select,textarea{color:var(--ink);background-color:#fff}
+.cf,.chip,.ordpick button,.sorter .bins button{color:var(--ink)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #F9A825;outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(max-width:600px){.wrap{padding:0 14px}}
+.t{display:inline;border:0;background:none;padding:0;margin:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline dotted var(--g) 2px;text-underline-offset:4px;cursor:help}
+.t:hover,.t.on{color:var(--gd);background:var(--gs);border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* হেডার এক সারিতে, পুরো প্রস্থ জুড়ে — শুধু শ্রেণি, বিষয়, অধ্যায় আর পাঠের নাম */
+.crumb{color:var(--g);font-weight:700;font-size:14px;line-height:1.5}
+@media(max-width:600px){.crumb{font-size:12.5px}}
+</style>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--gd);color:#fff;font-size:13px}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-top:7px;padding-bottom:7px}
+.steps{display:flex;gap:4px;flex:1}
+.steps i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}
+.steps i.on{background:#A5D6A7}
+.steps i.now{background:#F9A825}
+#barTxt{white-space:nowrap;font-weight:700}
+</style>
+<div class="bar"><div class="wrap"><div class="steps" id="steps"></div><span id="barTxt"></span></div></div>
+
+<style>
+.hero{background:var(--g);color:#fff;padding:26px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center}
+.hero h1{font-size:clamp(30px,7vw,44px);line-height:1.12;margin:0 0 10px}
+.hero p{margin:0 0 10px;color:#E8F5E9}
+.goals{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.goals ul{margin:4px 0 0;padding-left:20px}
+@media(max-width:560px){.hero .wrap{grid-template-columns:1fr}.hero svg{width:120px;justify-self:center;order:-1}}
+</style>
+<section class="hero">
+  <div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <p class="crumb">শ্রেণি ৭ · বিজ্ঞান · অধ্যায় ৯ · তাপ ও তাপমাত্রা · পাঠ ৩</p>
+      <h1>তাপ পেলে পদার্থ বাড়ে</h1>
+      <p class="sub">পিতলের একটা বল গরম করলে রিং-এর ভিতরে আর ঢোকে না। রেললাইনে ফাঁক রাখা হয় কেন, বেলুন নিজে নিজে ফোলে কেন, শেষে বায়ুচাপ আর আর্দ্রতার কথা।</p>
+      <div class="goals">
+        <b>এই পাঠ শেষে তুমি পারবে</b>
+        <ul><li>কঠিন, তরল আর বায়বীয় পদার্থের প্রসারণ আলাদা করে বলতে</li><li>রোজকার জিনিসে প্রসারণের কাজ খুঁজে বের করতে</li><li>তাপমাত্রা বদলালে বায়ুচাপ আর আর্দ্রতার কী হয় তা ব্যাখ্যা করতে</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+main{padding:18px 0 10px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 20px;overflow:hidden}
+.sec>h2{margin:0;background:var(--gs);color:var(--gd);font-size:20px;line-height:1.35;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sec>h2 small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.bd{padding:6px 16px 16px}
+.lockmsg{display:none;padding:14px 16px;color:var(--mut);font-size:15px}
+.sec.locked .bd{display:none}.sec.locked .lockmsg{display:block}.sec.locked>h2{background:#f1f3f1;color:#8a968b}
+p{margin:10px 0}
+.box{border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.box.tip{background:var(--gs);border-left:5px solid var(--g)}
+.box.warn{background:var(--orgs);border-left:5px solid var(--org)}
+.box.big{background:#FFFDE7;border-left:5px solid #F9A825}
+h3{font-size:18px;color:var(--gd);margin:20px 0 4px}
+.lbl{font-size:14px;color:var(--gd)}
+.btn{min-height:44px;border:0;border-radius:10px;background:var(--g);color:#fff;padding:8px 16px;font-weight:700}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn:disabled{background:#c9d3ca;color:#fff;border-color:#c9d3ca;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:100px;font:500 16px/1.7 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:10px}
+.hide{display:none!important}
+.fig{margin:14px 0;background:#FAFCFA;border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:13.5px;color:var(--mut);text-align:center;margin-top:6px;line-height:1.5}
+.flow{display:flex;flex-direction:column;margin:4px 0}
+.flow .n{border:2px solid var(--g);border-radius:10px;padding:7px 12px;background:#fff;font-size:15.5px;line-height:1.6}
+.flow .n.q{background:var(--gd);color:#fff;border-color:var(--gd)}
+.flow .n.x{border-color:var(--org);background:var(--orgs)}
+.flow .n.ok{background:#C8E6C9}
+.flow .ar{text-align:center;color:var(--g);font-weight:700;font-size:13.5px;line-height:1.35;padding:2px 0}
+.flow .ar::before{content:'↓';display:block;font-size:20px;line-height:1.1}
+.flow .br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.flow .br .n{height:100%}
+</style>
+<style>
+/* ---- শ্রেণি ৭ · তাপ ও তাপমাত্রা ---- */
+.keyline{font-size:18.5px;line-height:1.72;font-weight:600;color:#1B4D23;
+  background:#EEF6EE;border-left:5px solid var(--g);border-radius:0 10px 10px 0;
+  padding:12px 15px;margin:2px 0 16px}
+.sec .bd>p,.sec .bd>ul,.sec .bd>ol{max-width:36em}
+.scene{position:relative;margin:4px 0 14px;background:#FAFCFA;border:1px solid var(--line);
+  border-radius:12px;padding:8px}
+.scene svg{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);font-size:12.5px;font-weight:700;
+  background:#fff;padding:2px 8px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.hot{cursor:pointer}
+.say{min-height:3.1em;margin:0 0 14px;background:#F3F6F3;border-radius:10px;
+  padding:9px 12px;font-size:15.5px;line-height:1.7}
+.say b{color:var(--gd)}
+.sl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.sl input[type=range]{flex:1 1 180px;min-width:150px;height:30px;accent-color:var(--g)}
+.sl .rv{font:700 17px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd);
+  background:var(--gs);border-radius:8px;padding:3px 10px;min-width:74px;text-align:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:8px 0 12px}
+.card7{border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px}
+.card7 h4{margin:0 0 4px;font-size:15.5px;color:var(--gd)}
+.card7 p{margin:0;font-size:15px;line-height:1.65}
+.bars{display:grid;gap:7px;margin:8px 0 12px}
+.bars .br7{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center;font-size:15px}
+.bars .bk{height:22px;border-radius:6px;background:var(--gs);overflow:hidden}
+.bars .bk i{display:block;height:100%;width:0;background:var(--g);transition:width .7s}
+.pick{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 10px}
+.pick button{min-height:42px;border:2px solid var(--line);background:#fff;border-radius:10px;
+  padding:5px 13px;font-size:15px;color:var(--ink)}
+.pick button.on{border-color:var(--gd);background:var(--gd);color:#fff}
+.conv{display:grid;gap:8px;margin:8px 0 12px}
+.conv .row{gap:8px}
+.steps7{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;
+  font:600 16px/2 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.steps7 span{display:block}
+@media(max-width:430px){.keyline{font-size:17px;padding:11px 13px}}
+</style><main><div class="wrap">
+
+<style>
+.q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#fff}
+.qs{margin:0 0 8px;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--g);border-radius:10px;padding:0 8px;margin-right:4px;vertical-align:2px}
+.tag.tf{background:#6A1B9A}.tag.nm{background:#1565C0}.tag.op{background:var(--org)}.tag.er{background:var(--bad)}.tag.fl{background:#00838F}
+.opts{display:grid;gap:8px}
+.op{text-align:left;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:var(--ink)}
+.op.sel{border-color:var(--g);background:var(--gs)}
+.op.ok{border-color:var(--g);background:#C8E6C9}
+.op.bad{border-color:var(--bad);background:var(--bads)}
+.op:disabled{cursor:default;color:var(--ink)}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.tfrow .op{text-align:center;font-weight:700}
+.t2 .lbl{margin:4px 0}
+.conf{margin:10px 0 6px;font-size:14px;color:var(--mut)}
+.cf{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:14px;margin:4px 4px 0 0}
+.cf.sel{border-color:var(--gd);background:var(--gd);color:#fff}
+.ni{width:150px;min-height:44px;font:600 18px 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:6px 10px}
+.ni.ok{border-color:var(--g);background:#C8E6C9}.ni.bad{border-color:var(--bad);background:var(--bads)}
+.fflow{display:grid;gap:8px;margin:8px 0}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.3fr);gap:6px;align-items:center}
+.frow .fn{border:2px solid var(--g);border-radius:10px;padding:6px 10px;font-size:15px;background:#fff}
+.frow .far{text-align:center;color:var(--g);font-weight:700}
+.fs{width:100%;min-height:44px;font:500 15px 'BnNum','Hind Siliguri',sans-serif;border:2px dashed #00838F;border-radius:10px;padding:4px 6px;background:#E0F7FA}
+.fs.ok{border:2px solid var(--g);background:#C8E6C9}.fs.bad{border:2px solid var(--bad);background:var(--bads)}
+.fix{grid-column:1/-1;font-size:14px;color:var(--bad)}
+@media(max-width:480px){.frow{grid-template-columns:1fr}.frow .far{transform:rotate(90deg)}}
+.fb{margin-top:8px;font-size:15.5px;border-radius:10px}
+.fb:not(:empty){padding:10px 12px}
+.fb.ok{background:#E8F5E9;border-left:5px solid var(--g)}
+.fb.bad{background:var(--bads);border-left:5px solid var(--bad)}
+.tag.bl{background:#E8F0FB;color:#2F74C0}.tag.mt{background:#F0EAF7;color:#7B5EA7}
+.slot{display:inline-block;min-width:92px;border-bottom:3px solid var(--g);margin:0 4px;text-align:center;font-weight:700;line-height:1.3}
+.slot.ok{color:#1B5E20;border-color:#1B5E20}.slot.bad{color:#B3261E;border-color:#B3261E}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bank .bw{flex:0 1 auto;padding:9px 16px;border-radius:999px}
+.mhint{margin:2px 0 8px;font-size:.88em;color:#5a6b5c}
+.mt2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mcol .op{width:100%;text-align:left;margin:0}
+.mcol .op.sel{outline:3px solid var(--g);outline-offset:1px}
+@media(max-width:430px){.mt2{gap:6px}.mcol .op{padding:9px 10px;font-size:.93em}}
+.fb.neu{background:#F3F6F3}
+.fb .sol{display:block;margin-top:6px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.cphead{display:flex;align-items:center;gap:8px;margin-top:20px;background:var(--gd);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.cpnote{font-size:14px;color:var(--mut);margin:6px 0 0}
+.chk label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:16px}
+.chk input{width:22px;height:22px;margin-top:5px;flex:none;accent-color:var(--g)}
+</style>
+<style>
+.sorter .it{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.sorter .it p{margin:0 0 6px}
+.sorter .bins{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bins button{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 14px;font-size:15px}
+.sorter .bins button.ok{background:#C8E6C9;border-color:var(--g)}
+.sorter .bins button.bad{background:var(--bads);border-color:var(--bad)}
+.sorter .sf{font-size:14.5px;margin-top:6px}
+</style>
+<section class="sec" id="s0">
+  <h2>শুরুর আগে: তোমার অনুমান<small>৩টি প্রশ্ন · নম্বর নেই</small></h2>
+  <div class="bd">
+    <p>পড়া শুরুর আগে নিচের তিনটি প্রশ্নের উত্তর আন্দাজ করো। ভুল হলে কিছু যায় আসে না। উত্তর এখন দেখাব না; পাঠের শেষে নিজের আন্দাজের সাথে মিলিয়ে দেখবে।</p>
+    <div id="pre"></div>
+  </div>
+</section>
+
+<style>
+.atomwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;margin:12px 0}
+@media(max-width:620px){.atomwrap{grid-template-columns:1fr}}
+.atombox{border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px;display:flex;justify-content:center}
+.atombox svg{width:100%;max-width:280px;height:auto}
+.cfg{font:900 30px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd);letter-spacing:2px;text-align:center;margin:6px 0}
+.cfgrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:10px 0}
+.cfgrow div{border:1px solid var(--line);border-radius:10px;padding:7px 8px;text-align:center;background:#fff}
+.cfgrow b{display:block;font:900 22px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.cfgrow span{font-size:13px;color:var(--mut)}
+.cfgrow .full{background:#E8F5E9;border-color:var(--g)}
+.zpick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.zpick button{min-width:46px;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:9px;font-weight:700;color:var(--ink)}
+.zpick button.on{border-color:var(--gd);background:var(--gd);color:#fff}
+.ncalc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.ncalc button{min-height:60px;border:2px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);font-size:15px;line-height:1.4}
+.ncalc button.on{border-color:var(--gd);background:#E8F5E9}
+.ncalc b{display:block;font:900 20px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.t18{width:100%;border-collapse:collapse;font-size:15px}
+.t18 th,.t18 td{border:1px solid var(--line);padding:6px 7px;text-align:center}
+.t18 th{background:var(--gs);color:var(--gd);font-size:14px}
+.t18 td:first-child{text-align:left}
+.t18 input{width:100%;min-width:62px;min-height:38px;border:2px solid var(--line);border-radius:7px;text-align:center;font:600 15px 'Hind Siliguri',sans-serif;color:var(--ink);background:#FAFCFA}
+.t18 input.ok{border-color:var(--g);background:#C8E6C9}
+.t18 input.bad{border-color:var(--bad);background:var(--bads)}
+.t18 tr.given td{background:#F4FAF4;font-weight:700;color:var(--gd)}
+.wrapx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+</style>
+<section class="sec locked" id="s1">
+  <h2>অংশ ১ · কঠিন পদার্থের প্রসারণ<small>পিতলের বল গরম করলে রিং-এ আর ঢোকে না</small></h2>
+  <div class="lockmsg">ওপরের অনুমান-প্রশ্নগুলোর উত্তর দিলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="keyline">তাপ প্রয়োগ করলে অধিকাংশ পদার্থের আয়তন বাড়ে। কঠিন পদার্থ বাড়ে খুব অল্প, তরল তার চেয়ে বেশি, আর বায়বীয় পদার্থ অনেকটা।</p>
+<p>তাপ প্রয়োগ করলে অধিকাংশ পদার্থের <button class="t" data-g="ayoton">আয়তন</button> বাড়ে। এই বেড়ে যাওয়াকে বলে <button class="t" data-g="prosaron">প্রসারণ</button>। <button class="t" data-g="kothin">কঠিন পদার্থ</button> খুব অল্প পরিমাণে বাড়ে। বেশিরভাগ <button class="t" data-g="torol">তরল পদার্থ</button>কে তাপ দিলে তা খুব বেশি প্রসারিত হয় না। তবে <button class="t" data-g="bayobio">বায়বীয় পদার্থ</button>কে তাপ দিলে তা অনেকটা প্রসারিত হয়।</p>
+<p>কঠিনের বেলায় বদলটা এত সামান্য যে খালি চোখে ধরা পড়ে না। বইয়ে তাই একটা পরীক্ষা সাজানো আছে।</p>
+<div class="box tip"><b>কাজ: কঠিন পদার্থের প্রসারণের প্রমাণ।</b><br>
+<b>প্রয়োজনীয় উপকরণ:</b> <button class="t" data-g="pital">পিতল</button>ের তৈরি বল ও রিং, মোমবাতি, দিয়াশলাই, চিমটা ও স্ট্যান্ড। বল ও রিং এমনভাবে তৈরি করা হয়, যাতে বলটি কোনোরকমে রিং-এর গা ঘেঁষে রিং-এর ভিতর দিয়ে চলে যায়। স্ট্যান্ডে রিং ও বল যুক্ত করো। বলটি স্বাভাবিক অবস্থায় রিং-এর ভিতর দিয়ে নিয়ে যেতে চেষ্টা করো। বলটি বের করে নিয়ে এসো। মোমবাতি জ্বালিয়ে বলটিকে গরম করো। সাবধানে চিমটার সাহায্যে উত্তপ্ত বলটিকে রিং-এর ভিতরে নেওয়ার চেষ্টা করো।<br>
+<b>সতর্কতা:</b> উত্তপ্ত বস্তু নিয়ে কাজ করার সময় সাবধানতা অবলম্বন করতে হবে।</div>
+<p>পরীক্ষাটা নিচে চালিয়ে দেখো। বোতামগুলো এক এক করে চাপো।</p>
+<div class="scene">
+<svg viewBox="0 0 460 212" role="img" aria-label="স্ট্যান্ডে রিং, পাশে পিতলের বল আর মোমবাতি">
+ <rect width="460" height="212" fill="#F7FAFB"/>
+ <rect x="340" y="30" width="12" height="160" rx="4" fill="#8C9AA5"/>
+ <rect x="300" y="184" width="96" height="12" rx="5" fill="#6F7E89"/>
+ <rect x="296" y="100" width="48" height="9" rx="4" fill="#8C9AA5"/>
+ <circle cx="252" cy="105" r="44" fill="none" stroke="#B08A2E" stroke-width="11"/>
+ <g id="brCandle" opacity="0">
+   <rect x="96" y="150" width="20" height="44" rx="4" fill="#F3E3C3" stroke="#D8C49A" stroke-width="1.5"/>
+   <path d="M106 150 v-10" stroke="#5B4A2E" stroke-width="2.5"/>
+   <path d="M106 118 q11 14 0 24 q-11-10 0-24Z" fill="#F2A33D"/>
+   <path d="M106 128 q6 8 0 14 q-6-6 0-14Z" fill="#E4572E"/>
+ </g>
+ <g id="brBall" transform="translate(106,105)">
+   <circle id="brC" r="34" fill="#C9A227" stroke="#8A6D12" stroke-width="2.5"/>
+ </g>
+ <text x="252" y="186" font-size="15" fill="#4C6270" text-anchor="middle">পিতলের রিং</text>
+</svg>
+</div>
+<div class="pick"><button id="br1">১. রিং-এর ভিতর দিয়ে নাও</button><button id="br2">২. মোমবাতিতে গরম করো</button><button id="br3">৩. আবার চেষ্টা করো</button><button id="br4">৪. ঠান্ডা হতে দাও</button></div>
+<p class="say" id="brSay">এক নম্বর বোতাম দিয়ে শুরু করো।</p>
+<p>গরম করার ফলে পিতলের বলটি কেন রিং-এর ভিতরে ঢুকছে না? এর কারণ বলটি কিছুটা বড়ো হয়ে গেছে। তাপ পাওয়ার ফলে বলটি কিছুটা বড়ো হয়েছে। এ থেকে প্রমাণিত হলো যে, তাপ প্রয়োগে কঠিন পদার্থ প্রসারিত হয়। কিন্তু এ প্রসারণ খুব বেশি নয় বলে আমরা সহজে বুঝতে পারি না। কঠিন পদার্থের মধ্যে সাধারণত <button class="t" data-g="dhatob">ধাতব পদার্থ</button> তাপ প্রয়োগে বেশি পরিমাণে প্রসারিত হয়।</p>
+
+  <div class="chkbox"><b>যাচাই ১</b><div id="cp1"></div></div>
+  </div>
+</section><section class="sec locked" id="s2">
+  <h2>অংশ ২ · রোজকার জিনিসে প্রসারণ<small>বোতলের ধাতব মুখ, রেললাইনের ফাঁক আর তরলের বেড়ে যাওয়া</small></h2>
+  <div class="lockmsg">যাচাই ১ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="keyline">প্রসারণটা ছোট, কাজটা বড়ো। আটকে যাওয়া বোতলের মুখ খোলা থেকে রেললাইনের নিরাপত্তা, সবই এর উপরে দাঁড়িয়ে।</p>
+<p>কখনো কি দেখেছ, জ্যামের বা সসের কাচের বোতলের ধাতব মুখটি খোলা যাচ্ছে না? এরকম অবস্থায় সাধারণত বোতলের ধাতব মুখটি গরম করা হয়। তারপর তা মোচড় দিলে সহজেই খুলে আসে। কেন সহজে খুলে আসে? কারণ ধাতব মুখটি তাপ পেয়ে প্রসারিত হয়ে বোতল থেকে কিছুটা আলগা হয়ে যায়।</p>
+<p>রেল লাইন দেখেছ? দুটি সমান্তরাল লোহার পাতের উপর দিয়ে রেলগাড়ি চলে। খেয়াল করবে, দুটি লোহার পাতই কিছু দূর পরপর কাটা। আসলে ইচ্ছে করেই লোহার পাতের অংশের মধ্যে কিছুটা ফাঁক রাখা হয়েছে।</p>
+<p>রেলগাড়ি চলার সময় রেলের লোহার চাকার সাথে <button class="t" data-g="ghorshon">ঘর্ষণে</button> লোহার পাত গরম হয়ে যায়। এতে লোহার পাত কিছুটা বেড়ে যায়। নিচের স্লাইডারে তাপ বাড়িয়ে দেখো, দুই রকম লাইনে দুই রকম ঘটনা ঘটে।</p>
+<div class="pick"><button id="rgOn" class="on">ফাঁক আছে</button><button id="rgOff">ফাঁক নেই</button></div>
+<div class="scene">
+<svg viewBox="0 0 460 150" role="img" aria-label="রেললাইনের দুই পাত, মাঝে ফাঁক">
+ <rect width="460" height="150" fill="#F7FAFB"/>
+ <g fill="#B08A6A">
+  <rect x="40" y="92" width="26" height="40" rx="3"/><rect x="118" y="92" width="26" height="40" rx="3"/>
+  <rect x="196" y="92" width="26" height="40" rx="3"/><rect x="274" y="92" width="26" height="40" rx="3"/>
+  <rect x="352" y="92" width="26" height="40" rx="3"/>
+ </g>
+ <g id="rgStraight">
+  <rect id="rgL" x="30" y="76" width="190" height="16" rx="4" fill="#8E9AA4" stroke="#5F6B75" stroke-width="2"/>
+  <rect id="rgR" x="240" y="76" width="190" height="16" rx="4" fill="#8E9AA4" stroke="#5F6B75" stroke-width="2"/>
+ </g>
+ <path id="rgBuck" d="M30 84 L430 84" fill="none" stroke="#8E9AA4" stroke-width="16" stroke-linecap="round" opacity="0"/>
+ <g id="rgGapMark" opacity="1"><path d="M220 60 v-14 M240 60 v-14" stroke="#1B5E20" stroke-width="2"/>
+   <text x="230" y="40" font-size="15" fill="#1B5E20" text-anchor="middle">ফাঁক</text></g>
+</svg>
+</div>
+<div class="sl"><label for="rgSl">পাতের তাপ</label><input type="range" id="rgSl" min="0" max="10" step="1" value="0"><span class="rv" id="rgRv">০</span></div>
+<p class="say" id="rgSay">দুই রকম লাইনেই তাপ বাড়িয়ে দেখো।</p>
+<p>সংযোগস্থানে ফাঁক না থাকলে পাত বেঁকে যেত, রেল দুর্ঘটনা ঘটতো। ফাঁক থাকায় লোহার পাত বেড়ে ফাঁকটুকু পূরণ করে। এতে লোহার পাত বেঁকে যায় না।</p>
+<h3>তরল পদার্থের প্রসারণ</h3>
+<p>কঠিন পদার্থের তুলনায় তরল আয়তনে বেশি বাড়ে। তরল ধাতু পারদের প্রসারণকে কাজে লাগিয়েই থার্মোমিটার তৈরি করা হয়। আগের পাঠে সেটা দেখেছ।</p>
+<p>জলবায়ু পরিবর্তন অধ্যায়ে জানবে, পৃথিবীর তাপমাত্রা বেড়ে যাচ্ছে। ফলে সমুদ্রের পানির আয়তন বেড়ে সমুদ্র পৃষ্ঠের উচ্চতা বেড়ে যাচ্ছে। একই প্রসারণ, মাপটা কেবল পৃথিবীর মাপের।</p>
+
+  <div class="chkbox"><b>যাচাই ২</b><div id="cp2"></div></div>
+  </div>
+</section><section class="sec locked" id="s3">
+  <h2>অংশ ৩ · বায়বীয় পদার্থের প্রসারণ<small>বোতলের মুখে বাঁধা বেলুন নিজে নিজেই ফুলে ওঠে</small></h2>
+  <div class="lockmsg">যাচাই ২ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="keyline">বায়বীয় পদার্থ তাপ পেলে কঠিন ও তরল পদার্থের প্রসারণের চেয়ে অনেক বেশি বাড়ে।</p>
+<div class="box tip"><b>কাজ: বায়বীয় পদার্থের প্রসারণ।</b><br>
+<b>উপকরণ:</b> একটি কাচের বোতল, দুটি পানির পাত্র, গরম ও ঠান্ডা পানি, বেলুন, সুতা।<br>
+একটি শক্ত ও খালি কাচের বোতল নাও। বেলুনটি না ফুলিয়ে বোতলের মুখে লাগিয়ে দিয়ে সুতা দিয়ে বেঁধে দাও। একটি পাত্রে ফুটন্ত গরম পানি আর অপরটিতে ঠান্ডা পানি নাও। বোতলটি সাবধানে গরম পানিতে ডুবাও। কী দেখলে? এবার বোতলটি ধরে ঠান্ডা পানিতে ডুবাও।<br>
+<b>সতর্কতা:</b> ফুটন্ত পানি ব্যবহারে সতর্ক থাকতে হবে।</div>
+<div class="scene">
+<svg viewBox="0 0 460 224" role="img" aria-label="বোতলের মুখে বেলুন, পাশে গরম আর ঠান্ডা পানির পাত্র">
+ <rect width="460" height="224" fill="#F7FAFB"/>
+ <path d="M24 128 L148 128 L138 208 L34 208Z" fill="#F6D9CF" stroke="#C98C78" stroke-width="2"/>
+ <path d="M30 150 L142 150 L138 208 L34 208Z" fill="#E4796A"/>
+ <text x="86" y="120" font-size="15" fill="#B23A2A" text-anchor="middle">গরম পানি</text>
+ <path d="M312 128 L436 128 L426 208 L322 208Z" fill="#DCEBF5" stroke="#8FB4CC" stroke-width="2"/>
+ <path d="M318 150 L430 150 L426 208 L322 208Z" fill="#7FB4DC"/>
+ <text x="374" y="120" font-size="15" fill="#245B82" text-anchor="middle">ঠান্ডা পানি</text>
+ <g id="btG" transform="translate(230,0)">
+  <g id="balG" transform="translate(0,78) scale(1)">
+    <ellipse id="balE" cx="0" cy="-14" rx="13" ry="16" fill="#E86A8A" stroke="#B8445F" stroke-width="2"/>
+  </g>
+  <path d="M-9 80 L9 80 L9 96 L24 118 L24 196 L-24 196 L-24 118 L-9 96Z" fill="#DFF0F3" stroke="#7FA8B4" stroke-width="2.5"/>
+  <path d="M-11 84 h22" stroke="#8A6D12" stroke-width="3"/>
+ </g>
+</svg>
+</div>
+<div class="pick"><button id="btHot">গরম পানিতে ডুবাও</button><button id="btCold">ঠান্ডা পানিতে ডুবাও</button><button id="btUp">তুলে নাও</button></div>
+<p class="say" id="btSay">বোতলটি কোথায় ডোবাবে, বেছে নাও।</p>
+<p>বায়বীয় পদার্থ তাপ পেলে কঠিন ও তরল পদার্থের প্রসারণের চেয়ে বেশি বাড়ে। বোতলটি গরম পানিতে ডুবালে বোতলের ভিতরের বায়ু তাপ পেয়ে প্রসারিত হয়। ফলে বোতলের বায়ু বেলুনে প্রবেশ করে, বেলুনটি কিছুটা ফুলে ওঠে। আবার বোতলটি ঠান্ডা পানিতে ডুবালে বোতলের ভিতরের বায়ু <button class="t" data-g="songkuchito">সংকুচিত</button> হয়। ফলে বেলুনের বায়ু বোতলের ভিতরে ফিরে আসে, বেলুনটি চুপসে যায়।</p>
+<p>তিন অবস্থার পদার্থকে একই তাপ দিলে কে কতটা বাড়ে, নিচের বোতামে চাপ দিয়ে ক্রমটা দেখে নাও।</p>
+<div class="bars" id="cmpBars">
+ <div class="br7"><span>কঠিন</span><div class="bk"><i data-w="9"></i></div></div>
+ <div class="br7"><span>তরল</span><div class="bk"><i data-w="26"></i></div></div>
+ <div class="br7"><span>বায়বীয়</span><div class="bk"><i data-w="94"></i></div></div>
+</div>
+<div class="pick"><button id="cmpGo">একই তাপ দাও</button></div>
+<p class="cap">দাগগুলো কেবল কম-বেশির ক্রমটা দেখানোর জন্য। এগুলো কোনো মাপা সংখ্যা নয়।</p>
+<h3>এর ফল চারপাশে</h3>
+<p>রুটি সেঁকতে দেখেছ? এক পর্যায়ে রুটি বেশ ফুলে ওঠে। রুটিটি একটু ছিদ্র করে দিলে শব্দ করে কিছু বেরিয়ে আসে। কেন এরকম হয়? আটার সাথে পানি মিশিয়ে রুটি তৈরি করা হয়। রুটির ভিতরের পানি গরম হয়ে <button class="t" data-g="joliobashpo">জলীয় বাষ্পে</button> পরিণত হয়। জলীয়বাষ্প আরও তাপ পেয়ে প্রসারিত হয়। ফলে রুটিটি ফুলে ওঠে।</p>
+<p>তাপের ফলে গ্যাসের প্রসারণকে কাজে লাগিয়ে ইঞ্জিন চালানো হয়। ইঞ্জিন চালানোর জন্য জ্বালানি পুড়িয়ে যে তাপ পাওয়া যায় তা দিয়ে বায়ুকে প্রসারিত করা হয়। প্রসারিত বায়ু যে ধাক্কা দেয়, তাকে ব্যবহার করে ইঞ্জিন চালানো হয়।</p>
+<p>তাপের ফলে বায়ু প্রসারিত হওয়ার কারণে বায়ুমণ্ডলেও অনেক পরিবর্তন হয়। পরের অংশে সেটাই দেখব।</p>
+
+  <div class="chkbox"><b>যাচাই ৩</b><div id="cp3"></div></div>
+  </div>
+</section><section class="sec locked" id="s4">
+  <h2>অংশ ৪ · বায়ুচাপ আর আর্দ্রতা<small>বদ্ধ পাত্রে চাপ বাড়ে, খোলা বায়ুমণ্ডলে কমে</small></h2>
+  <div class="lockmsg">যাচাই ৩ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="keyline">বায়ুমণ্ডল বদ্ধ পাত্র নয়, এটি খোলা। তাপ পেলে বায়ু হালকা হয়ে উপরে উঠে যায়, নিচের বায়ুচাপ কমে যায়।</p>
+<p>বায়ুতে বায়ুকণাগুলো ছুটোছুটি করতে থাকে। কোনো কিছুতে বাধা পেলে তারা তাতে ধাক্কা দেয় বা বল প্রয়োগ করে। কোনো পাত্রের দেওয়ালে গ্যাস কণাসমূহ বল প্রয়োগ করে বলেই বায়ুর চাপ সৃষ্টি হয়। একক ক্ষেত্রফলের উপর বায়ু যে বল প্রয়োগ করে তাই <button class="t" data-g="bayuchap">বায়ুচাপ</button>। বায়ু সবদিকে চাপ দেয়।</p>
+<p>কোনো স্থানের বায়ুচাপ সেখানকার তাপমাত্রার উপর নির্ভর করে। তাপমাত্রা বাড়লে কোনো বদ্ধ পাত্রে বায়বীয় পদার্থের চাপ বেড়ে যায়। কিন্তু বায়ুমণ্ডলে তাপমাত্রা বাড়লে বায়ুচাপ কমে যায়। এর কারণ বায়ুমণ্ডল বদ্ধ পাত্র নয়, এটি খোলা। তাপ পেলে বায়ুর <button class="t" data-g="ghonotto">ঘনত্ব</button> কমে যায়, বায়ু হালকা হয়ে উপরে উঠে যায়। ফলে বায়ুচাপ কমে যায়।</p>
+<p>দুই পাশে একই তাপ দিয়ে দেখো। বাঁ পাশে ঢাকনা আঁটা পাত্র, ডান পাশে খোলা বায়ুমণ্ডল।</p>
+<div class="scene">
+<svg viewBox="0 0 460 206" role="img" aria-label="বদ্ধ পাত্র আর খোলা বায়ুমণ্ডলে বায়ুকণা">
+ <rect width="460" height="206" fill="#F7FAFB"/>
+ <rect x="38" y="42" width="152" height="16" rx="5" fill="#6F7E89"/>
+ <rect x="46" y="58" width="136" height="128" fill="#EAF4F8" stroke="#7FA8B4" stroke-width="2.5"/>
+ <g id="jarDots" fill="#2F6E8F">
+  <circle cx="74" cy="92" r="5"/><circle cx="120" cy="78" r="5"/><circle cx="158" cy="104" r="5"/>
+  <circle cx="92" cy="140" r="5"/><circle cx="140" cy="158" r="5"/><circle cx="110" cy="112" r="5"/>
+ </g>
+ <g id="jarArrow" stroke="#B23A2A" stroke-width="3" fill="none" stroke-linecap="round" opacity="0">
+  <path d="M30 100 h12 M38 95 l6 5 -6 5"/><path d="M198 100 h-12 M190 95 l-6 5 6 5"/>
+  <path d="M114 34 v-10 M109 28 l5 -6 5 6"/>
+ </g>
+ <text x="114" y="200" font-size="15" fill="#4C6270" text-anchor="middle">বদ্ধ পাত্র</text>
+ <path d="M258 186 h180" stroke="#7D9B72" stroke-width="6" stroke-linecap="round"/>
+ <g id="airDots" fill="#2F6E8F">
+  <circle cx="286" cy="150" r="5"/><circle cx="330" cy="126" r="5"/><circle cx="374" cy="156" r="5"/>
+  <circle cx="412" cy="132" r="5"/><circle cx="352" cy="170" r="5"/><circle cx="302" cy="104" r="5"/>
+ </g>
+ <g id="airArrow" stroke="#B23A2A" stroke-width="3" fill="none" stroke-linecap="round" opacity="0">
+  <path d="M348 86 v-34 M341 60 l7 -8 7 8"/>
+ </g>
+ <text x="348" y="200" font-size="15" fill="#4C6270" text-anchor="middle">খোলা বায়ুমণ্ডল</text>
+</svg>
+</div>
+<div class="sl"><label for="apSl">তাপমাত্রা</label><input type="range" id="apSl" min="0" max="10" step="1" value="0"><span class="rv" id="apRv">০</span></div>
+<div class="bars">
+ <div class="br7"><span>বদ্ধ পাত্রে চাপ</span><div class="bk"><i id="apJar" style="width:30%"></i></div></div>
+ <div class="br7"><span>খোলা বায়ুমণ্ডলে চাপ</span><div class="bk"><i id="apAir" style="width:85%"></i></div></div>
+</div>
+<p class="say" id="apSay">স্লাইডারে তাপমাত্রা বাড়িয়ে দুই পাশের দাগ দুটো মিলিয়ে দেখো।</p>
+<p>কোনো স্থানে তাপমাত্রা বেড়ে গেলে বায়ুচাপ কমে যায়, মানে <button class="t" data-g="nimnochap">নিম্নচাপের</button> সৃষ্টি হয়। আর যেখানে তাপমাত্রা কম, সেখানে <button class="t" data-g="uchchochap">উচ্চচাপের</button> সৃষ্টি হয়। জলবায়ু পরিবর্তন অধ্যায়ে দেখবে, নিম্নচাপ ও উচ্চচাপের ফলেই বায়ুপ্রবাহের সৃষ্টি হয়।</p>
+<h3>জলীয় বাষ্প, বায়ুর আর্দ্রতা আর তাপমাত্রা</h3>
+<p>ভূপৃষ্ঠের পানি বাষ্প হয়ে বায়ুতে মিশে যায়। বায়ুতে সব সময়ই এভাবে কিছু পরিমাণ জলীয়বাষ্প থাকে। বায়ুতে জলীয়বাষ্পের পরিমাণকে বায়ুর <button class="t" data-g="ardrota">আর্দ্রতা</button> দিয়ে প্রকাশ করা হয়। বায়ুতে জলীয় বাষ্প বেশি থাকলে বায়ুর আর্দ্রতা বেশি হয়। জলীয়বাষ্প কম থাকলে বায়ুর আর্দ্রতা কম।</p>
+<p>তাপমাত্রা বাড়লে পানি বেশি করে বাষ্পে পরিণত হয়। আবার তাপমাত্রা বাড়লে বায়ুও বেশি করে জলীয়বাষ্প ধারণ করতে পারে। স্লাইডার টেনে দেখো, জলীয়বাষ্প বাড়তে বাড়তে শেষ পর্যন্ত কী হয়।</p>
+<div class="scene">
+<svg viewBox="0 0 460 190" role="img" aria-label="বায়ুতে জলীয় বাষ্প বাড়লে মেঘ আর বৃষ্টি">
+ <rect width="460" height="190" fill="#EFF6FA"/>
+ <circle cx="404" cy="36" r="20" fill="#F5C84C"/>
+ <path d="M0 160 q60-26 120-10 q70 20 130-6 q70-28 140-4 q40 14 70 6 L460 190 L0 190Z" fill="#7D9B72"/>
+ <g id="hmCloud" opacity="0">
+  <ellipse cx="190" cy="52" rx="54" ry="24" fill="#9AA7B4"/>
+  <ellipse cx="236" cy="46" rx="42" ry="21" fill="#8995A3"/>
+  <ellipse cx="150" cy="58" rx="34" ry="18" fill="#AAB6C2"/>
+ </g>
+ <g id="hmRain" opacity="0" stroke="#3E7FB0" stroke-width="3" stroke-linecap="round">
+  <path d="M158 80 l-5 18"/><path d="M186 84 l-5 18"/><path d="M214 80 l-5 18"/>
+  <path d="M242 84 l-5 18"/><path d="M170 108 l-5 16"/><path d="M226 108 l-5 16"/>
+ </g>
+ <g id="hmDots" fill="#4FA3D1">
+  <circle cx="60" cy="140" r="5" opacity="0"/><circle cx="104" cy="120" r="5" opacity="0"/>
+  <circle cx="150" cy="134" r="5" opacity="0"/><circle cx="196" cy="114" r="5" opacity="0"/>
+  <circle cx="242" cy="136" r="5" opacity="0"/><circle cx="288" cy="118" r="5" opacity="0"/>
+  <circle cx="330" cy="140" r="5" opacity="0"/><circle cx="374" cy="120" r="5" opacity="0"/>
+  <circle cx="86" cy="98" r="5" opacity="0"/><circle cx="264" cy="94" r="5" opacity="0"/>
+ </g>
+</svg>
+</div>
+<div class="sl"><label for="hmSl">বায়ুতে জলীয়বাষ্প</label><input type="range" id="hmSl" min="0" max="10" step="1" value="0"><span class="rv" id="hmRv">০</span></div>
+<p class="say" id="hmSay">স্লাইডার ডানে সরিয়ে বায়ুতে জলীয়বাষ্প বাড়াও।</p>
+<p>আমাদের দেশে শ্রাবণ ও ভাদ্র মাসে ভ্যাপসা গরম পড়ে। কারণ তখন <button class="t" data-g="mousumi">মৌসুমি বায়ু</button> বঙ্গোপসাগর থেকে প্রচুর জলীয়বাষ্প উড়িয়ে নিয়ে আসে। জলীয়বাষ্প বা আর্দ্রতা বেশি থাকলে আমাদের গায়ে ঘাম হয়। বায়ুতে জলীয়বাষ্প বেড়ে গেলে এক পর্যায়ে তা <button class="t" data-g="ghonibhuto">ঘনীভূত</button> হয়ে মেঘে পরিণত হয়, শেষে বৃষ্টি হয়।</p>
+
+  <div class="chkbox"><b>যাচাই ৪</b><div id="cp4"></div></div>
+  </div>
+</section>
+
+<style>
+.ordpick{display:flex;flex-wrap:wrap;gap:6px}
+.ordpick button{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 12px}
+.ordpick button:disabled{opacity:.35}
+.ordline{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:6px 10px;font-weight:700;color:var(--gd);margin-top:8px}
+.stim{background:#FFFDE7;border:2px solid #F9A825;border-radius:12px;padding:10px 14px;margin:12px 0}
+.res{border-radius:14px;padding:14px;margin:16px 0;border:2px solid var(--g);background:#fff}
+.res .score{font-size:40px;font-weight:700;color:var(--gd);line-height:1.1}
+.res h3{margin-top:14px}
+.res ul{margin:6px 0;padding-left:20px}
+.pv{display:grid;gap:6px}
+.pv div{background:#F3F6F3;border-radius:10px;padding:8px 10px;font-size:15px}
+.brk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.brk div{background:#F3F6F3;border-radius:10px;padding:6px 10px;font-size:14px}
+.brk b{display:block;font-size:18px;color:var(--gd)}
+</style>
+<section class="sec locked" id="s5">
+  <h2>চূড়ান্ত যাচাই<small>আগে মনে করে লেখো, তারপর সব ধরনের প্রশ্ন</small></h2>
+  <div class="lockmsg">যাচাই ৪ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>ধাপ ১ · বই না দেখে মনে করে লেখো</h3>
+    <p>পাতা ওপরের দিকে না গিয়ে এই পাঠ থেকে যা যা মনে আছে, সব লিখে ফেলো: কোন অবস্থার পদার্থ কতটা প্রসারিত হয়, বল-রিং পরীক্ষার ফল, রেললাইনের ফাঁক, বেলুনের কারণ আর বায়ুচাপ-আর্দ্রতার কথা। বই খুলে দেখে নেওয়ার চেয়ে এই চেষ্টাটা অনেক বেশি কাজে দেয়।</p>
+    <textarea id="frTxt" placeholder="যা মনে আছে লেখো…"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="frBtn">লেখা শেষ, মিলিয়ে দেখো</button></div>
+    <div id="frOut" class="hide">
+      <div class="chk" id="frList"><b>নিচের কোনগুলো তুমি লিখতে পেরেছ? সৎভাবে টিক দাও:</b></div>
+      <p class="lbl" id="frCount"></p>
+    </div>
+    <div id="finWrap" class="hide">
+      <h3>ধাপ ২ · মিশ্র প্রশ্ন</h3>
+      <p class="cpnote">এখানে প্রশ্নগুলো ইচ্ছা করে এলোমেলো করে সাজানো, যাতে প্রতিটি প্রশ্নে তোমাকে নিজেকেই বুঝতে হয় কোন ধারণা লাগবে।</p>
+      <div id="fin"></div>
+      <h3>ধাপ ৩ · সৃজনশীল প্রশ্ন</h3>
+      <div class="stim"><b>উদ্দীপক:</b> খাগড়াছড়ির এক ত্রিপুরা পরিবারে জুম থেকে তোলা মরিচের আচার কাচের বোতলে রাখা। বোতলের ধাতব মুখ এঁটে বসে গেছে, কিছুতেই খোলে না। দাদি চুলার আঁচে মুখটা একটু ধরে রেখে মোচড় দিতেই খুলে গেল। ওদিকে দুপুরে চেঙ্গী নদীর চরে রোদ চড়া, বিকেলে ঝুপ করে বৃষ্টি নামল।</div>
+      <div id="cq"></div>
+      <div id="finRes"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sum li{margin:4px 0}
+.fc{border-radius:14px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:19px;font-weight:700;border:2px solid var(--g);background:var(--gs);color:var(--gd);cursor:pointer;width:100%}
+.fc.back{background:var(--g);color:#fff}
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sched div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:14px}
+.sched b{display:block;font-size:16px;color:var(--gd)}
+.sched .due{border-color:var(--org);background:var(--orgs)}
+.sched .done{border-color:var(--g);background:#C8E6C9}
+</style>
+<section class="sec locked" id="s6">
+  <h2>মনে রাখো · আর কিছুদিন পর আবার যাচাই<small>সারসংক্ষেপ, ফ্ল্যাশকার্ড ও রিভিউ</small></h2>
+  <div class="lockmsg">চূড়ান্ত যাচাই শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>মনে রাখো</h3>
+    <ul class="sum" id="sumList"></ul>
+
+    <h3>ফ্ল্যাশকার্ড</h3>
+    <p class="cpnote">কার্ডের প্রশ্নটা পড়ে আগে মুখে বা খাতায় উত্তর বলো, তারপর কার্ডে চাপ দিয়ে উল্টাও। না পারলে "পারিনি" চাপলে কার্ডটা আবার পরে আসবে।</p>
+    <button class="fc" id="fc"></button>
+    <div class="row" style="margin-top:8px;justify-content:space-between"><span class="lbl" id="fcLeft"></span><span class="row"><button class="btn alt" id="fcNo">পারিনি</button><button class="btn" id="fcYes">পেরেছি</button></span></div>
+
+    <h3>কিছুদিন পর আবার যাচাই</h3>
+    <p>আজ যা শিখলে, কয়েক দিনের মধ্যে তার অনেকটা ভুলে যাওয়াই স্বাভাবিক। কিন্তু ঠিক ভুলে যাওয়ার মুখে আবার মনে করলে স্মৃতি অনেক পাকা হয়। নিচের দিনগুলোয় ফিরে এসে রিভিউ দাও।</p>
+    <div class="sched" id="sched"></div>
+    <div class="row"><button class="btn" id="revBtn">এখন রিভিউ দাও</button></div>
+    <div id="rev"></div>
+    <div id="revRes"></div>
+  </div>
+</section>
+
+</div></main>
+
+<style>
+#pop{position:absolute;z-index:50;width:min(340px,calc(100vw - 16px));background:#fff;border:2px solid var(--g);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 14px 14px;font-size:15.5px;line-height:1.7}
+#pop.sheet{position:fixed;left:0;right:0;bottom:0;top:auto!important;width:auto;max-height:62vh;overflow-y:auto;border-radius:16px 16px 0 0;border-width:2px 0 0}
+#pop .pt{font-size:19px;font-weight:700;color:var(--gd);padding-right:36px;line-height:1.35}
+#pop .ps{font-size:13px;color:var(--mut);margin-bottom:6px}
+#pop .pd p{margin:6px 0}
+#pop .px{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:var(--gs);color:var(--gd);font-size:22px;line-height:1}
+#pop svg{width:100%;height:auto;max-height:120px;margin:6px 0}
+</style>
+<div id="pop" role="dialog" aria-live="polite" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const bn=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='montola-c7-sci-ch9-p3-v1';
+let S={step:0,pre:{},res:{},fin:[],done:null,rev:[]};
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const MON=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const addD=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return bn(d)+' '+MON[m-1]};
+
+/* ================= glossary ================= */
+const G={
+prosaron:['প্রসারণ','Expansion','তাপ পেয়ে কোনো পদার্থের আয়তন বেড়ে যাওয়া।<p>তাপ প্রয়োগে অধিকাংশ পদার্থেরই আয়তন বাড়ে। ঠান্ডা হলে আবার কমে আসে।</p>'],
+ayoton:['আয়তন','Volume','কোনো কিছু কতটুকু জায়গা দখল করে আছে।<p>প্রসারণে আয়তন বাড়ে, ভর বাড়ে না।</p>'],
+kothin:['কঠিন পদার্থ','Solid','যার নিজের আকার আছে, যেমন লোহা, পিতল, কাচ।<p>তাপ প্রয়োগে কঠিন পদার্থ খুব অল্প পরিমাণে প্রসারিত হয়।</p>'],
+torol:['তরল পদার্থ','Liquid','যা পাত্রের আকার নেয়, যেমন পানি, পারদ।<p>কঠিন পদার্থের তুলনায় তরল আয়তনে বেশি বাড়ে।</p>'],
+bayobio:['বায়বীয় পদার্থ','Gas','যা পুরো পাত্র জুড়ে ছড়িয়ে পড়ে, যেমন বায়ু।<p>তাপ দিলে বায়বীয় পদার্থ অনেকটা প্রসারিত হয়, কঠিন ও তরলের চেয়ে অনেক বেশি।</p>'],
+dhatob:['ধাতব পদার্থ','Metal','লোহা, তামা, পিতল, অ্যালুমিনিয়ামের মতো পদার্থ।<p>কঠিন পদার্থের মধ্যে সাধারণত ধাতব পদার্থ তাপ প্রয়োগে বেশি পরিমাণে প্রসারিত হয়।</p>'],
+pital:['পিতল','Brass','একটি ধাতু, রং হলদেটে।<p>বইয়ের বল ও রিং পরীক্ষাটি পিতলের তৈরি বল ও রিং দিয়ে করা হয়।</p>'],
+ghorshon:['ঘর্ষণ','Friction','দুটি জিনিস গা ঘেঁষে চলার সময় যে বাধা তৈরি হয়।<p>রেলগাড়ির লোহার চাকার সাথে ঘর্ষণে রেললাইনের পাত গরম হয়ে যায়।</p>'],
+songkuchito:['সংকুচিত','Contracted','ছোট হয়ে আসা, আয়তন কমে যাওয়া।<p>প্রসারণের উলটো। ঠান্ডা হলে বায়ু সংকুচিত হয়।</p>'],
+joliobashpo:['জলীয় বাষ্প','Water vapour','পানি বাষ্প হয়ে বায়ুতে মিশে থাকা অবস্থা।<p>রুটির ভিতরের পানি গরম হয়ে জলীয় বাষ্পে পরিণত হয়, সেই বাষ্প প্রসারিত হয়ে রুটিকে ফুলিয়ে তোলে।</p>'],
+bayuchap:['বায়ুচাপ','Air pressure','একক ক্ষেত্রফলের উপর বায়ু যে বল প্রয়োগ করে।<p>বায়ুকণাগুলো ছুটোছুটি করে, বাধা পেলে ধাক্কা দেয়। সেই ধাক্কা থেকেই চাপ।</p>'],
+ghonotto:['ঘনত্ব','Density','একই জায়গায় কতটুকু পদার্থ আছে।<p>তাপ পেলে বায়ুর ঘনত্ব কমে যায়, বায়ু হালকা হয়ে উপরে উঠে যায়।</p>'],
+nimnochap:['নিম্নচাপ','Low pressure','যেখানে বায়ুচাপ আশপাশের চেয়ে কম।<p>কোনো স্থানে তাপমাত্রা বেড়ে গেলে সেখানে নিম্নচাপের সৃষ্টি হয়।</p>'],
+uchchochap:['উচ্চচাপ','High pressure','যেখানে বায়ুচাপ আশপাশের চেয়ে বেশি।<p>যেখানে তাপমাত্রা কম, সেখানে উচ্চচাপের সৃষ্টি হয়।</p>'],
+ardrota:['আর্দ্রতা','Humidity','বায়ুতে জলীয়বাষ্পের পরিমাণ।<p>জলীয় বাষ্প বেশি থাকলে আর্দ্রতা বেশি, কম থাকলে আর্দ্রতা কম।</p>'],
+ghonibhuto:['ঘনীভূত','Condensed','বাষ্প জমে ছোট ছোট পানিকণা হয়ে যাওয়া।<p>বায়ুতে জলীয়বাষ্প বেড়ে গেলে এক পর্যায়ে তা ঘনীভূত হয়ে মেঘে পরিণত হয়।</p>'],
+mousumi:['মৌসুমি বায়ু','Monsoon wind','যে বায়ু বর্ষাকালে সাগরের দিক থেকে বয়ে আসে।<p>শ্রাবণ ও ভাদ্র মাসে মৌসুমি বায়ু বঙ্গোপসাগর থেকে প্রচুর জলীয়বাষ্প উড়িয়ে নিয়ে আসে।</p>']
+};
+const pop=$('#pop');let popFor=null,popT=null;
+const hoverOK=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function openPop(el){
+  const g=G[el.dataset.g];if(!g)return;
+  if(popFor)popFor.classList.remove('on');
+  popFor=el;el.classList.add('on');el.setAttribute('aria-expanded','true');
+  pop.innerHTML=`<button class="px" aria-label="বন্ধ করো">×</button><div class="pt">${g[0]}</div>${g[1]?`<div class="ps">${g[1]}</div>`:''}<div class="pd">${g[2]}</div>`;
+  pop.hidden=false;
+  if(innerWidth<700){pop.className='sheet';pop.style.left='';pop.style.top=''}
+  else{pop.className='';const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+    let x=r.left+scrollX;x=Math.max(8+scrollX,Math.min(x,scrollX+innerWidth-w-12));
+    let y=r.bottom+scrollY+8;if(r.bottom+h+16>innerHeight&&r.top>h+16)y=r.top+scrollY-h-8;
+    pop.style.left=x+'px';pop.style.top=y+'px'}
+}
+function closePop(){pop.hidden=true;if(popFor){popFor.classList.remove('on');popFor.setAttribute('aria-expanded','false')}popFor=null}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.t[data-g]');
+  if(t){e.preventDefault();if(popFor===t&&!pop.hidden)closePop();else openPop(t);return}
+  if(e.target.closest('.px')||!e.target.closest('#pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+if(hoverOK){
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('.t[data-g]');if(t){clearTimeout(popT);if(popFor!==t)openPop(t)}else if(e.target.closest('#pop'))clearTimeout(popT)});
+  document.addEventListener('mouseout',e=>{if(e.target.closest('.t[data-g]')||e.target.closest('#pop')){clearTimeout(popT);popT=setTimeout(()=>{if(!pop.matches(':hover'))closePop()},300)}});
+}
+document.querySelectorAll('.t[data-g]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.type='button'});
+
+/* ================= item banks =================
+ types: mcq (o[0] correct) · tf (v, r[0] correct reason) · num (a, tol, u, h, sol) · open (model, pts) · err (l, bad, ex) · fill (rows: [left,[opts... first correct]], ex) */
+const SEC={s1:'অংশ ১ · কঠিন পদার্থের প্রসারণ',s2:'অংশ ২ · রোজকার জিনিসে প্রসারণ',s3:'অংশ ৩ · বায়বীয় পদার্থের প্রসারণ',s4:'অংশ ৪ · বায়ুচাপ আর আর্দ্রতা'};
+const PRE=[
+{id:'p1',q:'পিতলের একটা বল রিং-এর ভিতর দিয়ে কোনোরকমে চলে যায়। বলটা গরম করলে কী হবে?',
+ o:[['আর যাবে না, আটকে যাবে'],['আরও সহজে চলে যাবে'],['কিছুই বদলাবে না, পিতল গরমে একটুও বদলায় না'],['রিংটাই গলে যাবে']]},
+{id:'p2',q:'রেললাইনের দুই পাতের সংযোগস্থলে ইচ্ছে করে ফাঁক রাখা হয় কেন?',
+ o:[['গরমে পাত বেড়ে গেলে ফাঁকটুকু পূরণ করতে পারে'],['পাত বসাতে মিস্ত্রির সুবিধা হয়'],['বৃষ্টির পানি বেরিয়ে যেতে পারে'],['রেলগাড়ির শব্দ কমে আসে']]},
+{id:'p3',q:'গরমে কোনো জায়গার বায়ুচাপের কী হয়?',
+ o:[['কমে যায়'],['বেড়ে যায়, কারণ গরম বায়ু ভারী হয়ে নিচে চেপে বসে'],['একই থাকে'],['দিনে বাড়ে, রাতে কমে']]}
+];
+const CP1=[
+{id:'c11',t:'s1',q:'গরম করার পর পিতলের বলটি রিং-এর ভিতরে আর ঢুকছে না কেন?',
+ o:[['তাপ পেয়ে বলটি কিছুটা বড়ো হয়ে গেছে'],
+    ['রিংটা ঠান্ডায় ছোট হয়ে গেছে','রিংটাকে তো গরম বা ঠান্ডা কিছুই করা হয়নি। বদলেছে বলটাই।'],
+    ['গরম হলে বলটি ভারী হয়ে যায়','ভর বদলায়নি। বদলেছে আয়তন।'],
+    ['মোমবাতির মোম বলের গায়ে জমে পুরু আস্তর ফেলেছে','মোমবাতির আগুনে গরম করা হয়েছে, বলের গায়ে মোম লাগানো হয়নি।']],
+ ex:'তাপ প্রয়োগে কঠিন পদার্থ প্রসারিত হয়। এই পরীক্ষাটাই তার প্রমাণ।'},
+{id:'c12',t:'s1',q:'একই তাপ দিলে কোন অবস্থার পদার্থ সবচেয়ে বেশি প্রসারিত হয়?',
+ o:[['বায়বীয়'],
+    ['কঠিন','কঠিন পদার্থ খুব অল্প পরিমাণে বাড়ে।'],
+    ['তরল','তরল কঠিনের চেয়ে বেশি বাড়ে, কিন্তু বায়বীয়র ধারেকাছে নয়।'],
+    ['তিনটিই সমান পরিমাণে বাড়ে','সমান হলে বোতলের বেলুনটা ফুলত না।']],
+ ex:'কঠিন খুব অল্প, তরল তার চেয়ে বেশি, বায়বীয় অনেকটা।'},
+{id:'c13',t:'s1',type:'tf',s:'কঠিন পদার্থের প্রসারণ খালি চোখে সহজেই ধরা পড়ে।',v:false,
+ r:[['প্রসারণ খুব বেশি নয় বলে সহজে বুঝতে পারি না'],
+    ['কঠিন পদার্থ মোটেই প্রসারিত হয় না','হয়। বল-রিং পরীক্ষাই সেটা দেখাচ্ছে।'],
+    ['কঠিন পদার্থ গরমে ছোট হয়ে যায়','উলটো। তাপ পেলে আয়তন বাড়ে।']],
+ ex:'বল আর রিং-এর মতো পরীক্ষা সাজিয়ে তবেই প্রসারণটা চোখে পড়ে।'}
+];
+const CP2=[
+{id:'c21',t:'s2',q:'বোতলের আটকে যাওয়া ধাতব মুখ গরম করলে সহজে খুলে আসে কেন?',
+ o:[['মুখটি প্রসারিত হয়ে বোতল থেকে আলগা হয়ে যায়'],
+    ['গরমে ধাতু নরম হয়ে যায় বলে মোচড়ে বসে যায়','নরম হওয়ার কথা বইয়ে নেই। মুখটি প্রসারিত হয়, এটাই কারণ।'],
+    ['ভিতরের জ্যাম গলে যায়','ভিতরে কী আছে তার সাথে সম্পর্ক নেই। বদলায় ধাতব মুখটাই।'],
+    ['গরম হাতে জোর বেশি পাওয়া যায়','হাতের জোরের কথা আসছে না।']],
+ ex:'কঠিনের মধ্যে ধাতব পদার্থ তাপ প্রয়োগে বেশি পরিমাণে প্রসারিত হয়।'},
+{id:'c22',t:'s2',q:'রেললাইনের সংযোগস্থলে ফাঁক না থাকলে কী ঘটত?',
+ o:[['বেড়ে যাওয়া পাত বেঁকে গিয়ে দুর্ঘটনা ঘটত'],
+    ['পাত ছোট হয়ে নিজে থেকেই নতুন ফাঁক তৈরি হতো','তাপে পাত বড়ো হয়, ছোট হয় না।'],
+    ['রেলগাড়ি আরও দ্রুত চলতে পারত','গতির সাথে সম্পর্ক নেই।'],
+    ['কিছুই হতো না','বইয়ে বলা আছে, পাত বেঁকে যেত আর রেল দুর্ঘটনা ঘটতো।']],
+ ex:'ফাঁক থাকায় লোহার পাত বেড়ে ফাঁকটুকু পূরণ করে, বেঁকে যায় না।'},
+{id:'c23',t:'s2',type:'blank',q:'পৃথিবীর তাপমাত্রা বেড়ে যাচ্ছে, ফলে সমুদ্রের পানির ___ বেড়ে সমুদ্র পৃষ্ঠের উচ্চতা বেড়ে যাচ্ছে।',
+ bank:['আয়তন','ঘনত্ব','লবণ','গভীরতা'],
+ ex:'তরল তাপ পেলে আয়তনে বাড়ে। সমুদ্রের বেলায়ও একই কথা।'}
+];
+const CP3=[
+{id:'c31',t:'s3',q:'বোতলটি গরম পানিতে ডুবালে মুখে বাঁধা বেলুনটি ফুলে ওঠে কেন?',
+ o:[['ভিতরের বায়ু প্রসারিত হয়ে বেলুনে ঢোকে'],
+    ['গরম পানি বোতলে ঢুকে বেলুন পর্যন্ত উঠে যায়','বোতলের মুখ বেলুন দিয়ে বাঁধা, পানি ঢোকার পথই নেই।'],
+    ['বেলুনের রাবার গরম পেয়ে নিজে থেকেই বড়ো হয়','রাবারের কথা নয়। ভিতরের বায়ুই বেলুনকে ফুলিয়ে তুলছে।'],
+    ['বোতলটা ছোট হয়ে যায়','কাচ সামান্য প্রসারিত হয়, ছোট হয় না।']],
+ ex:'বায়বীয় পদার্থ তাপ পেলে অনেকটা প্রসারিত হয়।'},
+{id:'c32',t:'s3',type:'tf',s:'বোতলটি ঠান্ডা পানিতে ডুবালে বেলুনের বায়ু বোতলের ভিতরে ফিরে আসে।',v:true,
+ r:[['ঠান্ডায় ভিতরের বায়ু সংকুচিত হয়ে জায়গা ছেড়ে দেয়'],
+    ['ঠান্ডা পানি বেলুনের বায়ু টেনে নেয়','পানি কিছু টানছে না। বায়ু নিজেই সংকুচিত হচ্ছে।'],
+    ['বেলুনের গায়ে ছিদ্র হয়ে বায়ু বেরিয়ে যায়','ছিদ্র হলে বেলুন আগে ফুলতই না।']],
+ ex:'তাই বেলুনটি চুপসে যায়।'},
+{id:'c33',t:'s3',q:'রুটি সেঁকতে দিলে এক পর্যায়ে ফুলে ওঠে কেন?',
+ o:[['ভিতরের পানি জলীয় বাষ্প হয়ে প্রসারিত হয়'],
+    ['তাওয়ার ধাতু প্রসারিত হয়ে রুটিকে উপরে ঠেলে দেয়','তাওয়া সামান্য প্রসারিত হলেও রুটিকে ফোলাতে পারে না।'],
+    ['আটা তাপে নিজে থেকে বেড়ে যায়','আটা নয়, ভিতরের পানিই বাষ্প হয়ে প্রসারিত হচ্ছে।'],
+    ['রুটির উপরের বায়ুচাপ কমে যায়','বাইরের চাপের কথা এখানে আসছে না।']],
+ ex:'রুটিটি ছিদ্র করলে শব্দ করে সেই বাষ্পই বেরিয়ে আসে।'}
+];
+const CP4=[
+{id:'c41',t:'s4',q:'বায়ুমণ্ডলে কোনো জায়গার তাপমাত্রা বেড়ে গেলে সেখানকার বায়ুচাপের কী হয়?',
+ o:[['কমে যায়, নিম্নচাপ তৈরি হয়'],
+    ['বেড়ে যায়, কারণ গরম বায়ু বেশি জোরে ধাক্কা দেয়','বদ্ধ পাত্রে এমনটা হয়। বায়ুমণ্ডল খোলা, সেখানে উলটো ঘটনা ঘটে।'],
+    ['একই থাকে','কোনো স্থানের বায়ুচাপ সেখানকার তাপমাত্রার উপরেই নির্ভর করে।'],
+    ['প্রথমে বাড়ে, তারপর আর বদলায় না','বইয়ে এমন কথা নেই।']],
+ ex:'তাপ পেলে বায়ুর ঘনত্ব কমে, বায়ু হালকা হয়ে উপরে উঠে যায়।'},
+{id:'c42',t:'s4',q:'বদ্ধ পাত্রে রাখা বায়ুকে তাপ দিলে কী হয়?',
+ o:[['চাপ বেড়ে যায়'],
+    ['বায়ু উপরে উঠে বেরিয়ে চলে যায়','খোলা বায়ুমণ্ডলে তা হয়। বদ্ধ পাত্রে বেরোনোর পথ নেই।'],
+    ['চাপ কমে যায়','পাত্রটা বদ্ধ, বায়ু হালকা হয়ে সরে যেতে পারে না।'],
+    ['কিছুই হয় না','তাপমাত্রা বাড়লে বদ্ধ পাত্রে বায়বীয় পদার্থের চাপ বেড়ে যায়।']],
+ ex:'খোলা নাকি বদ্ধ, পার্থক্যটা এখানেই।'},
+{id:'c43',t:'s4',q:'শ্রাবণ ও ভাদ্র মাসে ভ্যাপসা গরম পড়ে কেন?',
+ o:[['মৌসুমি বায়ু সাগর থেকে প্রচুর জলীয়বাষ্প নিয়ে আসে'],
+    ['ওই মাসগুলোতে সূর্য পৃথিবীর সবচেয়ে কাছে চলে আসে','দূরত্বের কথা বইয়ে নেই। কারণটা বায়ুর আর্দ্রতা।'],
+    ['ওই সময়ে বায়ুচাপ সবচেয়ে বেশি থাকে','চাপের কথা নয়, জলীয়বাষ্পের কথা।'],
+    ['ওই সময়ে একদম বৃষ্টি হয় না','বৃষ্টি তো হয়ই। ভ্যাপসা লাগার কারণ আর্দ্রতা।']],
+ ex:'জলীয়বাষ্প বা আর্দ্রতা বেশি থাকলে আমাদের গায়ে ঘাম হয়।'}
+];
+const FIN=[
+{id:'f1',type:'err',q:'চারটি বাক্যের একটিতে ভুল আছে, কোনটি?',
+ l:['তাপ প্রয়োগে কঠিন পদার্থ খুব অল্প পরিমাণে প্রসারিত হয়।',
+    'ধাতব পদার্থ তাপ প্রয়োগে বেশি পরিমাণে প্রসারিত হয়।',
+    'বায়ুমণ্ডল বদ্ধ পাত্র, তাই তাপমাত্রা বাড়লে বায়ুচাপ বেড়ে যায়।',
+    'বায়ুতে জলীয়বাষ্পের পরিমাণকে আর্দ্রতা দিয়ে প্রকাশ করা হয়।'],
+ bad:2,
+ ex:'বায়ুমণ্ডল খোলা। তাই তাপ পেলে বায়ু হালকা হয়ে উপরে ওঠে আর বায়ুচাপ কমে যায়।'},
+{id:'f2',type:'match',q:'বাম পাশের ঘটনার সাথে ডান পাশের কারণ মিল করো।',
+ pairs:[['গরম বল রিং-এ আটকে যায়','কঠিন পদার্থের প্রসারণ'],
+        ['বোতলের মুখের বেলুন ফোলে','বায়বীয় পদার্থের প্রসারণ'],
+        ['সমুদ্রপৃষ্ঠের উচ্চতা বাড়ছে','তরল পদার্থের প্রসারণ'],
+        ['গরম জায়গায় নিম্নচাপ','বায়ু হালকা হয়ে উপরে ওঠা']],
+ ex:'চারটিই একই কথার চার চেহারা। তাপ পেলে পদার্থ বাড়ে।'},
+{id:'f3',type:'blank',q:'তাপ পেলে বায়ুর ___ কমে যায়, বায়ু হালকা হয়ে উপরে উঠে যায়।',
+ bank:['ঘনত্ব','আয়তন','তাপমাত্রা','আর্দ্রতা'],
+ ex:'ঘনত্ব কমে বলেই বায়ু হালকা হয়। আয়তন কিন্তু উলটো, সেটা বেড়ে যায়।'},
+{id:'f4',q:'বায়ুতে জলীয়বাষ্প বাড়তে বাড়তে শেষ পর্যন্ত কী হয়?',
+ o:[['ঘনীভূত হয়ে মেঘ, তারপর বৃষ্টি'],
+    ['জলীয়বাষ্প নিজে থেকেই মিলিয়ে যায়','মিলিয়ে যায় না, এক পর্যায়ে ঘনীভূত হয়।'],
+    ['বায়ু শুকিয়ে যায়','উলটো কথা। জলীয়বাষ্প বাড়লে আর্দ্রতা বাড়ে।'],
+    ['বায়ুর তাপমাত্রা শূন্যে নেমে আসে','এমন কথা বইয়ে নেই।']],
+ ex:'বায়ুতে জলীয়বাষ্প বেড়ে গেলে এক পর্যায়ে তা ঘনীভূত হয়ে মেঘে পরিণত হয়, শেষে বৃষ্টি হয়।'}
+];
+const CQ=[
+{id:'q1',type:'open',q:'দাদি চুলার আঁচে বোতলের ধাতব মুখটা একটু ধরে রাখলেন, তারপর মোচড় দিতেই খুলে গেল। কেন খুলল? কোন ধরনের পদার্থের প্রসারণ এখানে কাজে লেগেছে, ব্যাখ্যা করো।',
+ model:'ধাতব মুখটি তাপ পেয়ে প্রসারিত হয়েছে। প্রসারিত হওয়ায় মুখটি একটু বড়ো হয়ে বোতল থেকে কিছুটা আলগা হয়ে গেছে। আলগা হয়ে যাওয়ায় মোচড় দিলেই সহজে খুলে এসেছে। এখানে কাজে লেগেছে কঠিন পদার্থের প্রসারণ। কঠিন পদার্থের মধ্যে সাধারণত ধাতব পদার্থ তাপ প্রয়োগে বেশি পরিমাণে প্রসারিত হয়, তাই ধাতব মুখেই কৌশলটা কাজ করে।',
+ pts:['ধাতব মুখটি তাপ পেয়ে প্রসারিত হয়েছে, এটা লিখেছি',
+      'প্রসারিত হয়ে বোতল থেকে আলগা হয়ে গেছে, এটা লিখেছি',
+      'এটা কঠিন পদার্থের প্রসারণ, এটা লিখেছি',
+      'ধাতব পদার্থ বেশি প্রসারিত হয়, এটা লিখেছি']},
+{id:'q2',type:'open',q:'দুপুরে চেঙ্গী নদীর চরে রোদ চড়া ছিল, বিকেলে ঝুপ করে বৃষ্টি নামল। তাপমাত্রা বাড়ার সাথে বায়ুচাপ আর আর্দ্রতার যে সম্পর্ক, তা দিয়ে ঘটনাটা ব্যাখ্যা করো।',
+ model:'রোদ চড়া থাকায় চরের বায়ুর তাপমাত্রা বেড়ে গেছে। তাপ পেয়ে বায়ুর ঘনত্ব কমে গেছে, বায়ু হালকা হয়ে উপরে উঠে গেছে। ফলে নিচের বায়ুচাপ কমে নিম্নচাপের সৃষ্টি হয়েছে। অন্যদিকে তাপমাত্রা বাড়ায় নদীর পানি বেশি করে বাষ্পে পরিণত হয়েছে, আর গরম বায়ু বেশি করে জলীয়বাষ্প ধারণও করতে পেরেছে। বায়ুতে জলীয়বাষ্প বেড়ে যাওয়ায় আর্দ্রতা বেড়ে গেছে। এক পর্যায়ে সেই জলীয়বাষ্প ঘনীভূত হয়ে মেঘে পরিণত হয়েছে, আর শেষে বৃষ্টি নেমেছে।',
+ pts:['তাপ পেলে বায়ুর ঘনত্ব কমে, বায়ু হালকা হয়ে উপরে ওঠে, এটা লিখেছি',
+      'বায়ুচাপ কমে নিম্নচাপ তৈরি হয়, এটা লিখেছি',
+      'তাপমাত্রা বাড়লে পানি বেশি বাষ্প হয় আর বায়ু বেশি জলীয়বাষ্প ধরে, এটা লিখেছি',
+      'জলীয়বাষ্প ঘনীভূত হয়ে মেঘ, তারপর বৃষ্টি, এটা লিখেছি']}
+];
+const ALL=[...CP1,...CP2,...CP3,...CP4,...FIN,...CQ];
+const IT={};ALL.forEach(q=>IT[q.id]=q);
+
+/* ================= progress & gating ================= */
+const NAMES=['অনুমান','অংশ ১','অংশ ২','অংশ ৩','অংশ ৪','চূড়ান্ত','রিভিউ'];
+$('#steps').innerHTML=NAMES.map(()=>'<i></i>').join('');
+function paint(){
+  [...$('#steps').children].forEach((el,i)=>el.className=i<S.step?'on':i===S.step?'now':'');
+  $('#barTxt').textContent=bn(Math.min(S.step+1,7))+'/৭ · '+NAMES[Math.min(S.step,6)];
+  for(let i=0;i<=6;i++)document.getElementById('s'+i).classList.toggle('locked',i>S.step);
+}
+function advance(to,scroll){
+  if(S.step<to){S.step=to;save();paint();
+    if(scroll){const el=document.getElementById('s'+to);setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),350)}}
+}
+paint();
+
+/* ================= pretest ================= */
+(function(){
+  const el=$('#pre');let fired=false;
+  el.innerHTML=PRE.map((q,i)=>`<div class="q" data-id="${q.id}"><p class="qs"><b>${bn(i+1)}.</b> ${q.q}</p><div class="opts">${shuf(q.o.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op${S.pre[q.id]===o.k?' sel':''}" data-k="${o.k}">${o.t}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+  el.onclick=ev=>{const op=ev.target.closest('.op');if(!op)return;const c=op.closest('.q');
+    c.querySelectorAll('.op').forEach(b=>b.classList.remove('sel'));op.classList.add('sel');S.pre[c.dataset.id]=+op.dataset.k;save();
+    const f=c.querySelector('.fb');f.className='fb neu';f.textContent='অনুমান জমা হয়েছে। চাইলে বদলাতে পারো।';
+    if(!fired&&PRE.every(p=>S.pre[p.id]!==undefined)){fired=true;advance(1,true)}};
+})();
+/* ================= assessment engine ================= */
+const CONF=[['sure','নিশ্চিত'],['mid','মোটামুটি'],['guess','আন্দাজে']];
+const confH=()=>`<div class="conf">তুমি কতটা নিশ্চিত? ${CONF.map(c=>`<button class="cf" data-c="${c[0]}">${c[1]}</button>`).join('')}</div><button class="btn sub" disabled>জমা দাও</button>`;
+const opsH=(arr,cls)=>shuf(arr.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op ${cls}" data-k="${o.k}">${o.t}</button>`).join('');
+function cardH(it,i,start){
+  const T=it.type||'mcq',n=it.lab||bn(i+start)+'.';
+  let h=`<div class="q" data-id="${it.id}" data-type="${T}"><p class="qs"><b>${n}</b> `;
+  if(T==='mcq')h+=`${it.q}</p><div class="opts">${opsH(it.o,'mo')}</div>${confH()}`;
+  else if(T==='tf')h+=`<span class="tag tf">সত্য/মিথ্যা</span> "${it.s}"</p><div class="tfrow"><button class="op tfv" data-v="1">সত্য</button><button class="op tfv" data-v="0">মিথ্যা</button></div><div class="t2"><p class="lbl">কেন? সবচেয়ে ভালো কারণটি বাছো:</p><div class="opts">${opsH(it.r,'rs')}</div></div>${confH()}`;
+  else if(T==='num')h+=`<span class="tag nm">গণিত</span> ${it.q}</p><div class="row"><input class="ni" inputmode="decimal" autocomplete="off" aria-label="উত্তর"><span>${it.u||''}</span><button class="btn nsub">যাচাই করো</button></div>`;
+  else if(T==='open')h+=`<span class="tag op">ভেবে লেখো</span> ${it.q}</p><textarea class="ot" placeholder="নিজের ভাষায় লেখো…"></textarea><div class="row" style="margin-top:6px"><button class="btn osub">জমা দাও ও মিলিয়ে দেখো</button></div>`;
+  else if(T==='err')h+=`<span class="tag er">ভুল ধরো</span> ${it.q}</p><div class="opts">${it.l.map((t,k)=>`<button class="op el" data-k="${k}">${bn(k+1)}) ${t}</button>`).join('')}</div>`;
+  else if(T==='blank')h+=`<span class="tag bl">শূন্যস্থান</span> ${it.q.replace('___','<span class="slot">\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0</span>')}</p><div class="bank">${shuf(it.bank.map((w,k)=>({w,k}))).map(x=>`<button class="op bw" data-k="${x.k}">${x.w}</button>`).join('')}</div>`;
+  else if(T==='match')h+=`<span class="tag mt">মিল করো</span> ${it.q}</p><p class="mhint">বাঁ পাশের একটা চাপো, তারপর ডান পাশের মিলটা চাপো।</p><div class="mt2"><div class="mcol">${it.pairs.map((p,k)=>`<button class="op ml" data-k="${k}">${p[0]}</button>`).join('')}</div><div class="mcol">${(()=>{let r,n=0;do{r=shuf(it.pairs.map((p,k)=>({t:p[1],k})))}while(++n<20&&r.every((x,i)=>x.k===i));return r})().map(x=>`<button class="op mr" data-k="${x.k}">${x.t}</button>`).join('')}</div></div>`;
+  else if(T==='fill')h+=`<span class="tag fl">ফ্লোচার্ট পূরণ</span> ${it.q}</p><div class="fflow">${it.rows.map((r,k)=>`<div class="frow"><div class="fn">${r[0]}</div><span class="far">→</span><select class="fs" data-k="${k}" aria-label="সিদ্ধান্ত বাছো"><option value="">বেছে নাও</option>${shuf(r[1].map((o,j)=>({o,j}))).map(x=>`<option value="${x.j}">${x.o}</option>`).join('')}</select></div>`).join('')}</div><button class="btn fsub">যাচাই করো</button>`;
+  return h+`<div class="fb"></div></div>`;
+}
+const parseNum=s=>{s=String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[,\s%]/g,'').replace(/^\+/,'').replace(/[−–]/g,'-');return s===''?NaN:Number(s)};
+function block(el,items,mode,onDone,start){
+  start=start||1;let fired=false;
+  el.innerHTML=items.map((it,i)=>cardH(it,i,start)).join('');
+  const results=()=>[...el.querySelectorAll('.q')].map(c=>({id:c.dataset.id,type:c.dataset.type,ok:c.dataset.ok===''?null:c.dataset.ok==='1',c:c.dataset.conf}));
+  const check=()=>{if(fired)return;if([...el.querySelectorAll('.q')].every(c=>c.dataset.done)){fired=true;onDone&&onDone(results())}};
+  const finish=(c,ok)=>{c.dataset.done=1;c.dataset.ok=ok===null?'':(ok?'1':'0');c.querySelectorAll('.op,.cf,.sub,.nsub,.osub,.fsub,.ni,.ot,.fs').forEach(x=>x.disabled=true);const s=c.querySelector('.sub');if(s)s.classList.add('hide');check()};
+  const rec=(c,it,ok)=>{c.dataset.conf=(c.querySelector('.cf.sel')||{dataset:{}}).dataset.c||'mid';const cf=c.querySelector('.conf');if(cf)cf.classList.add('hide');if(mode!=='rev'){S.res[it.id]={ok,c:c.dataset.conf};save()}};
+  const sureNote=c=>c.dataset.conf==='sure'?'<br><i>তুমি নিশ্চিত ছিলে, তবু ভুল। এটা একটা ভুল ধারণা হতে পারে। মন দিয়ে ব্যাখ্যাটা পড়ো।</i>':'';
+  const ready=c=>{const s=c.querySelector('.sub');if(!s)return;const T=c.dataset.type;const pick=T==='mcq'?c.querySelector('.mo.sel'):(c.querySelector('.tfv.sel')&&c.querySelector('.rs.sel'));s.disabled=!(pick&&(c.dataset.tries||c.querySelector('.cf.sel')))};
+  el.onclick=ev=>{
+    if(ev.target.closest('.t[data-g]'))return;
+    const c=ev.target.closest('.q');if(!c||c.dataset.done)return;
+    const it=IT[c.dataset.id],T=c.dataset.type,tg=ev.target,fb=c.querySelector('.fb');
+    if(T==='mcq'||T==='tf'){
+      const op=tg.closest('.op'),cf=tg.closest('.cf'),sb=tg.closest('.sub');
+      if(op&&!op.disabled){const grp=op.classList.contains('tfv')?'.tfv':op.classList.contains('rs')?'.rs':'.mo';c.querySelectorAll(grp).forEach(b=>b.classList.remove('sel'));op.classList.add('sel');ready(c)}
+      else if(cf){c.querySelectorAll('.cf').forEach(b=>b.classList.remove('sel'));cf.classList.add('sel');ready(c)}
+      else if(sb&&!sb.disabled){
+        if(T==='mcq'){
+          const sel=c.querySelector('.mo.sel'),k=+sel.dataset.k,ok=k===0,first=!c.dataset.tries;
+          if(first){c.dataset.first=ok?'1':'0';rec(c,it,ok)}
+          c.dataset.tries=(+c.dataset.tries||0)+1;
+          if(ok){sel.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> '+it.ex+(first&&c.dataset.conf==='guess'?'<br><i>আন্দাজে ঠিক হয়েছে। ব্যাখ্যাটা আরেকবার পড়ে নাও।</i>':'')}
+          else if(c.dataset.tries==1){sel.classList.add('bad');sel.disabled=true;sel.classList.remove('sel');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> '+(it.o[k][1]||'')+sureNote(c)+'<br>আরেকবার চেষ্টা করো।';sb.disabled=true;return}
+          else{sel.classList.add('bad');c.querySelector('.mo[data-k="0"]').classList.add('ok');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি।</b> '+(it.o[k][1]||'')+'<br><b>সঠিক উত্তর:</b> '+it.o[0][0]+'। '+it.ex}
+          finish(c,c.dataset.first==='1');
+        }else{
+          const tv=c.querySelector('.tfv.sel'),rs=c.querySelector('.rs.sel'),v=tv.dataset.v==='1',k=+rs.dataset.k,okT=v===it.v,okR=k===0,ok=okT&&okR;
+          rec(c,it,ok);
+          tv.classList.add(okT?'ok':'bad');c.querySelector(`.tfv[data-v="${it.v?1:0}"]`).classList.add('ok');rs.classList.add(okR?'ok':'bad');c.querySelector('.rs[data-k="0"]').classList.add('ok');
+          const vt=it.v?'সত্য':'মিথ্যা';
+          if(ok){fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> বাক্যটি '+vt+', আর কারণটিও ঠিক বেছেছ। '+it.ex}
+          else{fb.className='fb bad';fb.innerHTML=(okT?'<b>সত্য/মিথ্যা ঠিক বলেছ, কিন্তু কারণটা ঠিক হয়নি।</b> '+(it.r[k][1]||''):'<b>বাক্যটি আসলে '+vt+'।</b> '+(okR?'কারণটা ঠিক বেছেছ, কিন্তু সিদ্ধান্ত উল্টো দিয়েছ। কারণটা আবার পড়ে মিলিয়ে দেখো।':(it.r[k][1]||'')))+sureNote(c)+'<br><b>সঠিক কারণ:</b> '+it.r[0][0]+'। '+it.ex}
+          finish(c,ok);
+        }
+      }
+    }
+    else if(T==='num'&&tg.closest('.nsub'))subNum(c,it);
+    else if(T==='open'&&tg.closest('.osub')){
+      const txt=c.querySelector('.ot').value.trim();
+      if(txt.length<15){fb.className='fb neu';fb.textContent='আগে নিজে অন্তত এক-দুই বাক্য লেখো। লেখার চেষ্টাটাই আসল শেখা।';return}
+      fb.className='fb neu';fb.innerHTML='<b>নমুনা উত্তর:</b> '+it.model+'<div class="chk" style="margin-top:8px"><b>তোমার উত্তরে কি এগুলো আছে? সৎভাবে টিক দাও:</b>'+it.pts.map(p=>`<label><input type="checkbox">${p}</label>`).join('')+'</div>';
+      finish(c,null);
+    }
+    else if(T==='err'&&tg.closest('.el')){
+      const b=tg.closest('.el'),k=+b.dataset.k,ok=k===it.bad;
+      b.classList.add(ok?'ok':'bad');c.querySelector(`.el[data-k="${it.bad}"]`).classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>ঠিক ধরেছ!</b> ':'<b>এই লাইনটা ঠিক আছে। ভুল আছে '+bn(it.bad+1)+' নম্বর লাইনে।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='blank'&&tg.closest('.bw')){
+      const b=tg.closest('.bw'),k=+b.dataset.k,ok=k===0,sl=c.querySelector('.slot');
+      sl.textContent=it.bank[k];sl.classList.add(ok?'ok':'bad');
+      b.classList.add(ok?'ok':'bad');
+      if(!ok)c.querySelector('.bw[data-k="0"]').classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');
+      fb.innerHTML=(ok?'<b>ঠিক!</b> ':'<b>হয়নি। সঠিক শব্দ: </b>'+it.bank[0]+'। ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='match'&&(tg.closest('.ml')||tg.closest('.mr'))){
+      const b=tg.closest('.op');if(b.disabled||b.classList.contains('ok'))return;
+      if(b.classList.contains('ml')){c.querySelectorAll('.ml').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');return}
+      const L=c.querySelector('.ml.sel');
+      if(!L){fb.className='fb neu';fb.textContent='আগে বাঁ পাশের একটা চাপো।';return}
+      const ok=L.dataset.k===b.dataset.k;
+      if(ok){L.classList.remove('sel');L.classList.add('ok');b.classList.add('ok');L.disabled=b.disabled=true;
+        const left=[...c.querySelectorAll('.ml')].filter(x=>!x.classList.contains('ok')).length;
+        if(left){fb.className='fb ok';fb.innerHTML='<b>মিলেছে!</b> আর '+bn(left)+'টা বাকি।';return}
+        const w=+c.dataset.wrong||0,good=w===0;
+        fb.className='fb '+(good?'ok':'neu');
+        fb.innerHTML=(good?'<b>সবগুলো মিলেছে, একবারেই!</b> ':'<b>সবগুলো মিলেছে।</b> ')+it.ex;
+        if(mode!=='rev'){S.res[it.id]={ok:good,c:'mid'};save()}
+        finish(c,good);
+      }else{
+        c.dataset.wrong=(+c.dataset.wrong||0)+1;
+        b.classList.add('bad');L.classList.remove('sel');
+        setTimeout(()=>b.classList.remove('bad'),600);
+        fb.className='fb bad';fb.innerHTML='<b>এই দুটো মেলে না।</b> আবার দেখো, ‘'+it.pairs[+L.dataset.k][0]+'’-র সাথে কোনটা যায়?';
+      }
+    }
+    else if(T==='fill'&&tg.closest('.fsub')){
+      const ss=[...c.querySelectorAll('.fs')];
+      if(ss.some(s=>s.value==='')){fb.className='fb neu';fb.textContent='আগে সবগুলো ঘর পূরণ করো।';return}
+      let ok=true;
+      ss.forEach(s=>{const r=s.value==='0';s.classList.add(r?'ok':'bad');if(!r){ok=false;s.closest('.frow').insertAdjacentHTML('beforeend',`<div class="fix">সঠিক: ${it.rows[+s.dataset.k][1][0]}</div>`)}});
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>সবগুলো ঠিক!</b> ':'<b>কিছু ঘর ভুল হয়েছে। লাল ঘরের নিচে সঠিক উত্তর দেখো।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+  };
+  el.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target.classList.contains('ni')){const c=ev.target.closest('.q');if(!c.dataset.done)subNum(c,IT[c.dataset.id])}};
+  function subNum(c,it){
+    const inp=c.querySelector('.ni'),x=parseNum(inp.value),fb=c.querySelector('.fb');
+    if(isNaN(x)){fb.className='fb neu';fb.textContent='উত্তর হিসেবে একটা সংখ্যা লেখো (বাংলা বা ইংরেজি অঙ্ক, দুটোই চলবে)।';return}
+    const ok=Math.abs(x-it.a)<=(it.tol||Math.max(1e-6,Math.abs(it.a)*1e-4));
+    const first=!c.dataset.tries;c.dataset.tries=(+c.dataset.tries||0)+1;
+    if(first){c.dataset.first=ok?'1':'0';if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}}
+    if(ok){inp.classList.remove('bad');inp.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b><span class="sol">'+it.sol+'</span>';finish(c,c.dataset.first==='1')}
+    else if(c.dataset.tries==1){inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> <b>সংকেত:</b> '+it.h+'<br>আবার হিসাব করে লেখো।'}
+    else{inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি। ধাপে ধাপে সমাধান দেখো:</b><span class="sol">'+it.sol+'</span>';finish(c,false)}
+  }
+}
+/* ================= sorter ================= */
+function sorter(el,items,bins){
+  el.innerHTML=items.map((it,i)=>`<div class="it" data-i="${i}"><p>${it[0]}</p><div class="bins">${bins.map((b,j)=>`<button data-j="${j}">${b}</button>`).join('')}</div><div class="sf"></div></div>`).join('');
+  el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const it=b.closest('.it');if(it.dataset.done)return;
+    const x=items[+it.dataset.i],j=+b.dataset.j,f=it.querySelector('.sf');
+    if(j===x[1]){b.classList.add('ok');it.dataset.done=1;f.textContent='ঠিক। '+(x[2]||'')}
+    else{b.classList.add('bad');f.textContent='হয়নি। আবার ভাবো। '+(x[3]||'')}};
+}
+
+/* ================= পাঠের নিজস্ব অংশ ================= */
+
+/* ---- পাঠ ৩-এর নিজস্ব অংশ ---- */
+/* tell() এখান থেকে পাওয়া যায় না। ফিডব্যাক লিখি el.innerHTML দিয়ে। */
+const say3=(id,t)=>{const e=$('#'+id);if(e)e.innerHTML=t};
+
+/* অংশ ১ — পিতলের বল ও রিং */
+(()=>{const b1=$('#br1');if(!b1)return;
+ const g=$('#brBall'),c=$('#brC'),cd=$('#brCandle'),b2=$('#br2'),b3=$('#br3'),b4=$('#br4');
+ let hot=false,busy=false;
+ g.style.transition='transform .85s';c.style.transition='r .7s, fill .7s';
+ const mv=(x,ms)=>new Promise(r=>{g.setAttribute('transform','translate('+x+',105)');setTimeout(r,ms)});
+ const lock=v=>{busy=v;[b1,b2,b3,b4].forEach(b=>b.disabled=v)};
+ b1.onclick=async()=>{if(busy)return;
+   if(hot){say3('brSay','বলটা এখনো গরম। আগে চার নম্বর বোতামে ঠান্ডা হতে দাও।');return}
+   lock(true);say3('brSay','ঠান্ডা বলটা রিং-এর দিকে এগোচ্ছে।');
+   await mv(252,900);say3('brSay','রিং-এর গা ঘেঁষে ঠিক ঢুকে গেল।');
+   await mv(406,900);say3('brSay','<b>বলটি রিং-এর ভিতর দিয়ে চলে গেছে।</b> স্বাভাবিক অবস্থায় এভাবেই যায়।');
+   lock(false)};
+ b2.onclick=async()=>{if(busy)return;lock(true);
+   await mv(106,700);cd.setAttribute('opacity','1');
+   c.setAttribute('r','41');c.setAttribute('fill','#E0802A');hot=true;
+   say3('brSay','মোমবাতির আগুনে বলটা গরম হচ্ছে। চোখে প্রায় কিছুই বোঝা যাচ্ছে না, তবু বলটা একটু বড়ো হয়ে গেছে।');
+   setTimeout(()=>lock(false),900)};
+ b3.onclick=async()=>{if(busy)return;
+   if(!hot){say3('brSay','আগে দুই নম্বর বোতামে বলটা গরম করে নাও।');return}
+   lock(true);say3('brSay','চিমটা দিয়ে উত্তপ্ত বলটাকে রিং-এর দিকে নেওয়া হচ্ছে।');
+   await mv(214,900);
+   g.style.transition='transform .09s';
+   let i=0;const sh=setInterval(()=>{i++;g.setAttribute('transform','translate('+(214+(i%2?5:-5))+',105)')},90);
+   setTimeout(()=>{clearInterval(sh);g.style.transition='transform .85s';g.setAttribute('transform','translate(214,105)');
+     say3('brSay','<b>যাচ্ছে না, আটকে গেছে।</b> তাপ পেয়ে বলটি কিছুটা বড়ো হয়ে গেছে।');lock(false)},760)};
+ b4.onclick=async()=>{if(busy)return;lock(true);
+   cd.setAttribute('opacity','0');c.setAttribute('r','34');c.setAttribute('fill','#C9A227');hot=false;
+   await mv(106,900);
+   say3('brSay','ঠান্ডা হয়ে বলটা আবার আগের মাপে ফিরে এসেছে। এবার এক নম্বর বোতামে আবার চেষ্টা করে দেখো।');
+   lock(false)};
+})();
+
+/* অংশ ২ — রেললাইনের ফাঁক */
+(()=>{const sl=$('#rgSl');if(!sl)return;
+ const L=$('#rgL'),R=$('#rgR'),st=$('#rgStraight'),bk=$('#rgBuck'),gm=$('#rgGapMark'),
+       on=$('#rgOn'),off=$('#rgOff'),rv=$('#rgRv');
+ let gap=true;
+ [L,R,bk,st].forEach(e=>e.style.transition='all .4s');
+ const draw=()=>{
+   const t=+sl.value;rv.textContent=bn(t);
+   on.classList.toggle('on',gap);off.classList.toggle('on',!gap);
+   if(gap){
+     st.setAttribute('opacity','1');bk.setAttribute('opacity','0');gm.setAttribute('opacity','1');
+     L.setAttribute('x',30);L.setAttribute('width',190+t);
+     R.setAttribute('x',240-t);R.setAttribute('width',190+t);
+     gm.querySelector('path').setAttribute('d','M'+(220+t)+' 60 v-14 M'+(240-t)+' 60 v-14');
+     say3('rgSay',t===0?'ফাঁক রাখা আছে। এখন পাত ঠান্ডা।'
+       :t<10?'পাত গরম হয়ে কিছুটা বেড়েছে, ফাঁকটুকু ছোট হয়ে আসছে।'
+       :'<b>পাত বেড়ে ফাঁকটুকু পূরণ করেছে।</b> ফাঁক ছিল বলেই পাতটা বাঁকতে হলো না।');
+   }else{
+     gm.setAttribute('opacity','0');
+     const bend=t<=4?0:(t-4)*9;
+     if(bend===0){st.setAttribute('opacity','1');bk.setAttribute('opacity','0');
+       L.setAttribute('x',30);L.setAttribute('width',200);
+       R.setAttribute('x',230);R.setAttribute('width',200);
+       say3('rgSay','দুই পাত গায়ে গায়ে লাগানো, মাঝে কোনো ফাঁক নেই। এখন তাপ বাড়াও।');
+     }else{st.setAttribute('opacity','0');bk.setAttribute('opacity','1');
+       bk.setAttribute('d','M30 84 Q230 '+(84-bend)+' 430 84');
+       say3('rgSay',bend<36?'পাত বেড়ে যাচ্ছে, কিন্তু যাওয়ার জায়গা নেই। পাতটা বাঁকতে শুরু করেছে।'
+         :'<b>পাত বেঁকে গেছে।</b> বইয়ে এজন্যই বলা আছে, ফাঁক না থাকলে রেল দুর্ঘটনা ঘটতো।');}
+   }};
+ sl.oninput=draw;
+ on.onclick=()=>{gap=true;draw()};
+ off.onclick=()=>{gap=false;draw()};
+ draw();
+})();
+
+/* অংশ ৩ক — বোতল আর বেলুন */
+(()=>{const bh=$('#btHot');if(!bh)return;
+ const g=$('#btG'),bal=$('#balG'),bc=$('#btCold'),bu=$('#btUp');
+ g.style.transition='transform .9s';bal.style.transition='transform .9s';
+ const put=(x,s,msg,d)=>{g.setAttribute('transform','translate('+x+',0)');
+   setTimeout(()=>{bal.setAttribute('transform','translate(0,78) scale('+s+')');say3('btSay',msg)},d)};
+ bh.onclick=()=>put(86,2.4,'<b>বেলুনটা ফুলে উঠছে।</b> বোতলের ভিতরের বায়ু তাপ পেয়ে প্রসারিত হচ্ছে, সেই বায়ু বেলুনে ঢুকছে।',820);
+ bc.onclick=()=>put(374,1,'<b>বেলুনটা চুপসে গেল।</b> ভিতরের বায়ু সংকুচিত হয়ে জায়গা ছেড়েছে, বেলুনের বায়ু বোতলে ফিরে গেছে।',820);
+ bu.onclick=()=>put(230,1.35,'বোতলটা পানি থেকে তুলে নেওয়া হলো। বেলুন এখন মাঝামাঝি অবস্থায়।',820);
+})();
+
+/* অংশ ৩খ — তিন অবস্থার তুলনা */
+(()=>{const b=$('#cmpGo');if(!b)return;
+ const bars=[...$('#cmpBars').querySelectorAll('i')];
+ let on=false;
+ b.onclick=()=>{on=!on;
+   bars.forEach(i=>i.style.width=(on?i.dataset.w:0)+'%');
+   b.textContent=on?'আবার ঠান্ডা করো':'একই তাপ দাও'};
+})();
+
+/* অংশ ৪ক — বদ্ধ পাত্র বনাম খোলা বায়ুমণ্ডল */
+(()=>{const sl=$('#apSl');if(!sl)return;
+ const jar=$('#apJar'),air=$('#apAir'),ja=$('#jarArrow'),aa=$('#airArrow'),
+       jd=$('#jarDots'),ad=$('#airDots'),rv=$('#apRv');
+ [jd,ad].forEach(e=>e.style.transition='all .4s');
+ const draw=()=>{const t=+sl.value;rv.textContent=bn(t);
+   jar.style.width=(30+t*6)+'%';air.style.width=(85-t*5.5)+'%';
+   ja.setAttribute('opacity',String(t/10));aa.setAttribute('opacity',String(t/10));
+   jd.setAttribute('transform','translate(114,122) scale('+(1+t*0.03)+') translate(-114,-122)');
+   ad.setAttribute('transform','translate(0,'+(-t*7)+')');
+   ad.setAttribute('opacity',String(1-t*0.055));
+   say3('apSay',t===0?'দুই পাশেই বায়ু ঠান্ডা। এখন তাপমাত্রা বাড়াও।'
+     :t<7?'বদ্ধ পাত্রে কণাগুলো দেওয়ালে বেশি জোরে ধাক্কা দিচ্ছে, চাপ বাড়ছে। খোলা দিকে বায়ু উপরে উঠতে শুরু করেছে।'
+     :'<b>দুই পাশে দুই ফল।</b> বদ্ধ পাত্রে চাপ বেড়ে গেছে। খোলা বায়ুমণ্ডলে বায়ু হালকা হয়ে উপরে উঠে গেছে, নিচের চাপ কমে নিম্নচাপ তৈরি হয়েছে।')};
+ sl.oninput=draw;draw();
+})();
+
+/* অংশ ৪খ — আর্দ্রতা, মেঘ, বৃষ্টি */
+(()=>{const sl=$('#hmSl');if(!sl)return;
+ const dots=[...$('#hmDots').children],cl=$('#hmCloud'),rn=$('#hmRain'),rv=$('#hmRv');
+ [cl,rn].forEach(e=>e.style.transition='opacity .5s');
+ dots.forEach(d=>d.style.transition='opacity .35s');
+ const draw=()=>{const t=+sl.value;rv.textContent=bn(t);
+   dots.forEach((d,i)=>d.setAttribute('opacity',i<t?'1':'0'));
+   cl.setAttribute('opacity',t>=7?String(Math.min(1,(t-6)/3)):'0');
+   rn.setAttribute('opacity',t>=9?'1':'0');
+   say3('hmSay',t<=2?'বায়ুতে জলীয়বাষ্প কম, আর্দ্রতাও কম। শুকনো শুকনো লাগে।'
+     :t<=6?'জলীয়বাষ্প বাড়ছে, আর্দ্রতাও বাড়ছে।'
+     :t<=8?'আর্দ্রতা অনেক বেশি। শ্রাবণ-ভাদ্রের ভ্যাপসা গরম এরকমই, গায়ে ঘাম হয়।'
+     :'<b>জলীয়বাষ্প ঘনীভূত হয়ে মেঘ হয়েছে, এবার বৃষ্টি।</b>')};
+ sl.oninput=draw;draw();
+})();
+
+/* ---- যাচাই ১–৪ বসানো (এই চারটি লাইন মুছো না) ---- */
+block($('#cp1'),CP1,'cp',()=>advance(2,true));
+block($('#cp2'),CP2,'cp',()=>advance(3,true));
+block($('#cp3'),CP3,'cp',()=>advance(4,true));
+block($('#cp4'),CP4,'cp',()=>advance(5,true));
+
+
+const IDEAS=[
+ 'তাপ প্রয়োগ করলে অধিকাংশ পদার্থের আয়তন বাড়ে, একেই বলে প্রসারণ',
+ 'কঠিন পদার্থ খুব অল্প বাড়ে, তরল তার চেয়ে বেশি, বায়বীয় অনেকটা',
+ 'গরম পিতলের বল রিং-এ আটকে যায়, কারণ বলটি কিছুটা বড়ো হয়ে গেছে',
+ 'কঠিনের মধ্যে ধাতব পদার্থ বেশি পরিমাণে প্রসারিত হয়',
+ 'বোতলের ধাতব মুখ গরম করলে প্রসারিত হয়ে আলগা হয়, সহজে খোলে',
+ 'রেললাইনে ফাঁক রাখা হয়, পাত বেড়ে ফাঁকটুকু পূরণ করে বলে বেঁকে যায় না',
+ 'তরল প্রসারিত হয় বলেই সমুদ্রের পানির আয়তন বেড়ে সমুদ্রপৃষ্ঠের উচ্চতা বাড়ছে',
+ 'গরম পানিতে বোতল ডুবালে ভিতরের বায়ু প্রসারিত হয়ে বেলুন ফুলে ওঠে',
+ 'একক ক্ষেত্রফলের উপর বায়ু যে বল প্রয়োগ করে তাই বায়ুচাপ',
+ 'বদ্ধ পাত্রে তাপমাত্রা বাড়লে চাপ বাড়ে, খোলা বায়ুমণ্ডলে বায়ুচাপ কমে',
+ 'গরম জায়গায় নিম্নচাপ, ঠান্ডা জায়গায় উচ্চচাপ',
+ 'বায়ুতে জলীয়বাষ্পের পরিমাণই আর্দ্রতা, বেড়ে গেলে ঘনীভূত হয়ে মেঘ ও বৃষ্টি'
+];
+const FC=[
+ ['প্রসারণ কাকে বলে?','তাপ পেয়ে কোনো পদার্থের আয়তন বেড়ে যাওয়াকে।'],
+ ['কোন অবস্থার পদার্থ তাপে সবচেয়ে বেশি প্রসারিত হয়?','বায়বীয়। কঠিন সবচেয়ে কম।'],
+ ['গরম পিতলের বল রিং-এ আটকে যায় কেন?','তাপ পেয়ে বলটি কিছুটা বড়ো হয়ে গেছে বলে।'],
+ ['কঠিনের মধ্যে কোনগুলো বেশি প্রসারিত হয়?','ধাতব পদার্থ।'],
+ ['রেললাইনের সংযোগস্থলে ফাঁক রাখা হয় কেন?','গরমে পাত বেড়ে ফাঁকটুকু পূরণ করে, তাতে পাত বেঁকে যায় না।'],
+ ['বোতলের মুখে বাঁধা বেলুন গরম পানিতে ফোলে কেন?','ভিতরের বায়ু প্রসারিত হয়ে বেলুনে ঢোকে বলে।'],
+ ['রুটি সেঁকতে ফুলে ওঠে কেন?','ভিতরের পানি জলীয় বাষ্প হয়ে প্রসারিত হয় বলে।'],
+ ['বায়ুচাপ কাকে বলে?','একক ক্ষেত্রফলের উপর বায়ু যে বল প্রয়োগ করে তাকে।'],
+ ['বায়ুমণ্ডলে তাপমাত্রা বাড়লে বায়ুচাপের কী হয়?','কমে যায়, নিম্নচাপ তৈরি হয়।'],
+ ['বদ্ধ পাত্রে তাপমাত্রা বাড়লে?','চাপ বেড়ে যায়।'],
+ ['আর্দ্রতা কী?','বায়ুতে জলীয়বাষ্পের পরিমাণ।'],
+ ['বায়ুতে জলীয়বাষ্প খুব বেড়ে গেলে কী হয়?','ঘনীভূত হয়ে মেঘ হয়, শেষে বৃষ্টি নামে।']
+];
+/* ================= section 5: free recall + final ================= */
+$('#frList').insertAdjacentHTML('beforeend',IDEAS.map(t=>`<label><input type="checkbox">${t}</label>`).join(''));
+const frCount=()=>{const n=$('#frList').querySelectorAll('input:checked').length;$('#frCount').textContent='তুমি '+bn(IDEAS.length)+'টি মূল কথার মধ্যে '+bn(n)+'টি মনে করে লিখতে পেরেছ।'+(n<Math.ceil(IDEAS.length/2)?' যেগুলো বাদ পড়েছে, প্রশ্নের উত্তর দেওয়ার সময় সেগুলোয় বিশেষ নজর দাও।':'')};
+$('#frList').onchange=frCount;
+$('#frBtn').onclick=()=>{$('#frOut').classList.remove('hide');frCount();if($('#finWrap').classList.contains('hide')){$('#finWrap').classList.remove('hide');startFinal()}};
+
+let finR=null,cqR=null,finDone=false;
+function startFinal(){
+  finR=cqR=null;finDone=false;$('#finRes').innerHTML='';
+  block($('#fin'),shuf(FIN),'fin',r=>{finR=r;finCheck()},1);
+  block($('#cq'),CQ,'fin',r=>{cqR=r;finCheck()});
+}
+const TYPEN={mcq:'বহুনির্বাচনি',tf:'সত্য/মিথ্যা (কারণসহ)',num:'গণিত',blank:'শূন্যস্থান পূরণ',match:'মিলকরণ',err:'ভুল ধরা',fill:'ছক পূরণ'};
+function finCheck(){
+  if(!finR||!cqR||finDone)return;finDone=true;
+  const auto=[...finR,...cqR].filter(r=>r.ok!==null);
+  const tot=auto.length,sc=auto.filter(r=>r.ok).length,need=Math.ceil(tot*0.8);
+  const d=today();S.fin.push({d,sc,tot});if(!S.done)S.done=d;save();
+  const by={};auto.forEach(r=>{const k=r.type in TYPEN?r.type:'mcq';by[k]=by[k]||[0,0];by[k][1]++;if(r.ok)by[k][0]++});
+  const miss=[...new Set(auto.filter(r=>!r.ok).map(r=>IT[r.id].t))].sort();
+  const sureWrong=Object.entries(S.res).filter(([id,v])=>v.c==='sure'&&!v.ok&&IT[id]).map(([id])=>IT[id].q||IT[id].s);
+  const preRows=PRE.map(p=>{const k=S.pre[p.id];return `<div><b>${p.q}</b><br>শুরুতে তোমার অনুমান: ${k===undefined?'দাওনি':p.o[k][0]} ${k===0?'✔':'✘'}<br>সঠিক উত্তর: ${p.o[0][0]}</div>`}).join('');
+  $('#finRes').innerHTML=`<div class="res">
+    <div class="lbl">তোমার ফল (প্রথম চেষ্টায়, নম্বর পাওয়া প্রশ্নগুলো)</div>
+    <div class="score">${bn(sc)}/${bn(tot)}</div>
+    <div class="brk">${Object.entries(by).map(([k,v])=>`<div><b>${bn(v[0])}/${bn(v[1])}</b>${TYPEN[k]}</div>`).join('')}</div>
+    <p>${sc>=need?'<b>অভিনন্দন! এই পাঠে তুমি দক্ষ।</b> এবার নিচের "মনে রাখো" অংশে যাও, আর রিভিউয়ের দিনগুলো মনে রেখো।':'<b>এখনও পুরোপুরি পাকা হয়নি।</b> দক্ষ হতে লাগবে অন্তত '+bn(need)+'টি। নিচের অংশগুলো আরেকবার পড়ে আবার চেষ্টা করো।'}</p>
+    <p class="cpnote">"ভেবে লেখো" প্রশ্নগুলোর নম্বর তুমি নিজে নমুনা উত্তরের সাথে মিলিয়ে দিয়েছ — খাতায় লিখে শিক্ষককে দেখালে আরও ভালো।</p>
+    ${miss.length?`<h3>আরেকবার পড়ো</h3><ul>${miss.map(t=>`<li><a href="#${t}">${SEC[t]}</a></li>`).join('')}</ul>`:''}
+    ${sureWrong.length?`<h3>যেগুলোতে নিশ্চিত ছিলে, তবু ভুল হয়েছে</h3><p class="cpnote">এগুলোই সবচেয়ে জেদি ভুল ধারণা। প্রতিটির সঠিক উত্তর খাতায় নিজের ভাষায় লিখে রাখো।</p><ul>${sureWrong.map(q=>`<li>${q}</li>`).join('')}</ul>`:''}
+    <h3>শুরুর অনুমান বনাম এখন</h3><div class="pv">${preRows}</div>
+    <p class="cpnote">${S.fin.length>1?'এ পর্যন্ত '+bn(S.fin.length)+' বার দিয়েছ · ':''}তারিখ: ${fmtD(d)}। এই ফলাফলের স্ক্রিনশট শিক্ষককে দেখাও।</p>
+    <div class="row"><button class="btn alt" id="finAgain">আবার চূড়ান্ত যাচাই দাও</button></div></div>`;
+  $('#finAgain').onclick=()=>{startFinal();$('#finWrap').scrollIntoView({behavior:'smooth'})};
+  advance(6,false);sched();
+}
+
+/* ================= section 6 ================= */
+$('#sumList').innerHTML=IDEAS.map(t=>`<li>${t}</li>`).join('');
+let deck=shuf(FC.map((c,i)=>i)),flip=false;
+function fcShow(){const c=$('#fc');if(!deck.length){c.className='fc';c.textContent='সব কার্ড পেরেছ! আবার খেলতে চাপো।';$('#fcLeft').textContent='';return}
+  const x=FC[deck[0]];c.className='fc'+(flip?' back':'');c.textContent=flip?x[1]:x[0];$('#fcLeft').textContent='বাকি কার্ড: '+bn(deck.length)}
+$('#fc').onclick=()=>{if(!deck.length){deck=shuf(FC.map((c,i)=>i));flip=false}else flip=!flip;fcShow()};
+$('#fcYes').onclick=()=>{if(deck.length){deck.shift();flip=false;fcShow()}};
+$('#fcNo').onclick=()=>{if(deck.length){deck.push(deck.shift());flip=false;fcShow()}};
+fcShow();
+function sched(){
+  if(!S.done){$('#sched').innerHTML='';return}
+  const td=today();
+  $('#sched').innerHTML=[[1,'১ দিন পর'],[7,'৭ দিন পর'],[21,'২১ দিন পর']].map(([n,l])=>{const d=addD(S.done,n);const done=S.rev.some(r=>r.d>=d);const due=!done&&d<=td;
+    return `<div class="${done?'done':due?'due':''}"><b>${l}</b>${fmtD(d)}<br>${done?'সম্পন্ন ✔':due?'আজই দাও':'আসছে'}</div>`}).join('');
+}
+const POOL=ALL.filter(q=>!q.cq&&['mcq','tf','num',undefined].includes(q.type));
+$('#revBtn').onclick=()=>{
+  $('#revRes').innerHTML='';
+  const pick=[...shuf(POOL.filter(q=>!q.type)).slice(0,2),...shuf(POOL.filter(q=>q.type==='tf')).slice(0,2),...shuf(POOL.filter(q=>q.type==='num')).slice(0,2)];
+  const n=pick.length;
+  block($('#rev'),shuf(pick),'rev',r=>{const sc=r.filter(x=>x.ok).length;S.rev.push({d:today(),sc});save();sched();
+    $('#revRes').innerHTML=`<div class="res"><div class="lbl">রিভিউ ফল</div><div class="score">${bn(sc)}/${bn(n)}</div><p>${sc>=n-1?'ভালো মনে আছে!':'যেগুলো ভুল হয়েছে, সেই অংশ আরেকবার পড়ে নাও।'} প্রতিবার রিভিউতে প্রশ্নগুলো আলাদা আসবে।</p></div>`});
+  $('#rev').scrollIntoView({behavior:'smooth',block:'start'});
+};
+sched();
+if(S.step>=6&&S.done){$('#frOut').classList.remove('hide');$('#finWrap').classList.remove('hide');startFinal()}
+}
+</script>
+
+<script>
+/* Montola: iframe-এ বসলে নিজের উচ্চতা বাইরে জানায়।
+   body মাপি, documentElement নয় — documentElement কখনো iframe-এর
+   নিজের উচ্চতার চেয়ে ছোট হয় না, তাই পাঠ ছোট হলেও কমত না। */
+(function(){
+  if(window.parent===window)return;
+  function tell(){
+    var b=document.body,cs=getComputedStyle(b);
+    var h=b.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);
+    parent.postMessage({montolaLessonHeight:Math.ceil(h)},'*');
+  }
+  new ResizeObserver(tell).observe(document.body);
+  addEventListener('load',tell);
+  tell();
+})();
+</script>
+</body>
+</html>

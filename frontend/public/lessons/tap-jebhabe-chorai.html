@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>তাপ যেভাবে ছড়ায়</title>
+<meta name="lesson:class" content="৭">
+<meta name="lesson:subject" content="বিজ্ঞান">
+<meta name="lesson:chapter" content="অধ্যায় ৯ · তাপ ও তাপমাত্রা">
+<meta name="lesson:summary" content="চামচ, ফুটন্ত পানি আর সূর্য। পরিবহন, পরিচলন ও বিকিরণে তাপের চলাচল, সাথে বিকিরক, শোষক আর বৈশ্বিক উষ্ণায়ন।">
+<meta name="lesson:order" content="4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* বাংলা অঙ্কের জন্য Noto Sans Bengali (OFL) — Hind Siliguri-তে ১ ও ৯ প্রায় একরকম দেখায় */
+@font-face{font-family:'BnNum';src:url(/lesson-assets/bn-digits.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+09E6-09EF}
+svg text{font-family:'BnNum','Hind Siliguri',sans-serif}
+:root{color-scheme:light;--g:#2E7D32;--gd:#1B5E20;--gs:#E8F5E9;--ink:#1A1A1A;--mut:#5b6b5d;--bad:#B71C1C;--bads:#FDECEA;--org:#E65100;--orgs:#FFF3E0;--line:#d7e5d8;--pr:#E53935;--ne:#78909C;--el:#1E88E5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#F4F8F4;color:var(--ink);font:500 17px/1.8 'BnNum','Hind Siliguri',sans-serif;overflow-x:clip}
+h1,h2,h3,b,strong,.lbl{font-weight:700}
+button{font:inherit;cursor:pointer;color:var(--ink);-webkit-text-fill-color:currentColor}
+input,select,textarea{color:var(--ink);background-color:#fff}
+.cf,.chip,.ordpick button,.sorter .bins button{color:var(--ink)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #F9A825;outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(max-width:600px){.wrap{padding:0 14px}}
+.t{display:inline;border:0;background:none;padding:0;margin:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline dotted var(--g) 2px;text-underline-offset:4px;cursor:help}
+.t:hover,.t.on{color:var(--gd);background:var(--gs);border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* হেডার এক সারিতে, পুরো প্রস্থ জুড়ে — শুধু শ্রেণি, বিষয়, অধ্যায় আর পাঠের নাম */
+.crumb{color:var(--g);font-weight:700;font-size:14px;line-height:1.5}
+@media(max-width:600px){.crumb{font-size:12.5px}}
+</style>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--gd);color:#fff;font-size:13px}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-top:7px;padding-bottom:7px}
+.steps{display:flex;gap:4px;flex:1}
+.steps i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}
+.steps i.on{background:#A5D6A7}
+.steps i.now{background:#F9A825}
+#barTxt{white-space:nowrap;font-weight:700}
+</style>
+<div class="bar"><div class="wrap"><div class="steps" id="steps"></div><span id="barTxt"></span></div></div>
+
+<style>
+.hero{background:var(--g);color:#fff;padding:26px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center}
+.hero h1{font-size:clamp(30px,7vw,44px);line-height:1.12;margin:0 0 10px}
+.hero p{margin:0 0 10px;color:#E8F5E9}
+.goals{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.goals ul{margin:4px 0 0;padding-left:20px}
+@media(max-width:560px){.hero .wrap{grid-template-columns:1fr}.hero svg{width:120px;justify-self:center;order:-1}}
+</style>
+<section class="hero">
+  <div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <p class="crumb">শ্রেণি ৭ · বিজ্ঞান · অধ্যায় ৯ · তাপ ও তাপমাত্রা · পাঠ ৪</p>
+      <h1>তাপ যেভাবে ছড়ায়</h1>
+      <p class="sub">গরম তরকারিতে রাখা চামচের হাতলটা গরম হয়ে যায়। সূর্য থেকেও তাপ আসে, অথচ মাঝখানে কিছুই নেই। তাপ চলাচলের তিন পথ এই পাঠে।</p>
+      <div class="goals">
+        <b>এই পাঠ শেষে তুমি পারবে</b>
+        <ul><li>পরিবহন, পরিচলন ও বিকিরণ আলাদা করে চিনতে</li><li>চারপাশের ঘটনা দেখে বলতে কোন পথে তাপ গেল</li><li>বিকিরক ও শোষকের পার্থক্য করতে</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+main{padding:18px 0 10px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 20px;overflow:hidden}
+.sec>h2{margin:0;background:var(--gs);color:var(--gd);font-size:20px;line-height:1.35;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sec>h2 small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.bd{padding:6px 16px 16px}
+.lockmsg{display:none;padding:14px 16px;color:var(--mut);font-size:15px}
+.sec.locked .bd{display:none}.sec.locked .lockmsg{display:block}.sec.locked>h2{background:#f1f3f1;color:#8a968b}
+p{margin:10px 0}
+.box{border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.box.tip{background:var(--gs);border-left:5px solid var(--g)}
+.box.warn{background:var(--orgs);border-left:5px solid var(--org)}
+.box.big{background:#FFFDE7;border-left:5px solid #F9A825}
+h3{font-size:18px;color:var(--gd);margin:20px 0 4px}
+.lbl{font-size:14px;color:var(--gd)}
+.btn{min-height:44px;border:0;border-radius:10px;background:var(--g);color:#fff;padding:8px 16px;font-weight:700}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn:disabled{background:#c9d3ca;color:#fff;border-color:#c9d3ca;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:100px;font:500 16px/1.7 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:10px}
+.hide{display:none!important}
+.fig{margin:14px 0;background:#FAFCFA;border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:13.5px;color:var(--mut);text-align:center;margin-top:6px;line-height:1.5}
+.flow{display:flex;flex-direction:column;margin:4px 0}
+.flow .n{border:2px solid var(--g);border-radius:10px;padding:7px 12px;background:#fff;font-size:15.5px;line-height:1.6}
+.flow .n.q{background:var(--gd);color:#fff;border-color:var(--gd)}
+.flow .n.x{border-color:var(--org);background:var(--orgs)}
+.flow .n.ok{background:#C8E6C9}
+.flow .ar{text-align:center;color:var(--g);font-weight:700;font-size:13.5px;line-height:1.35;padding:2px 0}
+.flow .ar::before{content:'↓';display:block;font-size:20px;line-height:1.1}
+.flow .br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.flow .br .n{height:100%}
+</style>
+<style>
+/* ---- শ্রেণি ৭ · তাপ ও তাপমাত্রা ---- */
+.keyline{font-size:18.5px;line-height:1.72;font-weight:600;color:#1B4D23;
+  background:#EEF6EE;border-left:5px solid var(--g);border-radius:0 10px 10px 0;
+  padding:12px 15px;margin:2px 0 16px}
+.sec .bd>p,.sec .bd>ul,.sec .bd>ol{max-width:36em}
+.scene{position:relative;margin:4px 0 14px;background:#FAFCFA;border:1px solid var(--line);
+  border-radius:12px;padding:8px}
+.scene svg{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);font-size:12.5px;font-weight:700;
+  background:#fff;padding:2px 8px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.hot{cursor:pointer}
+.say{min-height:3.1em;margin:0 0 14px;background:#F3F6F3;border-radius:10px;
+  padding:9px 12px;font-size:15.5px;line-height:1.7}
+.say b{color:var(--gd)}
+.sl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.sl input[type=range]{flex:1 1 180px;min-width:150px;height:30px;accent-color:var(--g)}
+.sl .rv{font:700 17px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd);
+  background:var(--gs);border-radius:8px;padding:3px 10px;min-width:74px;text-align:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:8px 0 12px}
+.card7{border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px}
+.card7 h4{margin:0 0 4px;font-size:15.5px;color:var(--gd)}
+.card7 p{margin:0;font-size:15px;line-height:1.65}
+.bars{display:grid;gap:7px;margin:8px 0 12px}
+.bars .br7{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center;font-size:15px}
+.bars .bk{height:22px;border-radius:6px;background:var(--gs);overflow:hidden}
+.bars .bk i{display:block;height:100%;width:0;background:var(--g);transition:width .7s}
+.pick{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 10px}
+.pick button{min-height:42px;border:2px solid var(--line);background:#fff;border-radius:10px;
+  padding:5px 13px;font-size:15px;color:var(--ink)}
+.pick button.on{border-color:var(--gd);background:var(--gd);color:#fff}
+.conv{display:grid;gap:8px;margin:8px 0 12px}
+.conv .row{gap:8px}
+.steps7{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;
+  font:600 16px/2 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.steps7 span{display:block}
+@media(max-width:430px){.keyline{font-size:17px;padding:11px 13px}}
+</style><main><div class="wrap">
+
+<style>
+.q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#fff}
+.qs{margin:0 0 8px;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--g);border-radius:10px;padding:0 8px;margin-right:4px;vertical-align:2px}
+.tag.tf{background:#6A1B9A}.tag.nm{background:#1565C0}.tag.op{background:var(--org)}.tag.er{background:var(--bad)}.tag.fl{background:#00838F}
+.opts{display:grid;gap:8px}
+.op{text-align:left;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:var(--ink)}
+.op.sel{border-color:var(--g);background:var(--gs)}
+.op.ok{border-color:var(--g);background:#C8E6C9}
+.op.bad{border-color:var(--bad);background:var(--bads)}
+.op:disabled{cursor:default;color:var(--ink)}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.tfrow .op{text-align:center;font-weight:700}
+.t2 .lbl{margin:4px 0}
+.conf{margin:10px 0 6px;font-size:14px;color:var(--mut)}
+.cf{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:14px;margin:4px 4px 0 0}
+.cf.sel{border-color:var(--gd);background:var(--gd);color:#fff}
+.ni{width:150px;min-height:44px;font:600 18px 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:6px 10px}
+.ni.ok{border-color:var(--g);background:#C8E6C9}.ni.bad{border-color:var(--bad);background:var(--bads)}
+.fflow{display:grid;gap:8px;margin:8px 0}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.3fr);gap:6px;align-items:center}
+.frow .fn{border:2px solid var(--g);border-radius:10px;padding:6px 10px;font-size:15px;background:#fff}
+.frow .far{text-align:center;color:var(--g);font-weight:700}
+.fs{width:100%;min-height:44px;font:500 15px 'BnNum','Hind Siliguri',sans-serif;border:2px dashed #00838F;border-radius:10px;padding:4px 6px;background:#E0F7FA}
+.fs.ok{border:2px solid var(--g);background:#C8E6C9}.fs.bad{border:2px solid var(--bad);background:var(--bads)}
+.fix{grid-column:1/-1;font-size:14px;color:var(--bad)}
+@media(max-width:480px){.frow{grid-template-columns:1fr}.frow .far{transform:rotate(90deg)}}
+.fb{margin-top:8px;font-size:15.5px;border-radius:10px}
+.fb:not(:empty){padding:10px 12px}
+.fb.ok{background:#E8F5E9;border-left:5px solid var(--g)}
+.fb.bad{background:var(--bads);border-left:5px solid var(--bad)}
+.tag.bl{background:#E8F0FB;color:#2F74C0}.tag.mt{background:#F0EAF7;color:#7B5EA7}
+.slot{display:inline-block;min-width:92px;border-bottom:3px solid var(--g);margin:0 4px;text-align:center;font-weight:700;line-height:1.3}
+.slot.ok{color:#1B5E20;border-color:#1B5E20}.slot.bad{color:#B3261E;border-color:#B3261E}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bank .bw{flex:0 1 auto;padding:9px 16px;border-radius:999px}
+.mhint{margin:2px 0 8px;font-size:.88em;color:#5a6b5c}
+.mt2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mcol .op{width:100%;text-align:left;margin:0}
+.mcol .op.sel{outline:3px solid var(--g);outline-offset:1px}
+@media(max-width:430px){.mt2{gap:6px}.mcol .op{padding:9px 10px;font-size:.93em}}
+.fb.neu{background:#F3F6F3}
+.fb .sol{display:block;margin-top:6px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.cphead{display:flex;align-items:center;gap:8px;margin-top:20px;background:var(--gd);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.cpnote{font-size:14px;color:var(--mut);margin:6px 0 0}
+.chk label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:16px}
+.chk input{width:22px;height:22px;margin-top:5px;flex:none;accent-color:var(--g)}
+</style>
+<style>
+.sorter .it{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.sorter .it p{margin:0 0 6px}
+.sorter .bins{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bins button{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 14px;font-size:15px}
+.sorter .bins button.ok{background:#C8E6C9;border-color:var(--g)}
+.sorter .bins button.bad{background:var(--bads);border-color:var(--bad)}
+.sorter .sf{font-size:14.5px;margin-top:6px}
+</style>
+<section class="sec" id="s0">
+  <h2>শুরুর আগে: তোমার অনুমান<small>৩টি প্রশ্ন · নম্বর নেই</small></h2>
+  <div class="bd">
+    <p>পড়া শুরুর আগে নিচের তিনটি প্রশ্নের উত্তর আন্দাজ করো। ভুল হলে কিছু যায় আসে না। উত্তর এখন দেখাব না; পাঠের শেষে নিজের আন্দাজের সাথে মিলিয়ে দেখবে।</p>
+    <div id="pre"></div>
+  </div>
+</section>
+
+<style>
+.atomwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;margin:12px 0}
+@media(max-width:620px){.atomwrap{grid-template-columns:1fr}}
+.atombox{border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px;display:flex;justify-content:center}
+.atombox svg{width:100%;max-width:280px;height:auto}
+.cfg{font:900 30px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd);letter-spacing:2px;text-align:center;margin:6px 0}
+.cfgrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:10px 0}
+.cfgrow div{border:1px solid var(--line);border-radius:10px;padding:7px 8px;text-align:center;background:#fff}
+.cfgrow b{display:block;font:900 22px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.cfgrow span{font-size:13px;color:var(--mut)}
+.cfgrow .full{background:#E8F5E9;border-color:var(--g)}
+.zpick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.zpick button{min-width:46px;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:9px;font-weight:700;color:var(--ink)}
+.zpick button.on{border-color:var(--gd);background:var(--gd);color:#fff}
+.ncalc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.ncalc button{min-height:60px;border:2px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);font-size:15px;line-height:1.4}
+.ncalc button.on{border-color:var(--gd);background:#E8F5E9}
+.ncalc b{display:block;font:900 20px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.t18{width:100%;border-collapse:collapse;font-size:15px}
+.t18 th,.t18 td{border:1px solid var(--line);padding:6px 7px;text-align:center}
+.t18 th{background:var(--gs);color:var(--gd);font-size:14px}
+.t18 td:first-child{text-align:left}
+.t18 input{width:100%;min-width:62px;min-height:38px;border:2px solid var(--line);border-radius:7px;text-align:center;font:600 15px 'Hind Siliguri',sans-serif;color:var(--ink);background:#FAFCFA}
+.t18 input.ok{border-color:var(--g);background:#C8E6C9}
+.t18 input.bad{border-color:var(--bad);background:var(--bads)}
+.t18 tr.given td{background:#F4FAF4;font-weight:700;color:var(--gd)}
+.wrapx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+</style>
+<section class="sec locked" id="s1">
+  <h2>অংশ ১ · তাপ পরিবহন<small>কণারা জায়গা বদলায় না, তবু তাপ এগিয়ে যায়</small></h2>
+  <div class="lockmsg">ওপরের অনুমান-প্রশ্নগুলোর উত্তর দিলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="keyline">তাপ বেশি তাপমাত্রার স্থান থেকে কম তাপমাত্রার স্থানে যেতে পারে। তাপের এই স্থান পরিবর্তনকে বলে তাপ সঞ্চালন।</p>
+<p>গরম তরকারির বাটিতে স্টিলের চামচ রাখা থাকলে চামচটাও গরম হয়ে যায়, কখনো খেয়াল করেছ? তরকারি থেকে তাপ কীভাবে তোমার হাত পর্যন্ত এলো?</p>
+<p>তাপ বেশি তাপমাত্রার স্থান থেকে কম তাপমাত্রার স্থানে যেতে পারে। তাপের এই স্থান পরিবর্তনকে <button class="t" data-g="sonchalon">তাপ সঞ্চালন</button> বলে। তাপ সঞ্চালন তিন ভাবে হয়: <button class="t" data-g="poribohon">পরিবহন</button>, <button class="t" data-g="porichalon">পরিচলন</button> ও <button class="t" data-g="bikiron">বিকিরণ</button>। তিনটিই এই পাঠে একটা একটা করে দেখব।</p>
+<p>গরম তরকারির বাটি থেকে চামচের মাধ্যমে তাপ পরিবহন পদ্ধতিতে সঞ্চালিত হয়। এ পদ্ধতিতে কঠিন পদার্থে তাপ সঞ্চালিত হয়।</p>
+<p>কঠিন পদার্থের <button class="t" data-g="kona">কণা</button>গুলো নিজেরা স্থান পরিবর্তন করতে পারে না। তারা কেবল নিজেদের স্থানে থেকে <button class="t" data-g="kompon">কাঁপতে</button> পারে। একটি কঠিন পদার্থের গরম অংশের দ্রুত কম্পমান কণাগুলো পাশের ঠান্ডা অংশের কণাগুলোকে কাঁপিয়ে তোলে, ফলে ঠান্ডা অংশ গরম হয়ে যায়। পাশের ঠান্ডা কণাটি গরম হয়ে তার পাশের ঠান্ডা কণাকে তাপ দেয়।</p>
+<p>নিচের চামচটায় তাপ দাও। কণাগুলোর নিচে ছোট ছোট দাগ আছে, ওগুলো প্রত্যেকের নিজের জায়গা। কেউ জায়গা ছাড়ে কি না, নজর রেখো।</p>
+<div class="scene">
+<svg viewBox="0 0 460 150" role="img" aria-label="চামচের ভিতরে কণাগুলো কেঁপে কেঁপে তাপ এগিয়ে দিচ্ছে">
+ <rect width="460" height="150" fill="#F7FAFB"/>
+ <g id="cdFlame" opacity="0">
+   <path d="M30 96 q13 16 0 28 q-13-12 0-28Z" fill="#F2A33D"/>
+   <path d="M30 106 q7 9 0 16 q-7-7 0-16Z" fill="#E4572E"/>
+ </g>
+ <rect x="54" y="46" width="370" height="50" rx="12" fill="#E3EAEE" stroke="#8FA3AE" stroke-width="2.5"/>
+ <ellipse cx="420" cy="71" rx="26" ry="20" fill="#E3EAEE" stroke="#8FA3AE" stroke-width="2.5"/>
+ <g id="cdMarks" stroke="#B9C6CD" stroke-width="2">
+  <path d="M86 104 v8 M126 104 v8 M166 104 v8 M206 104 v8 M246 104 v8 M286 104 v8 M326 104 v8 M366 104 v8 M406 104 v8"/>
+ </g>
+ <g id="cdDots">
+  <circle cx="86" cy="71" r="9" fill="#4C6270"/><circle cx="126" cy="71" r="9" fill="#4C6270"/>
+  <circle cx="166" cy="71" r="9" fill="#4C6270"/><circle cx="206" cy="71" r="9" fill="#4C6270"/>
+  <circle cx="246" cy="71" r="9" fill="#4C6270"/><circle cx="286" cy="71" r="9" fill="#4C6270"/>
+  <circle cx="326" cy="71" r="9" fill="#4C6270"/><circle cx="366" cy="71" r="9" fill="#4C6270"/>
+  <circle cx="406" cy="71" r="9" fill="#4C6270"/>
+ </g>
+ <text x="30" y="138" font-size="15" fill="#B23A2A" text-anchor="middle">গরম প্রান্ত</text>
+ <text x="420" y="130" font-size="15" fill="#4C6270" text-anchor="middle">হাতল</text>
+</svg>
+</div>
+<div class="pick"><button id="cdGo">তাপ দাও</button><button id="cdOff">সরিয়ে নাও</button></div>
+<p class="say" id="cdSay">বাঁ প্রান্তে তাপ দিয়ে দেখো।</p>
+<p>এভাবে কণাগুলো নিজেরা স্থান পরিবর্তন না করে তাপকে গরম প্রান্ত থেকে ঠান্ডা প্রান্তে নিয়ে যায়।</p>
+<p>কঠিন পদার্থের মধ্যে <button class="t" data-g="dhatu">ধাতব</button> পদার্থগুলো, যেমন লোহা, তামা, পিতল, অ্যালুমিনিয়াম, দস্তা, দ্রুত তাপ পরিবহন করে। রান্নার জন্য সেজন্যই ধাতুর তৈরি হাঁড়ি ব্যবহার করা হয়। <button class="t" data-g="odhatu">অধাতু</button>, যেমন কাঠ, সুতি কাপড়, মাটি, এসব তাপ পরিবহন করে খুবই কম। গরম হাঁড়ি ধরার জন্য আমরা কাপড়ের টুকরা ব্যবহার করি। একই কারণে রান্নার জন্য কাঠের নাড়ানি সুবিধাজনক।</p>
+<p>নিচের ছয়টি জিনিসকে দুই দলে ভাগ করো।</p>
+<div class="sorter" id="condSort"></div>
+
+  <div class="chkbox"><b>যাচাই ১</b><div id="cp1"></div></div>
+  </div>
+</section><section class="sec locked" id="s2">
+  <h2>অংশ ২ · তাপ পরিচলন<small>এবার কণারা নিজেরাই জায়গা বদলে তাপ বয়ে নিয়ে যায়</small></h2>
+  <div class="lockmsg">যাচাই ১ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="keyline">কণাদের স্থান পরিবর্তনের মাধ্যমে তাপ সঞ্চালনের প্রক্রিয়ার নাম পরিচলন। তরল আর বায়বীয় পদার্থে এভাবেই তাপ ছড়ায়।</p>
+<p>তরল ও বায়বীয় পদার্থে এ প্রক্রিয়ায় তাপ সঞ্চালিত হয়। একটি পাত্রে পানি নিয়ে চুলার উপরে বসিয়ে তাপ দিলে পুরো পাত্রের পানিই গরম হতে থাকে। চুলার আগুন তো কেবল নিচেই, উপরের পানি গরম হলো কীভাবে?</p>
+<p>পানির কণাগুলো তাপ গ্রহণ করে শক্তি অর্জন করে। শক্তি অর্জন করে গরম পানিকণা উপরে উঠে যায়। উপরের ঠান্ডা পানির কণাগুলো নিচে নেমে এসে তাপ গ্রহণ করে। এভাবে পর্যায়ক্রমে সকল কণা তাপ গ্রহণ করে উত্তপ্ত হয়, তাপ এক স্থান থেকে অন্য স্থানে সঞ্চালিত হয়।</p>
+<p>চুলা জ্বালিয়ে কণাগুলোর চলাচল দেখো।</p>
+<div class="scene">
+<svg viewBox="0 0 460 212" role="img" aria-label="চুলার উপরে পাত্রে পানির কণাগুলোর ঘুরপাক">
+ <rect width="460" height="212" fill="#F7FAFB"/>
+ <g id="cvFlame" opacity="0">
+  <path d="M200 206 q12-26 24-6 q10-22 22 4 q10-18 16 8Z" fill="#F2A33D"/>
+  <path d="M218 206 q7-16 14-4 q6-14 12 4Z" fill="#E4572E"/>
+ </g>
+ <path d="M106 62 L354 62 L336 190 L124 190Z" fill="#EAF1F5" stroke="#8FA3AE" stroke-width="3"/>
+ <path d="M112 86 L348 86 L336 190 L124 190Z" fill="#AFD8EF"/>
+ <g id="cvParts"></g>
+ <text x="230" y="52" font-size="15" fill="#4C6270" text-anchor="middle">পাত্রভরা পানি</text>
+</svg>
+</div>
+<div class="pick"><button id="cvOn">চুলা জ্বালাও</button><button id="cvOff2">চুলা নেভাও</button></div>
+<p class="say" id="cvSay2">চুলা জ্বালিয়ে কণাগুলো কোন পথে ঘোরে দেখো।</p>
+<p>কণাদের স্থান পরিবর্তনের মাধ্যমে তাপ সঞ্চালনের এই প্রক্রিয়ার নামই পরিচলন। পরিবহনের সাথে পার্থক্যটা ধরতে পারলে? সেখানে কণারা জায়গায় থেকে কাঁপে, এখানে কণারা নিজেরাই তাপ নিয়ে চলে যায়।</p>
+<p>তরল পদার্থের কণার মতো বায়বীয় পদার্থের কণারাও উত্তপ্ত হয়ে সহজেই স্থান পরিবর্তনের মাধ্যমে তাপ সঞ্চালন করে। শীতের সময়ে গ্রামে মানুষ কাঠ বা ডালপালা জ্বেলে আগুন পোহায়। আগুনের পাশে দাঁড়ালে আমাদের কিছুটা গরম লাগে। কিন্তু হাতটা সাবধানে আগুনের ঠিক উপরে নিলে কী হয়?</p>
+<p>নিচের ছবিতে দুটো জায়গায় হাত রাখা যায়। দুটোই চেপে দেখো।</p>
+<div class="scene">
+<svg viewBox="0 0 460 186" role="img" aria-label="আগুনের পাশে আর আগুনের উপরে হাত">
+ <rect width="460" height="186" fill="#F7FAFB"/>
+ <path d="M60 170 h340" stroke="#7D9B72" stroke-width="6" stroke-linecap="round"/>
+ <g>
+  <path d="M196 168 l68-26 M264 168 l-68-26" stroke="#8A6D4A" stroke-width="7" stroke-linecap="round"/>
+  <path d="M230 96 q22 26 0 46 q-22-20 0-46Z" fill="#F2A33D"/>
+  <path d="M230 114 q12 14 0 26 q-12-12 0-26Z" fill="#E4572E"/>
+ </g>
+ <g id="fuUp" opacity="0" stroke="#E4572E" stroke-width="3" fill="none" stroke-linecap="round">
+  <path d="M230 84 v-26 M224 66 l6-8 6 8"/><path d="M208 90 v-18 M202 80 l6-8 6 8"/><path d="M252 90 v-18 M246 80 l6-8 6 8"/>
+ </g>
+ <g id="hTop" class="hot" transform="translate(206,24)">
+  <rect width="48" height="26" rx="12" fill="#F0C9A4" stroke="#C99A72" stroke-width="2"/>
+  <text x="24" y="-6" font-size="15" fill="#4C6270" text-anchor="middle">উপরে</text>
+ </g>
+ <g id="hSide" class="hot" transform="translate(330,110)">
+  <rect width="48" height="26" rx="12" fill="#F0C9A4" stroke="#C99A72" stroke-width="2"/>
+  <text x="24" y="-6" font-size="15" fill="#4C6270" text-anchor="middle">পাশে</text>
+ </g>
+</svg>
+</div>
+<p class="say" id="fuSay">দুটো হাতেই এক এক করে চাপ দাও।</p>
+<p>পরিচলন পদ্ধতিতে বায়ুর কণা উত্তপ্ত হয়ে উপরের দিকে ওঠে, পাশে আসে না। আগুনের পাশের চেয়ে উপরে তাপ বেশি অনুভূত হয় সেজন্যই।</p>
+
+  <div class="chkbox"><b>যাচাই ২</b><div id="cp2"></div></div>
+  </div>
+</section><section class="sec locked" id="s3">
+  <h2>অংশ ৩ · তাপ বিকিরণ<small>মাঝখানে কিছু না থাকলেও তাপ এসে পৌঁছায়</small></h2>
+  <div class="lockmsg">যাচাই ২ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="keyline">যেখানে কোনো জড় মাধ্যম নেই, সেখানে তাপ বিকিরণের মাধ্যমে সঞ্চালিত হয়।</p>
+<p>আমাদের পৃথিবীতে সূর্যই তাপের মূল উৎস। সূর্য আর পৃথিবীর মাঝখানে প্রায় সবটুকুই ফাঁকা। কোনো বায়বীয় পদার্থও নেই। তাহলে সূর্য থেকে তাপ কীভাবে আমাদের কাছে এসে পৌঁছায়?</p>
+<p>আগের দুই পদ্ধতি দিয়ে একবার চেষ্টা করে দেখো। তিনটি বোতামই চেপে দেখতে হবে।</p>
+<div class="scene">
+<svg viewBox="0 0 460 170" role="img" aria-label="সূর্য আর পৃথিবীর মাঝে ফাঁকা মহাশূন্য">
+ <rect width="460" height="170" fill="#111A2B"/>
+ <g fill="#44506B">
+  <circle cx="150" cy="34" r="2"/><circle cx="238" cy="22" r="2"/><circle cx="316" cy="46" r="2"/>
+  <circle cx="196" cy="140" r="2"/><circle cx="286" cy="128" r="2"/><circle cx="130" cy="112" r="2"/>
+ </g>
+ <g id="rdWaves" opacity="0" fill="none" stroke="#F5C84C" stroke-width="3">
+  <path id="rw1" d="M118 85 q24-34 0-68" opacity="0"/>
+  <path id="rw2" d="M178 85 q30-42 0-84" opacity="0"/>
+  <path id="rw3" d="M238 85 q34-48 0-96" opacity="0"/>
+  <path id="rw4" d="M298 85 q38-52 0-104" opacity="0"/>
+ </g>
+ <g id="rdParts" opacity="0" fill="#7E8CA8">
+  <circle cx="150" cy="85" r="7"/><circle cx="196" cy="85" r="7"/><circle cx="242" cy="85" r="7"/>
+  <circle cx="288" cy="85" r="7"/>
+ </g>
+ <g id="rdCross" opacity="0" stroke="#E4572E" stroke-width="5" stroke-linecap="round">
+  <path d="M202 62 l40 46 M242 62 l-40 46"/>
+ </g>
+ <circle cx="58" cy="85" r="36" fill="#F5C84C"/>
+ <text x="58" y="150" font-size="15" fill="#D9E2F0" text-anchor="middle">সূর্য</text>
+ <circle id="rdEarth" cx="400" cy="85" r="26" fill="#3F7A9B"/>
+ <path d="M386 74 q10 6 20 0 M388 94 q12-6 24 2" stroke="#6FA06A" stroke-width="4" fill="none"/>
+ <text x="400" y="150" font-size="15" fill="#D9E2F0" text-anchor="middle">পৃথিবী</text>
+</svg>
+</div>
+<div class="pick"><button id="rdCon">পরিবহন দিয়ে পাঠাও</button><button id="rdConv">পরিচলন দিয়ে পাঠাও</button><button id="rdRad">বিকিরণ দিয়ে পাঠাও</button></div>
+<p class="say" id="rdSay">তিনটি পদ্ধতিই চেষ্টা করে দেখো, কোনটা মহাশূন্য পেরোতে পারে।</p>
+<p>সূর্য থেকে তাপ আসে বিকিরণের মাধ্যমে। যেখানে কোনো <button class="t" data-g="jormadhyom">জড় মাধ্যম</button> নেই, সেখানে তাপ বিকিরণের মাধ্যমে সঞ্চালিত হয়। উপরের শ্রেণিতে জানবে, আলো এক রকমের <button class="t" data-g="torongo">তরঙ্গ</button>, যা কোনো মাধ্যম ছাড়া এক স্থান থেকে অন্য স্থানে যেতে পারে। বিকিরণের সময় তাপ আলো বা <button class="t" data-g="bidyut">বিদ্যুৎচুম্বকীয়</button> তরঙ্গাকারে সঞ্চালিত হয়।</p>
+<p>আসলে মাধ্যম থাকুক বা না থাকুক, উত্তপ্ত বস্তু বিকিরণ পদ্ধতিতে তাপ নির্গত করে। মাধ্যম না থাকলে কেবল এই একটিমাত্র পথই খোলা থাকে।</p>
+<p>এবার তিনটি পদ্ধতি হাতে এসে গেছে। নিচের পাঁচটি ঘটনা ঠিক ঘরে বসাও।</p>
+<div class="sorter" id="methSort"></div>
+
+  <div class="chkbox"><b>যাচাই ৩</b><div id="cp3"></div></div>
+  </div>
+</section><section class="sec locked" id="s4">
+  <h2>অংশ ৪ · বিকিরক আর শোষক<small>যে ভালো ছাড়ে, সে ভালো শোষেও</small></h2>
+  <div class="lockmsg">যাচাই ৩ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="keyline">কোনো পদার্থ ভালো তাপ বিকিরক হলে সেটি ভালো তাপ শোষকও হয়।</p>
+<p>কোনো পদার্থ তাপ বিকিরণ করলে তাকে <button class="t" data-g="bikirok">বিকিরক</button> বলে। আবার কোনো পদার্থ তাপ শোষণ করলে তাকে বলে <button class="t" data-g="shoshok">শোষক</button>। কোনো পদার্থ তার তাপমাত্রার জন্য তাপ বিকিরণ বা শোষণ করলে তাকে <button class="t" data-g="tapiyo">তাপীয় বিকিরণ</button> বা তাপীয় শোষণ বলে।</p>
+<p>বিজ্ঞানীরা দেখেছেন যে, কোনো পদার্থ ভালো তাপ বিকিরক হলে সেটি ভালো তাপ শোষকও হয়। তা না হলে কী হতো? একটি বিকিরক ক্রমাগত বেশি পরিমাণ তাপ বিকিরণ করে ক্রমশ শীতল হতে থাকবে, আর একটি শোষক ক্রমাগত বেশি পরিমাণ তাপ শোষণ করে ক্রমশ উত্তপ্ত হতে থাকবে। এমন কিছু ঘটে না।</p>
+<p>সূর্যের মধ্যে হাইড্রোজেন গ্যাস হিলিয়াম গ্যাসে পরিণত হয়ে তাপ ও আলো উৎপন্ন করে। এই তাপ ও আলো তড়িৎ চুম্বকীয় তরঙ্গের মাধ্যমে <button class="t" data-g="mohashunno">মহাশূন্যের</button> মধ্য দিয়ে পৃথিবীতে আসে, আর পৃথিবীকে বসবাসযোগ্য তাপমাত্রায় উত্তপ্ত রাখে।</p>
+<p>দিনের বেলায় পৃথিবীর কোনো অংশ যে পরিমাণ তাপ শোষণ করে, তার থেকে কম তাপশক্তি বিকিরণ করে। ফলে দিনে পৃথিবীর ঐ অংশ উত্তপ্ত হয়ে যায়। রাতের বেলায় পৃথিবীর ঐ অংশ বেশি পরিমাণ তাপশক্তি বিকিরণ করে শীতল হয়।</p>
+<p>নিচে দিন আর রাত বদলে দেখো। বায়ুমণ্ডলের গ্যাসের বোতামটাও টিপে দেখো।</p>
+<div class="scene">
+<svg viewBox="0 0 460 206" role="img" aria-label="দিনে শোষণ আর রাতে বিকিরণ, বায়ুমণ্ডলের গ্যাসের বাধা">
+ <rect id="dnSky" width="460" height="206" fill="#BFE0F2"/>
+ <g id="dnStars" opacity="0" fill="#E7EEF8">
+  <circle cx="92" cy="30" r="2"/><circle cx="168" cy="54" r="2"/><circle cx="286" cy="26" r="2"/>
+  <circle cx="368" cy="50" r="2"/><circle cx="230" cy="44" r="2"/>
+ </g>
+ <circle id="dnSun" cx="78" cy="42" r="24" fill="#F5C84C"/>
+ <g id="dnGas" opacity="0">
+  <rect x="26" y="74" width="408" height="22" rx="11" fill="#9BB6C4" opacity=".65"/>
+  <text x="230" y="90" font-size="15" fill="#1E3A4A" text-anchor="middle">বায়ুমণ্ডলের গ্যাস</text>
+ </g>
+ <path d="M26 190 q204-58 408 0 L434 206 L26 206Z" fill="#7D9B72"/>
+ <g id="dnIn" stroke="#D98324" stroke-width="3.5" fill="none" stroke-linecap="round">
+  <path d="M120 44 l34 112 M148 150 l6 8 -10 2"/>
+  <path d="M190 40 l12 116 M196 150 l6 8 -11 0"/>
+ </g>
+ <g id="dnOut" stroke="#B23A2A" stroke-width="3.5" fill="none" stroke-linecap="round">
+  <path d="M300 156 l16-112 M310 52 l6-9 5 10"/>
+  <path d="M352 158 l34-104 M380 62 l7-8 3 11"/>
+ </g>
+ <g id="dnBack" opacity="0" stroke="#B23A2A" stroke-width="3.5" fill="none" stroke-linecap="round">
+  <path d="M326 96 l-14 58 M310 146 l3 10 -10 1"/>
+ </g>
+</svg>
+</div>
+<div class="pick"><button id="dnDay" class="on">দিন</button><button id="dnNight">রাত</button><button id="dnGasBtn">বায়ুমণ্ডলের গ্যাস: নেই</button></div>
+<div class="bars">
+ <div class="br7"><span>ভূপৃষ্ঠের তাপ</span><div class="bk"><i id="dnBar" style="width:48%"></i></div></div>
+</div>
+<p class="say" id="dnSay">দিন আর রাত বদলে তাপের দাগটা মিলিয়ে দেখো।</p>
+<p>বায়ুমণ্ডলের কিছু গ্যাস, যেমন কার্বনডাইঅক্সাইড, জলীয়বাষ্প, মিথেন, তাপ বিকিরণে বাধা প্রদান করে। সেজন্য পৃথিবীর বায়ুমণ্ডল আস্তে আস্তে উত্তপ্ত হচ্ছে। একে বলে <button class="t" data-g="ushnayon">বৈশ্বিক উষ্ণায়ন</button> বা গ্লোবাল ওয়ার্মিং।</p>
+
+  <div class="chkbox"><b>যাচাই ৪</b><div id="cp4"></div></div>
+  </div>
+</section>
+
+<style>
+.ordpick{display:flex;flex-wrap:wrap;gap:6px}
+.ordpick button{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 12px}
+.ordpick button:disabled{opacity:.35}
+.ordline{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:6px 10px;font-weight:700;color:var(--gd);margin-top:8px}
+.stim{background:#FFFDE7;border:2px solid #F9A825;border-radius:12px;padding:10px 14px;margin:12px 0}
+.res{border-radius:14px;padding:14px;margin:16px 0;border:2px solid var(--g);background:#fff}
+.res .score{font-size:40px;font-weight:700;color:var(--gd);line-height:1.1}
+.res h3{margin-top:14px}
+.res ul{margin:6px 0;padding-left:20px}
+.pv{display:grid;gap:6px}
+.pv div{background:#F3F6F3;border-radius:10px;padding:8px 10px;font-size:15px}
+.brk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.brk div{background:#F3F6F3;border-radius:10px;padding:6px 10px;font-size:14px}
+.brk b{display:block;font-size:18px;color:var(--gd)}
+</style>
+<section class="sec locked" id="s5">
+  <h2>চূড়ান্ত যাচাই<small>আগে মনে করে লেখো, তারপর সব ধরনের প্রশ্ন</small></h2>
+  <div class="lockmsg">যাচাই ৪ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>ধাপ ১ · বই না দেখে মনে করে লেখো</h3>
+    <p>পাতা ওপরের দিকে না গিয়ে এই পাঠ থেকে যা যা মনে আছে, সব লিখে ফেলো: তাপ সঞ্চালনের তিন পদ্ধতির নাম, প্রতিটির একটি করে উদাহরণ, আর বিকিরক ও শোষকের পার্থক্য। বই খুলে দেখে নেওয়ার চেয়ে এই চেষ্টাটা অনেক বেশি কাজে দেয়।</p>
+    <textarea id="frTxt" placeholder="যা মনে আছে লেখো…"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="frBtn">লেখা শেষ, মিলিয়ে দেখো</button></div>
+    <div id="frOut" class="hide">
+      <div class="chk" id="frList"><b>নিচের কোনগুলো তুমি লিখতে পেরেছ? সৎভাবে টিক দাও:</b></div>
+      <p class="lbl" id="frCount"></p>
+    </div>
+    <div id="finWrap" class="hide">
+      <h3>ধাপ ২ · মিশ্র প্রশ্ন</h3>
+      <p class="cpnote">এখানে প্রশ্নগুলো ইচ্ছা করে এলোমেলো করে সাজানো, যাতে প্রতিটি প্রশ্নে তোমাকে নিজেকেই বুঝতে হয় কোন ধারণা লাগবে।</p>
+      <div id="fin"></div>
+      <h3>ধাপ ৩ · সৃজনশীল প্রশ্ন</h3>
+      <div class="stim"><b>উদ্দীপক:</b> শীতের সকালে খাগড়াছড়ির এক চাকমা বাড়িতে উঠানে কাঠ জ্বেলে আগুন পোহানো হচ্ছে। ছোট্ট অর্পণ আগুনের পাশে বসে আছে, তবু হাতটা আগুনের উপরে তুলতেই অনেক বেশি গরম লাগল। ভিতরে চুলায় অ্যালুমিনিয়ামের হাঁড়িতে পানি ফুটছে, মা কাঠের নাড়ানি দিয়ে নাড়ছেন। দুপুরে রোদ উঠলে উঠানের মাটি তেতে যায়, রাতে আবার ঠান্ডা হয়ে যায়।</div>
+      <div id="cq"></div>
+      <div id="finRes"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sum li{margin:4px 0}
+.fc{border-radius:14px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:19px;font-weight:700;border:2px solid var(--g);background:var(--gs);color:var(--gd);cursor:pointer;width:100%}
+.fc.back{background:var(--g);color:#fff}
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sched div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:14px}
+.sched b{display:block;font-size:16px;color:var(--gd)}
+.sched .due{border-color:var(--org);background:var(--orgs)}
+.sched .done{border-color:var(--g);background:#C8E6C9}
+</style>
+<section class="sec locked" id="s6">
+  <h2>মনে রাখো · আর কিছুদিন পর আবার যাচাই<small>সারসংক্ষেপ, ফ্ল্যাশকার্ড ও রিভিউ</small></h2>
+  <div class="lockmsg">চূড়ান্ত যাচাই শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>মনে রাখো</h3>
+    <ul class="sum" id="sumList"></ul>
+
+    <h3>ফ্ল্যাশকার্ড</h3>
+    <p class="cpnote">কার্ডের প্রশ্নটা পড়ে আগে মুখে বা খাতায় উত্তর বলো, তারপর কার্ডে চাপ দিয়ে উল্টাও। না পারলে "পারিনি" চাপলে কার্ডটা আবার পরে আসবে।</p>
+    <button class="fc" id="fc"></button>
+    <div class="row" style="margin-top:8px;justify-content:space-between"><span class="lbl" id="fcLeft"></span><span class="row"><button class="btn alt" id="fcNo">পারিনি</button><button class="btn" id="fcYes">পেরেছি</button></span></div>
+
+    <h3>কিছুদিন পর আবার যাচাই</h3>
+    <p>আজ যা শিখলে, কয়েক দিনের মধ্যে তার অনেকটা ভুলে যাওয়াই স্বাভাবিক। কিন্তু ঠিক ভুলে যাওয়ার মুখে আবার মনে করলে স্মৃতি অনেক পাকা হয়। নিচের দিনগুলোয় ফিরে এসে রিভিউ দাও।</p>
+    <div class="sched" id="sched"></div>
+    <div class="row"><button class="btn" id="revBtn">এখন রিভিউ দাও</button></div>
+    <div id="rev"></div>
+    <div id="revRes"></div>
+  </div>
+</section>
+
+</div></main>
+
+<style>
+#pop{position:absolute;z-index:50;width:min(340px,calc(100vw - 16px));background:#fff;border:2px solid var(--g);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 14px 14px;font-size:15.5px;line-height:1.7}
+#pop.sheet{position:fixed;left:0;right:0;bottom:0;top:auto!important;width:auto;max-height:62vh;overflow-y:auto;border-radius:16px 16px 0 0;border-width:2px 0 0}
+#pop .pt{font-size:19px;font-weight:700;color:var(--gd);padding-right:36px;line-height:1.35}
+#pop .ps{font-size:13px;color:var(--mut);margin-bottom:6px}
+#pop .pd p{margin:6px 0}
+#pop .px{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:var(--gs);color:var(--gd);font-size:22px;line-height:1}
+#pop svg{width:100%;height:auto;max-height:120px;margin:6px 0}
+</style>
+<div id="pop" role="dialog" aria-live="polite" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const bn=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='montola-c7-sci-ch9-p4-v1';
+let S={step:0,pre:{},res:{},fin:[],done:null,rev:[]};
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const MON=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const addD=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return bn(d)+' '+MON[m-1]};
+
+/* ================= glossary ================= */
+const G={
+sonchalon:['তাপ সঞ্চালন','Heat transfer','তাপের এক স্থান থেকে আরেক স্থানে যাওয়া।<p>তাপ বেশি তাপমাত্রার স্থান থেকে কম তাপমাত্রার স্থানে যায়। এটা তিন ভাবে হয়: পরিবহন, পরিচলন আর বিকিরণ।</p>'],
+poribohon:['পরিবহন','Conduction','কণারা জায়গা না বদলে, কেবল কেঁপে তাপ এগিয়ে দেয়।<p>কঠিন পদার্থে তাপ এভাবেই সঞ্চালিত হয়।</p>'],
+porichalon:['পরিচলন','Convection','কণারা নিজেরাই স্থান বদলে তাপ বয়ে নিয়ে যায়।<p>তরল ও বায়বীয় পদার্থে তাপ এ প্রক্রিয়ায় সঞ্চালিত হয়।</p>'],
+bikiron:['বিকিরণ','Radiation','মাধ্যম ছাড়াই তরঙ্গাকারে তাপের ছড়িয়ে পড়া।<p>যেখানে কোনো জড় মাধ্যম নেই, সেখানে তাপ বিকিরণের মাধ্যমেই সঞ্চালিত হয়।</p>'],
+kona:['কণা','Particle','পদার্থের ক্ষুদ্রতম অংশগুলো।<p>কঠিন পদার্থের কণারা নিজেদের স্থান পরিবর্তন করতে পারে না, কেবল কাঁপতে পারে।</p>'],
+kompon:['কম্পন','Vibration','এক জায়গায় থেকে কাঁপতে থাকা।<p>গরম অংশের দ্রুত কম্পমান কণা পাশের ঠান্ডা কণাকে কাঁপিয়ে তোলে, তাতেই তাপ এগোয়।</p>'],
+dhatu:['ধাতব পদার্থ','Metal','লোহা, তামা, পিতল, অ্যালুমিনিয়াম, দস্তার মতো পদার্থ।<p>এগুলো দ্রুত তাপ পরিবহন করে। রান্নার হাঁড়ি সেজন্য ধাতুর তৈরি হয়।</p>'],
+odhatu:['অধাতু','Non-metal','কাঠ, সুতি কাপড়, মাটির মতো পদার্থ।<p>এগুলো তাপ পরিবহন করে খুবই কম। গরম হাঁড়ি ধরতে কাপড় কাজে লাগে সেজন্যই।</p>'],
+jormadhyom:['জড় মাধ্যম','Material medium','তাপ বইবার জন্য মাঝখানে থাকা পদার্থ।<p>সূর্য আর পৃথিবীর মাঝে এমন কোনো মাধ্যম নেই, তাই সেখানে কেবল বিকিরণই চলে।</p>'],
+torongo:['তরঙ্গ','Wave','যা মাধ্যম ছাড়াই এক স্থান থেকে অন্য স্থানে যেতে পারে।<p>আলো এক রকমের তরঙ্গ। উপরের শ্রেণিতে এ নিয়ে আরও জানবে।</p>'],
+bidyut:['বিদ্যুৎচুম্বকীয়','Electromagnetic','আলোর মতো যে তরঙ্গে তাপ বিকিরিত হয়।<p>বিকিরণের সময় তাপ আলো বা বিদ্যুৎচুম্বকীয় তরঙ্গাকারে সঞ্চালিত হয়।</p>'],
+bikirok:['বিকিরক','Radiator','যে পদার্থ তাপ বিকিরণ করে।<p>ভালো বিকিরক ভালো শোষকও হয়।</p>'],
+shoshok:['শোষক','Absorber','যে পদার্থ তাপ শোষণ করে।<p>বিকিরক আর শোষক, দুটো গুণ একসাথেই চলে।</p>'],
+tapiyo:['তাপীয় বিকিরণ','Thermal radiation','তাপমাত্রার কারণে কোনো পদার্থের তাপ বিকিরণ বা শোষণ।<p>বস্তুটা উত্তপ্ত হলেই সেটা তাপ নির্গত করতে থাকে।</p>'],
+mohashunno:['মহাশূন্য','Space','পৃথিবীর বায়ুমণ্ডলের বাইরের ফাঁকা জায়গা।<p>সূর্যের তাপ ও আলো তড়িৎ চুম্বকীয় তরঙ্গের মাধ্যমে মহাশূন্যের মধ্য দিয়ে পৃথিবীতে আসে।</p>'],
+ushnayon:['বৈশ্বিক উষ্ণায়ন','Global warming','পৃথিবীর বায়ুমণ্ডল আস্তে আস্তে উত্তপ্ত হয়ে যাওয়া।<p>কার্বনডাইঅক্সাইড, জলীয়বাষ্প, মিথেনের মতো গ্যাস তাপ বিকিরণে বাধা দেয় বলে এটা ঘটছে।</p>']
+};
+const pop=$('#pop');let popFor=null,popT=null;
+const hoverOK=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function openPop(el){
+  const g=G[el.dataset.g];if(!g)return;
+  if(popFor)popFor.classList.remove('on');
+  popFor=el;el.classList.add('on');el.setAttribute('aria-expanded','true');
+  pop.innerHTML=`<button class="px" aria-label="বন্ধ করো">×</button><div class="pt">${g[0]}</div>${g[1]?`<div class="ps">${g[1]}</div>`:''}<div class="pd">${g[2]}</div>`;
+  pop.hidden=false;
+  if(innerWidth<700){pop.className='sheet';pop.style.left='';pop.style.top=''}
+  else{pop.className='';const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+    let x=r.left+scrollX;x=Math.max(8+scrollX,Math.min(x,scrollX+innerWidth-w-12));
+    let y=r.bottom+scrollY+8;if(r.bottom+h+16>innerHeight&&r.top>h+16)y=r.top+scrollY-h-8;
+    pop.style.left=x+'px';pop.style.top=y+'px'}
+}
+function closePop(){pop.hidden=true;if(popFor){popFor.classList.remove('on');popFor.setAttribute('aria-expanded','false')}popFor=null}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.t[data-g]');
+  if(t){e.preventDefault();if(popFor===t&&!pop.hidden)closePop();else openPop(t);return}
+  if(e.target.closest('.px')||!e.target.closest('#pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+if(hoverOK){
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('.t[data-g]');if(t){clearTimeout(popT);if(popFor!==t)openPop(t)}else if(e.target.closest('#pop'))clearTimeout(popT)});
+  document.addEventListener('mouseout',e=>{if(e.target.closest('.t[data-g]')||e.target.closest('#pop')){clearTimeout(popT);popT=setTimeout(()=>{if(!pop.matches(':hover'))closePop()},300)}});
+}
+document.querySelectorAll('.t[data-g]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.type='button'});
+
+/* ================= item banks =================
+ types: mcq (o[0] correct) · tf (v, r[0] correct reason) · num (a, tol, u, h, sol) · open (model, pts) · err (l, bad, ex) · fill (rows: [left,[opts... first correct]], ex) */
+const SEC={s1:'অংশ ১ · তাপ পরিবহন',s2:'অংশ ২ · তাপ পরিচলন',s3:'অংশ ৩ · তাপ বিকিরণ',s4:'অংশ ৪ · বিকিরক আর শোষক'};
+const PRE=[
+{id:'p1',q:'গরম তরকারিতে রাখা স্টিলের চামচের হাতলটাও গরম হয়ে যায়। তাপ হাতলে পৌঁছাল কীভাবে?',
+ o:[['চামচের কণারা জায়গায় থেকেই একে অন্যকে তাপ দিয়েছে'],
+    ['চামচের কণারা তরকারি থেকে ধীরে ধীরে হাতল পর্যন্ত উঠে গেছে'],
+    ['চামচের চারপাশের বাতাস তাপটা বয়ে এনেছে'],
+    ['চামচ নিজেই তাপ তৈরি করেছে']]},
+{id:'p2',q:'চুলার আগুন থাকে নিচে, তবু পাত্রের উপরের পানিও গরম হয়। কেন?',
+ o:[['গরম পানিকণা উপরে ওঠে, উপরের ঠান্ডা কণা নিচে নামে'],
+    ['পানি তাপ পরিবহন করে খুব দ্রুত'],
+    ['পাত্রের ধাতুটা তাপকে নিচ থেকে উপরের দিকে ঠেলে তুলে দেয়'],
+    ['উপরের বাতাস পানিকে গরম করে দেয়']]},
+{id:'p3',q:'সূর্য আর পৃথিবীর মাঝখানে প্রায় সবটুকুই ফাঁকা। তাহলে সূর্যের তাপ আসে কীভাবে?',
+ o:[['বিকিরণে, কোনো মাধ্যম ছাড়াই'],['পরিবহনে'],['পরিচলনে'],['সূর্যের তাপ আসলে পৃথিবী পর্যন্ত পৌঁছায় না']]}
+];
+const CP1=[
+{id:'c11',t:'s1',q:'তাপ পরিবহনের সময় কঠিন পদার্থের কণাগুলো কী করে?',
+ o:[['নিজেদের জায়গায় থেকে কাঁপে'],
+    ['তাপ নিয়ে ঠান্ডা প্রান্তের দিকে চলে যায়','পরিচলনে তা হয়। পরিবহনে কণারা জায়গা ছাড়ে না।'],
+    ['গলে গিয়ে তরল হয়ে যায়','গলার কথা আসছে না।'],
+    ['একেবারে স্থির হয়ে থাকে','স্থির নয়। গরম হলে কম্পন বেড়ে যায়।']],
+ ex:'কণারা স্থান পরিবর্তন না করেই তাপকে গরম প্রান্ত থেকে ঠান্ডা প্রান্তে নিয়ে যায়।'},
+{id:'c12',t:'s1',q:'গরম হাঁড়ি ধরতে কাপড়ের টুকরা ব্যবহার করা হয় কেন?',
+ o:[['সুতি কাপড় তাপ পরিবহন করে খুবই কম'],
+    ['কাপড় তাপটা দ্রুত বাইরে বের করে দেয়','উলটো। কাপড় তাপকে হাত পর্যন্ত পৌঁছাতেই দেয় না।'],
+    ['কাপড় হাঁড়িটাকে ঠান্ডা করে ফেলে','হাঁড়ি ঠান্ডা হয় না, হাতটা বাঁচে।'],
+    ['কাপড় ধাতুর চেয়ে শক্ত','শক্তির কথা নয়, তাপ পরিবহনের কথা।']],
+ ex:'কাঠ, সুতি কাপড়, মাটির মতো অধাতু তাপ পরিবহন করে খুবই কম।'},
+{id:'c13',t:'s1',type:'tf',s:'তাপ কম তাপমাত্রার স্থান থেকে বেশি তাপমাত্রার স্থানে যায়।',v:false,
+ r:[['উলটো। তাপ যায় বেশি তাপমাত্রার দিক থেকে কমের দিকে'],
+    ['তাপ দুই দিকেই সমানভাবে যায়','সমান হলে চামচের হাতল গরম হতো না।'],
+    ['তাপ কেবল ধাতুতেই চলাচল করতে পারে','অধাতুতেও চলে, কেবল অনেক কম।']],
+ ex:'গরম তরকারি থেকে ঠান্ডা হাতলের দিকেই তাপ গিয়েছিল।'}
+];
+const CP2=[
+{id:'c21',t:'s2',q:'তাপ পরিচলন কোন অবস্থার পদার্থে ঘটে?',
+ o:[['তরল ও বায়বীয়'],
+    ['কেবল কঠিন পদার্থে','কঠিনের কণারা জায়গা বদলাতে পারে না। সেখানে ঘটে পরিবহন।'],
+    ['কেবল ধাতব পদার্থে','ধাতু কঠিন, সেখানে পরিবহন ঘটে।'],
+    ['মাধ্যমহীন ফাঁকা জায়গায়','ফাঁকা জায়গায় কেবল বিকিরণ চলে।']],
+ ex:'কণারা নিজেরা স্থান বদলাতে পারে বলেই তরল আর বায়বীয়তে পরিচলন ঘটে।'},
+{id:'c22',t:'s2',q:'চুলায় বসানো পাত্রে পানির কণাগুলো কোন পথে চলে?',
+ o:[['গরম কণা উপরে ওঠে, ঠান্ডা কণা নিচে নামে'],
+    ['গরম কণা নিচে নেমে যায়, ঠান্ডা কণা উপরে উঠে আসে','তাপ পেয়ে কণা শক্তি অর্জন করে উপরে ওঠে।'],
+    ['সব কণা একসাথে উপরে উঠে যায়','তাহলে নিচটা ফাঁকা পড়ে থাকত।'],
+    ['কণারা একদমই নড়াচড়া করে না','না নড়লে সেটা পরিবহন হতো, পরিচলন নয়।']],
+ ex:'এভাবে পর্যায়ক্রমে সকল কণা তাপ গ্রহণ করে উত্তপ্ত হয়।'},
+{id:'c23',t:'s2',q:'আগুনের পাশের চেয়ে আগুনের ঠিক উপরে হাত নিলে বেশি তাপ লাগে কেন?',
+ o:[['উত্তপ্ত বায়ুর কণা পরিচলনে উপরের দিকে ওঠে'],
+    ['উপরের দিকে আগুনের শিখা বেশি লম্বা হয়','শিখার মাপের কথা নয়, কণার চলাচলের কথা।'],
+    ['উপরের বাতাসে অক্সিজেন বেশি থাকে','অক্সিজেনের কথা আসছে না।'],
+    ['হাতের তালু উপর থেকে বেশি তাপ টানে','হাতের দিকের কথা নয়।']],
+ ex:'উত্তপ্ত কণারা পাশে আসে না, সোজা উপরে ওঠে।'}
+];
+const CP3=[
+{id:'c31',t:'s3',q:'যেখানে কোনো জড় মাধ্যম নেই, সেখানে তাপ সঞ্চালিত হয় কীভাবে?',
+ o:[['বিকিরণে'],
+    ['পরিবহনে','পরিবহনের জন্য কণা দরকার, কণা একে অন্যকে কাঁপিয়ে দেয়।'],
+    ['পরিচলনে','পরিচলনের জন্যও কণা দরকার, কণারাই তাপ বয়ে নেয়।'],
+    ['কোনোভাবেই সম্ভব নয়','সূর্যের তাপ তো পৌঁছাচ্ছেই।']],
+ ex:'সূর্য আর পৃথিবীর মাঝখানটা ফাঁকা, তবু তাপ আসছে।'},
+{id:'c32',t:'s3',type:'tf',s:'বিকিরণের সময় তাপ আলো বা বিদ্যুৎচুম্বকীয় তরঙ্গাকারে সঞ্চালিত হয়।',v:true,
+ r:[['তরঙ্গ কোনো মাধ্যম ছাড়াই এক স্থান থেকে অন্য স্থানে যেতে পারে'],
+    ['তাপ ছোট ছোট কণার আকারে ছুটে আসে','কণার কথা বইয়ে নেই, তরঙ্গের কথা আছে।'],
+    ['তাপ বাতাসের স্রোতে ভেসে আসে','বাতাস থাকলে সেটা পরিচলন হতো।']],
+ ex:'আলো নিজেই এক রকমের তরঙ্গ।'},
+{id:'c33',t:'s3',q:'মাঝখানে মাধ্যম থাকলে উত্তপ্ত বস্তু কি বিকিরণ করে?',
+ o:[['করে, মাধ্যম থাকুক বা না থাকুক'],
+    ['করে না, মাধ্যম থাকলে কেবল পরিবহন চলে','বইয়ে বলা আছে, মাধ্যম থাকুক বা না থাকুক বিকিরণ চলে।'],
+    ['কেবল মহাশূন্যেই করে','মহাশূন্যেই কেবল নয়।'],
+    ['কেবল রাতের বেলায় করে','দিনেও করে, তবে তখন শোষণটা বেশি।']],
+ ex:'মাধ্যম না থাকলে কেবল এই একটা পথই খোলা থাকে।'}
+];
+const CP4=[
+{id:'c41',t:'s4',q:'ভালো তাপ বিকিরক সম্পর্কে বিজ্ঞানীরা কী দেখেছেন?',
+ o:[['সেটি ভালো তাপ শোষকও হয়'],
+    ['সেটি খারাপ তাপ শোষক হয়','তা হলে বিকিরকটা ক্রমশ শীতল হতেই থাকত।'],
+    ['বিকিরণ আর শোষণের মধ্যে কোনো সম্পর্ক নেই','সম্পর্ক আছে, দুটো গুণ একসাথেই চলে।'],
+    ['সেটি কেবল দিনের বেলায় শোষক হয়','দিন আর রাতের হিসাব আলাদা কথা।']],
+ ex:'তা না হলে একটা শোষক ক্রমাগত শোষণ করে ক্রমশ উত্তপ্ত হতেই থাকত।'},
+{id:'c42',t:'s4',q:'দিনের বেলায় পৃথিবীর কোনো অংশ উত্তপ্ত হয়ে যায় কেন?',
+ o:[['যতটা তাপ শোষণ করে, বিকিরণ করে তার চেয়ে কম'],
+    ['ঐ সময়ে বিকিরণ একেবারে বন্ধ থাকে','বন্ধ নয়, কেবল শোষণের চেয়ে কম।'],
+    ['শোষণ বন্ধ থাকে, কেবল বিকিরণ চলে','ওটা রাতের কথা, আর ফলটাও উলটো।'],
+    ['সূর্য দিনে পৃথিবীর কাছে চলে আসে','দূরত্বের কথা বইয়ে নেই।']],
+ ex:'রাতে উলটোটা ঘটে, বেশি বিকিরণ করে অংশটা শীতল হয়।'},
+{id:'c43',t:'s4',q:'কার্বনডাইঅক্সাইড, জলীয়বাষ্প আর মিথেন কী করছে?',
+ o:[['তাপ বিকিরণে বাধা দিচ্ছে, বায়ুমণ্ডল উত্তপ্ত হচ্ছে'],
+    ['তাপ শোষণে বাধা দিচ্ছে, পৃথিবী শীতল হচ্ছে','উলটো। বাধাটা বিকিরণে, ফলটা উষ্ণায়ন।'],
+    ['সূর্যের আলো পুরোপুরি আটকে দিচ্ছে','পুরোপুরি আটকালে দিনের আলোই থাকত না।'],
+    ['বায়ুচাপ বাড়িয়ে দিচ্ছে','চাপের কথা এখানে আসছে না।']],
+ ex:'একেই বলে বৈশ্বিক উষ্ণায়ন বা গ্লোবাল ওয়ার্মিং।'}
+];
+const FIN=[
+{id:'f1',type:'err',q:'চারটি বাক্যের একটিতে ভুল আছে, কোনটি?',
+ l:['তাপ পরিবহনে কঠিন পদার্থের কণারা নিজেদের জায়গায় থেকে কাঁপে।',
+    'তাপ পরিচলনে কণারা নিজেরাই স্থান পরিবর্তন করে তাপ বয়ে নিয়ে যায়।',
+    'তাপ বিকিরণের জন্য একটা জড় মাধ্যম অবশ্যই লাগে।',
+    'ভালো তাপ বিকিরক ভালো তাপ শোষকও হয়।'],
+ bad:2,
+ ex:'বিকিরণেই একমাত্র মাধ্যম লাগে না। সূর্যের তাপ সেভাবেই আসে।'},
+{id:'f2',type:'match',q:'বাম পাশের ঘটনার সাথে ডান পাশের কারণ মিল করো।',
+ pairs:[['চামচের হাতল গরম হওয়া','পরিবহন'],
+        ['পাত্রের পুরো পানি গরম হওয়া','পরিচলন'],
+        ['সূর্যের তাপ পৃথিবীতে আসা','বিকিরণ'],
+        ['কাঠের নাড়ানি হাতে সহ্য হওয়া','অধাতুর কম পরিবহন']],
+ ex:'চারটি ঘটনার পিছনে তিনটি পদ্ধতি। কোথায় কণা কাঁপে, কোথায় কণা চলে, কোথায় কণাই নেই।'},
+{id:'f3',type:'blank',q:'সূর্যের মধ্যে হাইড্রোজেন গ্যাস ___ গ্যাসে পরিণত হয়ে তাপ ও আলো উৎপন্ন করে।',
+ bank:['হিলিয়াম','মিথেন','অক্সিজেন','নাইট্রোজেন'],
+ ex:'সেই তাপ ও আলোই তড়িৎ চুম্বকীয় তরঙ্গের মাধ্যমে মহাশূন্য পেরিয়ে আসে।'},
+{id:'f4',type:'tf',s:'রাতের বেলায় পৃথিবীর কোনো অংশ যতটা তাপ বিকিরণ করে, শোষণ করে তার চেয়েও বেশি।',v:false,
+ r:[['রাতে বিকিরণই বেশি হয়, সেজন্য ঐ অংশ শীতল হয়'],
+    ['রাতে শোষণ আর বিকিরণ সমান সমান থাকে','সমান হলে রাতে ঠান্ডা পড়ত না।'],
+    ['রাতে বিকিরণ একেবারে বন্ধ হয়ে যায়','বন্ধ নয়, রাতেই বরং বেশি।']],
+ ex:'দিনে শোষণ বেশি, রাতে বিকিরণ বেশি।'}
+];
+const CQ=[
+{id:'q1',type:'open',q:'অর্পণ প্রথমে আগুনের পাশে হাত পাতল, তারপর সাবধানে আগুনের ঠিক উপরে নিল। দুই জায়গায় তাপ এক রকম লাগল না কেন? আর হাঁড়িটা অ্যালুমিনিয়ামের অথচ নাড়ানিটা কাঠের, এর কারণ কী?',
+ model:'আগুনের ঠিক উপরে বেশি তাপ লাগে। কারণ পরিচলন পদ্ধতিতে উত্তপ্ত বায়ুর কণাগুলো শক্তি অর্জন করে সোজা উপরের দিকে উঠে যায়, পাশে আসে না। হাত উপরে নিলে সেই উত্তপ্ত কণার পথেই পড়ে, তাই তাপ বেশি লাগে। হাঁড়ি অ্যালুমিনিয়ামের, কারণ ধাতব পদার্থ দ্রুত তাপ পরিবহন করে, চুলার তাপ সহজেই ভিতরের রান্নায় পৌঁছায়। নাড়ানিটা কাঠের, কারণ কাঠ অধাতু, তাপ পরিবহন করে খুবই কম। সেজন্য নাড়ানির হাতল গরম হয় না, হাতে ধরে রাখা যায়।',
+ pts:['আগুনের উপরে বেশি তাপ লাগে, এটা লিখেছি',
+      'পরিচলনে উত্তপ্ত বায়ুর কণা উপরের দিকে ওঠে, পাশে আসে না, এটা লিখেছি',
+      'ধাতু দ্রুত তাপ পরিবহন করে বলে হাঁড়ি ধাতুর, এটা লিখেছি',
+      'কাঠ অধাতু, তাপ পরিবহন করে খুবই কম, তাই নাড়ানি কাঠের, এটা লিখেছি']},
+{id:'q2',type:'open',q:'উঠানের মাটি দুপুরে তেতে ছিল, ভোরে আবার ঠান্ডা। শোষণ আর বিকিরণের হিসাব দিয়ে দিন-রাতের এই পার্থক্যটা ব্যাখ্যা করো। বায়ুমণ্ডলের কিছু গ্যাস এই হিসাবে কী বদল আনছে?',
+ model:'দিনের বেলায় উঠানের মাটি সূর্য থেকে যে পরিমাণ তাপ শোষণ করে, তার থেকে কম তাপশক্তি বিকিরণ করে। শোষণ বেশি, বিকিরণ কম, তাই মাটি উত্তপ্ত হয়ে যায়। রাতের বেলায় সূর্য নেই, শোষণ প্রায় বন্ধ। তখন মাটি বেশি পরিমাণ তাপশক্তি বিকিরণ করে, তাই ভোরবেলা ঠান্ডা লাগে। বায়ুমণ্ডলের কার্বনডাইঅক্সাইড, জলীয়বাষ্প ও মিথেনের মতো কিছু গ্যাস তাপ বিকিরণে বাধা দেয়। বাধা পাওয়ায় বিকিরিত তাপের একটা অংশ বেরিয়ে যেতে পারে না। সেজন্য পৃথিবীর বায়ুমণ্ডল আস্তে আস্তে উত্তপ্ত হচ্ছে, একেই বলে বৈশ্বিক উষ্ণায়ন।',
+ pts:['দিনে শোষণ বেশি, বিকিরণ কম, তাই উত্তপ্ত হয়, এটা লিখেছি',
+      'রাতে বেশি তাপশক্তি বিকিরণ করে শীতল হয়, এটা লিখেছি',
+      'কার্বনডাইঅক্সাইড, জলীয়বাষ্প, মিথেন তাপ বিকিরণে বাধা দেয়, এটা লিখেছি',
+      'এতে বায়ুমণ্ডল উত্তপ্ত হচ্ছে, একে বৈশ্বিক উষ্ণায়ন বলে, এটা লিখেছি']}
+];
+const ALL=[...CP1,...CP2,...CP3,...CP4,...FIN,...CQ];
+const IT={};ALL.forEach(q=>IT[q.id]=q);
+
+/* ================= progress & gating ================= */
+const NAMES=['অনুমান','অংশ ১','অংশ ২','অংশ ৩','অংশ ৪','চূড়ান্ত','রিভিউ'];
+$('#steps').innerHTML=NAMES.map(()=>'<i></i>').join('');
+function paint(){
+  [...$('#steps').children].forEach((el,i)=>el.className=i<S.step?'on':i===S.step?'now':'');
+  $('#barTxt').textContent=bn(Math.min(S.step+1,7))+'/৭ · '+NAMES[Math.min(S.step,6)];
+  for(let i=0;i<=6;i++)document.getElementById('s'+i).classList.toggle('locked',i>S.step);
+}
+function advance(to,scroll){
+  if(S.step<to){S.step=to;save();paint();
+    if(scroll){const el=document.getElementById('s'+to);setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),350)}}
+}
+paint();
+
+/* ================= pretest ================= */
+(function(){
+  const el=$('#pre');let fired=false;
+  el.innerHTML=PRE.map((q,i)=>`<div class="q" data-id="${q.id}"><p class="qs"><b>${bn(i+1)}.</b> ${q.q}</p><div class="opts">${shuf(q.o.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op${S.pre[q.id]===o.k?' sel':''}" data-k="${o.k}">${o.t}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+  el.onclick=ev=>{const op=ev.target.closest('.op');if(!op)return;const c=op.closest('.q');
+    c.querySelectorAll('.op').forEach(b=>b.classList.remove('sel'));op.classList.add('sel');S.pre[c.dataset.id]=+op.dataset.k;save();
+    const f=c.querySelector('.fb');f.className='fb neu';f.textContent='অনুমান জমা হয়েছে। চাইলে বদলাতে পারো।';
+    if(!fired&&PRE.every(p=>S.pre[p.id]!==undefined)){fired=true;advance(1,true)}};
+})();
+/* ================= assessment engine ================= */
+const CONF=[['sure','নিশ্চিত'],['mid','মোটামুটি'],['guess','আন্দাজে']];
+const confH=()=>`<div class="conf">তুমি কতটা নিশ্চিত? ${CONF.map(c=>`<button class="cf" data-c="${c[0]}">${c[1]}</button>`).join('')}</div><button class="btn sub" disabled>জমা দাও</button>`;
+const opsH=(arr,cls)=>shuf(arr.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op ${cls}" data-k="${o.k}">${o.t}</button>`).join('');
+function cardH(it,i,start){
+  const T=it.type||'mcq',n=it.lab||bn(i+start)+'.';
+  let h=`<div class="q" data-id="${it.id}" data-type="${T}"><p class="qs"><b>${n}</b> `;
+  if(T==='mcq')h+=`${it.q}</p><div class="opts">${opsH(it.o,'mo')}</div>${confH()}`;
+  else if(T==='tf')h+=`<span class="tag tf">সত্য/মিথ্যা</span> "${it.s}"</p><div class="tfrow"><button class="op tfv" data-v="1">সত্য</button><button class="op tfv" data-v="0">মিথ্যা</button></div><div class="t2"><p class="lbl">কেন? সবচেয়ে ভালো কারণটি বাছো:</p><div class="opts">${opsH(it.r,'rs')}</div></div>${confH()}`;
+  else if(T==='num')h+=`<span class="tag nm">গণিত</span> ${it.q}</p><div class="row"><input class="ni" inputmode="decimal" autocomplete="off" aria-label="উত্তর"><span>${it.u||''}</span><button class="btn nsub">যাচাই করো</button></div>`;
+  else if(T==='open')h+=`<span class="tag op">ভেবে লেখো</span> ${it.q}</p><textarea class="ot" placeholder="নিজের ভাষায় লেখো…"></textarea><div class="row" style="margin-top:6px"><button class="btn osub">জমা দাও ও মিলিয়ে দেখো</button></div>`;
+  else if(T==='err')h+=`<span class="tag er">ভুল ধরো</span> ${it.q}</p><div class="opts">${it.l.map((t,k)=>`<button class="op el" data-k="${k}">${bn(k+1)}) ${t}</button>`).join('')}</div>`;
+  else if(T==='blank')h+=`<span class="tag bl">শূন্যস্থান</span> ${it.q.replace('___','<span class="slot">\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0</span>')}</p><div class="bank">${shuf(it.bank.map((w,k)=>({w,k}))).map(x=>`<button class="op bw" data-k="${x.k}">${x.w}</button>`).join('')}</div>`;
+  else if(T==='match')h+=`<span class="tag mt">মিল করো</span> ${it.q}</p><p class="mhint">বাঁ পাশের একটা চাপো, তারপর ডান পাশের মিলটা চাপো।</p><div class="mt2"><div class="mcol">${it.pairs.map((p,k)=>`<button class="op ml" data-k="${k}">${p[0]}</button>`).join('')}</div><div class="mcol">${(()=>{let r,n=0;do{r=shuf(it.pairs.map((p,k)=>({t:p[1],k})))}while(++n<20&&r.every((x,i)=>x.k===i));return r})().map(x=>`<button class="op mr" data-k="${x.k}">${x.t}</button>`).join('')}</div></div>`;
+  else if(T==='fill')h+=`<span class="tag fl">ফ্লোচার্ট পূরণ</span> ${it.q}</p><div class="fflow">${it.rows.map((r,k)=>`<div class="frow"><div class="fn">${r[0]}</div><span class="far">→</span><select class="fs" data-k="${k}" aria-label="সিদ্ধান্ত বাছো"><option value="">বেছে নাও</option>${shuf(r[1].map((o,j)=>({o,j}))).map(x=>`<option value="${x.j}">${x.o}</option>`).join('')}</select></div>`).join('')}</div><button class="btn fsub">যাচাই করো</button>`;
+  return h+`<div class="fb"></div></div>`;
+}
+const parseNum=s=>{s=String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[,\s%]/g,'').replace(/^\+/,'').replace(/[−–]/g,'-');return s===''?NaN:Number(s)};
+function block(el,items,mode,onDone,start){
+  start=start||1;let fired=false;
+  el.innerHTML=items.map((it,i)=>cardH(it,i,start)).join('');
+  const results=()=>[...el.querySelectorAll('.q')].map(c=>({id:c.dataset.id,type:c.dataset.type,ok:c.dataset.ok===''?null:c.dataset.ok==='1',c:c.dataset.conf}));
+  const check=()=>{if(fired)return;if([...el.querySelectorAll('.q')].every(c=>c.dataset.done)){fired=true;onDone&&onDone(results())}};
+  const finish=(c,ok)=>{c.dataset.done=1;c.dataset.ok=ok===null?'':(ok?'1':'0');c.querySelectorAll('.op,.cf,.sub,.nsub,.osub,.fsub,.ni,.ot,.fs').forEach(x=>x.disabled=true);const s=c.querySelector('.sub');if(s)s.classList.add('hide');check()};
+  const rec=(c,it,ok)=>{c.dataset.conf=(c.querySelector('.cf.sel')||{dataset:{}}).dataset.c||'mid';const cf=c.querySelector('.conf');if(cf)cf.classList.add('hide');if(mode!=='rev'){S.res[it.id]={ok,c:c.dataset.conf};save()}};
+  const sureNote=c=>c.dataset.conf==='sure'?'<br><i>তুমি নিশ্চিত ছিলে, তবু ভুল। এটা একটা ভুল ধারণা হতে পারে। মন দিয়ে ব্যাখ্যাটা পড়ো।</i>':'';
+  const ready=c=>{const s=c.querySelector('.sub');if(!s)return;const T=c.dataset.type;const pick=T==='mcq'?c.querySelector('.mo.sel'):(c.querySelector('.tfv.sel')&&c.querySelector('.rs.sel'));s.disabled=!(pick&&(c.dataset.tries||c.querySelector('.cf.sel')))};
+  el.onclick=ev=>{
+    if(ev.target.closest('.t[data-g]'))return;
+    const c=ev.target.closest('.q');if(!c||c.dataset.done)return;
+    const it=IT[c.dataset.id],T=c.dataset.type,tg=ev.target,fb=c.querySelector('.fb');
+    if(T==='mcq'||T==='tf'){
+      const op=tg.closest('.op'),cf=tg.closest('.cf'),sb=tg.closest('.sub');
+      if(op&&!op.disabled){const grp=op.classList.contains('tfv')?'.tfv':op.classList.contains('rs')?'.rs':'.mo';c.querySelectorAll(grp).forEach(b=>b.classList.remove('sel'));op.classList.add('sel');ready(c)}
+      else if(cf){c.querySelectorAll('.cf').forEach(b=>b.classList.remove('sel'));cf.classList.add('sel');ready(c)}
+      else if(sb&&!sb.disabled){
+        if(T==='mcq'){
+          const sel=c.querySelector('.mo.sel'),k=+sel.dataset.k,ok=k===0,first=!c.dataset.tries;
+          if(first){c.dataset.first=ok?'1':'0';rec(c,it,ok)}
+          c.dataset.tries=(+c.dataset.tries||0)+1;
+          if(ok){sel.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> '+it.ex+(first&&c.dataset.conf==='guess'?'<br><i>আন্দাজে ঠিক হয়েছে। ব্যাখ্যাটা আরেকবার পড়ে নাও।</i>':'')}
+          else if(c.dataset.tries==1){sel.classList.add('bad');sel.disabled=true;sel.classList.remove('sel');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> '+(it.o[k][1]||'')+sureNote(c)+'<br>আরেকবার চেষ্টা করো।';sb.disabled=true;return}
+          else{sel.classList.add('bad');c.querySelector('.mo[data-k="0"]').classList.add('ok');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি।</b> '+(it.o[k][1]||'')+'<br><b>সঠিক উত্তর:</b> '+it.o[0][0]+'। '+it.ex}
+          finish(c,c.dataset.first==='1');
+        }else{
+          const tv=c.querySelector('.tfv.sel'),rs=c.querySelector('.rs.sel'),v=tv.dataset.v==='1',k=+rs.dataset.k,okT=v===it.v,okR=k===0,ok=okT&&okR;
+          rec(c,it,ok);
+          tv.classList.add(okT?'ok':'bad');c.querySelector(`.tfv[data-v="${it.v?1:0}"]`).classList.add('ok');rs.classList.add(okR?'ok':'bad');c.querySelector('.rs[data-k="0"]').classList.add('ok');
+          const vt=it.v?'সত্য':'মিথ্যা';
+          if(ok){fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> বাক্যটি '+vt+', আর কারণটিও ঠিক বেছেছ। '+it.ex}
+          else{fb.className='fb bad';fb.innerHTML=(okT?'<b>সত্য/মিথ্যা ঠিক বলেছ, কিন্তু কারণটা ঠিক হয়নি।</b> '+(it.r[k][1]||''):'<b>বাক্যটি আসলে '+vt+'।</b> '+(okR?'কারণটা ঠিক বেছেছ, কিন্তু সিদ্ধান্ত উল্টো দিয়েছ। কারণটা আবার পড়ে মিলিয়ে দেখো।':(it.r[k][1]||'')))+sureNote(c)+'<br><b>সঠিক কারণ:</b> '+it.r[0][0]+'। '+it.ex}
+          finish(c,ok);
+        }
+      }
+    }
+    else if(T==='num'&&tg.closest('.nsub'))subNum(c,it);
+    else if(T==='open'&&tg.closest('.osub')){
+      const txt=c.querySelector('.ot').value.trim();
+      if(txt.length<15){fb.className='fb neu';fb.textContent='আগে নিজে অন্তত এক-দুই বাক্য লেখো। লেখার চেষ্টাটাই আসল শেখা।';return}
+      fb.className='fb neu';fb.innerHTML='<b>নমুনা উত্তর:</b> '+it.model+'<div class="chk" style="margin-top:8px"><b>তোমার উত্তরে কি এগুলো আছে? সৎভাবে টিক দাও:</b>'+it.pts.map(p=>`<label><input type="checkbox">${p}</label>`).join('')+'</div>';
+      finish(c,null);
+    }
+    else if(T==='err'&&tg.closest('.el')){
+      const b=tg.closest('.el'),k=+b.dataset.k,ok=k===it.bad;
+      b.classList.add(ok?'ok':'bad');c.querySelector(`.el[data-k="${it.bad}"]`).classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>ঠিক ধরেছ!</b> ':'<b>এই লাইনটা ঠিক আছে। ভুল আছে '+bn(it.bad+1)+' নম্বর লাইনে।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='blank'&&tg.closest('.bw')){
+      const b=tg.closest('.bw'),k=+b.dataset.k,ok=k===0,sl=c.querySelector('.slot');
+      sl.textContent=it.bank[k];sl.classList.add(ok?'ok':'bad');
+      b.classList.add(ok?'ok':'bad');
+      if(!ok)c.querySelector('.bw[data-k="0"]').classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');
+      fb.innerHTML=(ok?'<b>ঠিক!</b> ':'<b>হয়নি। সঠিক শব্দ: </b>'+it.bank[0]+'। ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='match'&&(tg.closest('.ml')||tg.closest('.mr'))){
+      const b=tg.closest('.op');if(b.disabled||b.classList.contains('ok'))return;
+      if(b.classList.contains('ml')){c.querySelectorAll('.ml').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');return}
+      const L=c.querySelector('.ml.sel');
+      if(!L){fb.className='fb neu';fb.textContent='আগে বাঁ পাশের একটা চাপো।';return}
+      const ok=L.dataset.k===b.dataset.k;
+      if(ok){L.classList.remove('sel');L.classList.add('ok');b.classList.add('ok');L.disabled=b.disabled=true;
+        const left=[...c.querySelectorAll('.ml')].filter(x=>!x.classList.contains('ok')).length;
+        if(left){fb.className='fb ok';fb.innerHTML='<b>মিলেছে!</b> আর '+bn(left)+'টা বাকি।';return}
+        const w=+c.dataset.wrong||0,good=w===0;
+        fb.className='fb '+(good?'ok':'neu');
+        fb.innerHTML=(good?'<b>সবগুলো মিলেছে, একবারেই!</b> ':'<b>সবগুলো মিলেছে।</b> ')+it.ex;
+        if(mode!=='rev'){S.res[it.id]={ok:good,c:'mid'};save()}
+        finish(c,good);
+      }else{
+        c.dataset.wrong=(+c.dataset.wrong||0)+1;
+        b.classList.add('bad');L.classList.remove('sel');
+        setTimeout(()=>b.classList.remove('bad'),600);
+        fb.className='fb bad';fb.innerHTML='<b>এই দুটো মেলে না।</b> আবার দেখো, ‘'+it.pairs[+L.dataset.k][0]+'’-র সাথে কোনটা যায়?';
+      }
+    }
+    else if(T==='fill'&&tg.closest('.fsub')){
+      const ss=[...c.querySelectorAll('.fs')];
+      if(ss.some(s=>s.value==='')){fb.className='fb neu';fb.textContent='আগে সবগুলো ঘর পূরণ করো।';return}
+      let ok=true;
+      ss.forEach(s=>{const r=s.value==='0';s.classList.add(r?'ok':'bad');if(!r){ok=false;s.closest('.frow').insertAdjacentHTML('beforeend',`<div class="fix">সঠিক: ${it.rows[+s.dataset.k][1][0]}</div>`)}});
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>সবগুলো ঠিক!</b> ':'<b>কিছু ঘর ভুল হয়েছে। লাল ঘরের নিচে সঠিক উত্তর দেখো।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+  };
+  el.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target.classList.contains('ni')){const c=ev.target.closest('.q');if(!c.dataset.done)subNum(c,IT[c.dataset.id])}};
+  function subNum(c,it){
+    const inp=c.querySelector('.ni'),x=parseNum(inp.value),fb=c.querySelector('.fb');
+    if(isNaN(x)){fb.className='fb neu';fb.textContent='উত্তর হিসেবে একটা সংখ্যা লেখো (বাংলা বা ইংরেজি অঙ্ক, দুটোই চলবে)।';return}
+    const ok=Math.abs(x-it.a)<=(it.tol||Math.max(1e-6,Math.abs(it.a)*1e-4));
+    const first=!c.dataset.tries;c.dataset.tries=(+c.dataset.tries||0)+1;
+    if(first){c.dataset.first=ok?'1':'0';if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}}
+    if(ok){inp.classList.remove('bad');inp.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b><span class="sol">'+it.sol+'</span>';finish(c,c.dataset.first==='1')}
+    else if(c.dataset.tries==1){inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> <b>সংকেত:</b> '+it.h+'<br>আবার হিসাব করে লেখো।'}
+    else{inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি। ধাপে ধাপে সমাধান দেখো:</b><span class="sol">'+it.sol+'</span>';finish(c,false)}
+  }
+}
+/* ================= sorter ================= */
+function sorter(el,items,bins){
+  el.innerHTML=items.map((it,i)=>`<div class="it" data-i="${i}"><p>${it[0]}</p><div class="bins">${bins.map((b,j)=>`<button data-j="${j}">${b}</button>`).join('')}</div><div class="sf"></div></div>`).join('');
+  el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const it=b.closest('.it');if(it.dataset.done)return;
+    const x=items[+it.dataset.i],j=+b.dataset.j,f=it.querySelector('.sf');
+    if(j===x[1]){b.classList.add('ok');it.dataset.done=1;f.textContent='ঠিক। '+(x[2]||'')}
+    else{b.classList.add('bad');f.textContent='হয়নি। আবার ভাবো। '+(x[3]||'')}};
+}
+
+/* ================= পাঠের নিজস্ব অংশ ================= */
+
+/* ---- পাঠ ৪-এর নিজস্ব অংশ ---- */
+/* tell() এখান থেকে পাওয়া যায় না। ফিডব্যাক লিখি el.innerHTML দিয়ে। */
+const say4=(id,t)=>{const e=$('#'+id);if(e)e.innerHTML=t};
+
+/* অংশ ১ক — পরিবহন: কণারা জায়গায় থেকে কাঁপে */
+(()=>{const go=$('#cdGo');if(!go)return;
+ const dots=[...$('#cdDots').children],fl=$('#cdFlame'),off=$('#cdOff');
+ const X=dots.map(d=>+d.getAttribute('cx'));
+ let t=0,tm=null,front=0;
+ const paint=()=>{
+   dots.forEach((d,i)=>{
+     const h=Math.max(0,Math.min(1,front-i));
+     const r=Math.round(76+(224-76)*h),g=Math.round(98+(96-98)*h),b=Math.round(112+(30-112)*h);
+     d.setAttribute('fill','rgb('+r+','+g+','+b+')');
+     const a=h*3.6;
+     d.setAttribute('cx',X[i]+a*Math.sin(t*0.9+i*1.7));
+     d.setAttribute('cy',71+a*0.55*Math.cos(t*1.3+i));
+   })};
+ const stop=()=>{if(tm){clearInterval(tm);tm=null}};
+ go.onclick=()=>{if(tm)return;fl.setAttribute('opacity','1');
+   say4('cdSay','বাঁ প্রান্ত গরম হতে শুরু করেছে। কণাগুলো দ্রুত কাঁপছে।');
+   tm=setInterval(()=>{t+=0.5;if(front<dots.length)front+=0.055;paint();
+     if(front>=dots.length&&!go.dataset.done){go.dataset.done=1;
+       say4('cdSay','<b>তাপ হাতল পর্যন্ত পৌঁছে গেছে।</b> কণাগুলোর একটাও কিন্তু নিজের দাগ ছেড়ে যায়নি, কেবল কেঁপেছে।')}
+   },70)};
+ off.onclick=()=>{stop();fl.setAttribute('opacity','0');front=0;t=0;delete go.dataset.done;paint();
+   say4('cdSay','তাপ সরিয়ে নেওয়া হলো। কণাগুলো আবার শান্ত।')};
+ paint();
+})();
+
+/* অংশ ১খ — কে দ্রুত তাপ পরিবহন করে */
+(()=>{const el=$('#condSort');if(!el)return;
+ sorter(el,[
+  ['লোহা',0,'ধাতু, দ্রুত পরিবহন করে।','এটা ধাতু।'],
+  ['কাঠ',1,'অধাতু, তাপ পরিবহন করে খুবই কম।','রান্নার নাড়ানি কাঠের হয় কেন, ভাবো।'],
+  ['তামা',0,'ধাতু।','এটাও ধাতু।'],
+  ['সুতি কাপড়',1,'তাপ পরিবহন করে খুবই কম, সেজন্যই গরম হাঁড়ি ধরা যায়।','গরম হাঁড়ি কাপড় দিয়ে ধরা হয় কেন, ভাবো।'],
+  ['অ্যালুমিনিয়াম',0,'ধাতু, হাঁড়ি এতেই তৈরি হয়।','এটা ধাতু।'],
+  ['মাটি',1,'অধাতু।','বইয়ে একে অধাতুর তালিকায় রাখা হয়েছে।']
+ ],['দ্রুত তাপ পরিবহন করে','খুব কম পরিবহন করে']);
+})();
+
+/* অংশ ২ক — পরিচলন: পাত্রের পানির ঘুরপাক */
+(()=>{const on=$('#cvOn');if(!on)return;
+ const box=$('#cvParts'),fl=$('#cvFlame'),off=$('#cvOff2');
+ const NS='http://www.w3.org/2000/svg',P=[];
+ [1,-1].forEach(dir=>{[0,.25,.5,.75].forEach(ph=>{
+   const c=document.createElementNS(NS,'circle');c.setAttribute('r','6.5');
+   box.appendChild(c);P.push({el:c,dir:dir,u:ph})})});
+ const at=(u,dir)=>{const s=((u%1)+1)%1*364;
+   if(s<82)return[230,178-s,'#E4572E'];
+   if(s<182)return[230+dir*(s-82),96,'#EC8A4E'];
+   if(s<264)return[230+dir*100,96+(s-182),'#4B86B4'];
+   return[230+dir*100-dir*(s-264),178,'#8AA9BE']};
+ const paint=()=>P.forEach(p=>{const[x,y,c]=at(p.u,p.dir);
+   p.el.setAttribute('cx',x);p.el.setAttribute('cy',y);p.el.setAttribute('fill',c)});
+ let tm=null,laps=0;
+ on.onclick=()=>{if(tm)return;fl.setAttribute('opacity','1');
+   say4('cvSay2','নিচের কণাগুলো তাপ পেয়ে শক্তি অর্জন করছে, তারপর উপরে উঠে যাচ্ছে।');
+   tm=setInterval(()=>{P.forEach(p=>p.u+=0.009);paint();laps+=0.009;
+     if(laps>1.1&&!on.dataset.done){on.dataset.done=1;
+       say4('cvSay2','<b>একটা চক্র পুরো হলো।</b> গরম কণা মাঝখান দিয়ে উপরে উঠছে, উপরের ঠান্ডা কণা পাশ দিয়ে নিচে নামছে। এভাবে পর্যায়ক্রমে সব কণা তাপ পাচ্ছে।')}
+   },60)};
+ off.onclick=()=>{if(tm){clearInterval(tm);tm=null}fl.setAttribute('opacity','0');
+   say4('cvSay2','চুলা নিভে গেল। কণাগুলো যেখানে ছিল সেখানেই থেমে আছে।')};
+ paint();
+})();
+
+/* অংশ ২খ — আগুনের পাশে নাকি উপরে */
+(()=>{const top=$('#hTop');if(!top)return;
+ const side=$('#hSide'),up=$('#fuUp');
+ top.onclick=()=>{up.setAttribute('opacity','1');
+   say4('fuSay','<b>উপরে অনেক বেশি তাপ লাগছে।</b> পরিচলনে উত্তপ্ত বায়ুর কণা সোজা উপরের দিকে উঠছে, হাতটা ঠিক সেই পথেই পড়েছে।')};
+ side.onclick=()=>{up.setAttribute('opacity','1');
+   say4('fuSay','পাশে কিছুটা গরম লাগছে, তবে উপরের মতো নয়। উত্তপ্ত কণারা পাশে আসে না, উপরে ওঠে।')};
+})();
+
+/* অংশ ৩ক — শূন্যের ভিতর দিয়ে তাপ পাঠাও */
+(()=>{const bc=$('#rdCon');if(!bc)return;
+ const bv=$('#rdConv'),br=$('#rdRad'),wv=$('#rdWaves'),pt=$('#rdParts'),
+       cr=$('#rdCross'),ea=$('#rdEarth'),rw=[$('#rw1'),$('#rw2'),$('#rw3'),$('#rw4')];
+ ea.style.transition='fill 1s';pt.style.transition='opacity .5s';
+ rw.forEach(p=>p.style.transition='opacity .5s');
+ let tms=[];
+ const reset=()=>{tms.forEach(clearTimeout);tms=[];
+   wv.setAttribute('opacity','0');rw.forEach(p=>p.setAttribute('opacity','0'));
+   pt.setAttribute('opacity','0');cr.setAttribute('opacity','0');ea.setAttribute('fill','#3F7A9B')};
+ const fail=msg=>{reset();pt.setAttribute('opacity','1');
+   tms.push(setTimeout(()=>{cr.setAttribute('opacity','1');pt.setAttribute('opacity','.2');
+     say4('rdSay',msg)},700))};
+ bc.onclick=()=>fail('<b>পারল না।</b> পরিবহনের জন্য কণা দরকার, একটা কণা পাশের কণাকে কাঁপিয়ে তাপ এগিয়ে দেয়। মাঝখানটা ফাঁকা, কোনো কণাই নেই।');
+ bv.onclick=()=>fail('<b>এটাও পারল না।</b> পরিচলনেও কণা দরকার, কণারা নিজেরা জায়গা বদলে তাপ বয়ে নিয়ে যায়। এখানে বইবার মতো কিছুই নেই।');
+ br.onclick=()=>{reset();wv.setAttribute('opacity','1');
+   rw.forEach((p,i)=>tms.push(setTimeout(()=>p.setAttribute('opacity','1'),i*200)));
+   tms.push(setTimeout(()=>{ea.setAttribute('fill','#C96A3A');
+     say4('rdSay','<b>পৌঁছে গেল।</b> বিকিরণে কোনো মাধ্যম লাগে না। তাপ আলো বা বিদ্যুৎচুম্বকীয় তরঙ্গাকারে সোজা চলে এসেছে।')},1000))};
+})();
+
+/* অংশ ৩খ — কোন ঘটনা কোন পদ্ধতি */
+(()=>{const el=$('#methSort');if(!el)return;
+ sorter(el,[
+  ['গরম তরকারিতে রাখা চামচের হাতল গরম হওয়া',0,'কঠিন পদার্থের ভিতর দিয়ে, কণারা জায়গায় থেকে।','কণারা এখানে জায়গা বদলায় না।'],
+  ['চুলার উপরে পাত্রের পুরো পানি গরম হওয়া',1,'পানির কণারা নিজেরাই উঠে-নেমে তাপ বয়ে নিচ্ছে।','আগুন তো শুধু নিচে, তবু উপরের পানি গরম হচ্ছে।'],
+  ['সূর্যের তাপ পৃথিবীতে পৌঁছানো',2,'মাঝখানে জড় মাধ্যম নেই।','মাঝের ফাঁকা জায়গাটার কথা ভাবো।'],
+  ['আগুনের ঠিক উপরে হাত নিলে বেশি গরম লাগা',1,'উত্তপ্ত বায়ুর কণারা উপরে উঠে যাচ্ছে।','কণারা এখানে চলছে, কেবল কাঁপছে না।'],
+  ['অ্যালুমিনিয়ামের হাঁড়ির গা গরম হয়ে যাওয়া',0,'ধাতু দ্রুত তাপ পরিবহন করে।','হাঁড়িটা কঠিন পদার্থ, কণারা জায়গায় থেকেই তাপ এগিয়ে দিচ্ছে।']
+ ],['পরিবহন','পরিচলন','বিকিরণ']);
+})();
+
+/* অংশ ৪ — দিন, রাত আর বায়ুমণ্ডলের গ্যাস */
+(()=>{const bd=$('#dnDay');if(!bd)return;
+ const bn2=$('#dnNight'),bg=$('#dnGasBtn'),sky=$('#dnSky'),st=$('#dnStars'),su=$('#dnSun'),
+       gs=$('#dnGas'),inA=$('#dnIn'),outA=$('#dnOut'),bk=$('#dnBack'),bar=$('#dnBar');
+ let day=true,gas=false;
+ [sky,st,su,gs,inA,outA,bk].forEach(e=>e.style.transition='all .5s');
+ const draw=()=>{
+   bd.classList.toggle('on',day);bn2.classList.toggle('on',!day);
+   bg.classList.toggle('on',gas);bg.textContent='বায়ুমণ্ডলের গ্যাস: '+(gas?'আছে':'নেই');
+   sky.setAttribute('fill',day?'#BFE0F2':'#1B2C40');
+   st.setAttribute('opacity',day?'0':'1');su.setAttribute('opacity',day?'1':'0');
+   gs.setAttribute('opacity',gas?'1':'0');
+   inA.setAttribute('opacity',day?'1':'0');
+   outA.setAttribute('opacity',gas?'.25':'1');
+   bk.setAttribute('opacity',gas?'1':'0');
+   let w,m;
+   if(day&&!gas){w=70;m='দিনে পৃথিবীর এই অংশ যতটা তাপ শোষণ করছে, বিকিরণ করছে তার চেয়ে কম। ফলে অংশটা উত্তপ্ত হয়ে যাচ্ছে।'}
+   else if(day&&gas){w=92;m='<b>গ্যাসগুলো বিকিরণের পথ আটকে দিচ্ছে।</b> শোষণ চলছে ঠিকই, কিন্তু বিকিরিত তাপের একটা অংশ ফিরে আসছে। এভাবেই বৈশ্বিক উষ্ণায়ন ঘটছে।'}
+   else if(!day&&!gas){w=24;m='রাতে শোষণ বন্ধ। এই অংশ এখন বেশি পরিমাণ তাপশক্তি বিকিরণ করে শীতল হচ্ছে।'}
+   else{w=46;m='রাতে শোষণ বন্ধ, তবু গ্যাসের বাধায় তাপ পুরোটা বেরোতে পারছে না। শীতল হচ্ছে, কিন্তু ধীরে।'}
+   bar.style.width=w+'%';say4('dnSay',m)};
+ bd.onclick=()=>{day=true;draw()};
+ bn2.onclick=()=>{day=false;draw()};
+ bg.onclick=()=>{gas=!gas;draw()};
+ draw();
+})();
+
+/* ---- যাচাই ১–৪ বসানো (এই চারটি লাইন মুছো না) ---- */
+block($('#cp1'),CP1,'cp',()=>advance(2,true));
+block($('#cp2'),CP2,'cp',()=>advance(3,true));
+block($('#cp3'),CP3,'cp',()=>advance(4,true));
+block($('#cp4'),CP4,'cp',()=>advance(5,true));
+
+
+const IDEAS=[
+ 'তাপ যায় বেশি তাপমাত্রার স্থান থেকে কম তাপমাত্রার স্থানে, একেই বলে তাপ সঞ্চালন',
+ 'তাপ সঞ্চালন তিন ভাবে হয়: পরিবহন, পরিচলন আর বিকিরণ',
+ 'পরিবহনে কণারা জায়গা বদলায় না, কেবল কেঁপে পাশের কণাকে তাপ দেয়',
+ 'কঠিন পদার্থে তাপ পরিবহন পদ্ধতিতেই সঞ্চালিত হয়',
+ 'ধাতু দ্রুত তাপ পরিবহন করে, অধাতু করে খুবই কম',
+ 'পরিচলনে কণারা নিজেরাই স্থান বদলে তাপ বয়ে নিয়ে যায়',
+ 'পাত্রে গরম পানিকণা উপরে ওঠে, উপরের ঠান্ডা কণা নিচে নেমে আসে',
+ 'আগুনের উপরে বেশি তাপ লাগে, কারণ উত্তপ্ত বায়ু উপরের দিকে ওঠে',
+ 'জড় মাধ্যম না থাকলে তাপ কেবল বিকিরণেই সঞ্চালিত হয়',
+ 'বিকিরণে তাপ আলো বা বিদ্যুৎচুম্বকীয় তরঙ্গাকারে যায়',
+ 'ভালো তাপ বিকিরক ভালো তাপ শোষকও হয়',
+ 'দিনে শোষণ বেশি তাই উত্তপ্ত, রাতে বিকিরণ বেশি তাই শীতল',
+ 'কিছু গ্যাস তাপ বিকিরণে বাধা দেয়, তাতে বৈশ্বিক উষ্ণায়ন ঘটছে'
+];
+const FC=[
+ ['তাপ সঞ্চালন কাকে বলে?','তাপের এক স্থান থেকে আরেক স্থানে যাওয়াকে।'],
+ ['তাপ সঞ্চালনের তিনটি পদ্ধতি কী কী?','পরিবহন, পরিচলন আর বিকিরণ।'],
+ ['পরিবহনে কণারা কী করে?','জায়গা না বদলে নিজেদের স্থানে থেকে কাঁপে।'],
+ ['কোন অবস্থার পদার্থে পরিবহন ঘটে?','কঠিন পদার্থে।'],
+ ['কোন পদার্থ দ্রুত তাপ পরিবহন করে?','ধাতব পদার্থ: লোহা, তামা, পিতল, অ্যালুমিনিয়াম, দস্তা।'],
+ ['কাঠের নাড়ানি সুবিধাজনক কেন?','কাঠ অধাতু, তাপ পরিবহন করে খুবই কম।'],
+ ['পরিচলন কোন অবস্থার পদার্থে ঘটে?','তরল ও বায়বীয় পদার্থে।'],
+ ['পাত্রের পানিতে কণারা কোন পথে চলে?','গরম কণা উপরে ওঠে, ঠান্ডা কণা নিচে নামে।'],
+ ['আগুনের উপরে বেশি তাপ লাগে কেন?','পরিচলনে উত্তপ্ত বায়ুর কণা উপরের দিকে ওঠে বলে।'],
+ ['জড় মাধ্যম না থাকলে তাপ আসে কীভাবে?','বিকিরণে, আলো বা বিদ্যুৎচুম্বকীয় তরঙ্গাকারে।'],
+ ['বিকিরক আর শোষকের সম্পর্ক কী?','ভালো বিকিরক ভালো শোষকও হয়।'],
+ ['দিনে উত্তপ্ত, রাতে শীতল হয় কেন?','দিনে শোষণ বিকিরণের চেয়ে বেশি, রাতে বিকিরণ বেশি।'],
+ ['বৈশ্বিক উষ্ণায়ন কেন ঘটছে?','কার্বনডাইঅক্সাইড, জলীয়বাষ্প, মিথেন তাপ বিকিরণে বাধা দেয় বলে।']
+];
+/* ================= section 5: free recall + final ================= */
+$('#frList').insertAdjacentHTML('beforeend',IDEAS.map(t=>`<label><input type="checkbox">${t}</label>`).join(''));
+const frCount=()=>{const n=$('#frList').querySelectorAll('input:checked').length;$('#frCount').textContent='তুমি '+bn(IDEAS.length)+'টি মূল কথার মধ্যে '+bn(n)+'টি মনে করে লিখতে পেরেছ।'+(n<Math.ceil(IDEAS.length/2)?' যেগুলো বাদ পড়েছে, প্রশ্নের উত্তর দেওয়ার সময় সেগুলোয় বিশেষ নজর দাও।':'')};
+$('#frList').onchange=frCount;
+$('#frBtn').onclick=()=>{$('#frOut').classList.remove('hide');frCount();if($('#finWrap').classList.contains('hide')){$('#finWrap').classList.remove('hide');startFinal()}};
+
+let finR=null,cqR=null,finDone=false;
+function startFinal(){
+  finR=cqR=null;finDone=false;$('#finRes').innerHTML='';
+  block($('#fin'),shuf(FIN),'fin',r=>{finR=r;finCheck()},1);
+  block($('#cq'),CQ,'fin',r=>{cqR=r;finCheck()});
+}
+const TYPEN={mcq:'বহুনির্বাচনি',tf:'সত্য/মিথ্যা (কারণসহ)',num:'গণিত',blank:'শূন্যস্থান পূরণ',match:'মিলকরণ',err:'ভুল ধরা',fill:'ছক পূরণ'};
+function finCheck(){
+  if(!finR||!cqR||finDone)return;finDone=true;
+  const auto=[...finR,...cqR].filter(r=>r.ok!==null);
+  const tot=auto.length,sc=auto.filter(r=>r.ok).length,need=Math.ceil(tot*0.8);
+  const d=today();S.fin.push({d,sc,tot});if(!S.done)S.done=d;save();
+  const by={};auto.forEach(r=>{const k=r.type in TYPEN?r.type:'mcq';by[k]=by[k]||[0,0];by[k][1]++;if(r.ok)by[k][0]++});
+  const miss=[...new Set(auto.filter(r=>!r.ok).map(r=>IT[r.id].t))].sort();
+  const sureWrong=Object.entries(S.res).filter(([id,v])=>v.c==='sure'&&!v.ok&&IT[id]).map(([id])=>IT[id].q||IT[id].s);
+  const preRows=PRE.map(p=>{const k=S.pre[p.id];return `<div><b>${p.q}</b><br>শুরুতে তোমার অনুমান: ${k===undefined?'দাওনি':p.o[k][0]} ${k===0?'✔':'✘'}<br>সঠিক উত্তর: ${p.o[0][0]}</div>`}).join('');
+  $('#finRes').innerHTML=`<div class="res">
+    <div class="lbl">তোমার ফল (প্রথম চেষ্টায়, নম্বর পাওয়া প্রশ্নগুলো)</div>
+    <div class="score">${bn(sc)}/${bn(tot)}</div>
+    <div class="brk">${Object.entries(by).map(([k,v])=>`<div><b>${bn(v[0])}/${bn(v[1])}</b>${TYPEN[k]}</div>`).join('')}</div>
+    <p>${sc>=need?'<b>অভিনন্দন! এই পাঠে তুমি দক্ষ।</b> এবার নিচের "মনে রাখো" অংশে যাও, আর রিভিউয়ের দিনগুলো মনে রেখো।':'<b>এখনও পুরোপুরি পাকা হয়নি।</b> দক্ষ হতে লাগবে অন্তত '+bn(need)+'টি। নিচের অংশগুলো আরেকবার পড়ে আবার চেষ্টা করো।'}</p>
+    <p class="cpnote">"ভেবে লেখো" প্রশ্নগুলোর নম্বর তুমি নিজে নমুনা উত্তরের সাথে মিলিয়ে দিয়েছ — খাতায় লিখে শিক্ষককে দেখালে আরও ভালো।</p>
+    ${miss.length?`<h3>আরেকবার পড়ো</h3><ul>${miss.map(t=>`<li><a href="#${t}">${SEC[t]}</a></li>`).join('')}</ul>`:''}
+    ${sureWrong.length?`<h3>যেগুলোতে নিশ্চিত ছিলে, তবু ভুল হয়েছে</h3><p class="cpnote">এগুলোই সবচেয়ে জেদি ভুল ধারণা। প্রতিটির সঠিক উত্তর খাতায় নিজের ভাষায় লিখে রাখো।</p><ul>${sureWrong.map(q=>`<li>${q}</li>`).join('')}</ul>`:''}
+    <h3>শুরুর অনুমান বনাম এখন</h3><div class="pv">${preRows}</div>
+    <p class="cpnote">${S.fin.length>1?'এ পর্যন্ত '+bn(S.fin.length)+' বার দিয়েছ · ':''}তারিখ: ${fmtD(d)}। এই ফলাফলের স্ক্রিনশট শিক্ষককে দেখাও।</p>
+    <div class="row"><button class="btn alt" id="finAgain">আবার চূড়ান্ত যাচাই দাও</button></div></div>`;
+  $('#finAgain').onclick=()=>{startFinal();$('#finWrap').scrollIntoView({behavior:'smooth'})};
+  advance(6,false);sched();
+}
+
+/* ================= section 6 ================= */
+$('#sumList').innerHTML=IDEAS.map(t=>`<li>${t}</li>`).join('');
+let deck=shuf(FC.map((c,i)=>i)),flip=false;
+function fcShow(){const c=$('#fc');if(!deck.length){c.className='fc';c.textContent='সব কার্ড পেরেছ! আবার খেলতে চাপো।';$('#fcLeft').textContent='';return}
+  const x=FC[deck[0]];c.className='fc'+(flip?' back':'');c.textContent=flip?x[1]:x[0];$('#fcLeft').textContent='বাকি কার্ড: '+bn(deck.length)}
+$('#fc').onclick=()=>{if(!deck.length){deck=shuf(FC.map((c,i)=>i));flip=false}else flip=!flip;fcShow()};
+$('#fcYes').onclick=()=>{if(deck.length){deck.shift();flip=false;fcShow()}};
+$('#fcNo').onclick=()=>{if(deck.length){deck.push(deck.shift());flip=false;fcShow()}};
+fcShow();
+function sched(){
+  if(!S.done){$('#sched').innerHTML='';return}
+  const td=today();
+  $('#sched').innerHTML=[[1,'১ দিন পর'],[7,'৭ দিন পর'],[21,'২১ দিন পর']].map(([n,l])=>{const d=addD(S.done,n);const done=S.rev.some(r=>r.d>=d);const due=!done&&d<=td;
+    return `<div class="${done?'done':due?'due':''}"><b>${l}</b>${fmtD(d)}<br>${done?'সম্পন্ন ✔':due?'আজই দাও':'আসছে'}</div>`}).join('');
+}
+const POOL=ALL.filter(q=>!q.cq&&['mcq','tf','num',undefined].includes(q.type));
+$('#revBtn').onclick=()=>{
+  $('#revRes').innerHTML='';
+  const pick=[...shuf(POOL.filter(q=>!q.type)).slice(0,2),...shuf(POOL.filter(q=>q.type==='tf')).slice(0,2),...shuf(POOL.filter(q=>q.type==='num')).slice(0,2)];
+  const n=pick.length;
+  block($('#rev'),shuf(pick),'rev',r=>{const sc=r.filter(x=>x.ok).length;S.rev.push({d:today(),sc});save();sched();
+    $('#revRes').innerHTML=`<div class="res"><div class="lbl">রিভিউ ফল</div><div class="score">${bn(sc)}/${bn(n)}</div><p>${sc>=n-1?'ভালো মনে আছে!':'যেগুলো ভুল হয়েছে, সেই অংশ আরেকবার পড়ে নাও।'} প্রতিবার রিভিউতে প্রশ্নগুলো আলাদা আসবে।</p></div>`});
+  $('#rev').scrollIntoView({behavior:'smooth',block:'start'});
+};
+sched();
+if(S.step>=6&&S.done){$('#frOut').classList.remove('hide');$('#finWrap').classList.remove('hide');startFinal()}
+}
+</script>
+
+<script>
+/* Montola: iframe-এ বসলে নিজের উচ্চতা বাইরে জানায়।
+   body মাপি, documentElement নয় — documentElement কখনো iframe-এর
+   নিজের উচ্চতার চেয়ে ছোট হয় না, তাই পাঠ ছোট হলেও কমত না। */
+(function(){
+  if(window.parent===window)return;
+  function tell(){
+    var b=document.body,cs=getComputedStyle(b);
+    var h=b.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);
+    parent.postMessage({montolaLessonHeight:Math.ceil(h)},'*');
+  }
+  new ResizeObserver(tell).observe(document.body);
+  addEventListener('load',tell);
+  tell();
+})();
+</script>
+</body>
+</html>

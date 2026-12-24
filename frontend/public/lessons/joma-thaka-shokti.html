@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>জমা থাকা শক্তি</title>
+<meta name="lesson:class" content="৪">
+<meta name="lesson:subject" content="বিজ্ঞান">
+<meta name="lesson:chapter" content="অধ্যায় ৫ · শক্তি">
+<meta name="lesson:summary" content="রাসায়নিক, গতি আর স্থিতিশক্তি। জমা থাকা শক্তি কীভাবে চলার শক্তিতে বদলায়।">
+<meta name="lesson:order" content="2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* বাংলা অঙ্কের জন্য Noto Sans Bengali (OFL) — Hind Siliguri-তে ১ ও ৯ প্রায় একরকম দেখায় */
+@font-face{font-family:'BnNum';src:url(/lesson-assets/bn-digits.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+09E6-09EF}
+svg text{font-family:'BnNum','Hind Siliguri',sans-serif}
+:root{color-scheme:light;--g:#2E7D32;--gd:#1B5E20;--gs:#E8F5E9;--ink:#1A1A1A;--mut:#5b6b5d;--bad:#B71C1C;--bads:#FDECEA;--org:#E65100;--orgs:#FFF3E0;--line:#d7e5d8;--pr:#E53935;--ne:#78909C;--el:#1E88E5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#F4F8F4;color:var(--ink);font:500 17px/1.8 'BnNum','Hind Siliguri',sans-serif;overflow-x:clip}
+h1,h2,h3,b,strong,.lbl{font-weight:700}
+button{font:inherit;cursor:pointer;color:var(--ink);-webkit-text-fill-color:currentColor}
+input,select,textarea{color:var(--ink);background-color:#fff}
+.cf,.chip,.ordpick button,.sorter .bins button{color:var(--ink)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #F9A825;outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(max-width:600px){.wrap{padding:0 14px}}
+.t{display:inline;border:0;background:none;padding:0;margin:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline dotted var(--g) 2px;text-underline-offset:4px;cursor:help}
+.t:hover,.t.on{color:var(--gd);background:var(--gs);border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* হেডার এক সারিতে, পুরো প্রস্থ জুড়ে — শুধু শ্রেণি, বিষয়, অধ্যায় আর পাঠের নাম */
+.crumb{color:var(--g);font-weight:700;font-size:14px;line-height:1.5}
+@media(max-width:600px){.crumb{font-size:12.5px}}
+</style>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--gd);color:#fff;font-size:13px}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-top:7px;padding-bottom:7px}
+.steps{display:flex;gap:4px;flex:1}
+.steps i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}
+.steps i.on{background:#A5D6A7}
+.steps i.now{background:#F9A825}
+#barTxt{white-space:nowrap;font-weight:700}
+</style>
+<div class="bar"><div class="wrap"><div class="steps" id="steps"></div><span id="barTxt"></span></div></div>
+
+<style>
+.hero{background:var(--g);color:#fff;padding:26px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center}
+.hero h1{font-size:clamp(30px,7vw,44px);line-height:1.12;margin:0 0 10px}
+.hero p{margin:0 0 10px;color:#E8F5E9}
+.goals{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.goals ul{margin:4px 0 0;padding-left:20px}
+@media(max-width:560px){.hero .wrap{grid-template-columns:1fr}.hero svg{width:120px;justify-self:center;order:-1}}
+</style>
+<section class="hero">
+  <div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <p class="crumb">শ্রেণি ৪ · বিজ্ঞান · অধ্যায় ৫ · শক্তি · পাঠ ২</p>
+      <h1>জমা থাকা শক্তি</h1>
+      <p class="sub">পাহাড়ের চূড়ায় থেমে থাকা গাড়িতেও শক্তি জমা আছে। জমা শক্তি আর চলার শক্তি। এই পাঠের বিষয়।</p>
+      <div class="goals">
+        <b>এই পাঠ শেষে তুমি পারবে</b>
+        <ul><li>খাবার, তেল আর ব্যাটারিতে জমা রাসায়নিক শক্তি চিনতে</li><li>গতি বাড়লে গতিশক্তি কেন বাড়ে তা বলতে</li><li>স্থিতিশক্তি কীভাবে গতিশক্তিতে বদলে যায় তা উদাহরণ দিয়ে দেখাতে</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+main{padding:18px 0 10px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 20px;overflow:hidden}
+.sec>h2{margin:0;background:var(--gs);color:var(--gd);font-size:20px;line-height:1.35;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sec>h2 small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.bd{padding:6px 16px 16px}
+.lockmsg{display:none;padding:14px 16px;color:var(--mut);font-size:15px}
+.sec.locked .bd{display:none}.sec.locked .lockmsg{display:block}.sec.locked>h2{background:#f1f3f1;color:#8a968b}
+p{margin:10px 0}
+.box{border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.box.tip{background:var(--gs);border-left:5px solid var(--g)}
+.box.warn{background:var(--orgs);border-left:5px solid var(--org)}
+.box.big{background:#FFFDE7;border-left:5px solid #F9A825}
+h3{font-size:18px;color:var(--gd);margin:20px 0 4px}
+.lbl{font-size:14px;color:var(--gd)}
+.btn{min-height:44px;border:0;border-radius:10px;background:var(--g);color:#fff;padding:8px 16px;font-weight:700}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn:disabled{background:#c9d3ca;color:#fff;border-color:#c9d3ca;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:100px;font:500 16px/1.7 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:10px}
+.hide{display:none!important}
+.fig{margin:14px 0;background:#FAFCFA;border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:13.5px;color:var(--mut);text-align:center;margin-top:6px;line-height:1.5}
+.flow{display:flex;flex-direction:column;margin:4px 0}
+.flow .n{border:2px solid var(--g);border-radius:10px;padding:7px 12px;background:#fff;font-size:15.5px;line-height:1.6}
+.flow .n.q{background:var(--gd);color:#fff;border-color:var(--gd)}
+.flow .n.x{border-color:var(--org);background:var(--orgs)}
+.flow .n.ok{background:#C8E6C9}
+.flow .ar{text-align:center;color:var(--g);font-weight:700;font-size:13.5px;line-height:1.35;padding:2px 0}
+.flow .ar::before{content:'↓';display:block;font-size:20px;line-height:1.1}
+.flow .br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.flow .br .n{height:100%}
+</style>
+<style>
+/* ---- শ্রেণি ৪: ৯–১০ বছরের পাঠকের জন্য ---- */
+:root{--e-tap:#C2622E;--e-alo:#B5840A;--e-shobdo:#6A51A3;--e-biddut:#1F5FA8;--e-rash:#2F7D46;--e-goti:#15837A;--e-sthiti:#4F5F80;}
+.sec .bd p,.sec .bd li{font-size:19px;line-height:1.95}
+.sec .bd>p,.sec .bd>ul,.sec .bd>ol{max-width:31em}
+.sec .bd p{margin:0 0 15px}
+.big{font-size:21px;line-height:1.7;font-weight:600;color:#1B4D23;
+  background:#EEF6EE;border-left:5px solid var(--g);border-radius:0 10px 10px 0;
+  padding:13px 16px;margin:0 0 18px!important;max-width:none!important}
+.ec{display:inline-flex;align-items:center;gap:5px;vertical-align:-4px;
+  padding:1px 9px 1px 6px;border-radius:999px;white-space:nowrap;
+  color:var(--ec,#333);background:color-mix(in srgb,var(--ec,#333) 11%,#fff);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ec,#333) 28%,#fff)}
+.ec b{font-weight:600;font-size:.92em;color:inherit}
+.ec .eg{flex:0 0 auto}
+.ec[data-e=tap]{--ec:var(--e-tap)}.ec[data-e=alo]{--ec:var(--e-alo)}
+.ec[data-e=shobdo]{--ec:var(--e-shobdo)}.ec[data-e=biddut]{--ec:var(--e-biddut)}
+.ec[data-e=rash]{--ec:var(--e-rash)}.ec[data-e=goti]{--ec:var(--e-goti)}
+.ec[data-e=sthiti]{--ec:var(--e-sthiti)}
+.emap{margin:0 0 20px;padding:13px 14px 11px;background:#fff;border:1px solid #DCE8DC;border-radius:12px}
+.emt{margin:0 0 10px!important;font-size:14.5px!important;font-weight:600;color:#3d5440;line-height:1.5!important}
+.emt i{font-weight:400;color:#7a8a7c;font-style:normal}
+.emap ul{list-style:none;margin:0;padding:0;display:grid;
+  grid-template-columns:repeat(7,1fr);gap:7px}
+.emap li{display:flex;flex-direction:column;align-items:center;gap:5px;
+  font-size:12.5px!important;line-height:1.3!important;text-align:center;font-weight:600}
+.emap li span{display:grid;place-items:center;width:40px;height:40px;border-radius:11px}
+.emap li.on{color:var(--ec)}
+.emap li.on span{background:color-mix(in srgb,var(--ec) 13%,#fff);
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ec) 42%,#fff)}
+.emap li.off{color:#AEB8AF}
+.emap li.off span{background:#F2F5F2;box-shadow:inset 0 0 0 1.5px #E2E8E2}
+.emap li[data-e=tap]{--ec:var(--e-tap)}.emap li[data-e=alo]{--ec:var(--e-alo)}
+.emap li[data-e=shobdo]{--ec:var(--e-shobdo)}.emap li[data-e=biddut]{--ec:var(--e-biddut)}
+.emap li[data-e=rash]{--ec:var(--e-rash)}.emap li[data-e=goti]{--ec:var(--e-goti)}
+.emap li[data-e=sthiti]{--ec:var(--e-sthiti)}
+@media(max-width:560px){.emap ul{grid-template-columns:repeat(4,1fr);gap:9px}
+  .emap li span{width:38px;height:38px}}
+/* অপচয়-কার্ড */
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin:4px 0 12px}
+.wc{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 8px 11px;font:inherit;color:inherit;
+  border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer}
+.wc svg{width:100%;max-width:124px;height:auto;display:block}
+.wc b{font-size:15.5px;font-weight:600;margin-top:3px}
+.wc .ws{font-size:13.5px;color:#C2622E;font-weight:700}
+.wc.off{border-color:#bcc9bd;background:#F4F6F3}
+.wc.off .ws{color:#2F7D46}
+/* অভ্যাস টগল */
+.hab{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:9px;margin:4px 0 14px}
+.hb{display:flex;align-items:center;gap:10px;text-align:left;padding:11px 13px;font:inherit;color:inherit;
+  border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:15px;line-height:1.45}
+.hb i{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid #c3ccc4;background:#fff}
+.hb.on{border-color:#2F7D46;background:#F1F7F1}
+.hb.on i{background:#2F7D46;border-color:#2F7D46}
+/* ঘটনা → উৎস কার্ড */
+.evg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:4px 0 14px}
+.ev{display:flex;flex-direction:column;gap:7px;text-align:left;padding:12px 13px;
+  border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:inherit}
+.ev b{font-size:15.5px;line-height:1.45;font-weight:600}
+.ev .evs{font-size:13.5px;color:#8a968b}
+.ev.seen{border-color:color-mix(in srgb,var(--ec,#3E8E4F) 55%,#fff);
+  background:color-mix(in srgb,var(--ec,#3E8E4F) 7%,#fff)}
+.ev.seen .evs{color:var(--ec,#3E8E4F);font-weight:700}
+.ev[data-e=tap]{--ec:var(--e-tap)}.ev[data-e=alo]{--ec:var(--e-alo)}
+.ev[data-e=shobdo]{--ec:var(--e-shobdo)}.ev[data-e=biddut]{--ec:var(--e-biddut)}
+.ev[data-e=rash]{--ec:var(--e-rash)}.ev[data-e=goti]{--ec:var(--e-goti)}
+.ev[data-e=sthiti]{--ec:var(--e-sthiti)}
+/* ছবির গায়েই নাম। নিচে ক্যাপশনে নয় */
+.scene{position:relative;margin:4px 0 16px}
+.scene svg{display:block;width:100%;height:auto}
+.slbl{position:absolute;transform:translate(-50%,-50%);font-size:15px;font-weight:600;
+  background:#fff;padding:3px 9px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.hot{cursor:pointer}
+.sec .bd .q p,.sec .bd .qs{font-size:18px;line-height:1.8}
+.op{font-size:17px}
+@media(max-width:430px){.sec .bd p,.sec .bd li{font-size:17.5px;line-height:1.9}
+  .big{font-size:19px;padding:11px 13px}.op{font-size:16px}}
+</style><main><div class="wrap">
+
+<style>
+.q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#fff}
+.qs{margin:0 0 8px;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--g);border-radius:10px;padding:0 8px;margin-right:4px;vertical-align:2px}
+.tag.tf{background:#6A1B9A}.tag.nm{background:#1565C0}.tag.op{background:var(--org)}.tag.er{background:var(--bad)}.tag.fl{background:#00838F}
+.opts{display:grid;gap:8px}
+.op{text-align:left;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:var(--ink)}
+.op.sel{border-color:var(--g);background:var(--gs)}
+.op.ok{border-color:var(--g);background:#C8E6C9}
+.op.bad{border-color:var(--bad);background:var(--bads)}
+.op:disabled{cursor:default;color:var(--ink)}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.tfrow .op{text-align:center;font-weight:700}
+.t2 .lbl{margin:4px 0}
+.conf{margin:10px 0 6px;font-size:14px;color:var(--mut)}
+.cf{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:14px;margin:4px 4px 0 0}
+.cf.sel{border-color:var(--gd);background:var(--gd);color:#fff}
+.ni{width:150px;min-height:44px;font:600 18px 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:6px 10px}
+.ni.ok{border-color:var(--g);background:#C8E6C9}.ni.bad{border-color:var(--bad);background:var(--bads)}
+.fflow{display:grid;gap:8px;margin:8px 0}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.3fr);gap:6px;align-items:center}
+.frow .fn{border:2px solid var(--g);border-radius:10px;padding:6px 10px;font-size:15px;background:#fff}
+.frow .far{text-align:center;color:var(--g);font-weight:700}
+.fs{width:100%;min-height:44px;font:500 15px 'BnNum','Hind Siliguri',sans-serif;border:2px dashed #00838F;border-radius:10px;padding:4px 6px;background:#E0F7FA}
+.fs.ok{border:2px solid var(--g);background:#C8E6C9}.fs.bad{border:2px solid var(--bad);background:var(--bads)}
+.fix{grid-column:1/-1;font-size:14px;color:var(--bad)}
+@media(max-width:480px){.frow{grid-template-columns:1fr}.frow .far{transform:rotate(90deg)}}
+.fb{margin-top:8px;font-size:15.5px;border-radius:10px}
+.fb:not(:empty){padding:10px 12px}
+.fb.ok{background:#E8F5E9;border-left:5px solid var(--g)}
+.fb.bad{background:var(--bads);border-left:5px solid var(--bad)}
+.tag.bl{background:#E8F0FB;color:#2F74C0}.tag.mt{background:#F0EAF7;color:#7B5EA7}
+.slot{display:inline-block;min-width:92px;border-bottom:3px solid var(--g);margin:0 4px;text-align:center;font-weight:700;line-height:1.3}
+.slot.ok{color:#1B5E20;border-color:#1B5E20}.slot.bad{color:#B3261E;border-color:#B3261E}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bank .bw{flex:0 1 auto;padding:9px 16px;border-radius:999px}
+.mhint{margin:2px 0 8px;font-size:.88em;color:#5a6b5c}
+.mt2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mcol .op{width:100%;text-align:left;margin:0}
+.mcol .op.sel{outline:3px solid var(--g);outline-offset:1px}
+@media(max-width:430px){.mt2{gap:6px}.mcol .op{padding:9px 10px;font-size:.93em}}
+.fb.neu{background:#F3F6F3}
+.fb .sol{display:block;margin-top:6px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.cphead{display:flex;align-items:center;gap:8px;margin-top:20px;background:var(--gd);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.cpnote{font-size:14px;color:var(--mut);margin:6px 0 0}
+.chk label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:16px}
+.chk input{width:22px;height:22px;margin-top:5px;flex:none;accent-color:var(--g)}
+</style>
+<style>
+.sorter .it{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.sorter .it p{margin:0 0 6px}
+.sorter .bins{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bins button{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 14px;font-size:15px}
+.sorter .bins button.ok{background:#C8E6C9;border-color:var(--g)}
+.sorter .bins button.bad{background:var(--bads);border-color:var(--bad)}
+.sorter .sf{font-size:14.5px;margin-top:6px}
+</style>
+<section class="sec" id="s0">
+  <h2>শুরুর আগে: তোমার অনুমান<small>৩টি প্রশ্ন · নম্বর নেই</small></h2>
+  <div class="bd">
+    <p>পড়া শুরুর আগে নিচের তিনটি প্রশ্নের উত্তর আন্দাজ করো। ভুল হলে কিছু যায় আসে না। উত্তর এখন দেখাব না; পাঠের শেষে নিজের আন্দাজের সাথে মিলিয়ে দেখবে।</p>
+    <div id="pre"></div>
+  </div>
+</section>
+
+<style>
+.atomwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;margin:12px 0}
+@media(max-width:620px){.atomwrap{grid-template-columns:1fr}}
+.atombox{border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px;display:flex;justify-content:center}
+.atombox svg{width:100%;max-width:280px;height:auto}
+.cfg{font:900 30px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd);letter-spacing:2px;text-align:center;margin:6px 0}
+.cfgrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:10px 0}
+.cfgrow div{border:1px solid var(--line);border-radius:10px;padding:7px 8px;text-align:center;background:#fff}
+.cfgrow b{display:block;font:900 22px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.cfgrow span{font-size:13px;color:var(--mut)}
+.cfgrow .full{background:#E8F5E9;border-color:var(--g)}
+.zpick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.zpick button{min-width:46px;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:9px;font-weight:700;color:var(--ink)}
+.zpick button.on{border-color:var(--gd);background:var(--gd);color:#fff}
+.ncalc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.ncalc button{min-height:60px;border:2px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);font-size:15px;line-height:1.4}
+.ncalc button.on{border-color:var(--gd);background:#E8F5E9}
+.ncalc b{display:block;font:900 20px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.t18{width:100%;border-collapse:collapse;font-size:15px}
+.t18 th,.t18 td{border:1px solid var(--line);padding:6px 7px;text-align:center}
+.t18 th{background:var(--gs);color:var(--gd);font-size:14px}
+.t18 td:first-child{text-align:left}
+.t18 input{width:100%;min-width:62px;min-height:38px;border:2px solid var(--line);border-radius:7px;text-align:center;font:600 15px 'Hind Siliguri',sans-serif;color:var(--ink);background:#FAFCFA}
+.t18 input.ok{border-color:var(--g);background:#C8E6C9}
+.t18 input.bad{border-color:var(--bad);background:var(--bads)}
+.t18 tr.given td{background:#F4FAF4;font-weight:700;color:var(--gd)}
+.wrapx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+</style>
+<section class="sec locked" id="s1">
+  <h2>অংশ ১ · রাসায়নিক শক্তি<small>খাবারে, তেলে আর ব্যাটারিতে যে শক্তি জমা থাকে</small></h2>
+  <div class="lockmsg">ওপরের অনুমান-প্রশ্নগুলোর উত্তর দিলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<div class="emap"><p class="emt">আগের পাঠে চারটি চিনেছ, এবার বাকি তিনটি <i>, ৪/৭ চেনা হয়েছে</i></p><ul><li class="on" data-e="tap"><span><svg class="eg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20c0-3.5 2.4-3.5 2.4-7S7 9.5 7 6"/><path d="M12 20c0-3.5 2.4-3.5 2.4-7S12 9.5 12 6"/><path d="M17 20c0-3.5 2.4-3.5 2.4-7S17 9.5 17 6"/></svg></span>তাপ</li><li class="on" data-e="alo"><span><svg class="eg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg></span>আলোক</li><li class="on" data-e="shobdo"><span><svg class="eg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M11 8.4a6 6 0 0 1 0 7.2M14.4 6a10 10 0 0 1 0 12M17.8 3.6a14 14 0 0 1 0 16.8"/></svg></span>শব্দ</li><li class="on" data-e="biddut"><span><svg class="eg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2 5.5 13.2h4.8L9 22l8.6-11.6h-5z" fill="currentColor" stroke="none"/></svg></span>বিদ্যুৎ</li><li class="off" data-e="rash"><span><svg class="eg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10.5 3v5.2L5.8 17a2.4 2.4 0 0 0 2.1 3.6h8.2a2.4 2.4 0 0 0 2.1-3.6L13.5 8.2V3"/><circle cx="11" cy="16" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.2" cy="18" r="1.1" fill="currentColor" stroke="none"/></svg></span>রাসায়নিক</li><li class="off" data-e="goti"><span><svg class="eg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h13M12 7.2l5 4.8-5 4.8"/><path d="M3 7.6h5M3 16.4h5"/></svg></span>গতি</li><li class="off" data-e="sthiti"><span><svg class="eg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 16.6h10.8v4.2M13.4 16.6V21h8"/><rect x="5.6" y="10.4" width="5.6" height="5.6" rx="1" fill="currentColor" stroke="none"/></svg></span>স্থিতি</li></ul></div><p class="big">কিছু জিনিসের ভিতরে শক্তি জমা হয়ে থাকে। চোখে দেখা যায় না, কিন্তু কাজে লাগানো যায়।</p>
+<p>ভাত খেয়ে তুমি দৌড়াতে পার। গাড়ি তেল পেলে চলে। চুলায় কাঠ দিলে আগুন জ্বলে। তিনটি ক্ষেত্রেই <button class="t" data-g="shokti">শক্তি</button> কোথাও <b>জমা</b> ছিল।</p>
+<p>খাবার, <button class="t" data-g="jalanitel">জ্বালানি তেল</button>, কাঠ, গ্যাস, <button class="t" data-g="koyla">কয়লা</button> আর <button class="t" data-g="batari">ব্যাটারি</button>, এই সবগুলোতেই <span class="ec" data-e="rash"><svg class="eg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10.5 3v5.2L5.8 17a2.4 2.4 0 0 0 2.1 3.6h8.2a2.4 2.4 0 0 0 2.1-3.6L13.5 8.2V3"/><circle cx="11" cy="16" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.2" cy="18" r="1.1" fill="currentColor" stroke="none"/></svg><b><button class="t" data-g="rashayonik">রাসায়নিক শক্তি</button></b></span> জমা থাকে।</p>
+<p>নিচের জিনিসগুলো বেছে নাও। কোনটায় রাসায়নিক শক্তি জমা আছে, আর কোনটায় নেই।</p>
+<div class="sort" id="sortRash"></div>
+<p>জমা শক্তি কাজে লাগাতে হলে কিছু একটা করতে হয়। খাবার খেতে হয়, তেল পোড়াতে হয়, ব্যাটারি লাগাতে হয়। তখনই জমা শক্তি বেরিয়ে আসে।</p>
+
+  <div class="chkbox"><b>যাচাই ১</b><div id="cp1"></div></div>
+  </div>
+</section><section class="sec locked" id="s2">
+  <h2>অংশ ২ · গতিশক্তি<small>চলন্ত জিনিসের শক্তি, আর গতি বাড়লে কী হয়</small></h2>
+  <div class="lockmsg">যাচাই ১ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="big">যে জিনিস চলছে, তার শক্তি আছে। যত দ্রুত চলে, শক্তিও তত বেশি।</p>
+<p><button class="t" data-g="gotishil">গতিশীল</button> বস্তু গতির ফলে শক্তি পায়, একেই বলে <span class="ec" data-e="goti"><svg class="eg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h13M12 7.2l5 4.8-5 4.8"/><path d="M3 7.6h5M3 16.4h5"/></svg><b><button class="t" data-g="gotishokti">গতিশক্তি</button></b></span>। <button class="t" data-g="urojahaj">উড়োজাহাজ</button> উড়ছে, তুমি দৌড়াচ্ছ, বল ছুড়ছ। সবগুলোতেই গতিশক্তি আছে।</p>
+<p>স্লাইডারটা টেনে বলের গতি বাড়াও-কমাও। ডান পাশের দাগটা কী করে, খেয়াল করো।</p>
+<div class="scene">
+<svg viewBox="0 0 440 150" role="img" aria-label="বল গড়াচ্ছে, গতি বাড়লে শক্তির দাগ বড় হয়">
+ <rect width="440" height="150" fill="#F2F7F3"/>
+ <rect x="0" y="108" width="440" height="42" fill="#C9DCC9"/>
+ <g id="gball"><circle cx="40" cy="94" r="15" fill="#C25B4E"/><path d="M28 94h24M40 82v24" stroke="#8E3A30" stroke-width="2"/></g>
+ <g id="gstreak" opacity="0" stroke="#15837A" stroke-width="3" stroke-linecap="round">
+   <path d="M10 86h14"/><path d="M4 96h18"/><path d="M12 106h12"/></g>
+ <rect x="396" y="24" width="26" height="76" rx="5" fill="#E3EBE4"/>
+ <rect id="gbar" x="396" y="94" width="26" height="6" rx="3" fill="#15837A"/>
+ <text x="409" y="116" font-size="15" text-anchor="middle" fill="#3d5440">শক্তি</text>
+</svg>
+</div>
+<div class="row"><input id="gsl" type="range" min="0" max="4" value="0" step="1" style="flex:1" aria-label="গতি"><span id="gnum" class="slbl" style="position:static">থেমে আছে</span></div>
+<p id="gotiSay" class="stim" style="min-height:1.6em">বলটা এখন থেমে আছে। স্লাইডার ডানে টানো।</p>
+<p>খেয়াল করো, বল যত জোরে ছোটে, শক্তির দাগ তত বড় হয়। ধীরে চললে শক্তি কম, দ্রুত চললে শক্তি বেশি।</p>
+
+  <div class="chkbox"><b>যাচাই ২</b><div id="cp2"></div></div>
+  </div>
+</section><section class="sec locked" id="s3">
+  <h2>অংশ ৩ · স্থিতিশক্তি<small>উঁচুতে থাকা জিনিসে যে শক্তি জমে থাকে</small></h2>
+  <div class="lockmsg">যাচাই ২ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="big">উঁচু জায়গায় থাকলেই একটা জিনিসে শক্তি জমা হয়ে যায়, সে স্থির থাকলেও।</p>
+<p><button class="t" data-g="obosthan">অবস্থানে</button>র কারণে যে শক্তি জমা থাকে, তাকে বলে <span class="ec" data-e="sthiti"><svg class="eg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 16.6h10.8v4.2M13.4 16.6V21h8"/><rect x="5.6" y="10.4" width="5.6" height="5.6" rx="1" fill="currentColor" stroke="none"/></svg><b><button class="t" data-g="sthitishokti">স্থিতিশক্তি</button></b></span>। পাহাড়ের <button class="t" data-g="choora">চূড়া</button>য় রাখা একটা গাড়ির কথা ভাবো। গাড়িটা থেমে আছে, তবু তাতে শক্তি জমা আছে।</p>
+<p>গাড়িটাকে পাহাড়ের উপরে তোলো। জমা শক্তির দাগ দেখো।</p>
+<div class="scene">
+<svg viewBox="0 0 440 190" role="img" aria-label="পাহাড়ের গায়ে গাড়ি, উপরে উঠলে জমা শক্তি বাড়ে">
+ <rect width="440" height="190" fill="#DEEAF2"/>
+ <path d="M0 178 L130 178 L330 36 L440 36 L440 190 L0 190Z" fill="#7FA46F"/>
+ <path d="M130 178 L330 36" stroke="#5E8451" stroke-width="3"/>
+ <g id="scar"><rect x="-21" y="-14" width="42" height="17" rx="5" fill="#C25B4E"/>
+   <path d="M-13 -14 l6 -9 h14 l6 9Z" fill="#9A4538"/>
+   <circle cx="-11" cy="4" r="5.5" fill="#333"/><circle cx="11" cy="4" r="5.5" fill="#333"/></g>
+ <rect x="398" y="96" width="26" height="76" rx="5" fill="#E3EBE4"/>
+ <rect id="sbar" x="398" y="166" width="26" height="6" rx="3" fill="#4F5F80"/>
+ <text x="411" y="186" font-size="15" text-anchor="middle" fill="#3d5440">জমা</text>
+</svg>
+</div>
+<div class="row"><button class="btn" id="scUp">উপরে তোলো</button><button class="btn gh" id="scDn">নামাও</button></div>
+<p id="sthitiSay" class="stim" style="min-height:1.6em">গাড়িটা পাহাড়ের নিচে। জমা শক্তি কম।</p>
+<p>গাড়িটা যত উঁচুতে, জমা শক্তি তত বেশি। একই কথা খাটে পাহাড়ের উপর থেকে গড়িয়ে পড়া পাথরের বেলায়ও।</p>
+
+  <div class="chkbox"><b>যাচাই ৩</b><div id="cp3"></div></div>
+  </div>
+</section><section class="sec locked" id="s4">
+  <h2>অংশ ৪ · জমা শক্তি গতিতে বদলে যায়<small>রাবার ব্যান্ড আর স্প্রিং যা শেখায়</small></h2>
+  <div class="lockmsg">যাচাই ৩ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="big">জমা শক্তি ছেড়ে দিলে সেটা গতিতে বদলে যায়।</p>
+<p>একটা <button class="t" data-g="rubber">রাবার ব্যান্ড</button> টেনে ধরো। টানা অবস্থায় তাতে স্থিতিশক্তি জমা হয়। এবার ছেড়ে দাও, কাগজের টুকরোটা ছুটে যাবে।</p>
+<p>টেনে ধরা অবস্থায় জমা ছিল স্থিতিশক্তি। ছাড়ার পর সেটাই হলো গতিশক্তি। বই বলছে, স্থিতিশক্তি গতিশক্তিতে <button class="t" data-g="rupantor">রূপান্তরিত</button> হয়।</p>
+<div class="scene">
+<svg viewBox="0 0 440 160" role="img" aria-label="রাবার ব্যান্ড টেনে ছাড়লে কাগজ ছুটে যায়">
+ <rect width="440" height="160" fill="#FBF7F0"/>
+ <g id="fork"><path d="M70 40 v80" stroke="#8A6340" stroke-width="7" stroke-linecap="round"/>
+   <path d="M46 40 l24 26 l24 -26" stroke="#8A6340" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+ <path id="band" d="M48 42 L70 70 L92 42" stroke="#B4553F" stroke-width="4" fill="none"/>
+ <g id="pel"><circle cx="70" cy="70" r="9" fill="#5E7F8E"/></g>
+ <g id="pstreak" opacity="0" stroke="#15837A" stroke-width="3" stroke-linecap="round">
+   <path d="M104 70h26"/><path d="M112 58h18"/><path d="M112 82h18"/></g>
+ <rect x="372" y="34" width="46" height="72" rx="6" fill="#E6D9BF" stroke="#BFAC89" stroke-width="2"/>
+ <text x="395" y="122" font-size="15" text-anchor="middle" fill="#6b5a3a">নিশানা</text>
+</svg>
+</div>
+<div class="row"><button class="btn" id="pullB">টেনে ধরো</button><button class="btn" id="fireB">ছেড়ে দাও</button><button class="btn gh" id="rbR">আবার</button></div>
+<p id="bandSay" class="stim" style="min-height:1.6em">রাবার ব্যান্ডটা ঢিলা। এখন কোনো শক্তি জমা নেই।</p>
+<p><button class="t" data-g="spring">স্প্রিং</button>য়ের বেলায়ও একই ঘটনা। চাপা স্প্রিংয়ে স্থিতিশক্তি জমা থাকে; ছেড়ে দিলে সেটা কাঠের টুকরোকে ঠেলে দেয়।</p>
+<div class="emap"><p class="emt">সাতটিই চেনা হলো <i>, ৭/৭ চেনা হয়েছে</i></p><ul><li class="on" data-e="tap"><span><svg class="eg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20c0-3.5 2.4-3.5 2.4-7S7 9.5 7 6"/><path d="M12 20c0-3.5 2.4-3.5 2.4-7S12 9.5 12 6"/><path d="M17 20c0-3.5 2.4-3.5 2.4-7S17 9.5 17 6"/></svg></span>তাপ</li><li class="on" data-e="alo"><span><svg class="eg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg></span>আলোক</li><li class="on" data-e="shobdo"><span><svg class="eg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M11 8.4a6 6 0 0 1 0 7.2M14.4 6a10 10 0 0 1 0 12M17.8 3.6a14 14 0 0 1 0 16.8"/></svg></span>শব্দ</li><li class="on" data-e="biddut"><span><svg class="eg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2 5.5 13.2h4.8L9 22l8.6-11.6h-5z" fill="currentColor" stroke="none"/></svg></span>বিদ্যুৎ</li><li class="on" data-e="rash"><span><svg class="eg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10.5 3v5.2L5.8 17a2.4 2.4 0 0 0 2.1 3.6h8.2a2.4 2.4 0 0 0 2.1-3.6L13.5 8.2V3"/><circle cx="11" cy="16" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.2" cy="18" r="1.1" fill="currentColor" stroke="none"/></svg></span>রাসায়নিক</li><li class="on" data-e="goti"><span><svg class="eg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h13M12 7.2l5 4.8-5 4.8"/><path d="M3 7.6h5M3 16.4h5"/></svg></span>গতি</li><li class="on" data-e="sthiti"><span><svg class="eg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 16.6h10.8v4.2M13.4 16.6V21h8"/><rect x="5.6" y="10.4" width="5.6" height="5.6" rx="1" fill="currentColor" stroke="none"/></svg></span>স্থিতি</li></ul></div>
+
+  <div class="chkbox"><b>যাচাই ৪</b><div id="cp4"></div></div>
+  </div>
+</section>
+
+<style>
+.ordpick{display:flex;flex-wrap:wrap;gap:6px}
+.ordpick button{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 12px}
+.ordpick button:disabled{opacity:.35}
+.ordline{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:6px 10px;font-weight:700;color:var(--gd);margin-top:8px}
+.stim{background:#FFFDE7;border:2px solid #F9A825;border-radius:12px;padding:10px 14px;margin:12px 0}
+.res{border-radius:14px;padding:14px;margin:16px 0;border:2px solid var(--g);background:#fff}
+.res .score{font-size:40px;font-weight:700;color:var(--gd);line-height:1.1}
+.res h3{margin-top:14px}
+.res ul{margin:6px 0;padding-left:20px}
+.pv{display:grid;gap:6px}
+.pv div{background:#F3F6F3;border-radius:10px;padding:8px 10px;font-size:15px}
+.brk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.brk div{background:#F3F6F3;border-radius:10px;padding:6px 10px;font-size:14px}
+.brk b{display:block;font-size:18px;color:var(--gd)}
+</style>
+<section class="sec locked" id="s5">
+  <h2>চূড়ান্ত যাচাই<small>আগে মনে করে লেখো, তারপর সব ধরনের প্রশ্ন</small></h2>
+  <div class="lockmsg">যাচাই ৪ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>ধাপ ১ · বই না দেখে মনে করে লেখো</h3>
+    <p>পাতা ওপরের দিকে না গিয়ে এই পাঠ থেকে যা যা মনে আছে, সব লিখে ফেলো: রাসায়নিক, গতি আর স্থিতিশক্তির নাম, আর জমা শক্তি কীভাবে গতিতে বদলায়। বই খুলে দেখে নেওয়ার চেয়ে এই চেষ্টাটা অনেক বেশি কাজে দেয়।</p>
+    <textarea id="frTxt" placeholder="যা মনে আছে লেখো…"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="frBtn">লেখা শেষ, মিলিয়ে দেখো</button></div>
+    <div id="frOut" class="hide">
+      <div class="chk" id="frList"><b>নিচের কোনগুলো তুমি লিখতে পেরেছ? সৎভাবে টিক দাও:</b></div>
+      <p class="lbl" id="frCount"></p>
+    </div>
+    <div id="finWrap" class="hide">
+      <h3>ধাপ ২ · মিশ্র প্রশ্ন</h3>
+      <p class="cpnote">এখানে প্রশ্নগুলো ইচ্ছা করে এলোমেলো করে সাজানো, যাতে প্রতিটি প্রশ্নে তোমাকে নিজেকেই বুঝতে হয় কোন ধারণা লাগবে।</p>
+      <div id="fin"></div>
+      <h3>ধাপ ৩ · বর্ণনামূলক প্রশ্ন</h3>
+      <div class="stim"><b>উদ্দীপক:</b> খাগড়াছড়ির একটা পাহাড়ি রাস্তায় চেঙ্গী নদীর ধারে বিপুল সাইকেল নিয়ে দাঁড়িয়ে। সে চূড়া থেকে প্যাডেল না মেরেই নিচে নেমে এলো।</div>
+      <div id="cq"></div>
+      <div id="finRes"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sum li{margin:4px 0}
+.fc{border-radius:14px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:19px;font-weight:700;border:2px solid var(--g);background:var(--gs);color:var(--gd);cursor:pointer;width:100%}
+.fc.back{background:var(--g);color:#fff}
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sched div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:14px}
+.sched b{display:block;font-size:16px;color:var(--gd)}
+.sched .due{border-color:var(--org);background:var(--orgs)}
+.sched .done{border-color:var(--g);background:#C8E6C9}
+</style>
+<section class="sec locked" id="s6">
+  <h2>মনে রাখো · আর কিছুদিন পর আবার যাচাই<small>সারসংক্ষেপ, ফ্ল্যাশকার্ড ও রিভিউ</small></h2>
+  <div class="lockmsg">চূড়ান্ত যাচাই শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>মনে রাখো</h3>
+    <ul class="sum" id="sumList"></ul>
+
+    <h3>ফ্ল্যাশকার্ড</h3>
+    <p class="cpnote">কার্ডের প্রশ্নটা পড়ে আগে মুখে বা খাতায় উত্তর বলো, তারপর কার্ডে চাপ দিয়ে উল্টাও। না পারলে "পারিনি" চাপলে কার্ডটা আবার পরে আসবে।</p>
+    <button class="fc" id="fc"></button>
+    <div class="row" style="margin-top:8px;justify-content:space-between"><span class="lbl" id="fcLeft"></span><span class="row"><button class="btn alt" id="fcNo">পারিনি</button><button class="btn" id="fcYes">পেরেছি</button></span></div>
+
+    <h3>কিছুদিন পর আবার যাচাই</h3>
+    <p>আজ যা শিখলে, কয়েক দিনের মধ্যে তার অনেকটা ভুলে যাওয়াই স্বাভাবিক। কিন্তু ঠিক ভুলে যাওয়ার মুখে আবার মনে করলে স্মৃতি অনেক পাকা হয়। নিচের দিনগুলোয় ফিরে এসে রিভিউ দাও।</p>
+    <div class="sched" id="sched"></div>
+    <div class="row"><button class="btn" id="revBtn">এখন রিভিউ দাও</button></div>
+    <div id="rev"></div>
+    <div id="revRes"></div>
+  </div>
+</section>
+
+</div></main>
+
+<style>
+#pop{position:absolute;z-index:50;width:min(340px,calc(100vw - 16px));background:#fff;border:2px solid var(--g);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 14px 14px;font-size:15.5px;line-height:1.7}
+#pop.sheet{position:fixed;left:0;right:0;bottom:0;top:auto!important;width:auto;max-height:62vh;overflow-y:auto;border-radius:16px 16px 0 0;border-width:2px 0 0}
+#pop .pt{font-size:19px;font-weight:700;color:var(--gd);padding-right:36px;line-height:1.35}
+#pop .ps{font-size:13px;color:var(--mut);margin-bottom:6px}
+#pop .pd p{margin:6px 0}
+#pop .px{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:var(--gs);color:var(--gd);font-size:22px;line-height:1}
+#pop svg{width:100%;height:auto;max-height:120px;margin:6px 0}
+</style>
+<div id="pop" role="dialog" aria-live="polite" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const bn=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='montola-c4-sci-ch5-p2-v1';
+let S={step:0,pre:{},res:{},fin:[],done:null,rev:[]};
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const MON=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const addD=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return bn(d)+' '+MON[m-1]};
+
+/* ================= glossary ================= */
+const G={
+shokti:['শক্তি','Energy','যা দিয়ে কাজ হয়, তাকেই শক্তি বলে।<p>শক্তির সাতটি রূপ আছে। এই পাঠে শেষ তিনটি চিনব।</p>'],
+rashayonik:['রাসায়নিক শক্তি','Chemical energy','যে শক্তি কোনো জিনিসের ভিতরে জমা হয়ে থাকে।<p>খাবার, জ্বালানি তেল, কাঠ, গ্যাস, কয়লা আর ব্যাটারিতে রাসায়নিক শক্তি জমা থাকে।</p>'],
+gotishokti:['গতিশক্তি','Kinetic energy','চলন্ত জিনিসের শক্তি।<p>গতি যত দ্রুত, গতিশক্তিও তত বেশি।</p>'],
+sthitishokti:['স্থিতিশক্তি','Potential energy','অবস্থানের কারণে যে শক্তি জমা থাকে।<p>পাহাড়ের চূড়ায় থাকা গাড়ি স্থির, তবু তাতে স্থিতিশক্তি জমা আছে।</p>'],
+rupantor:['রূপান্তর','Conversion','এক রূপ থেকে আরেক রূপে বদলে যাওয়া।<p>টানা রাবার ছেড়ে দিলে স্থিতিশক্তি গতিশক্তিতে রূপান্তরিত হয়।</p>'],
+jalanitel:['জ্বালানি তেল','Fuel','গাড়ি বা যন্ত্র চালানোর তেল।<p>এর ভিতরে রাসায়নিক শক্তি জমা থাকে।</p>'],
+batari:['ব্যাটারি','Battery','ছোট কৌটার মতো জিনিস, যার ভিতরে শক্তি জমা থাকে।<p>টর্চ, ঘড়ি, খেলনা, সবই ব্যাটারিতে চলে।</p>'],
+koyla:['কয়লা','Coal','মাটির নিচ থেকে তোলা কালো শক্ত জ্বালানি।<p>কয়লা পোড়ালে তাপ পাওয়া যায়, কারণ এতে রাসায়নিক শক্তি জমা থাকে।</p>'],
+gotishil:['গতিশীল','Moving','যা চলছে, নড়ছে।<p>গতিশীল বস্তু গতির ফলে শক্তি পায়।</p>'],
+obosthan:['অবস্থান','Position','কোনো জিনিস কোথায় আছে, উঁচুতে না নিচুতে।<p>অবস্থানের কারণেই স্থিতিশক্তি জমা হয়।</p>'],
+choora:['চূড়া','Summit / Top','পাহাড়ের সবচেয়ে উপরের অংশ।<p>চূড়ায় রাখা জিনিসে সবচেয়ে বেশি স্থিতিশক্তি জমা থাকে।</p>'],
+rubber:['রাবার ব্যান্ড','Rubber band','টানলে লম্বা হয়, ছাড়লে ফিরে আসে।<p>টানা অবস্থায় এতে স্থিতিশক্তি জমা হয়।</p>'],
+spring:['স্প্রিং','Spring','পেঁচানো তার, যা চাপলে ছোট হয় আর ছাড়লে লাফিয়ে ওঠে।<p>চাপা স্প্রিংয়েও স্থিতিশক্তি জমা থাকে।</p>'],
+urojahaj:['উড়োজাহাজ','Aeroplane','আকাশে ওড়ার যান।<p>খুব দ্রুত চলে বলে উড়োজাহাজে গতিশক্তি অনেক বেশি।</p>']
+};
+const pop=$('#pop');let popFor=null,popT=null;
+const hoverOK=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function openPop(el){
+  const g=G[el.dataset.g];if(!g)return;
+  if(popFor)popFor.classList.remove('on');
+  popFor=el;el.classList.add('on');el.setAttribute('aria-expanded','true');
+  pop.innerHTML=`<button class="px" aria-label="বন্ধ করো">×</button><div class="pt">${g[0]}</div>${g[1]?`<div class="ps">${g[1]}</div>`:''}<div class="pd">${g[2]}</div>`;
+  pop.hidden=false;
+  if(innerWidth<700){pop.className='sheet';pop.style.left='';pop.style.top=''}
+  else{pop.className='';const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+    let x=r.left+scrollX;x=Math.max(8+scrollX,Math.min(x,scrollX+innerWidth-w-12));
+    let y=r.bottom+scrollY+8;if(r.bottom+h+16>innerHeight&&r.top>h+16)y=r.top+scrollY-h-8;
+    pop.style.left=x+'px';pop.style.top=y+'px'}
+}
+function closePop(){pop.hidden=true;if(popFor){popFor.classList.remove('on');popFor.setAttribute('aria-expanded','false')}popFor=null}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.t[data-g]');
+  if(t){e.preventDefault();if(popFor===t&&!pop.hidden)closePop();else openPop(t);return}
+  if(e.target.closest('.px')||!e.target.closest('#pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+if(hoverOK){
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('.t[data-g]');if(t){clearTimeout(popT);if(popFor!==t)openPop(t)}else if(e.target.closest('#pop'))clearTimeout(popT)});
+  document.addEventListener('mouseout',e=>{if(e.target.closest('.t[data-g]')||e.target.closest('#pop')){clearTimeout(popT);popT=setTimeout(()=>{if(!pop.matches(':hover'))closePop()},300)}});
+}
+document.querySelectorAll('.t[data-g]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.type='button'});
+
+/* ================= item banks =================
+ types: mcq (o[0] correct) · tf (v, r[0] correct reason) · num (a, tol, u, h, sol) · open (model, pts) · err (l, bad, ex) · fill (rows: [left,[opts... first correct]], ex) */
+const SEC={s1:'অংশ ১ · রাসায়নিক শক্তি',s2:'অংশ ২ · গতিশক্তি',s3:'অংশ ৩ · স্থিতিশক্তি',s4:'অংশ ৪ · জমা শক্তি গতিতে বদলে যায়'};
+const PRE=[
+{id:'p1',q:'গাড়ি তেল ছাড়া চলে না কেন?',o:[['তেলে শক্তি জমা থাকে'],['তেল চাকা পিছল করে'],['তেল গাড়িকে হালকা করে'],['তেল না দিলে গাড়ি গরম হয়']]},
+{id:'p2',q:'একই বল আস্তে আর জোরে ছুড়লে কোনটায় শক্তি বেশি?',o:[['জোরে ছুড়লে'],['আস্তে ছুড়লে'],['দুটোতেই সমান'],['বল ছুড়লে শক্তি লাগে না']]},
+{id:'p3',q:'পাহাড়ের চূড়ায় একটা পাথর স্থির পড়ে আছে। তাতে কি কোনো শক্তি আছে?',o:[['আছে, জমা শক্তি আছে'],['নেই, নড়ছে না তাই শক্তিও নেই'],['নেই, পাথর শক্তি ধরে রাখতে পারে না'],['আছে, পাথর গরম থাকে বলে']]}
+];
+const CP1=[
+{id:'c11',t:'s1',q:'নিচের কোনটিতে রাসায়নিক শক্তি জমা থাকে?',
+ o:[['জ্বালানি তেল'],['এক টুকরো পাথর','পাথর পুড়িয়ে বা খেয়ে শক্তি পাওয়া যায় না।'],['এক গ্লাস সাধারণ পানি','সাধারণ পানি জ্বালানি নয়।'],['এক মুঠো বালি','বালিতে জমা শক্তি নেই।']],
+ ex:'খাবার, তেল, কাঠ, গ্যাস, কয়লা আর ব্যাটারি। এগুলোতেই রাসায়নিক শক্তি জমা থাকে।'},
+{id:'c12',t:'s1',q:'তুমি ভাত খেয়ে মাঠে দৌড়াতে পারছ। শক্তিটা কোথা থেকে এলো?',
+ o:[['ভাতে জমা শক্তি থেকে'],['মাঠের ঘাস থেকে, খালি পায়ে ছুঁয়ে','ঘাস তোমাকে শক্তি দেয় না।'],['বাতাস থেকে, নিশ্বাসের সাথে','বাতাস থেকে আমরা খাবারের শক্তি পাই না।'],['রোদ থেকে, গাছের মতো করে','মানুষ রোদ থেকে সরাসরি শক্তি নিতে পারে না।']],
+ ex:'খাবারে রাসায়নিক শক্তি জমা থাকে। খেলে সেই শক্তি কাজে লাগে।'},
+{id:'c13',t:'s1',type:'blank',q:'ব্যাটারির ভিতরে ___ শক্তি জমা থাকে।',
+ bank:['রাসায়নিক','শব্দ','আলোক','স্থিতি'],
+ ex:'তাই ব্যাটারি লাগালে টর্চ জ্বলে, ঘড়ি চলে, খেলনা নড়ে।'}
+];
+const CP2=[
+{id:'c21',t:'s2',q:'একটা বল ধীরে গড়াচ্ছে, আরেকটা জোরে ছুটছে। কোনটার গতিশক্তি বেশি?',
+ o:[['যেটা জোরে ছুটছে, সেটার বেশি'],['যেটা ধীরে গড়াচ্ছে','উলটো হয়ে গেছে। গতি কম মানে গতিশক্তিও কম।'],['দুটোতেই একদম সমান','গতি আলাদা হলে গতিশক্তিও আলাদা।'],['কোনোটাতেই গতিশক্তি নেই','দুটোই চলছে, তাই দুটোতেই গতিশক্তি আছে।']],
+ ex:'গতি যত দ্রুত, গতিশক্তিও তত বেশি।'},
+{id:'c22',t:'s2',type:'tf',s:'থেমে থাকা একটা সাইকেলেও গতিশক্তি আছে।',v:false,
+ r:[['গতিশক্তি আসে গতি থেকে, আর থেমে থাকা সাইকেলের গতি নেই'],
+    ['সাইকেল লোহার তৈরি বলে','কী দিয়ে তৈরি, তাতে গতিশক্তি নির্ভর করে না।'],
+    ['সাইকেলে ব্যাটারি নেই বলে','ব্যাটারির সাথে গতিশক্তির সম্পর্ক নেই।']],
+ ex:'চলতে শুরু করলেই সাইকেলে গতিশক্তি আসবে।'},
+{id:'c23',t:'s2',q:'নিচের কোনটিতে সবচেয়ে বেশি গতিশক্তি আছে?',
+ o:[['দ্রুত উড়ে যাওয়া উড়োজাহাজ'],['ধীরে হেঁটে যাওয়া একজন মানুষ','হাঁটার গতি অনেক কম।'],['টেবিলে রাখা একটা বই','বইটা নড়ছেই না।'],['দেয়ালে ঝোলানো একটা ঘড়ি','ঘড়িটা এক জায়গাতেই আছে।']],
+ ex:'সবচেয়ে দ্রুত যেটা চলছে, তার গতিশক্তিই সবচেয়ে বেশি।'}
+];
+const CP3=[
+{id:'c31',t:'s3',q:'স্থিতিশক্তি কীসের কারণে জমা হয়?',
+ o:[['জিনিসটা কোথায় আছে, তার কারণে'],['গরম হওয়ার কারণে','গরম হলে তাপশক্তি বাড়ে, স্থিতিশক্তি নয়।'],['শব্দ করার কারণে','শব্দের সাথে স্থিতিশক্তির সম্পর্ক নেই।'],['দ্রুত চলার কারণে','দ্রুত চললে গতিশক্তি হয়, স্থিতিশক্তি নয়।']],
+ ex:'উঁচু জায়গায় থাকলেই একটা জিনিসে স্থিতিশক্তি জমা হয়।'},
+{id:'c32',t:'s3',q:'একই পাথর পাহাড়ের নিচে আর চূড়ায় রাখা হলো। কোথায় স্থিতিশক্তি বেশি?',
+ o:[['চূড়ায়'],['নিচে','নিচে থাকলে উচ্চতা কম, তাই জমা শক্তিও কম।'],['দুই জায়গায় একদম সমান','উচ্চতা বদলালে জমা শক্তিও বদলায়।'],['কোথাওই স্থিতিশক্তি থাকে না','উঁচুতে থাকলেই স্থিতিশক্তি থাকে।']],
+ ex:'যত উঁচু, জমা স্থিতিশক্তি তত বেশি।'},
+{id:'c33',t:'s3',type:'blank',q:'উঁচু স্থানে থাকা বস্তুতে ___ শক্তি জমা থাকে।',
+ bank:['স্থিতি','গতি','শব্দ','রাসায়নিক'],
+ ex:'বস্তুটা স্থির থাকলেও এই শক্তি তার ভিতরে জমা থাকে।'}
+];
+const CP4=[
+{id:'c41',t:'s4',q:'টেনে ধরা রাবার ব্যান্ড ছেড়ে দিলে কী ঘটে?',
+ o:[['স্থিতিশক্তি গতিশক্তি হয়ে যায়'],
+    ['জমা স্থিতিশক্তি একেবারে হারিয়ে যায়','হারায় না, রূপ বদলে গতিশক্তি হয়।'],
+    ['গতিশক্তি বদলে স্থিতিশক্তি হয়ে যায়','এখানে উলটোটা ঘটছে।'],
+    ['কোনো শক্তিই কাজ করে না','কাগজটা ছুটে যাচ্ছে মানেই শক্তি কাজ করছে।']],
+ ex:'স্প্রিংয়ের বেলায়ও একই ঘটনা ঘটে।'},
+{id:'c42',t:'s4',q:'পাহাড়ের চূড়া থেকে একটা পাথর গড়িয়ে নিচে নামছে। এখন কোন শক্তি কাজ করছে?',
+ o:[['জমা শক্তি গতিতে বদলাচ্ছে'],
+    ['শুধু রাসায়নিক শক্তি কাজ করছে','পাথরে রাসায়নিক শক্তি জমা নেই।'],
+    ['শুধু শব্দশক্তি কাজ করছে','শব্দ হতে পারে, কিন্তু পাথরটা নামছে অন্য শক্তিতে।'],
+    ['কোনো শক্তিই কাজ করছে না','পাথর নিজে নিজে নামছে না, জমা শক্তিই তাকে নামাচ্ছে।']],
+ ex:'উপরে থাকতে ছিল জমা শক্তি; গড়াতে শুরু করলেই সেটা গতিশক্তি হয়ে যায়।'},
+{id:'c43',t:'s4',type:'match',q:'কোন জিনিসে কোন শক্তি?',
+ pairs:[['টেনে ধরা রাবার ব্যান্ড','স্থিতিশক্তি'],['ছুটে চলা বল','গতিশক্তি'],['জ্বালানি তেল','রাসায়নিক শক্তি'],['চূড়ায় রাখা পাথর','স্থিতিশক্তি জমা']],
+ ex:'জমা শক্তি আর চলার শক্তি, দুটোর তফাত এখন পরিষ্কার।'}
+];
+const FIN=[
+{id:'f1',q:'নিচের কোনটিতে স্থিতিশক্তি জমা আছে?',
+ o:[['পাহাড়ের চূড়ায় থেমে থাকা একটা গাড়ি'],['রাস্তায় দ্রুত ছুটে চলা গাড়ি','এটা গতিশক্তির উদাহরণ।'],['জ্বলতে থাকা একটা বাতি','এটা আলোকশক্তির উদাহরণ।'],['বেজে ওঠা স্কুলের ঘণ্টা','এটা শব্দশক্তির উদাহরণ।']],
+ ex:'অবস্থান উঁচু হলেই স্থিতিশক্তি জমা হয়, বস্তুটা স্থির থাকলেও।'},
+{id:'f2',type:'blank',q:'উঁচু স্থান থেকে লাফ দিলে ___ শক্তি তৈরি হয়।',
+ bank:['গতি','শব্দ','আলোক','রাসায়নিক'],
+ ex:'উপরে থাকতে ছিল স্থিতিশক্তি; লাফ দিলে সেটা গতিশক্তিতে রূপান্তরিত হয়।'},
+{id:'f3',type:'err',q:'চারটি বাক্যের একটিতে ভুল আছে, কোনটি?',
+ l:['খাবারে রাসায়নিক শক্তি জমা থাকে।',
+    'গতি যত দ্রুত, গতিশক্তি তত বেশি।',
+    'থেমে থাকা জিনিসে কোনো শক্তিই থাকতে পারে না।',
+    'টানা রাবার ছেড়ে দিলে স্থিতিশক্তি গতিশক্তি হয়।'],
+ bad:2,
+ ex:'থেমে থাকলেও উঁচুতে থাকলে স্থিতিশক্তি জমা থাকে, পাহাড়ের চূড়ার গাড়িই তার প্রমাণ।'},
+{id:'f4',type:'match',q:'বাম পাশের সাথে ডান পাশের মিল করো।',
+ pairs:[['তেলে জমে থাকা শক্তি','রাসায়নিক শক্তি'],['চলন্ত জিনিসের শক্তি','গতিশক্তি'],['উঁচুতে থাকার শক্তি','স্থিতিশক্তি'],['এক রূপ থেকে আরেক রূপ','রূপান্তর']],
+ ex:'এই চারটি শব্দ মনে রাখলে পুরো পাঠটাই মনে থাকবে।'}
+];
+const CQ=[
+{id:'q1',type:'open',q:'খাগড়াছড়ির একটা পাহাড়ি রাস্তায় চেঙ্গী নদীর ধারে বিপুল সাইকেল নিয়ে দাঁড়িয়ে। সে চূড়া থেকে প্যাডেল না মেরেই নিচে নেমে এলো। শুরুতে আর নামার সময় কোন কোন শক্তি কাজ করল, লেখো।',
+ model:'শুরুতে বিপুল চূড়ায় থেমে ছিল। উঁচুতে থাকায় তার আর সাইকেলের ভিতরে স্থিতিশক্তি জমা ছিল। নামতে শুরু করলে সেই জমা স্থিতিশক্তি গতিশক্তিতে রূপান্তরিত হলো। তাই প্যাডেল না মেরেও সাইকেল চলল, আর নিচের দিকে যত নামল গতি তত বাড়ল।',
+ pts:['শুরুতে স্থিতিশক্তি জমা ছিল, এটা লিখেছি','উঁচুতে থাকার কথা লিখেছি','নামার সময় গতিশক্তির কথা লিখেছি','রূপান্তর শব্দটা ব্যবহার করেছি']},
+{id:'q2',type:'open',q:'রাসায়নিক শক্তি কী? তোমার ঘরের তিনটি উদাহরণ দাও।',
+ model:'রাসায়নিক শক্তি হলো সেই শক্তি, যা কোনো জিনিসের ভিতরে জমা হয়ে থাকে। ঘরের উদাহরণ, রান্না করা ভাতে রাসায়নিক শক্তি জমা আছে, তাই খেলে কাজ করার শক্তি পাই। চুলার গ্যাসে রাসায়নিক শক্তি জমা আছে, তাই পুড়লে তাপ দেয়। টর্চের ব্যাটারিতেও রাসায়নিক শক্তি জমা আছে, তাই টর্চ জ্বলে।',
+ pts:['রাসায়নিক শক্তির মানে লিখেছি','জমা থাকে কথাটা লিখেছি','ঘরের তিনটি উদাহরণ দিয়েছি']}
+];
+const ALL=[...CP1,...CP2,...CP3,...CP4,...FIN,...CQ];
+const IT={};ALL.forEach(q=>IT[q.id]=q);
+
+/* ================= progress & gating ================= */
+const NAMES=['অনুমান','অংশ ১','অংশ ২','অংশ ৩','অংশ ৪','চূড়ান্ত','রিভিউ'];
+$('#steps').innerHTML=NAMES.map(()=>'<i></i>').join('');
+function paint(){
+  [...$('#steps').children].forEach((el,i)=>el.className=i<S.step?'on':i===S.step?'now':'');
+  $('#barTxt').textContent=bn(Math.min(S.step+1,7))+'/৭ · '+NAMES[Math.min(S.step,6)];
+  for(let i=0;i<=6;i++)document.getElementById('s'+i).classList.toggle('locked',i>S.step);
+}
+function advance(to,scroll){
+  if(S.step<to){S.step=to;save();paint();
+    if(scroll){const el=document.getElementById('s'+to);setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),350)}}
+}
+paint();
+
+/* ================= pretest ================= */
+(function(){
+  const el=$('#pre');let fired=false;
+  el.innerHTML=PRE.map((q,i)=>`<div class="q" data-id="${q.id}"><p class="qs"><b>${bn(i+1)}.</b> ${q.q}</p><div class="opts">${shuf(q.o.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op${S.pre[q.id]===o.k?' sel':''}" data-k="${o.k}">${o.t}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+  el.onclick=ev=>{const op=ev.target.closest('.op');if(!op)return;const c=op.closest('.q');
+    c.querySelectorAll('.op').forEach(b=>b.classList.remove('sel'));op.classList.add('sel');S.pre[c.dataset.id]=+op.dataset.k;save();
+    const f=c.querySelector('.fb');f.className='fb neu';f.textContent='অনুমান জমা হয়েছে। চাইলে বদলাতে পারো।';
+    if(!fired&&PRE.every(p=>S.pre[p.id]!==undefined)){fired=true;advance(1,true)}};
+})();
+/* ================= assessment engine ================= */
+const CONF=[['sure','নিশ্চিত'],['mid','মোটামুটি'],['guess','আন্দাজে']];
+const confH=()=>`<div class="conf">তুমি কতটা নিশ্চিত? ${CONF.map(c=>`<button class="cf" data-c="${c[0]}">${c[1]}</button>`).join('')}</div><button class="btn sub" disabled>জমা দাও</button>`;
+const opsH=(arr,cls)=>shuf(arr.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op ${cls}" data-k="${o.k}">${o.t}</button>`).join('');
+function cardH(it,i,start){
+  const T=it.type||'mcq',n=it.lab||bn(i+start)+'.';
+  let h=`<div class="q" data-id="${it.id}" data-type="${T}"><p class="qs"><b>${n}</b> `;
+  if(T==='mcq')h+=`${it.q}</p><div class="opts">${opsH(it.o,'mo')}</div>${confH()}`;
+  else if(T==='tf')h+=`<span class="tag tf">সত্য/মিথ্যা</span> "${it.s}"</p><div class="tfrow"><button class="op tfv" data-v="1">সত্য</button><button class="op tfv" data-v="0">মিথ্যা</button></div><div class="t2"><p class="lbl">কেন? সবচেয়ে ভালো কারণটি বাছো:</p><div class="opts">${opsH(it.r,'rs')}</div></div>${confH()}`;
+  else if(T==='num')h+=`<span class="tag nm">গণিত</span> ${it.q}</p><div class="row"><input class="ni" inputmode="decimal" autocomplete="off" aria-label="উত্তর"><span>${it.u||''}</span><button class="btn nsub">যাচাই করো</button></div>`;
+  else if(T==='open')h+=`<span class="tag op">ভেবে লেখো</span> ${it.q}</p><textarea class="ot" placeholder="নিজের ভাষায় লেখো…"></textarea><div class="row" style="margin-top:6px"><button class="btn osub">জমা দাও ও মিলিয়ে দেখো</button></div>`;
+  else if(T==='err')h+=`<span class="tag er">ভুল ধরো</span> ${it.q}</p><div class="opts">${it.l.map((t,k)=>`<button class="op el" data-k="${k}">${bn(k+1)}) ${t}</button>`).join('')}</div>`;
+  else if(T==='blank')h+=`<span class="tag bl">শূন্যস্থান</span> ${it.q.replace('___','<span class="slot">\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0</span>')}</p><div class="bank">${shuf(it.bank.map((w,k)=>({w,k}))).map(x=>`<button class="op bw" data-k="${x.k}">${x.w}</button>`).join('')}</div>`;
+  else if(T==='match')h+=`<span class="tag mt">মিল করো</span> ${it.q}</p><p class="mhint">বাঁ পাশের একটা চাপো, তারপর ডান পাশের মিলটা চাপো।</p><div class="mt2"><div class="mcol">${it.pairs.map((p,k)=>`<button class="op ml" data-k="${k}">${p[0]}</button>`).join('')}</div><div class="mcol">${(()=>{let r,n=0;do{r=shuf(it.pairs.map((p,k)=>({t:p[1],k})))}while(++n<20&&r.every((x,i)=>x.k===i));return r})().map(x=>`<button class="op mr" data-k="${x.k}">${x.t}</button>`).join('')}</div></div>`;
+  else if(T==='fill')h+=`<span class="tag fl">ফ্লোচার্ট পূরণ</span> ${it.q}</p><div class="fflow">${it.rows.map((r,k)=>`<div class="frow"><div class="fn">${r[0]}</div><span class="far">→</span><select class="fs" data-k="${k}" aria-label="সিদ্ধান্ত বাছো"><option value="">বেছে নাও</option>${shuf(r[1].map((o,j)=>({o,j}))).map(x=>`<option value="${x.j}">${x.o}</option>`).join('')}</select></div>`).join('')}</div><button class="btn fsub">যাচাই করো</button>`;
+  return h+`<div class="fb"></div></div>`;
+}
+const parseNum=s=>{s=String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[,\s%]/g,'').replace(/^\+/,'').replace(/[−–]/g,'-');return s===''?NaN:Number(s)};
+function block(el,items,mode,onDone,start){
+  start=start||1;let fired=false;
+  el.innerHTML=items.map((it,i)=>cardH(it,i,start)).join('');
+  const results=()=>[...el.querySelectorAll('.q')].map(c=>({id:c.dataset.id,type:c.dataset.type,ok:c.dataset.ok===''?null:c.dataset.ok==='1',c:c.dataset.conf}));
+  const check=()=>{if(fired)return;if([...el.querySelectorAll('.q')].every(c=>c.dataset.done)){fired=true;onDone&&onDone(results())}};
+  const finish=(c,ok)=>{c.dataset.done=1;c.dataset.ok=ok===null?'':(ok?'1':'0');c.querySelectorAll('.op,.cf,.sub,.nsub,.osub,.fsub,.ni,.ot,.fs').forEach(x=>x.disabled=true);const s=c.querySelector('.sub');if(s)s.classList.add('hide');check()};
+  const rec=(c,it,ok)=>{c.dataset.conf=(c.querySelector('.cf.sel')||{dataset:{}}).dataset.c||'mid';const cf=c.querySelector('.conf');if(cf)cf.classList.add('hide');if(mode!=='rev'){S.res[it.id]={ok,c:c.dataset.conf};save()}};
+  const sureNote=c=>c.dataset.conf==='sure'?'<br><i>তুমি নিশ্চিত ছিলে, তবু ভুল। এটা একটা ভুল ধারণা হতে পারে। মন দিয়ে ব্যাখ্যাটা পড়ো।</i>':'';
+  const ready=c=>{const s=c.querySelector('.sub');if(!s)return;const T=c.dataset.type;const pick=T==='mcq'?c.querySelector('.mo.sel'):(c.querySelector('.tfv.sel')&&c.querySelector('.rs.sel'));s.disabled=!(pick&&(c.dataset.tries||c.querySelector('.cf.sel')))};
+  el.onclick=ev=>{
+    if(ev.target.closest('.t[data-g]'))return;
+    const c=ev.target.closest('.q');if(!c||c.dataset.done)return;
+    const it=IT[c.dataset.id],T=c.dataset.type,tg=ev.target,fb=c.querySelector('.fb');
+    if(T==='mcq'||T==='tf'){
+      const op=tg.closest('.op'),cf=tg.closest('.cf'),sb=tg.closest('.sub');
+      if(op&&!op.disabled){const grp=op.classList.contains('tfv')?'.tfv':op.classList.contains('rs')?'.rs':'.mo';c.querySelectorAll(grp).forEach(b=>b.classList.remove('sel'));op.classList.add('sel');ready(c)}
+      else if(cf){c.querySelectorAll('.cf').forEach(b=>b.classList.remove('sel'));cf.classList.add('sel');ready(c)}
+      else if(sb&&!sb.disabled){
+        if(T==='mcq'){
+          const sel=c.querySelector('.mo.sel'),k=+sel.dataset.k,ok=k===0,first=!c.dataset.tries;
+          if(first){c.dataset.first=ok?'1':'0';rec(c,it,ok)}
+          c.dataset.tries=(+c.dataset.tries||0)+1;
+          if(ok){sel.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> '+it.ex+(first&&c.dataset.conf==='guess'?'<br><i>আন্দাজে ঠিক হয়েছে। ব্যাখ্যাটা আরেকবার পড়ে নাও।</i>':'')}
+          else if(c.dataset.tries==1){sel.classList.add('bad');sel.disabled=true;sel.classList.remove('sel');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> '+(it.o[k][1]||'')+sureNote(c)+'<br>আরেকবার চেষ্টা করো।';sb.disabled=true;return}
+          else{sel.classList.add('bad');c.querySelector('.mo[data-k="0"]').classList.add('ok');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি।</b> '+(it.o[k][1]||'')+'<br><b>সঠিক উত্তর:</b> '+it.o[0][0]+'। '+it.ex}
+          finish(c,c.dataset.first==='1');
+        }else{
+          const tv=c.querySelector('.tfv.sel'),rs=c.querySelector('.rs.sel'),v=tv.dataset.v==='1',k=+rs.dataset.k,okT=v===it.v,okR=k===0,ok=okT&&okR;
+          rec(c,it,ok);
+          tv.classList.add(okT?'ok':'bad');c.querySelector(`.tfv[data-v="${it.v?1:0}"]`).classList.add('ok');rs.classList.add(okR?'ok':'bad');c.querySelector('.rs[data-k="0"]').classList.add('ok');
+          const vt=it.v?'সত্য':'মিথ্যা';
+          if(ok){fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> বাক্যটি '+vt+', আর কারণটিও ঠিক বেছেছ। '+it.ex}
+          else{fb.className='fb bad';fb.innerHTML=(okT?'<b>সত্য/মিথ্যা ঠিক বলেছ, কিন্তু কারণটা ঠিক হয়নি।</b> '+(it.r[k][1]||''):'<b>বাক্যটি আসলে '+vt+'।</b> '+(okR?'কারণটা ঠিক বেছেছ, কিন্তু সিদ্ধান্ত উল্টো দিয়েছ। কারণটা আবার পড়ে মিলিয়ে দেখো।':(it.r[k][1]||'')))+sureNote(c)+'<br><b>সঠিক কারণ:</b> '+it.r[0][0]+'। '+it.ex}
+          finish(c,ok);
+        }
+      }
+    }
+    else if(T==='num'&&tg.closest('.nsub'))subNum(c,it);
+    else if(T==='open'&&tg.closest('.osub')){
+      const txt=c.querySelector('.ot').value.trim();
+      if(txt.length<15){fb.className='fb neu';fb.textContent='আগে নিজে অন্তত এক-দুই বাক্য লেখো। লেখার চেষ্টাটাই আসল শেখা।';return}
+      fb.className='fb neu';fb.innerHTML='<b>নমুনা উত্তর:</b> '+it.model+'<div class="chk" style="margin-top:8px"><b>তোমার উত্তরে কি এগুলো আছে? সৎভাবে টিক দাও:</b>'+it.pts.map(p=>`<label><input type="checkbox">${p}</label>`).join('')+'</div>';
+      finish(c,null);
+    }
+    else if(T==='err'&&tg.closest('.el')){
+      const b=tg.closest('.el'),k=+b.dataset.k,ok=k===it.bad;
+      b.classList.add(ok?'ok':'bad');c.querySelector(`.el[data-k="${it.bad}"]`).classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>ঠিক ধরেছ!</b> ':'<b>এই লাইনটা ঠিক আছে। ভুল আছে '+bn(it.bad+1)+' নম্বর লাইনে।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='blank'&&tg.closest('.bw')){
+      const b=tg.closest('.bw'),k=+b.dataset.k,ok=k===0,sl=c.querySelector('.slot');
+      sl.textContent=it.bank[k];sl.classList.add(ok?'ok':'bad');
+      b.classList.add(ok?'ok':'bad');
+      if(!ok)c.querySelector('.bw[data-k="0"]').classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');
+      fb.innerHTML=(ok?'<b>ঠিক!</b> ':'<b>হয়নি। সঠিক শব্দ: </b>'+it.bank[0]+'। ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='match'&&(tg.closest('.ml')||tg.closest('.mr'))){
+      const b=tg.closest('.op');if(b.disabled||b.classList.contains('ok'))return;
+      if(b.classList.contains('ml')){c.querySelectorAll('.ml').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');return}
+      const L=c.querySelector('.ml.sel');
+      if(!L){fb.className='fb neu';fb.textContent='আগে বাঁ পাশের একটা চাপো।';return}
+      const ok=L.dataset.k===b.dataset.k;
+      if(ok){L.classList.remove('sel');L.classList.add('ok');b.classList.add('ok');L.disabled=b.disabled=true;
+        const left=[...c.querySelectorAll('.ml')].filter(x=>!x.classList.contains('ok')).length;
+        if(left){fb.className='fb ok';fb.innerHTML='<b>মিলেছে!</b> আর '+bn(left)+'টা বাকি।';return}
+        const w=+c.dataset.wrong||0,good=w===0;
+        fb.className='fb '+(good?'ok':'neu');
+        fb.innerHTML=(good?'<b>সবগুলো মিলেছে, একবারেই!</b> ':'<b>সবগুলো মিলেছে।</b> ')+it.ex;
+        if(mode!=='rev'){S.res[it.id]={ok:good,c:'mid'};save()}
+        finish(c,good);
+      }else{
+        c.dataset.wrong=(+c.dataset.wrong||0)+1;
+        b.classList.add('bad');L.classList.remove('sel');
+        setTimeout(()=>b.classList.remove('bad'),600);
+        fb.className='fb bad';fb.innerHTML='<b>এই দুটো মেলে না।</b> আবার দেখো, ‘'+it.pairs[+L.dataset.k][0]+'’-র সাথে কোনটা যায়?';
+      }
+    }
+    else if(T==='fill'&&tg.closest('.fsub')){
+      const ss=[...c.querySelectorAll('.fs')];
+      if(ss.some(s=>s.value==='')){fb.className='fb neu';fb.textContent='আগে সবগুলো ঘর পূরণ করো।';return}
+      let ok=true;
+      ss.forEach(s=>{const r=s.value==='0';s.classList.add(r?'ok':'bad');if(!r){ok=false;s.closest('.frow').insertAdjacentHTML('beforeend',`<div class="fix">সঠিক: ${it.rows[+s.dataset.k][1][0]}</div>`)}});
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>সবগুলো ঠিক!</b> ':'<b>কিছু ঘর ভুল হয়েছে। লাল ঘরের নিচে সঠিক উত্তর দেখো।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+  };
+  el.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target.classList.contains('ni')){const c=ev.target.closest('.q');if(!c.dataset.done)subNum(c,IT[c.dataset.id])}};
+  function subNum(c,it){
+    const inp=c.querySelector('.ni'),x=parseNum(inp.value),fb=c.querySelector('.fb');
+    if(isNaN(x)){fb.className='fb neu';fb.textContent='উত্তর হিসেবে একটা সংখ্যা লেখো (বাংলা বা ইংরেজি অঙ্ক, দুটোই চলবে)।';return}
+    const ok=Math.abs(x-it.a)<=(it.tol||Math.max(1e-6,Math.abs(it.a)*1e-4));
+    const first=!c.dataset.tries;c.dataset.tries=(+c.dataset.tries||0)+1;
+    if(first){c.dataset.first=ok?'1':'0';if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}}
+    if(ok){inp.classList.remove('bad');inp.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b><span class="sol">'+it.sol+'</span>';finish(c,c.dataset.first==='1')}
+    else if(c.dataset.tries==1){inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> <b>সংকেত:</b> '+it.h+'<br>আবার হিসাব করে লেখো।'}
+    else{inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি। ধাপে ধাপে সমাধান দেখো:</b><span class="sol">'+it.sol+'</span>';finish(c,false)}
+  }
+}
+/* ================= sorter ================= */
+function sorter(el,items,bins){
+  el.innerHTML=items.map((it,i)=>`<div class="it" data-i="${i}"><p>${it[0]}</p><div class="bins">${bins.map((b,j)=>`<button data-j="${j}">${b}</button>`).join('')}</div><div class="sf"></div></div>`).join('');
+  el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const it=b.closest('.it');if(it.dataset.done)return;
+    const x=items[+it.dataset.i],j=+b.dataset.j,f=it.querySelector('.sf');
+    if(j===x[1]){b.classList.add('ok');it.dataset.done=1;f.textContent='ঠিক। '+(x[2]||'')}
+    else{b.classList.add('bad');f.textContent='হয়নি। আবার ভাবো। '+(x[3]||'')}};
+}
+
+/* ================= পাঠের নিজস্ব অংশ ================= */
+
+/* ---- পাঠ ২-এর নিজস্ব অংশ ---- */
+const say=(id,t)=>{const e=$('#'+id);if(e)e.innerHTML=t};
+
+/* অংশ ১ — কোনটায় রাসায়নিক শক্তি জমা আছে */
+sorter($('#sortRash'),[
+ ['ভাত',0,'খাবারে রাসায়নিক শক্তি জমা থাকে।','খাবার খেলে তুমি শক্তি পাও। সেটা কোথা থেকে এলো?'],
+ ['জ্বালানি তেল',0,'তেলে রাসায়নিক শক্তি জমা থাকে, তাই গাড়ি চলে।','গাড়ি তেল ছাড়া চলে না কেন, ভাবো।'],
+ ['টর্চের ব্যাটারি',0,'ব্যাটারিতে রাসায়নিক শক্তি জমা থাকে।','ব্যাটারি না দিলে টর্চ জ্বলে না, কেন?'],
+ ['শুকনো কাঠ',0,'কাঠেও রাসায়নিক শক্তি জমা থাকে, তাই পুড়লে তাপ দেয়।','চুলায় কাঠ দিলে কী হয়?'],
+ ['একটা পাথর',1,'পাথরে রাসায়নিক শক্তি জমা নেই। তবে উঁচুতে থাকলে স্থিতিশক্তি থাকে।','পাথর খেয়ে বা পুড়িয়ে কি শক্তি পাওয়া যায়?'],
+ ['এক গ্লাস পানি',1,'সাধারণ পানিতে রাসায়নিক শক্তি জমা নেই।','পানি কি জ্বালানি হিসেবে পোড়ানো যায়?']
+],['জমা আছে','জমা নেই']);
+
+/* অংশ ২ — গতি বাড়লে গতিশক্তি বাড়ে */
+(()=>{const sl=$('#gsl'),b=$('#gball'),st=$('#gstreak'),bar=$('#gbar'),num=$('#gnum');
+ if(!sl)return;
+ const W=['থেমে আছে','খুব ধীরে','ধীরে','জোরে','খুব জোরে'];
+ const SAY=['বলটা এখন থেমে আছে। স্লাইডার ডানে টানো।',
+  'বল একটু একটু করে গড়াচ্ছে। গতিশক্তি সামান্য।',
+  'বল গড়াচ্ছে। গতিশক্তি বাড়ল।',
+  'বল জোরে ছুটছে। গতিশক্তিও অনেক বেড়ে গেল।',
+  '<b>সবচেয়ে জোরে!</b> গতি যত দ্রুত, গতিশক্তিও তত বেশি।'];
+ const draw=()=>{const k=+sl.value;
+   b.setAttribute('transform','translate('+(k*72)+',0)');
+   st.setAttribute('transform','translate('+(k*72)+',94)');
+   st.setAttribute('opacity',k?Math.min(1,.3+k*.2):0);
+   const h=6+k*16;bar.setAttribute('height',h);bar.setAttribute('y',100-h);
+   num.textContent=W[k];say('gotiSay',SAY[k])};
+ b.style.transition=st.style.transition=bar.style.transition='all .3s';
+ sl.oninput=draw;draw();
+})();
+
+/* অংশ ৩ — উঁচুতে তুললে স্থিতিশক্তি বাড়ে */
+(()=>{const up=$('#scUp'),dn=$('#scDn'),car=$('#scar'),bar=$('#sbar');
+ if(!up)return;let k=0;
+ const SAY=['গাড়িটা পাহাড়ের নিচে। জমা শক্তি কম।',
+  'একটু উপরে উঠল। জমা শক্তি একটু বাড়ল।',
+  'অর্ধেক পথ। জমা শক্তি আরও বাড়ল।',
+  'প্রায় চূড়ায়। জমা শক্তি অনেক।',
+  '<b>চূড়ায় পৌঁছে গেছে!</b> গাড়িটা থেমে আছে, তবু তাতে সবচেয়ে বেশি স্থিতিশক্তি জমা।'];
+ const draw=()=>{car.setAttribute('transform','translate('+(130+50*k)+','+(168-35.5*k)+')');
+   const h=6+k*16;bar.setAttribute('height',h);bar.setAttribute('y',172-h);
+   up.disabled=k>=4;dn.disabled=k<=0;say('sthitiSay',SAY[k])};
+ car.style.transition=bar.style.transition='all .45s';
+ up.onclick=()=>{if(k<4){k++;draw()}};
+ dn.onclick=()=>{if(k>0){k--;draw()}};
+ draw();
+})();
+
+/* অংশ ৪ — স্থিতিশক্তি → গতিশক্তি */
+(()=>{const pb=$('#pullB'),fb=$('#fireB'),rb=$('#rbR'),band=$('#band'),pel=$('#pel'),st=$('#pstreak');
+ if(!pb)return;let state=0;
+ const reset=()=>{state=0;band.setAttribute('d','M48 42 L70 70 L92 42');
+   pel.setAttribute('transform','translate(0,0)');pel.setAttribute('opacity','1');
+   st.setAttribute('opacity','0');pb.disabled=false;fb.disabled=true;
+   say('bandSay','রাবার ব্যান্ডটা ঢিলা। এখন কোনো শক্তি জমা নেই।')};
+ pb.onclick=()=>{state=1;band.setAttribute('d','M48 42 L26 70 L92 42');
+   pel.setAttribute('transform','translate(-44,0)');pb.disabled=true;fb.disabled=false;
+   say('bandSay','<b>টানা হয়েছে।</b> রাবারে এখন স্থিতিশক্তি জমা। কিছুই নড়ছে না, তবু শক্তি আছে।')};
+ fb.onclick=()=>{if(state!==1)return;state=2;fb.disabled=true;
+   band.setAttribute('d','M48 42 L70 70 L92 42');
+   pel.style.transition='transform .55s cubic-bezier(.2,.8,.5,1)';
+   pel.setAttribute('transform','translate(325,0)');
+   st.setAttribute('opacity','1');
+   setTimeout(()=>say('bandSay','<b>ছুটে গিয়ে নিশানায় লাগল!</b> জমা স্থিতিশক্তিটাই গতিশক্তিতে রূপান্তরিত হলো।'),520)};
+ band.style.transition='all .25s';pel.style.transition='transform .25s';
+ rb.onclick=()=>{pel.style.transition='transform .25s';reset()};
+ reset();
+})();
+
+/* ---- যাচাই ১–৪ বসানো (এই চারটি লাইন মুছো না) ---- */
+block($('#cp1'),CP1,'cp',()=>advance(2,true));
+block($('#cp2'),CP2,'cp',()=>advance(3,true));
+block($('#cp3'),CP3,'cp',()=>advance(4,true));
+block($('#cp4'),CP4,'cp',()=>advance(5,true));
+
+
+const IDEAS=[
+ "খাবার, তেল, কাঠ, গ্যাস, কয়লা আর ব্যাটারিতে রাসায়নিক শক্তি জমা থাকে",
+ "জমা শক্তি কাজে লাগাতে হলে কিছু একটা করতে হয়। খেতে হয়, পোড়াতে হয়",
+ "চলন্ত জিনিসের শক্তিকে বলে গতিশক্তি",
+ "গতি যত দ্রুত, গতিশক্তিও তত বেশি",
+ "অবস্থানের কারণে যে শক্তি জমা থাকে, তাকে বলে স্থিতিশক্তি",
+ "উঁচুতে থাকলে স্থিতিশক্তি বেশি, নিচুতে থাকলে কম",
+ "থেমে থাকা জিনিসেও স্থিতিশক্তি থাকতে পারে",
+ "টানা রাবার বা চাপা স্প্রিং ছাড়লে স্থিতিশক্তি গতিশক্তিতে রূপান্তরিত হয়"
+];
+const FC=[
+ ["রাসায়নিক শক্তি কোথায় জমা থাকে?","খাবার, জ্বালানি তেল, কাঠ, গ্যাস, কয়লা আর ব্যাটারিতে।"],
+ ["গতিশক্তি কী?","চলন্ত জিনিসের শক্তি।"],
+ ["গতি বাড়লে গতিশক্তির কী হয়?","বেড়ে যায়। গতি যত দ্রুত, শক্তিও তত বেশি।"],
+ ["স্থিতিশক্তি কী?","অবস্থানের কারণে যে শক্তি জমা থাকে।"],
+ ["পাহাড়ের চূড়ায় থেমে থাকা গাড়িতে কোন শক্তি?","স্থিতিশক্তি।"],
+ ["টানা রাবার ছেড়ে দিলে কী হয়?","স্থিতিশক্তি গতিশক্তিতে রূপান্তরিত হয়।"],
+ ["রূপান্তর মানে কী?","এক রূপ থেকে আরেক রূপে বদলে যাওয়া।"],
+ ["চাপা স্প্রিংয়ে কোন শক্তি জমা থাকে?","স্থিতিশক্তি।"],
+ ["শক্তির সাতটি রূপ কী কী?","তাপ, আলোক, শব্দ, বিদ্যুৎ, রাসায়নিক, গতি আর স্থিতিশক্তি।"],
+ ["উঁচু থেকে লাফ দিলে কোন শক্তি তৈরি হয়?","গতিশক্তি।"]
+];
+/* ================= section 5: free recall + final ================= */
+$('#frList').insertAdjacentHTML('beforeend',IDEAS.map(t=>`<label><input type="checkbox">${t}</label>`).join(''));
+const frCount=()=>{const n=$('#frList').querySelectorAll('input:checked').length;$('#frCount').textContent='তুমি '+bn(IDEAS.length)+'টি মূল কথার মধ্যে '+bn(n)+'টি মনে করে লিখতে পেরেছ।'+(n<Math.ceil(IDEAS.length/2)?' যেগুলো বাদ পড়েছে, প্রশ্নের উত্তর দেওয়ার সময় সেগুলোয় বিশেষ নজর দাও।':'')};
+$('#frList').onchange=frCount;
+$('#frBtn').onclick=()=>{$('#frOut').classList.remove('hide');frCount();if($('#finWrap').classList.contains('hide')){$('#finWrap').classList.remove('hide');startFinal()}};
+
+let finR=null,cqR=null,finDone=false;
+function startFinal(){
+  finR=cqR=null;finDone=false;$('#finRes').innerHTML='';
+  block($('#fin'),shuf(FIN),'fin',r=>{finR=r;finCheck()},1);
+  block($('#cq'),CQ,'fin',r=>{cqR=r;finCheck()});
+}
+const TYPEN={mcq:'বহুনির্বাচনি',tf:'সত্য/মিথ্যা (কারণসহ)',num:'গণিত',blank:'শূন্যস্থান পূরণ',match:'মিলকরণ',err:'ভুল ধরা',fill:'ছক পূরণ'};
+function finCheck(){
+  if(!finR||!cqR||finDone)return;finDone=true;
+  const auto=[...finR,...cqR].filter(r=>r.ok!==null);
+  const tot=auto.length,sc=auto.filter(r=>r.ok).length,need=Math.ceil(tot*0.8);
+  const d=today();S.fin.push({d,sc,tot});if(!S.done)S.done=d;save();
+  const by={};auto.forEach(r=>{const k=r.type in TYPEN?r.type:'mcq';by[k]=by[k]||[0,0];by[k][1]++;if(r.ok)by[k][0]++});
+  const miss=[...new Set(auto.filter(r=>!r.ok).map(r=>IT[r.id].t))].sort();
+  const sureWrong=Object.entries(S.res).filter(([id,v])=>v.c==='sure'&&!v.ok&&IT[id]).map(([id])=>IT[id].q||IT[id].s);
+  const preRows=PRE.map(p=>{const k=S.pre[p.id];return `<div><b>${p.q}</b><br>শুরুতে তোমার অনুমান: ${k===undefined?'দাওনি':p.o[k][0]} ${k===0?'✔':'✘'}<br>সঠিক উত্তর: ${p.o[0][0]}</div>`}).join('');
+  $('#finRes').innerHTML=`<div class="res">
+    <div class="lbl">তোমার ফল (প্রথম চেষ্টায়, নম্বর পাওয়া প্রশ্নগুলো)</div>
+    <div class="score">${bn(sc)}/${bn(tot)}</div>
+    <div class="brk">${Object.entries(by).map(([k,v])=>`<div><b>${bn(v[0])}/${bn(v[1])}</b>${TYPEN[k]}</div>`).join('')}</div>
+    <p>${sc>=need?'<b>অভিনন্দন! এই পাঠে তুমি দক্ষ।</b> এবার নিচের "মনে রাখো" অংশে যাও, আর রিভিউয়ের দিনগুলো মনে রেখো।':'<b>এখনও পুরোপুরি পাকা হয়নি।</b> দক্ষ হতে লাগবে অন্তত '+bn(need)+'টি। নিচের অংশগুলো আরেকবার পড়ে আবার চেষ্টা করো।'}</p>
+    <p class="cpnote">"ভেবে লেখো" প্রশ্নগুলোর নম্বর তুমি নিজে নমুনা উত্তরের সাথে মিলিয়ে দিয়েছ — খাতায় লিখে শিক্ষককে দেখালে আরও ভালো।</p>
+    ${miss.length?`<h3>আরেকবার পড়ো</h3><ul>${miss.map(t=>`<li><a href="#${t}">${SEC[t]}</a></li>`).join('')}</ul>`:''}
+    ${sureWrong.length?`<h3>যেগুলোতে নিশ্চিত ছিলে, তবু ভুল হয়েছে</h3><p class="cpnote">এগুলোই সবচেয়ে জেদি ভুল ধারণা। প্রতিটির সঠিক উত্তর খাতায় নিজের ভাষায় লিখে রাখো।</p><ul>${sureWrong.map(q=>`<li>${q}</li>`).join('')}</ul>`:''}
+    <h3>শুরুর অনুমান বনাম এখন</h3><div class="pv">${preRows}</div>
+    <p class="cpnote">${S.fin.length>1?'এ পর্যন্ত '+bn(S.fin.length)+' বার দিয়েছ · ':''}তারিখ: ${fmtD(d)}। এই ফলাফলের স্ক্রিনশট শিক্ষককে দেখাও।</p>
+    <div class="row"><button class="btn alt" id="finAgain">আবার চূড়ান্ত যাচাই দাও</button></div></div>`;
+  $('#finAgain').onclick=()=>{startFinal();$('#finWrap').scrollIntoView({behavior:'smooth'})};
+  advance(6,false);sched();
+}
+
+/* ================= section 6 ================= */
+$('#sumList').innerHTML=IDEAS.map(t=>`<li>${t}</li>`).join('');
+let deck=shuf(FC.map((c,i)=>i)),flip=false;
+function fcShow(){const c=$('#fc');if(!deck.length){c.className='fc';c.textContent='সব কার্ড পেরেছ! আবার খেলতে চাপো।';$('#fcLeft').textContent='';return}
+  const x=FC[deck[0]];c.className='fc'+(flip?' back':'');c.textContent=flip?x[1]:x[0];$('#fcLeft').textContent='বাকি কার্ড: '+bn(deck.length)}
+$('#fc').onclick=()=>{if(!deck.length){deck=shuf(FC.map((c,i)=>i));flip=false}else flip=!flip;fcShow()};
+$('#fcYes').onclick=()=>{if(deck.length){deck.shift();flip=false;fcShow()}};
+$('#fcNo').onclick=()=>{if(deck.length){deck.push(deck.shift());flip=false;fcShow()}};
+fcShow();
+function sched(){
+  if(!S.done){$('#sched').innerHTML='';return}
+  const td=today();
+  $('#sched').innerHTML=[[1,'১ দিন পর'],[7,'৭ দিন পর'],[21,'২১ দিন পর']].map(([n,l])=>{const d=addD(S.done,n);const done=S.rev.some(r=>r.d>=d);const due=!done&&d<=td;
+    return `<div class="${done?'done':due?'due':''}"><b>${l}</b>${fmtD(d)}<br>${done?'সম্পন্ন ✔':due?'আজই দাও':'আসছে'}</div>`}).join('');
+}
+const POOL=ALL.filter(q=>!q.cq&&['mcq','tf','num',undefined].includes(q.type));
+$('#revBtn').onclick=()=>{
+  $('#revRes').innerHTML='';
+  const pick=[...shuf(POOL.filter(q=>!q.type)).slice(0,2),...shuf(POOL.filter(q=>q.type==='tf')).slice(0,2),...shuf(POOL.filter(q=>q.type==='num')).slice(0,2)];
+  const n=pick.length;
+  block($('#rev'),shuf(pick),'rev',r=>{const sc=r.filter(x=>x.ok).length;S.rev.push({d:today(),sc});save();sched();
+    $('#revRes').innerHTML=`<div class="res"><div class="lbl">রিভিউ ফল</div><div class="score">${bn(sc)}/${bn(n)}</div><p>${sc>=n-1?'ভালো মনে আছে!':'যেগুলো ভুল হয়েছে, সেই অংশ আরেকবার পড়ে নাও।'} প্রতিবার রিভিউতে প্রশ্নগুলো আলাদা আসবে।</p></div>`});
+  $('#rev').scrollIntoView({behavior:'smooth',block:'start'});
+};
+sched();
+if(S.step>=6&&S.done){$('#frOut').classList.remove('hide');$('#finWrap').classList.remove('hide');startFinal()}
+}
+</script>
+
+<script>
+/* Montola: iframe-এ বসলে নিজের উচ্চতা বাইরে জানায়।
+   body মাপি, documentElement নয় — documentElement কখনো iframe-এর
+   নিজের উচ্চতার চেয়ে ছোট হয় না, তাই পাঠ ছোট হলেও কমত না। */
+(function(){
+  if(window.parent===window)return;
+  function tell(){
+    var b=document.body,cs=getComputedStyle(b);
+    var h=b.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);
+    parent.postMessage({montolaLessonHeight:Math.ceil(h)},'*');
+  }
+  new ResizeObserver(tell).observe(document.body);
+  addEventListener('load',tell);
+  tell();
+})();
+</script>
+</body>
+</html>

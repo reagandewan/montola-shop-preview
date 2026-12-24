@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>খাবার যেভাবে সারা বছর রাখা যায়</title>
+<meta name="lesson:class" content="৫">
+<meta name="lesson:subject" content="বিজ্ঞান">
+<meta name="lesson:chapter" content="অধ্যায় ৩ · খাদ্য">
+<meta name="lesson:summary" content="পচন রোধ করে খাবার সারা বছর রাখার চারটি উপায়, আর খাদ্য সংরক্ষণ কেন এত দরকার।">
+<meta name="lesson:order" content="4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* বাংলা অঙ্কের জন্য Noto Sans Bengali (OFL) — Hind Siliguri-তে ১ ও ৯ প্রায় একরকম দেখায় */
+@font-face{font-family:'BnNum';src:url(/lesson-assets/bn-digits.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+09E6-09EF}
+svg text{font-family:'BnNum','Hind Siliguri',sans-serif}
+:root{color-scheme:light;--g:#2E7D32;--gd:#1B5E20;--gs:#E8F5E9;--ink:#1A1A1A;--mut:#5b6b5d;--bad:#B71C1C;--bads:#FDECEA;--org:#E65100;--orgs:#FFF3E0;--line:#d7e5d8;--pr:#E53935;--ne:#78909C;--el:#1E88E5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#F4F8F4;color:var(--ink);font:500 17px/1.8 'BnNum','Hind Siliguri',sans-serif;overflow-x:clip}
+h1,h2,h3,b,strong,.lbl{font-weight:700}
+button{font:inherit;cursor:pointer;color:var(--ink);-webkit-text-fill-color:currentColor}
+input,select,textarea{color:var(--ink);background-color:#fff}
+.cf,.chip,.ordpick button,.sorter .bins button{color:var(--ink)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #F9A825;outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media(max-width:600px){.wrap{padding:0 14px}}
+.t{display:inline;border:0;background:none;padding:0;margin:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline dotted var(--g) 2px;text-underline-offset:4px;cursor:help}
+.t:hover,.t.on{color:var(--gd);background:var(--gs);border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* হেডার এক সারিতে, পুরো প্রস্থ জুড়ে — শুধু শ্রেণি, বিষয়, অধ্যায় আর পাঠের নাম */
+.crumb{color:var(--g);font-weight:700;font-size:14px;line-height:1.5}
+@media(max-width:600px){.crumb{font-size:12.5px}}
+</style>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--gd);color:#fff;font-size:13px}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-top:7px;padding-bottom:7px}
+.steps{display:flex;gap:4px;flex:1}
+.steps i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}
+.steps i.on{background:#A5D6A7}
+.steps i.now{background:#F9A825}
+#barTxt{white-space:nowrap;font-weight:700}
+</style>
+<div class="bar"><div class="wrap"><div class="steps" id="steps"></div><span id="barTxt"></span></div></div>
+
+<style>
+.hero{background:var(--g);color:#fff;padding:26px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center}
+.hero h1{font-size:clamp(30px,7vw,44px);line-height:1.12;margin:0 0 10px}
+.hero p{margin:0 0 10px;color:#E8F5E9}
+.goals{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;margin-top:8px;font-size:15.5px}
+.goals ul{margin:4px 0 0;padding-left:20px}
+@media(max-width:560px){.hero .wrap{grid-template-columns:1fr}.hero svg{width:120px;justify-self:center;order:-1}}
+</style>
+<section class="hero">
+  <div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <p class="crumb">শ্রেণি ৫ · বিজ্ঞান · অধ্যায় ৩ · খাদ্য · পাঠ ৪</p>
+      <h1>খাবার যেভাবে সারা বছর রাখা যায়</h1>
+      <p class="sub">আম পাওয়া যায় গরমে, তবু সারা বছর আমের আচার খাওয়া যায়। কীভাবে, সেটাই এই পাঠ।</p>
+      <div class="goals">
+        <b>এই পাঠ শেষে তুমি পারবে</b>
+        <ul><li>খাদ্য সংরক্ষণ কাকে বলে তা নিজের ভাষায় বলতে</li><li>শুকিয়ে, ঠান্ডায়, লবণে আর চিনিতে রাখার উপায়গুলো আলাদা করে চিনতে</li><li>খাদ্য সংরক্ষণ কেন দরকার তার কয়েকটি কারণ বলতে</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+main{padding:18px 0 10px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 20px;overflow:hidden}
+.sec>h2{margin:0;background:var(--gs);color:var(--gd);font-size:20px;line-height:1.35;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sec>h2 small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.bd{padding:6px 16px 16px}
+.lockmsg{display:none;padding:14px 16px;color:var(--mut);font-size:15px}
+.sec.locked .bd{display:none}.sec.locked .lockmsg{display:block}.sec.locked>h2{background:#f1f3f1;color:#8a968b}
+p{margin:10px 0}
+.box{border-radius:10px;padding:10px 14px;margin:12px 0;font-size:16px}
+.box.tip{background:var(--gs);border-left:5px solid var(--g)}
+.box.warn{background:var(--orgs);border-left:5px solid var(--org)}
+.box.big{background:#FFFDE7;border-left:5px solid #F9A825}
+h3{font-size:18px;color:var(--gd);margin:20px 0 4px}
+.lbl{font-size:14px;color:var(--gd)}
+.btn{min-height:44px;border:0;border-radius:10px;background:var(--g);color:#fff;padding:8px 16px;font-weight:700}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.btn:disabled{background:#c9d3ca;color:#fff;border-color:#c9d3ca;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:100px;font:500 16px/1.7 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:10px}
+.hide{display:none!important}
+.fig{margin:14px 0;background:#FAFCFA;border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-size:13.5px;color:var(--mut);text-align:center;margin-top:6px;line-height:1.5}
+.flow{display:flex;flex-direction:column;margin:4px 0}
+.flow .n{border:2px solid var(--g);border-radius:10px;padding:7px 12px;background:#fff;font-size:15.5px;line-height:1.6}
+.flow .n.q{background:var(--gd);color:#fff;border-color:var(--gd)}
+.flow .n.x{border-color:var(--org);background:var(--orgs)}
+.flow .n.ok{background:#C8E6C9}
+.flow .ar{text-align:center;color:var(--g);font-weight:700;font-size:13.5px;line-height:1.35;padding:2px 0}
+.flow .ar::before{content:'↓';display:block;font-size:20px;line-height:1.1}
+.flow .br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.flow .br .n{height:100%}
+</style>
+<style>
+/* ---- শ্রেণি ৫ · খাদ্য ---- */
+:root{--n-shorkora:#A8761C;--n-amish:#A4463B;--n-sneho:#8A6334;--n-bhitamin:#3C7A42;--n-khonij:#51708C;--n-pani:#2A7C91;}
+.sec .bd p,.sec .bd li{font-size:18px;line-height:1.9}
+.sec .bd>p,.sec .bd>ul,.sec .bd>ol{max-width:33em}
+.sec .bd p{margin:0 0 14px}
+.big{font-size:20px;line-height:1.72;font-weight:600;color:#1B4D23;
+  background:#EEF6EE;border-left:5px solid var(--g);border-radius:0 10px 10px 0;
+  padding:13px 16px;margin:0 0 18px!important;max-width:none!important}
+.chkbox{margin-top:24px;border-top:2px solid var(--line);padding-top:12px}
+.chkbox>b{display:inline-block;background:var(--gd);color:#fff;border-radius:999px;
+  padding:3px 15px;font-size:14.5px;margin-bottom:6px}
+/* ছয় উপাদানের চিহ্ন */
+.nc{display:inline-flex;align-items:center;gap:5px;vertical-align:-4px;
+  padding:1px 9px 1px 6px;border-radius:999px;white-space:nowrap;
+  color:var(--nc,#333);background:color-mix(in srgb,var(--nc,#333) 10%,#fff);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--nc,#333) 26%,#fff)}
+.nc b{font-weight:600;font-size:.92em;color:inherit}
+.nc .ng{flex:0 0 auto}
+.nc[data-n=shorkora],.nmap li[data-n=shorkora]{--nc:var(--n-shorkora)}.nc[data-n=amish],.nmap li[data-n=amish]{--nc:var(--n-amish)}.nc[data-n=sneho],.nmap li[data-n=sneho]{--nc:var(--n-sneho)}.nc[data-n=bhitamin],.nmap li[data-n=bhitamin]{--nc:var(--n-bhitamin)}.nc[data-n=khonij],.nmap li[data-n=khonij]{--nc:var(--n-khonij)}.nc[data-n=pani],.nmap li[data-n=pani]{--nc:var(--n-pani)}
+.nmap{margin:0 0 20px;padding:13px 14px 11px;background:#fff;border:1px solid #DCE8DC;border-radius:12px}
+.nmt{margin:0 0 10px!important;font-size:14.5px!important;font-weight:600;color:#3d5440;line-height:1.5!important}
+.nmt i{font-weight:400;color:#7a8a7c;font-style:normal}
+.nmap ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.nmap li{display:flex;flex-direction:column;align-items:center;gap:5px;
+  font-size:12.5px!important;line-height:1.3!important;text-align:center;font-weight:600}
+.nmap li span{display:grid;place-items:center;width:40px;height:40px;border-radius:11px}
+.nmap li.on{color:var(--nc)}
+.nmap li.on span{background:color-mix(in srgb,var(--nc) 12%,#fff);
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--nc) 40%,#fff)}
+.nmap li.off{color:#AEB8AF}
+.nmap li.off span{background:#F2F5F2;box-shadow:inset 0 0 0 1.5px #E2E8E2}
+@media(max-width:560px){.nmap ul{grid-template-columns:repeat(3,1fr);gap:9px}}
+/* সিমুলেশনের জবাব */
+.fbk{background:#F7FAF7;border:1px solid var(--line);border-left:4px solid var(--g);
+  border-radius:0 10px 10px 0;padding:10px 13px;margin:6px 0 16px!important;
+  font-size:16.5px!important;line-height:1.7!important;min-height:1.7em;max-width:none!important}
+/* বেছে নেওয়ার বোতাম */
+.pbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.pb{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:999px;
+  padding:6px 16px;font:inherit;color:var(--ink);line-height:1.4}
+.pb.on{border-color:var(--gd);background:var(--gd);color:#fff}
+.pb:disabled{opacity:.45}
+/* কার্ড */
+.cdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:10px;margin:6px 0 14px}
+.cd{display:flex;flex-direction:column;gap:6px;text-align:left;padding:12px 13px;
+  border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:inherit}
+.cd b{font-size:16px;font-weight:600;line-height:1.45}
+.cd span{font-size:13.5px;color:#8a968b;line-height:1.5}
+.cd.on{border-color:var(--g);background:#F3F8F3}
+.cd.on span{color:#39643d}
+/* স্লাইডার */
+.rngrow{display:flex;align-items:center;gap:12px;margin:10px 0 2px}
+.rngrow input[type=range]{flex:1;min-width:110px;height:36px;accent-color:var(--g)}
+.rngv{font-weight:700;color:var(--gd);min-width:6.4em;text-align:right;font-size:17px}
+.rngc{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:0 0 8px!important}
+/* মাপকাঠি */
+.mtr{display:grid;gap:8px;margin:8px 0 14px}
+.mrow{display:grid;grid-template-columns:8em minmax(0,1fr) 3.6em;gap:9px;align-items:center;font-size:15px}
+.mbar{height:14px;border-radius:7px;background:#ECF0EC;overflow:hidden}
+.mbar i{display:block;height:100%;width:0;background:var(--g);border-radius:7px;transition:width .45s,background .45s}
+.mrow em{font-style:normal;text-align:right;font-weight:700;color:var(--gd);font-size:14.5px}
+@media(max-width:430px){.mrow{grid-template-columns:7em minmax(0,1fr) 3.2em;font-size:14px}}
+/* ছবি আর তার গায়ের নাম */
+.scene{position:relative;margin:4px 0 14px}
+.scene svg{display:block;width:100%;height:auto;border-radius:12px}
+.scene .slb{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:700;
+  background:#fff;padding:3px 9px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.hot{cursor:pointer}
+/* ধারণাচিত্র */
+.cmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin:8px 0 12px}
+.cmap .hub{grid-column:1/-1;text-align:center;background:var(--gd);color:#fff;
+  border-radius:12px;padding:10px 12px;font-weight:700;font-size:17px}
+.cmap .bx{border:1.5px dashed #c6d3c7;border-radius:12px;padding:11px 12px;min-height:66px;
+  font:inherit;font-size:15px;line-height:1.5;background:#fff;color:#9aa69b;cursor:pointer;text-align:left}
+.cmap .bx.on{border-style:solid;border-color:var(--g);background:#F3F8F3;color:var(--ink);font-weight:600}
+/* বইয়ের ছক */
+.t18 td .pb{min-height:38px;padding:3px 13px;font-size:14.5px}
+.tnote{font-size:14.5px!important;color:var(--mut);margin:4px 0 14px!important}
+.sec .bd .q p,.sec .bd .qs{font-size:17.5px;line-height:1.75}
+.op{font-size:16.5px}
+@media(max-width:430px){.sec .bd p,.sec .bd li{font-size:17px;line-height:1.85}
+  .big{font-size:18.5px;padding:11px 13px}.op{font-size:16px}}
+</style><main><div class="wrap">
+
+<style>
+.q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#fff}
+.qs{margin:0 0 8px;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--g);border-radius:10px;padding:0 8px;margin-right:4px;vertical-align:2px}
+.tag.tf{background:#6A1B9A}.tag.nm{background:#1565C0}.tag.op{background:var(--org)}.tag.er{background:var(--bad)}.tag.fl{background:#00838F}
+.opts{display:grid;gap:8px}
+.op{text-align:left;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:var(--ink)}
+.op.sel{border-color:var(--g);background:var(--gs)}
+.op.ok{border-color:var(--g);background:#C8E6C9}
+.op.bad{border-color:var(--bad);background:var(--bads)}
+.op:disabled{cursor:default;color:var(--ink)}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.tfrow .op{text-align:center;font-weight:700}
+.t2 .lbl{margin:4px 0}
+.conf{margin:10px 0 6px;font-size:14px;color:var(--mut)}
+.cf{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:14px;margin:4px 4px 0 0}
+.cf.sel{border-color:var(--gd);background:var(--gd);color:#fff}
+.ni{width:150px;min-height:44px;font:600 18px 'BnNum','Hind Siliguri',sans-serif;border:2px solid var(--line);border-radius:10px;padding:6px 10px}
+.ni.ok{border-color:var(--g);background:#C8E6C9}.ni.bad{border-color:var(--bad);background:var(--bads)}
+.fflow{display:grid;gap:8px;margin:8px 0}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.3fr);gap:6px;align-items:center}
+.frow .fn{border:2px solid var(--g);border-radius:10px;padding:6px 10px;font-size:15px;background:#fff}
+.frow .far{text-align:center;color:var(--g);font-weight:700}
+.fs{width:100%;min-height:44px;font:500 15px 'BnNum','Hind Siliguri',sans-serif;border:2px dashed #00838F;border-radius:10px;padding:4px 6px;background:#E0F7FA}
+.fs.ok{border:2px solid var(--g);background:#C8E6C9}.fs.bad{border:2px solid var(--bad);background:var(--bads)}
+.fix{grid-column:1/-1;font-size:14px;color:var(--bad)}
+@media(max-width:480px){.frow{grid-template-columns:1fr}.frow .far{transform:rotate(90deg)}}
+.fb{margin-top:8px;font-size:15.5px;border-radius:10px}
+.fb:not(:empty){padding:10px 12px}
+.fb.ok{background:#E8F5E9;border-left:5px solid var(--g)}
+.fb.bad{background:var(--bads);border-left:5px solid var(--bad)}
+.tag.bl{background:#E8F0FB;color:#2F74C0}.tag.mt{background:#F0EAF7;color:#7B5EA7}
+.slot{display:inline-block;min-width:92px;border-bottom:3px solid var(--g);margin:0 4px;text-align:center;font-weight:700;line-height:1.3}
+.slot.ok{color:#1B5E20;border-color:#1B5E20}.slot.bad{color:#B3261E;border-color:#B3261E}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bank .bw{flex:0 1 auto;padding:9px 16px;border-radius:999px}
+.mhint{margin:2px 0 8px;font-size:.88em;color:#5a6b5c}
+.mt2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mcol .op{width:100%;text-align:left;margin:0}
+.mcol .op.sel{outline:3px solid var(--g);outline-offset:1px}
+@media(max-width:430px){.mt2{gap:6px}.mcol .op{padding:9px 10px;font-size:.93em}}
+.fb.neu{background:#F3F6F3}
+.fb .sol{display:block;margin-top:6px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.cphead{display:flex;align-items:center;gap:8px;margin-top:20px;background:var(--gd);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.cpnote{font-size:14px;color:var(--mut);margin:6px 0 0}
+.chk label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:16px}
+.chk input{width:22px;height:22px;margin-top:5px;flex:none;accent-color:var(--g)}
+</style>
+<style>
+.sorter .it{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.sorter .it p{margin:0 0 6px}
+.sorter .bins{display:flex;gap:6px;flex-wrap:wrap}
+.sorter .bins button{min-height:40px;border:2px solid var(--line);background:#fff;border-radius:20px;padding:4px 14px;font-size:15px}
+.sorter .bins button.ok{background:#C8E6C9;border-color:var(--g)}
+.sorter .bins button.bad{background:var(--bads);border-color:var(--bad)}
+.sorter .sf{font-size:14.5px;margin-top:6px}
+</style>
+<section class="sec" id="s0">
+  <h2>শুরুর আগে: তোমার অনুমান<small>৩টি প্রশ্ন · নম্বর নেই</small></h2>
+  <div class="bd">
+    <p>পড়া শুরুর আগে নিচের তিনটি প্রশ্নের উত্তর আন্দাজ করো। ভুল হলে কিছু যায় আসে না। উত্তর এখন দেখাব না; পাঠের শেষে নিজের আন্দাজের সাথে মিলিয়ে দেখবে।</p>
+    <div id="pre"></div>
+  </div>
+</section>
+
+<style>
+.atomwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;margin:12px 0}
+@media(max-width:620px){.atomwrap{grid-template-columns:1fr}}
+.atombox{border:2px solid var(--line);border-radius:14px;background:#fff;padding:10px;display:flex;justify-content:center}
+.atombox svg{width:100%;max-width:280px;height:auto}
+.cfg{font:900 30px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd);letter-spacing:2px;text-align:center;margin:6px 0}
+.cfgrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:10px 0}
+.cfgrow div{border:1px solid var(--line);border-radius:10px;padding:7px 8px;text-align:center;background:#fff}
+.cfgrow b{display:block;font:900 22px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.cfgrow span{font-size:13px;color:var(--mut)}
+.cfgrow .full{background:#E8F5E9;border-color:var(--g)}
+.zpick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.zpick button{min-width:46px;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:9px;font-weight:700;color:var(--ink)}
+.zpick button.on{border-color:var(--gd);background:var(--gd);color:#fff}
+.ncalc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.ncalc button{min-height:60px;border:2px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);font-size:15px;line-height:1.4}
+.ncalc button.on{border-color:var(--gd);background:#E8F5E9}
+.ncalc b{display:block;font:900 20px 'BnNum','Hind Siliguri',sans-serif;color:var(--gd)}
+.t18{width:100%;border-collapse:collapse;font-size:15px}
+.t18 th,.t18 td{border:1px solid var(--line);padding:6px 7px;text-align:center}
+.t18 th{background:var(--gs);color:var(--gd);font-size:14px}
+.t18 td:first-child{text-align:left}
+.t18 input{width:100%;min-width:62px;min-height:38px;border:2px solid var(--line);border-radius:7px;text-align:center;font:600 15px 'Hind Siliguri',sans-serif;color:var(--ink);background:#FAFCFA}
+.t18 input.ok{border-color:var(--g);background:#C8E6C9}
+.t18 input.bad{border-color:var(--bad);background:var(--bads)}
+.t18 tr.given td{background:#F4FAF4;font-weight:700;color:var(--gd)}
+.wrapx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+</style>
+<section class="sec locked" id="s1">
+  <h2>অংশ ১ · খাবার কেন নষ্ট হয়<small>জীবাণু বসলেই পচন শুরু</small></h2>
+  <div class="lockmsg">ওপরের অনুমান-প্রশ্নগুলোর উত্তর দিলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="big">জীবাণুর সংক্রমণ আর পচন ঠেকিয়ে স্বাদ ও গুণাগুণ ধরে রাখা, এর নামই খাদ্য সংরক্ষণ।</p>
+<p>বাজার থেকে আনা শাকসবজি দু-তিন দিন খোলা পড়ে থাকলে কী হয়, তোমার দেখা আছে। <button class="t" data-g="jibanu">জীবাণু</button> বসে যায়, তারপর শুরু হয় <button class="t" data-g="pochon">পচন</button>।</p>
+<p>খাদ্যদ্রব্য জীবাণুর <button class="t" data-g="songkromon">সংক্রমণ</button> ও পচন রোধ করে তার স্বাদ ও <button class="t" data-g="gunagun">গুণাগুণ</button> <button class="t" data-g="okkhunno">অক্ষুণ্ন</button> রাখার পদ্ধতিকেই <button class="t" data-g="songrokkhon">খাদ্য সংরক্ষণ</button> বলে।</p>
+<p>নিচে দুই ঝুড়ি শাকসবজি আছে। বাঁ দিকেরটা খোলা পড়ে আছে, ডান দিকেরটা সংরক্ষণ করা। এক দিন করে এগিয়ে দেখো।</p>
+<div class="scene">
+<svg viewBox="0 0 360 180" role="img" aria-label="খোলা আর সংরক্ষিত দুই ঝুড়ি শাকসবজি">
+ <rect width="360" height="180" fill="#F7FAF7"/>
+ <g>
+  <path d="M34 108 h104 l-13 44 h-78 Z" fill="#CBB596" stroke="#A78B66" stroke-width="2"/>
+  <g id="openVeg">
+   <circle cx="58" cy="100" r="15" fill="#4E8C4A"/><circle cx="86" cy="94" r="17" fill="#5C9B50"/><circle cx="114" cy="100" r="15" fill="#4E8C4A"/>
+  </g>
+  <g id="openBugs"></g>
+  <text x="86" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#7a8a7c">খোলা পড়ে আছে</text>
+ </g>
+ <g>
+  <path d="M222 108 h104 l-13 44 h-78 Z" fill="#CBB596" stroke="#A78B66" stroke-width="2"/>
+  <circle cx="246" cy="100" r="15" fill="#4E8C4A"/><circle cx="274" cy="94" r="17" fill="#5C9B50"/><circle cx="302" cy="100" r="15" fill="#4E8C4A"/>
+  <path d="M216 86 h116 v6 h-116 Z" fill="#9FB8A0"/>
+  <text x="274" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#7a8a7c">সংরক্ষণ করা</text>
+ </g>
+ <text id="rotDay" x="180" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#3d5440">দিন ০</text>
+</svg>
+</div>
+<div class="row"><button class="btn" id="rotNext">এক দিন এগোও</button><button class="btn alt" id="rotReset">আবার শুরু</button></div>
+<p class="fbk" id="rotSay">দুই ঝুড়িই এখন টাটকা। বোতাম চেপে দিন এগোও।</p>
+<p>বইয়ের ছকে আছে, ধান আর গম কীভাবে সংরক্ষণ করা হয়। তোমার ঘরেও নিশ্চয়ই এমন কিছু আছে।</p>
+<table class="t18"><tr><th>খাদ্যদ্রব্য</th><th>যেভাবে সংরক্ষণ করা হয়</th></tr>
+<tr><td>ধান</td><td>রোদে শুকিয়ে</td></tr>
+<tr><td>গম</td><td>রোদে শুকিয়ে</td></tr>
+<tr><td>ইলিশ মাছ</td><td>লবণ মিশিয়ে, মানে কিউরিং করে</td></tr>
+<tr><td>আলু</td><td>হিমাগারে ঠান্ডায় রেখে</td></tr></table>
+<p class="tnote">প্রথম দুটি সারি বইয়েরই দেওয়া। বাকি দুটি এই অধ্যায়ের পরের অংশ থেকে।</p>
+
+  <div class="chkbox"><b>যাচাই ১</b><div id="cp1"></div></div>
+  </div>
+</section><section class="sec locked" id="s2">
+  <h2>অংশ ২ · রোদে শুকিয়ে রাখা<small>চার ধাপে বীজ তুলে রাখা</small></h2>
+  <div class="lockmsg">যাচাই ১ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="big">ধান, গম, ডাল আর বীজ রোদে শুকিয়ে তুলে রাখা হয়। ধাপ চারটি, আর ক্রমটাই আসল।</p>
+<p>শস্যদানায় পানি থাকলে জীবাণু জন্মায়। তাই রোদে শুকিয়ে পানিটুকু বের করে দেওয়া হয়, তারপর এমন পাত্রে ভরা হয় যেখানে বাতাস ঢোকে না।</p>
+<p>নিচের চারটি ধাপ এলোমেলো করে রাখা আছে। সঠিক ক্রমে একটার পর একটা চাপো।</p>
+<div class="pbs" id="dryBtns">
+ <button class="pb" data-s="2">শুকনো বায়ুরোধী পাত্রে ভরা</button>
+ <button class="pb" data-s="0">বীজ রোদে ভালোভাবে শুকিয়ে নেওয়া</button>
+ <button class="pb" data-s="3">পাত্রের মুখ কাপড় বা মাটি দিয়ে বন্ধ করা</button>
+ <button class="pb" data-s="1">সাধারণ তাপমাত্রায় ঠান্ডা করা</button>
+</div>
+<div class="mtr"><div class="mrow"><span>ধাপ শেষ</span><span class="mbar"><i id="dryBar"></i></span><em id="dryNum">০/৪</em></div></div>
+<p class="fbk" id="drySay">শুরুটা কোথা থেকে হবে, ভেবে নাও।</p>
+<p>পাত্রটা <button class="t" data-g="bayurodhi">বায়ুরোধী</button> না হলে ভিতরে বাতাস ঢোকে, সাথে আসে জীবাণু। আর গরম থাকতেই পাত্রে ভরলে ভিতরে ভাপ জমে পানি হয়ে যায়।</p>
+
+  <div class="chkbox"><b>যাচাই ২</b><div id="cp2"></div></div>
+  </div>
+</section><section class="sec locked" id="s3">
+  <h2>অংশ ৩ · ঠান্ডায় রাখা<small>ফ্রিজ থেকে হিমাগার</small></h2>
+  <div class="lockmsg">যাচাই ২ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="big">৪ ডিগ্রি সে. থেকে -১৮ ডিগ্রি সে., এই ঠান্ডায় অণুজীব নিষ্ক্রিয় হয়ে পড়ে।</p>
+<p>খাবার ঠান্ডা করলে ভিতরের <button class="t" data-g="onujib">অণুজীবগুলো</button> আর কাজ করতে পারে না, <button class="t" data-g="nishkriyo">নিষ্ক্রিয়</button> হয়ে যায়। সেজন্যই ফ্রিজে রাখা মাছ-মাংস অনেক দিন থাকে।</p>
+<p>স্লাইডারটা সরিয়ে তাপমাত্রা নামাও, দেখো অণুজীবের তৎপরতার কী হয়।</p>
+<div class="rngrow"><input type="range" id="tmpRng" min="-18" max="30" step="2" value="30" aria-label="তাপমাত্রা"><span class="rngv" id="tmpV">৩০° সে.</span></div>
+<p class="rngc"><span>-১৮° সে.</span><span>৩০° সে.</span></p>
+<div class="scene">
+<svg viewBox="0 0 360 96" role="img" aria-label="তাপমাত্রা অনুযায়ী অণুজীবের তৎপরতা">
+ <rect width="360" height="96" fill="#F7FAF7"/>
+ <g id="bugDots"></g>
+ <text x="180" y="88" text-anchor="middle" font-size="15" fill="#7a8a7c">প্রতিটি বিন্দু এক দল অণুজীব</text>
+</svg>
+</div>
+<div class="mtr"><div class="mrow"><span>অণুজীবের তৎপরতা</span><span class="mbar"><i id="tmpBar"></i></span><em id="tmpNum">১০০%</em></div></div>
+<p class="fbk" id="tmpSay">ঘরের তাপমাত্রায় অণুজীব পুরোদমে কাজ করছে।</p>
+<p><button class="t" data-g="himagar">হিমাগারে</button> বড়ো পরিসরে খাদ্য সংরক্ষণ করা হয়। আলু, গাজর, মটরশুঁটি আর মাছ এভাবে রাখা হয়। শীতকালের আলু হিমাগারে রাখা হয় বলেই সারাবছর আলু পাওয়া যায়।</p>
+
+  <div class="chkbox"><b>যাচাই ৩</b><div id="cp3"></div></div>
+  </div>
+</section><section class="sec locked" id="s4">
+  <h2>অংশ ৪ · লবণ, চিনি আর মসলায়<small>কিউরিং, আচার, জ্যাম-জেলি</small></h2>
+  <div class="lockmsg">যাচাই ৩ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+
+<p class="big">লবণে কিউরিং, চিনিতে জ্যাম-জেলি, আর লবণ-তেল-ভিনেগার-মসলায় আচার।</p>
+<p>ঠান্ডা ছাড়াও খাবার রাখার উপায় আছে। নিচের তিনটি উপকরণের একটা বেছে নাও, দেখো কী তৈরি হয়।</p>
+<div class="pbs" id="presBtns">
+ <button class="pb" data-p="0">লবণ</button>
+ <button class="pb" data-p="1">চিনি</button>
+ <button class="pb" data-p="2">লবণ, তেল, ভিনেগার ও মসলা</button>
+</div>
+<p class="fbk" id="presSay">একটা উপকরণে চাপ দাও।</p>
+<p>লবণ মিশিয়ে সংরক্ষণের নাম <button class="t" data-g="curing">কিউরিং</button>। এভাবে তৈরি হয় <button class="t" data-g="lona">লোনা</button> ইলিশ। আর আম বা জলপাইয়ে লবণ, সরিষার তেল, <button class="t" data-g="bhinegar">ভিনেগার</button> আর মসলা মিশিয়ে বানানো হয় আচার।</p>
+<p>এবার বইয়ের ধারণাচিত্রটা। ছয়টি ঘর ফাঁকা আছে, একটা একটা করে চেপে ভরো।</p>
+<div class="cmap" id="whyMap">
+ <div class="hub">খাদ্য সংরক্ষণের গুরুত্ব</div>
+ <button class="bx" data-w="0">ঘর ১</button>
+ <button class="bx" data-w="1">ঘর ২</button>
+ <button class="bx" data-w="2">ঘর ৩</button>
+ <button class="bx" data-w="3">ঘর ৪</button>
+ <button class="bx" data-w="4">ঘর ৫</button>
+ <button class="bx" data-w="5">ঘর ৬</button>
+</div>
+<p class="fbk" id="whySay">ছয়টি ঘরের ০টি ভরেছে।</p>
+<p>সংরক্ষণ করা গেলে <button class="t" data-g="opochoy">অপচয়</button> কমে, সারা দেশে <button class="t" data-g="shorboraho">সরবরাহ</button> করা যায়, আর বিদেশে <button class="t" data-g="ropto">রপ্তানিও</button> করা যায়।</p>
+
+  <div class="chkbox"><b>যাচাই ৪</b><div id="cp4"></div></div>
+  </div>
+</section>
+
+<style>
+.ordpick{display:flex;flex-wrap:wrap;gap:6px}
+.ordpick button{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 12px}
+.ordpick button:disabled{opacity:.35}
+.ordline{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:6px 10px;font-weight:700;color:var(--gd);margin-top:8px}
+.stim{background:#FFFDE7;border:2px solid #F9A825;border-radius:12px;padding:10px 14px;margin:12px 0}
+.res{border-radius:14px;padding:14px;margin:16px 0;border:2px solid var(--g);background:#fff}
+.res .score{font-size:40px;font-weight:700;color:var(--gd);line-height:1.1}
+.res h3{margin-top:14px}
+.res ul{margin:6px 0;padding-left:20px}
+.pv{display:grid;gap:6px}
+.pv div{background:#F3F6F3;border-radius:10px;padding:8px 10px;font-size:15px}
+.brk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.brk div{background:#F3F6F3;border-radius:10px;padding:6px 10px;font-size:14px}
+.brk b{display:block;font-size:18px;color:var(--gd)}
+</style>
+<section class="sec locked" id="s5">
+  <h2>চূড়ান্ত যাচাই<small>আগে মনে করে লেখো, তারপর সব ধরনের প্রশ্ন</small></h2>
+  <div class="lockmsg">যাচাই ৪ শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>ধাপ ১ · বই না দেখে মনে করে লেখো</h3>
+    <p>পাতা ওপরের দিকে না গিয়ে এই পাঠ থেকে যা যা মনে আছে, সব লিখে ফেলো: খাদ্য সংরক্ষণের সংজ্ঞা, চারটি উপায় আর সংরক্ষণ কেন দরকার। বই খুলে দেখে নেওয়ার চেয়ে এই চেষ্টাটা অনেক বেশি কাজে দেয়।</p>
+    <textarea id="frTxt" placeholder="যা মনে আছে লেখো…"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" id="frBtn">লেখা শেষ, মিলিয়ে দেখো</button></div>
+    <div id="frOut" class="hide">
+      <div class="chk" id="frList"><b>নিচের কোনগুলো তুমি লিখতে পেরেছ? সৎভাবে টিক দাও:</b></div>
+      <p class="lbl" id="frCount"></p>
+    </div>
+    <div id="finWrap" class="hide">
+      <h3>ধাপ ২ · মিশ্র প্রশ্ন</h3>
+      <p class="cpnote">এখানে প্রশ্নগুলো ইচ্ছা করে এলোমেলো করে সাজানো, যাতে প্রতিটি প্রশ্নে তোমাকে নিজেকেই বুঝতে হয় কোন ধারণা লাগবে।</p>
+      <div id="fin"></div>
+      <h3>ধাপ ৩ · বর্ণনামূলক প্রশ্ন</h3>
+      <div class="stim"><b>উদ্দীপক:</b> জুমের ফসল ওঠার পর খাগড়াছড়ির এক ঘরে অনেকটা ভুট্টা আর ডাল জমেছে। পাশের ঘরে কয়েক কেজি মাছ আর একঝুড়ি কাঁচা আম। বিদ্যুৎ সেখানে দিনে কয়েক ঘণ্টা থাকে।</div>
+      <div id="cq"></div>
+      <div id="finRes"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sum li{margin:4px 0}
+.fc{border-radius:14px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:19px;font-weight:700;border:2px solid var(--g);background:var(--gs);color:var(--gd);cursor:pointer;width:100%}
+.fc.back{background:var(--g);color:#fff}
+.sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.sched div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:14px}
+.sched b{display:block;font-size:16px;color:var(--gd)}
+.sched .due{border-color:var(--org);background:var(--orgs)}
+.sched .done{border-color:var(--g);background:#C8E6C9}
+</style>
+<section class="sec locked" id="s6">
+  <h2>মনে রাখো · আর কিছুদিন পর আবার যাচাই<small>সারসংক্ষেপ, ফ্ল্যাশকার্ড ও রিভিউ</small></h2>
+  <div class="lockmsg">চূড়ান্ত যাচাই শেষ করলে এই অংশ খুলবে।</div>
+  <div class="bd">
+    <h3>মনে রাখো</h3>
+    <ul class="sum" id="sumList"></ul>
+
+    <h3>ফ্ল্যাশকার্ড</h3>
+    <p class="cpnote">কার্ডের প্রশ্নটা পড়ে আগে মুখে বা খাতায় উত্তর বলো, তারপর কার্ডে চাপ দিয়ে উল্টাও। না পারলে "পারিনি" চাপলে কার্ডটা আবার পরে আসবে।</p>
+    <button class="fc" id="fc"></button>
+    <div class="row" style="margin-top:8px;justify-content:space-between"><span class="lbl" id="fcLeft"></span><span class="row"><button class="btn alt" id="fcNo">পারিনি</button><button class="btn" id="fcYes">পেরেছি</button></span></div>
+
+    <h3>কিছুদিন পর আবার যাচাই</h3>
+    <p>আজ যা শিখলে, কয়েক দিনের মধ্যে তার অনেকটা ভুলে যাওয়াই স্বাভাবিক। কিন্তু ঠিক ভুলে যাওয়ার মুখে আবার মনে করলে স্মৃতি অনেক পাকা হয়। নিচের দিনগুলোয় ফিরে এসে রিভিউ দাও।</p>
+    <div class="sched" id="sched"></div>
+    <div class="row"><button class="btn" id="revBtn">এখন রিভিউ দাও</button></div>
+    <div id="rev"></div>
+    <div id="revRes"></div>
+  </div>
+</section>
+
+</div></main>
+
+<style>
+#pop{position:absolute;z-index:50;width:min(340px,calc(100vw - 16px));background:#fff;border:2px solid var(--g);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:12px 14px 14px;font-size:15.5px;line-height:1.7}
+#pop.sheet{position:fixed;left:0;right:0;bottom:0;top:auto!important;width:auto;max-height:62vh;overflow-y:auto;border-radius:16px 16px 0 0;border-width:2px 0 0}
+#pop .pt{font-size:19px;font-weight:700;color:var(--gd);padding-right:36px;line-height:1.35}
+#pop .ps{font-size:13px;color:var(--mut);margin-bottom:6px}
+#pop .pd p{margin:6px 0}
+#pop .px{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:var(--gs);color:var(--gd);font-size:22px;line-height:1}
+#pop svg{width:100%;height:auto;max-height:120px;margin:6px 0}
+</style>
+<div id="pop" role="dialog" aria-live="polite" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const bn=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='montola-c5-sci-ch3-p4-v1';
+let S={step:0,pre:{},res:{},fin:[],done:null,rev:[]};
+try{const t=localStorage.getItem(KEY);if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const MON=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const addD=(s,n)=>{const [y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const fmtD=s=>{const [y,m,d]=s.split('-').map(Number);return bn(d)+' '+MON[m-1]};
+
+/* ================= glossary ================= */
+const G={
+songrokkhon:['খাদ্য সংরক্ষণ','Food preservation','খাদ্যদ্রব্য জীবাণুর সংক্রমণ ও পচন রোধ করে তার স্বাদ ও গুণাগুণ অক্ষুণ্ন রাখার পদ্ধতি।<p>বইয়ের সংজ্ঞাটা এটাই।</p>'],
+jibanu:['জীবাণু','Germ','খালি চোখে দেখা যায় না এমন ছোটো প্রাণ, যা খাবারে বসে পচন ধরায়।'],
+songkromon:['সংক্রমণ','Infection','জীবাণুর ছড়িয়ে পড়া বা আক্রমণ।<p>সংরক্ষণের প্রথম কাজ এই সংক্রমণ ঠেকানো।</p>'],
+pochon:['পচন','Rotting','খাবার নষ্ট হয়ে যাওয়া।<p>খোলা পড়ে থাকলে দু-তিন দিনেই শাকসবজিতে পচন ধরে।</p>'],
+gunagun:['গুণাগুণ','Quality','খাবারের ভালো গুণগুলো, যেমন তার পুষ্টি।<p>সংরক্ষণ করলে খাদ্যের গুণাগুণ অক্ষুণ্ন থাকে।</p>'],
+okkhunno:['অক্ষুণ্ন','Intact','আগের মতোই আছে, নষ্ট হয়নি।<p>স্বাদ আর গুণাগুণ অক্ষুণ্ন রাখাই সংরক্ষণের লক্ষ্য।</p>'],
+bayurodhi:['বায়ুরোধী','Airtight','যার ভিতরে বাতাস ঢুকতে পারে না।<p>শুকনো বীজ এমন পাত্রে ভরে রাখতে হয়।</p>'],
+onujib:['অণুজীব','Microorganism','অতি ছোটো জীব, খালি চোখে দেখা যায় না।<p>ঠান্ডায় এরা আর কাজ করতে পারে না।</p>'],
+nishkriyo:['নিষ্ক্রিয়','Inactive','কাজ করতে না পারা অবস্থা।<p>৪ ডিগ্রি সে. থেকে -১৮ ডিগ্রি সে. তাপমাত্রায় অণুজীব নিষ্ক্রিয় হয়ে পড়ে।</p>'],
+himagar:['হিমাগার','Cold storage','বড়ো পরিসরে খাবার ঠান্ডায় রাখার জায়গা।<p>আলু, গাজর, মটরশুঁটি আর মাছ এখানে রাখা হয়।</p>'],
+curing:['কিউরিং','Curing','লবণ মিশিয়ে খাদ্য সংরক্ষণের পদ্ধতি।<p>এভাবেই তৈরি হয় লোনা ইলিশ।</p>'],
+lona:['লোনা','Salted','লবণ মেশানো।<p>লবণ দিয়ে সংরক্ষণ করা ইলিশকে লোনা ইলিশ বলা হয়।</p>'],
+bhinegar:['ভিনেগার','Vinegar','টক স্বাদের এক তরল, আচারে মেশানো হয়।<p>লবণ, সরিষার তেল, ভিনেগার আর মসলা মিশিয়ে আচার তৈরি হয়।</p>'],
+opochoy:['অপচয়','Wastage','নষ্ট হয়ে যাওয়া, কাজে না লাগা।<p>সংরক্ষণ করলে খাদ্যের অপচয় রোধ হয়।</p>'],
+shorboraho:['সরবরাহ','Supply','এক জায়গা থেকে আরেক জায়গায় পৌঁছে দেওয়া।<p>সংরক্ষণ করা খাদ্য সারা দেশে সরবরাহ করা যায়।</p>'],
+ropto:['রপ্তানি','Export','দেশের বাইরে পাঠানো।<p>সংরক্ষণ করা খাদ্য বিদেশেও রপ্তানি করা যায়।</p>']
+};
+const pop=$('#pop');let popFor=null,popT=null;
+const hoverOK=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function openPop(el){
+  const g=G[el.dataset.g];if(!g)return;
+  if(popFor)popFor.classList.remove('on');
+  popFor=el;el.classList.add('on');el.setAttribute('aria-expanded','true');
+  pop.innerHTML=`<button class="px" aria-label="বন্ধ করো">×</button><div class="pt">${g[0]}</div>${g[1]?`<div class="ps">${g[1]}</div>`:''}<div class="pd">${g[2]}</div>`;
+  pop.hidden=false;
+  if(innerWidth<700){pop.className='sheet';pop.style.left='';pop.style.top=''}
+  else{pop.className='';const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+    let x=r.left+scrollX;x=Math.max(8+scrollX,Math.min(x,scrollX+innerWidth-w-12));
+    let y=r.bottom+scrollY+8;if(r.bottom+h+16>innerHeight&&r.top>h+16)y=r.top+scrollY-h-8;
+    pop.style.left=x+'px';pop.style.top=y+'px'}
+}
+function closePop(){pop.hidden=true;if(popFor){popFor.classList.remove('on');popFor.setAttribute('aria-expanded','false')}popFor=null}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.t[data-g]');
+  if(t){e.preventDefault();if(popFor===t&&!pop.hidden)closePop();else openPop(t);return}
+  if(e.target.closest('.px')||!e.target.closest('#pop'))closePop();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+if(hoverOK){
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('.t[data-g]');if(t){clearTimeout(popT);if(popFor!==t)openPop(t)}else if(e.target.closest('#pop'))clearTimeout(popT)});
+  document.addEventListener('mouseout',e=>{if(e.target.closest('.t[data-g]')||e.target.closest('#pop')){clearTimeout(popT);popT=setTimeout(()=>{if(!pop.matches(':hover'))closePop()},300)}});
+}
+document.querySelectorAll('.t[data-g]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.type='button'});
+
+/* ================= item banks =================
+ types: mcq (o[0] correct) · tf (v, r[0] correct reason) · num (a, tol, u, h, sol) · open (model, pts) · err (l, bad, ex) · fill (rows: [left,[opts... first correct]], ex) */
+const SEC={s1:'অংশ ১ · খাবার কেন নষ্ট হয়',s2:'অংশ ২ · রোদে শুকিয়ে রাখা',s3:'অংশ ৩ · ঠান্ডায় রাখা',s4:'অংশ ৪ · লবণ, চিনি আর মসলায়'};
+const PRE=[
+{id:'p1',q:'খাদ্য সংরক্ষণ বলতে কী বোঝো?',o:[['পচন ঠেকিয়ে খাবার ভালো রাখা'],['খাবার বেশি করে রান্না করা'],['খাবার ভাগ করে দেওয়া'],['খাবার সরিয়ে লুকিয়ে রেখে দেওয়া']]},
+{id:'p2',q:'ধান আর গম কীভাবে সংরক্ষণ করা হয়?',o:[['রোদে শুকিয়ে'],['পানিতে ভিজিয়ে'],['চিনি মিশিয়ে'],['ভিনেগারে ডুবিয়ে']]},
+{id:'p3',q:'ফ্রিজে রাখলে খাবার অনেক দিন ভালো থাকে কেন?',o:[['ঠান্ডায় অণুজীব নিষ্ক্রিয় হয়ে যায়'],['ফ্রিজে বাতাস থাকে না'],['ঠান্ডায় খাবার শক্ত হয়ে যায়'],['ফ্রিজের ভিতরে আলো পৌঁছায় না বলে']]}
+];
+const CP1=[
+{id:'c11',t:'s1',q:'বই অনুযায়ী খাদ্য সংরক্ষণ কাকে বলে?',
+ o:[['জীবাণুর সংক্রমণ ও পচন রোধ করে স্বাদ ও গুণাগুণ অক্ষুণ্ন রাখার পদ্ধতি'],
+    ['খাবার রান্না করে রেখে দেওয়ার পদ্ধতি','রান্নার কথা সংজ্ঞায় নেই।'],
+    ['খাবার অনেক দিন ফেলে রাখার পদ্ধতি','ফেলে রাখলে তো উলটো পচন ধরে।'],
+    ['খাবারের পরিমাণ বাড়িয়ে তোলার পদ্ধতি','পরিমাণ বাড়ানোর কথা নয়, গুণাগুণ ধরে রাখার কথা।']],
+ ex:'স্বাদ আর গুণাগুণ দুটোই অক্ষুণ্ন থাকা চাই, নইলে সংরক্ষণ হলো না।'},
+{id:'c12',t:'s1',type:'tf',s:'ঠিকভাবে সংরক্ষণ করলেও খাবারের স্বাদ নষ্ট হয়ে যায়।',v:false,
+ r:[['সংরক্ষণের উদ্দেশ্যই স্বাদ আর গুণাগুণ অক্ষুণ্ন রাখা'],
+    ['সংরক্ষণ শুধু পচন ঠেকায়','স্বাদের কথাও সংজ্ঞাতেই আছে।'],
+    ['স্বাদ নষ্ট হলেও অসুবিধা নেই','বই স্বাদের কথা আলাদা করে বলেছে।']],
+ ex:'জীবাণুর সংক্রমণ ও পচন রোধ, সাথে স্বাদ ও গুণাগুণ অক্ষুণ্ন রাখা।'},
+{id:'c13',t:'s1',type:'blank',q:'খাদ্যদ্রব্য জীবাণুর সংক্রমণ ও ___ রোধ করাই সংরক্ষণের প্রথম কাজ।',
+ bank:['পচন','স্বাদ','গুণাগুণ','সরবরাহ'],
+ ex:'পচন ঠেকানো গেলেই খাবার টিকে থাকে।'}
+];
+const CP2=[
+{id:'c21',t:'s2',q:'শুকিয়ে সংরক্ষণের প্রথম ধাপ কোনটি?',
+ o:[['বীজ রোদে ভালোভাবে শুকিয়ে নেওয়া'],
+    ['পাত্রের মুখ বন্ধ করা','ওটা একেবারে শেষ ধাপ।'],
+    ['শুকনো বায়ুরোধী পাত্রে ভরা','ভরার আগে শুকানো আর ঠান্ডা করা লাগে।'],
+    ['সাধারণ তাপমাত্রায় ঠান্ডা করে নেওয়া','শুকানোর পরেই ঠান্ডা করার পালা।']],
+ ex:'শুকিয়ে, ঠান্ডা করে, পাত্রে ভরে, তারপর মুখ বন্ধ। এই চারটি ধাপ।'},
+{id:'c22',t:'s2',type:'match',q:'ধাপগুলো ক্রম অনুযায়ী মিলিয়ে নাও।',
+ pairs:[['প্রথম ধাপ','রোদে শুকিয়ে নেওয়া'],['দ্বিতীয় ধাপ','সাধারণ তাপমাত্রায় ঠান্ডা করা'],['তৃতীয় ধাপ','বায়ুরোধী পাত্রে ভরা'],['চতুর্থ ধাপ','পাত্রের মুখ বন্ধ করা']],
+ ex:'ক্রম বদলে গেলে বীজ নষ্ট হয়ে যেতে পারে।'},
+{id:'c23',t:'s2',type:'tf',s:'গরম থাকতেই বীজ পাত্রে ভরে ফেলা ভালো।',v:false,
+ r:[['আগে সাধারণ তাপমাত্রায় ঠান্ডা করে নিতে হয়'],
+    ['গরম বীজে জীবাণু থাকে না','জীবাণুর কথা নয়, ঠান্ডা করার ধাপটা আলাদা করে বলা আছে।'],
+    ['গরম বীজ পাত্রে আঁটে না','জায়গার কথা এখানে আসছে না।']],
+ ex:'বইয়ের দ্বিতীয় ধাপটাই ঠান্ডা করা।'}
+];
+const CP3=[
+{id:'c31',t:'s3',q:'ঠান্ডায় সংরক্ষণের তাপমাত্রার সীমা কোনটি?',
+ o:[['৪ ডিগ্রি সে. থেকে -১৮ ডিগ্রি সে.'],
+    ['০ ডিগ্রি সে. থেকে ১০০ ডিগ্রি সে.','ওটা পানি ফোটানোর হিসাব।'],
+    ['২০ ডিগ্রি সে. থেকে ৩০ ডিগ্রি সে.','ওটা তো ঘরের তাপমাত্রা।'],
+    ['-৫০ ডিগ্রি সে. থেকে -১০০ ডিগ্রি সে.','বই এত নিচের কথা বলেনি।']],
+ ex:'এই ঠান্ডায় অণুজীব নিষ্ক্রিয় হয়ে যায়, তাই খাবার নষ্ট হয় না।'},
+{id:'c32',t:'s3',type:'blank',q:'ঠান্ডায় খাদ্যের অণুজীব ___ হয়ে পড়ে।',
+ bank:['নিষ্ক্রিয়','সক্রিয়','দ্বিগুণ','শক্তিশালী'],
+ ex:'নিষ্ক্রিয় মানে কাজ করতে না পারা।'},
+{id:'c33',t:'s3',q:'হিমাগারে কোন কোন খাদ্য সংরক্ষণ করা হয়?',
+ o:[['আলু, গাজর, মটরশুঁটি আর মাছ'],
+    ['শুধু চাল আর ডাল','ওগুলো তো শুকিয়ে রাখা হয়।'],
+    ['শুধু আম আর জলপাই','আম-জলপাই আচার হয়ে সংরক্ষিত হয়।'],
+    ['রান্না করা ভাত আর মাছের তরকারি','বই এগুলোর কথা বলেনি।']],
+ ex:'শীতকালের আলু হিমাগারে রাখা হয় বলেই সারাবছর আলু পাওয়া যায়।'}
+];
+const CP4=[
+{id:'c41',t:'s4',q:'কিউরিং পদ্ধতি বলতে কী বোঝায়?',
+ o:[['লবণ মিশিয়ে খাদ্য সংরক্ষণ'],
+    ['চিনি মিশিয়ে খাদ্য সংরক্ষণ','চিনিতে হয় জ্যাম আর জেলি।'],
+    ['রোদে শুকিয়ে খাদ্য সংরক্ষণ','শুকানো আলাদা পদ্ধতি।'],
+    ['ঠান্ডায় রেখে খাদ্য সংরক্ষণ','ওটা ফ্রিজ বা হিমাগারের কাজ।']],
+ ex:'কিউরিং করেই তৈরি হয় লোনা ইলিশ।'},
+{id:'c42',t:'s4',type:'match',q:'কোন উপকরণে কী তৈরি হয়?',
+ pairs:[['লবণ','লোনা ইলিশ'],['চিনি','জ্যাম ও জেলি'],['লবণ, তেল, ভিনেগার ও মসলা','আচার'],['রোদ','শুকনো ধান ও গম']],
+ ex:'উপকরণ বদলালে সংরক্ষণের নামও বদলে যায়।'},
+{id:'c43',t:'s4',type:'err',q:'চারটি কথার একটিতে ভুল আছে। কোনটি?',
+ l:['খাদ্য সংরক্ষণ করলে অপচয় রোধ হয়।',
+    'সংরক্ষণ করা খাদ্য বিদেশে রপ্তানি করা যায়।',
+    'সংরক্ষণ করলে খাদ্যের গুণাগুণ নষ্ট হয়ে যায়।',
+    'সংরক্ষণের ফলে সারাবছর খাদ্য পাওয়া যায়।'],
+ bad:2,
+ ex:'সংরক্ষণের উদ্দেশ্যই তো গুণাগুণ অক্ষুণ্ন রাখা।'}
+];
+const FIN=[
+{id:'f1',q:'খাদ্য সংরক্ষণের গুরুত্ব কোনটি?',
+ o:[['সারা দেশে খাদ্য সরবরাহ করা যায়'],
+    ['খাবারের দাম এমনিতেই কমে যায়','দামের কথা বই বলেনি।'],
+    ['খাবার রান্না করা সহজ হয়','রান্নার কথা এখানে নয়।'],
+    ['খাবারে অণুজীবের সংখ্যা বেড়ে যায়','উলটো, অণুজীব জন্মাতেই পারে না।']],
+ ex:'অপচয় রোধ, সারাবছর প্রাপ্তি আর বিদেশে রপ্তানিও এর মধ্যে পড়ে।'},
+{id:'f2',type:'blank',q:'লবণ মিশিয়ে খাদ্য সংরক্ষণের পদ্ধতিকে ___ বলে।',
+ bank:['কিউরিং','শুকানো','হিমায়ন','রপ্তানি'],
+ ex:'লোনা ইলিশ এই পদ্ধতিরই ফল।'},
+{id:'f3',type:'match',q:'খাদ্য আর তার সংরক্ষণ পদ্ধতি মেলাও।',
+ pairs:[['ধান ও গম','রোদে শুকিয়ে'],['আলু ও গাজর','হিমাগারে ঠান্ডায়'],['ইলিশ মাছ','লবণ মিশিয়ে'],['আম ও জলপাই','আচার করে']],
+ ex:'একেক খাবারের জন্য একেক উপায়।'},
+{id:'f4',type:'open',q:'(সংক্ষিপ্ত) খাদ্য সংরক্ষণের গুরুত্ব ব্যাখ্যা করো।',
+ model:'সংরক্ষণ করলে খাদ্যে অণুজীব জন্মাতে পারে না, তাই খাদ্য নষ্ট হয় না আর অপচয়ও রোধ হয়। সংরক্ষণ করা খাদ্য সারা দেশে সরবরাহ করা যায়, এমনকি বিদেশে রপ্তানিও করা যায়। এর ফলে একটি মৌসুমের খাবার সারাবছর পাওয়া যায়, যেমন শীতকালের আলু হিমাগারে রাখা হয় বলে সারাবছর আলু মেলে। সেইসাথে খাদ্যের স্বাদ ও গুণাগুণও অক্ষুণ্ন থাকে।',
+ pts:['অণুজীব জন্মাতে না পারার কথা লিখেছি','অপচয় রোধ বা সরবরাহের কথা লিখেছি','সারাবছর খাদ্য পাওয়ার কথা লিখেছি']}
+];
+const CQ=[
+{id:'q1',type:'open',q:'ওই ঘরের চারটি জিনিস, মানে ভুট্টা, ডাল, মাছ আর কাঁচা আম, কোনটা কীভাবে সংরক্ষণ করতে বলবে? প্রতিটির কারণও লেখো।',
+ model:'ভুট্টা আর ডাল রোদে ভালোভাবে শুকিয়ে নিতে বলব। শুকিয়ে গেলে ভিতরের পানি বেরিয়ে যায়, তখন জীবাণু জন্মাতে পারে না। শুকানোর পর সাধারণ তাপমাত্রায় ঠান্ডা করে শুকনো বায়ুরোধী পাত্রে ভরে মুখটা কাপড় বা মাটি দিয়ে বন্ধ করে দিতে হবে। মাছ লবণ মিশিয়ে সংরক্ষণ করতে বলব, এই পদ্ধতির নাম কিউরিং। লোনা ইলিশ এভাবেই তৈরি হয়। ফ্রিজ বা হিমাগারে রাখলেও চলে, কারণ ঠান্ডায় অণুজীব নিষ্ক্রিয় হয়ে পড়ে। কাঁচা আমে লবণ, সরিষার তেল, ভিনেগার আর মসলা মিশিয়ে আচার বানাতে বলব। চাইলে চিনি মিশিয়ে জ্যাম বা জেলিও করা যায়।',
+ pts:['ভুট্টা আর ডাল শুকিয়ে রাখার কথা লিখেছি','মাছের জন্য লবণ বা ঠান্ডার কথা লিখেছি','কাঁচা আমের আচারের কথা লিখেছি','প্রতিটির পিছনে কারণ লিখেছি']},
+{id:'q2',type:'open',q:'বিদ্যুৎ সেখানে দিনে মাত্র কয়েক ঘণ্টা থাকে। এই অবস্থায় ফ্রিজের উপর ভরসা করা যায় কি? না গেলে কী করবে, আর সংরক্ষণ করতে পারলে ওই ঘরের কী কী উপকার হবে, লেখো।',
+ model:'ফ্রিজের উপর পুরো ভরসা করা যায় না। ঠান্ডায় সংরক্ষণের জন্য তাপমাত্রা ৪ ডিগ্রি সে. থেকে -১৮ ডিগ্রি সে.-এর মধ্যে ধরে রাখতে হয়, কিন্তু বিদ্যুৎ চলে গেলে সেই ঠান্ডা থাকে না। তখন অণুজীব আবার কাজ শুরু করে দেয়। তাই বিদ্যুৎ লাগে না এমন উপায়গুলোই ভরসা। ভুট্টা আর ডাল রোদে শুকিয়ে বায়ুরোধী পাত্রে রাখা যায়, মাছে লবণ মিশিয়ে কিউরিং করা যায়, আর কাঁচা আমের আচার বানানো যায়। সংরক্ষণ করতে পারলে ঘরের খাবারের অপচয় রোধ হবে, একটা মৌসুমের ফসল সারাবছর খাওয়া যাবে, আর বাড়তি অংশ হাটে বিক্রিও করা যাবে।',
+ pts:['বিদ্যুৎ না থাকলে ঠান্ডা ধরে রাখা যায় না, এটা লিখেছি','বিদ্যুৎ ছাড়া চলে এমন উপায়ের নাম লিখেছি','অপচয় রোধের কথা লিখেছি','সারাবছর খাবার পাওয়ার কথা লিখেছি']}
+];
+const ALL=[...CP1,...CP2,...CP3,...CP4,...FIN,...CQ];
+const IT={};ALL.forEach(q=>IT[q.id]=q);
+
+/* ================= progress & gating ================= */
+const NAMES=['অনুমান','অংশ ১','অংশ ২','অংশ ৩','অংশ ৪','চূড়ান্ত','রিভিউ'];
+$('#steps').innerHTML=NAMES.map(()=>'<i></i>').join('');
+function paint(){
+  [...$('#steps').children].forEach((el,i)=>el.className=i<S.step?'on':i===S.step?'now':'');
+  $('#barTxt').textContent=bn(Math.min(S.step+1,7))+'/৭ · '+NAMES[Math.min(S.step,6)];
+  for(let i=0;i<=6;i++)document.getElementById('s'+i).classList.toggle('locked',i>S.step);
+}
+function advance(to,scroll){
+  if(S.step<to){S.step=to;save();paint();
+    if(scroll){const el=document.getElementById('s'+to);setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),350)}}
+}
+paint();
+
+/* ================= pretest ================= */
+(function(){
+  const el=$('#pre');let fired=false;
+  el.innerHTML=PRE.map((q,i)=>`<div class="q" data-id="${q.id}"><p class="qs"><b>${bn(i+1)}.</b> ${q.q}</p><div class="opts">${shuf(q.o.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op${S.pre[q.id]===o.k?' sel':''}" data-k="${o.k}">${o.t}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+  el.onclick=ev=>{const op=ev.target.closest('.op');if(!op)return;const c=op.closest('.q');
+    c.querySelectorAll('.op').forEach(b=>b.classList.remove('sel'));op.classList.add('sel');S.pre[c.dataset.id]=+op.dataset.k;save();
+    const f=c.querySelector('.fb');f.className='fb neu';f.textContent='অনুমান জমা হয়েছে। চাইলে বদলাতে পারো।';
+    if(!fired&&PRE.every(p=>S.pre[p.id]!==undefined)){fired=true;advance(1,true)}};
+})();
+/* ================= assessment engine ================= */
+const CONF=[['sure','নিশ্চিত'],['mid','মোটামুটি'],['guess','আন্দাজে']];
+const confH=()=>`<div class="conf">তুমি কতটা নিশ্চিত? ${CONF.map(c=>`<button class="cf" data-c="${c[0]}">${c[1]}</button>`).join('')}</div><button class="btn sub" disabled>জমা দাও</button>`;
+const opsH=(arr,cls)=>shuf(arr.map((o,k)=>({t:o[0],k}))).map(o=>`<button class="op ${cls}" data-k="${o.k}">${o.t}</button>`).join('');
+function cardH(it,i,start){
+  const T=it.type||'mcq',n=it.lab||bn(i+start)+'.';
+  let h=`<div class="q" data-id="${it.id}" data-type="${T}"><p class="qs"><b>${n}</b> `;
+  if(T==='mcq')h+=`${it.q}</p><div class="opts">${opsH(it.o,'mo')}</div>${confH()}`;
+  else if(T==='tf')h+=`<span class="tag tf">সত্য/মিথ্যা</span> "${it.s}"</p><div class="tfrow"><button class="op tfv" data-v="1">সত্য</button><button class="op tfv" data-v="0">মিথ্যা</button></div><div class="t2"><p class="lbl">কেন? সবচেয়ে ভালো কারণটি বাছো:</p><div class="opts">${opsH(it.r,'rs')}</div></div>${confH()}`;
+  else if(T==='num')h+=`<span class="tag nm">গণিত</span> ${it.q}</p><div class="row"><input class="ni" inputmode="decimal" autocomplete="off" aria-label="উত্তর"><span>${it.u||''}</span><button class="btn nsub">যাচাই করো</button></div>`;
+  else if(T==='open')h+=`<span class="tag op">ভেবে লেখো</span> ${it.q}</p><textarea class="ot" placeholder="নিজের ভাষায় লেখো…"></textarea><div class="row" style="margin-top:6px"><button class="btn osub">জমা দাও ও মিলিয়ে দেখো</button></div>`;
+  else if(T==='err')h+=`<span class="tag er">ভুল ধরো</span> ${it.q}</p><div class="opts">${it.l.map((t,k)=>`<button class="op el" data-k="${k}">${bn(k+1)}) ${t}</button>`).join('')}</div>`;
+  else if(T==='blank')h+=`<span class="tag bl">শূন্যস্থান</span> ${it.q.replace('___','<span class="slot">\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0</span>')}</p><div class="bank">${shuf(it.bank.map((w,k)=>({w,k}))).map(x=>`<button class="op bw" data-k="${x.k}">${x.w}</button>`).join('')}</div>`;
+  else if(T==='match')h+=`<span class="tag mt">মিল করো</span> ${it.q}</p><p class="mhint">বাঁ পাশের একটা চাপো, তারপর ডান পাশের মিলটা চাপো।</p><div class="mt2"><div class="mcol">${it.pairs.map((p,k)=>`<button class="op ml" data-k="${k}">${p[0]}</button>`).join('')}</div><div class="mcol">${(()=>{let r,n=0;do{r=shuf(it.pairs.map((p,k)=>({t:p[1],k})))}while(++n<20&&r.every((x,i)=>x.k===i));return r})().map(x=>`<button class="op mr" data-k="${x.k}">${x.t}</button>`).join('')}</div></div>`;
+  else if(T==='fill')h+=`<span class="tag fl">ফ্লোচার্ট পূরণ</span> ${it.q}</p><div class="fflow">${it.rows.map((r,k)=>`<div class="frow"><div class="fn">${r[0]}</div><span class="far">→</span><select class="fs" data-k="${k}" aria-label="সিদ্ধান্ত বাছো"><option value="">বেছে নাও</option>${shuf(r[1].map((o,j)=>({o,j}))).map(x=>`<option value="${x.j}">${x.o}</option>`).join('')}</select></div>`).join('')}</div><button class="btn fsub">যাচাই করো</button>`;
+  return h+`<div class="fb"></div></div>`;
+}
+const parseNum=s=>{s=String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[,\s%]/g,'').replace(/^\+/,'').replace(/[−–]/g,'-');return s===''?NaN:Number(s)};
+function block(el,items,mode,onDone,start){
+  start=start||1;let fired=false;
+  el.innerHTML=items.map((it,i)=>cardH(it,i,start)).join('');
+  const results=()=>[...el.querySelectorAll('.q')].map(c=>({id:c.dataset.id,type:c.dataset.type,ok:c.dataset.ok===''?null:c.dataset.ok==='1',c:c.dataset.conf}));
+  const check=()=>{if(fired)return;if([...el.querySelectorAll('.q')].every(c=>c.dataset.done)){fired=true;onDone&&onDone(results())}};
+  const finish=(c,ok)=>{c.dataset.done=1;c.dataset.ok=ok===null?'':(ok?'1':'0');c.querySelectorAll('.op,.cf,.sub,.nsub,.osub,.fsub,.ni,.ot,.fs').forEach(x=>x.disabled=true);const s=c.querySelector('.sub');if(s)s.classList.add('hide');check()};
+  const rec=(c,it,ok)=>{c.dataset.conf=(c.querySelector('.cf.sel')||{dataset:{}}).dataset.c||'mid';const cf=c.querySelector('.conf');if(cf)cf.classList.add('hide');if(mode!=='rev'){S.res[it.id]={ok,c:c.dataset.conf};save()}};
+  const sureNote=c=>c.dataset.conf==='sure'?'<br><i>তুমি নিশ্চিত ছিলে, তবু ভুল। এটা একটা ভুল ধারণা হতে পারে। মন দিয়ে ব্যাখ্যাটা পড়ো।</i>':'';
+  const ready=c=>{const s=c.querySelector('.sub');if(!s)return;const T=c.dataset.type;const pick=T==='mcq'?c.querySelector('.mo.sel'):(c.querySelector('.tfv.sel')&&c.querySelector('.rs.sel'));s.disabled=!(pick&&(c.dataset.tries||c.querySelector('.cf.sel')))};
+  el.onclick=ev=>{
+    if(ev.target.closest('.t[data-g]'))return;
+    const c=ev.target.closest('.q');if(!c||c.dataset.done)return;
+    const it=IT[c.dataset.id],T=c.dataset.type,tg=ev.target,fb=c.querySelector('.fb');
+    if(T==='mcq'||T==='tf'){
+      const op=tg.closest('.op'),cf=tg.closest('.cf'),sb=tg.closest('.sub');
+      if(op&&!op.disabled){const grp=op.classList.contains('tfv')?'.tfv':op.classList.contains('rs')?'.rs':'.mo';c.querySelectorAll(grp).forEach(b=>b.classList.remove('sel'));op.classList.add('sel');ready(c)}
+      else if(cf){c.querySelectorAll('.cf').forEach(b=>b.classList.remove('sel'));cf.classList.add('sel');ready(c)}
+      else if(sb&&!sb.disabled){
+        if(T==='mcq'){
+          const sel=c.querySelector('.mo.sel'),k=+sel.dataset.k,ok=k===0,first=!c.dataset.tries;
+          if(first){c.dataset.first=ok?'1':'0';rec(c,it,ok)}
+          c.dataset.tries=(+c.dataset.tries||0)+1;
+          if(ok){sel.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> '+it.ex+(first&&c.dataset.conf==='guess'?'<br><i>আন্দাজে ঠিক হয়েছে। ব্যাখ্যাটা আরেকবার পড়ে নাও।</i>':'')}
+          else if(c.dataset.tries==1){sel.classList.add('bad');sel.disabled=true;sel.classList.remove('sel');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> '+(it.o[k][1]||'')+sureNote(c)+'<br>আরেকবার চেষ্টা করো।';sb.disabled=true;return}
+          else{sel.classList.add('bad');c.querySelector('.mo[data-k="0"]').classList.add('ok');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি।</b> '+(it.o[k][1]||'')+'<br><b>সঠিক উত্তর:</b> '+it.o[0][0]+'। '+it.ex}
+          finish(c,c.dataset.first==='1');
+        }else{
+          const tv=c.querySelector('.tfv.sel'),rs=c.querySelector('.rs.sel'),v=tv.dataset.v==='1',k=+rs.dataset.k,okT=v===it.v,okR=k===0,ok=okT&&okR;
+          rec(c,it,ok);
+          tv.classList.add(okT?'ok':'bad');c.querySelector(`.tfv[data-v="${it.v?1:0}"]`).classList.add('ok');rs.classList.add(okR?'ok':'bad');c.querySelector('.rs[data-k="0"]').classList.add('ok');
+          const vt=it.v?'সত্য':'মিথ্যা';
+          if(ok){fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b> বাক্যটি '+vt+', আর কারণটিও ঠিক বেছেছ। '+it.ex}
+          else{fb.className='fb bad';fb.innerHTML=(okT?'<b>সত্য/মিথ্যা ঠিক বলেছ, কিন্তু কারণটা ঠিক হয়নি।</b> '+(it.r[k][1]||''):'<b>বাক্যটি আসলে '+vt+'।</b> '+(okR?'কারণটা ঠিক বেছেছ, কিন্তু সিদ্ধান্ত উল্টো দিয়েছ। কারণটা আবার পড়ে মিলিয়ে দেখো।':(it.r[k][1]||'')))+sureNote(c)+'<br><b>সঠিক কারণ:</b> '+it.r[0][0]+'। '+it.ex}
+          finish(c,ok);
+        }
+      }
+    }
+    else if(T==='num'&&tg.closest('.nsub'))subNum(c,it);
+    else if(T==='open'&&tg.closest('.osub')){
+      const txt=c.querySelector('.ot').value.trim();
+      if(txt.length<15){fb.className='fb neu';fb.textContent='আগে নিজে অন্তত এক-দুই বাক্য লেখো। লেখার চেষ্টাটাই আসল শেখা।';return}
+      fb.className='fb neu';fb.innerHTML='<b>নমুনা উত্তর:</b> '+it.model+'<div class="chk" style="margin-top:8px"><b>তোমার উত্তরে কি এগুলো আছে? সৎভাবে টিক দাও:</b>'+it.pts.map(p=>`<label><input type="checkbox">${p}</label>`).join('')+'</div>';
+      finish(c,null);
+    }
+    else if(T==='err'&&tg.closest('.el')){
+      const b=tg.closest('.el'),k=+b.dataset.k,ok=k===it.bad;
+      b.classList.add(ok?'ok':'bad');c.querySelector(`.el[data-k="${it.bad}"]`).classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>ঠিক ধরেছ!</b> ':'<b>এই লাইনটা ঠিক আছে। ভুল আছে '+bn(it.bad+1)+' নম্বর লাইনে।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='blank'&&tg.closest('.bw')){
+      const b=tg.closest('.bw'),k=+b.dataset.k,ok=k===0,sl=c.querySelector('.slot');
+      sl.textContent=it.bank[k];sl.classList.add(ok?'ok':'bad');
+      b.classList.add(ok?'ok':'bad');
+      if(!ok)c.querySelector('.bw[data-k="0"]').classList.add('ok');
+      fb.className='fb '+(ok?'ok':'bad');
+      fb.innerHTML=(ok?'<b>ঠিক!</b> ':'<b>হয়নি। সঠিক শব্দ: </b>'+it.bank[0]+'। ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+    else if(T==='match'&&(tg.closest('.ml')||tg.closest('.mr'))){
+      const b=tg.closest('.op');if(b.disabled||b.classList.contains('ok'))return;
+      if(b.classList.contains('ml')){c.querySelectorAll('.ml').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');return}
+      const L=c.querySelector('.ml.sel');
+      if(!L){fb.className='fb neu';fb.textContent='আগে বাঁ পাশের একটা চাপো।';return}
+      const ok=L.dataset.k===b.dataset.k;
+      if(ok){L.classList.remove('sel');L.classList.add('ok');b.classList.add('ok');L.disabled=b.disabled=true;
+        const left=[...c.querySelectorAll('.ml')].filter(x=>!x.classList.contains('ok')).length;
+        if(left){fb.className='fb ok';fb.innerHTML='<b>মিলেছে!</b> আর '+bn(left)+'টা বাকি।';return}
+        const w=+c.dataset.wrong||0,good=w===0;
+        fb.className='fb '+(good?'ok':'neu');
+        fb.innerHTML=(good?'<b>সবগুলো মিলেছে, একবারেই!</b> ':'<b>সবগুলো মিলেছে।</b> ')+it.ex;
+        if(mode!=='rev'){S.res[it.id]={ok:good,c:'mid'};save()}
+        finish(c,good);
+      }else{
+        c.dataset.wrong=(+c.dataset.wrong||0)+1;
+        b.classList.add('bad');L.classList.remove('sel');
+        setTimeout(()=>b.classList.remove('bad'),600);
+        fb.className='fb bad';fb.innerHTML='<b>এই দুটো মেলে না।</b> আবার দেখো, ‘'+it.pairs[+L.dataset.k][0]+'’-র সাথে কোনটা যায়?';
+      }
+    }
+    else if(T==='fill'&&tg.closest('.fsub')){
+      const ss=[...c.querySelectorAll('.fs')];
+      if(ss.some(s=>s.value==='')){fb.className='fb neu';fb.textContent='আগে সবগুলো ঘর পূরণ করো।';return}
+      let ok=true;
+      ss.forEach(s=>{const r=s.value==='0';s.classList.add(r?'ok':'bad');if(!r){ok=false;s.closest('.frow').insertAdjacentHTML('beforeend',`<div class="fix">সঠিক: ${it.rows[+s.dataset.k][1][0]}</div>`)}});
+      fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>সবগুলো ঠিক!</b> ':'<b>কিছু ঘর ভুল হয়েছে। লাল ঘরের নিচে সঠিক উত্তর দেখো।</b> ')+it.ex;
+      if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}
+      finish(c,ok);
+    }
+  };
+  el.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target.classList.contains('ni')){const c=ev.target.closest('.q');if(!c.dataset.done)subNum(c,IT[c.dataset.id])}};
+  function subNum(c,it){
+    const inp=c.querySelector('.ni'),x=parseNum(inp.value),fb=c.querySelector('.fb');
+    if(isNaN(x)){fb.className='fb neu';fb.textContent='উত্তর হিসেবে একটা সংখ্যা লেখো (বাংলা বা ইংরেজি অঙ্ক, দুটোই চলবে)।';return}
+    const ok=Math.abs(x-it.a)<=(it.tol||Math.max(1e-6,Math.abs(it.a)*1e-4));
+    const first=!c.dataset.tries;c.dataset.tries=(+c.dataset.tries||0)+1;
+    if(first){c.dataset.first=ok?'1':'0';if(mode!=='rev'){S.res[it.id]={ok,c:'mid'};save()}}
+    if(ok){inp.classList.remove('bad');inp.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>ঠিক!</b><span class="sol">'+it.sol+'</span>';finish(c,c.dataset.first==='1')}
+    else if(c.dataset.tries==1){inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>হয়নি।</b> <b>সংকেত:</b> '+it.h+'<br>আবার হিসাব করে লেখো।'}
+    else{inp.classList.add('bad');fb.className='fb bad';fb.innerHTML='<b>এবারও হয়নি। ধাপে ধাপে সমাধান দেখো:</b><span class="sol">'+it.sol+'</span>';finish(c,false)}
+  }
+}
+/* ================= sorter ================= */
+function sorter(el,items,bins){
+  el.innerHTML=items.map((it,i)=>`<div class="it" data-i="${i}"><p>${it[0]}</p><div class="bins">${bins.map((b,j)=>`<button data-j="${j}">${b}</button>`).join('')}</div><div class="sf"></div></div>`).join('');
+  el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const it=b.closest('.it');if(it.dataset.done)return;
+    const x=items[+it.dataset.i],j=+b.dataset.j,f=it.querySelector('.sf');
+    if(j===x[1]){b.classList.add('ok');it.dataset.done=1;f.textContent='ঠিক। '+(x[2]||'')}
+    else{b.classList.add('bad');f.textContent='হয়নি। আবার ভাবো। '+(x[3]||'')}};
+}
+
+/* ================= পাঠের নিজস্ব অংশ ================= */
+
+/* ---- পাঠ ৪-এর নিজস্ব অংশ ---- */
+const say=(id,t)=>{const e=$('#'+id);if(e)e.innerHTML=t};
+
+/* অংশ ১ — খোলা বনাম সংরক্ষিত */
+(()=>{const nx=$('#rotNext');if(!nx)return;
+ const veg=$('#openVeg'),bugs=$('#openBugs'),lbl=$('#rotDay');
+ const COL=['#4E8C4A','#6E9243','#8A8C3C','#9C7F3A','#8A6A3C','#6B5B45'];
+ const M=['দুই ঝুড়িই এখন টাটকা। বোতাম চেপে দিন এগোও।',
+  'দিন ১। খোলা ঝুড়িতে কিছু জীবাণু বসেছে, চোখে পড়ার মতো কিছু হয়নি এখনো।',
+  'দিন ২। রং বদলাতে শুরু করেছে।',
+  'দিন ৩। পচন ধরে গেছে, গন্ধ বেরোচ্ছে।',
+  'দিন ৪। খোলা ঝুড়ির সবজি আর খাওয়ার মতো নেই।',
+  '<b>দিন ৫।</b> বাঁ দিকেরটা পুরো নষ্ট। ডান দিকের সংরক্ষিত ঝুড়ি আগের মতোই আছে, সেখানে জীবাণু ঢুকতেই পারেনি।'];
+ const P=[[50,84],[72,78],[98,80],[118,88],[60,112],[88,108],[112,114],[46,98],[130,100],[76,94],[104,94],[66,70],[94,66],[120,72],[56,120]];
+ let d=0;
+ const draw=()=>{lbl.textContent='দিন '+bn(d);
+  veg.querySelectorAll('circle').forEach(c=>c.setAttribute('fill',COL[d]));
+  const n=d*3;
+  bugs.innerHTML=P.slice(0,n).map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.6" fill="#5A3E2B" opacity=".75"/>').join('');
+  nx.disabled=d===5;say('rotSay',M[d])};
+ nx.onclick=()=>{if(d<5){d++;draw()}};
+ $('#rotReset').onclick=()=>{d=0;draw()};
+ draw();
+})();
+
+/* অংশ ২ — শুকিয়ে সংরক্ষণের চার ধাপ */
+(()=>{const row=$('#dryBtns');if(!row)return;
+ const bar=$('#dryBar'),num=$('#dryNum');
+ const OK=['রোদে শুকিয়ে পানিটুকু বের করে দেওয়া হলো। শুরুটা এখান থেকেই।',
+  'এবার সাধারণ তাপমাত্রায় ঠান্ডা হতে দেওয়া হলো। গরম থাকতেই পাত্রে ভরলে ভিতরে ভাপ জমত।',
+  'ঠান্ডা বীজ এখন শুকনো বায়ুরোধী পাত্রে ভরা হলো।',
+  '<b>চারটি ধাপই শেষ।</b> পাত্রের মুখ কাপড় বা মাটি দিয়ে বন্ধ। এবার বীজ অনেক দিন ভালো থাকবে।'];
+ const HINT=['আগে বীজ রোদে শুকিয়ে নিতে হবে।','শুকানোর পর ঠান্ডা হতে দিতে হবে।','ঠান্ডা হওয়ার পর পাত্রে ভরতে হবে।','সবার শেষে পাত্রের মুখ বন্ধ করা।'];
+ bar.style.transition='width .4s';
+ let k=0;
+ row.onclick=ev=>{const b=ev.target.closest('.pb');if(!b||b.disabled)return;
+  if(+b.dataset.s===k){b.classList.add('on');b.disabled=true;k++;
+   bar.style.width=(k/4*100)+'%';num.textContent=bn(k)+'/৪';
+   say('drySay','<b>ধাপ '+bn(k)+'।</b> '+OK[k-1])}
+  else say('drySay','এটা এখনো নয়। '+HINT[k])};
+})();
+
+/* অংশ ৩ — ঠান্ডা আর অণুজীব */
+(()=>{const r=$('#tmpRng');if(!r)return;
+ const bar=$('#tmpBar'),num=$('#tmpNum'),v=$('#tmpV'),dots=$('#bugDots');
+ const P=[];for(let i=0;i<12;i++)P.push([26+i*28,32+(i%3)*17]);
+ bar.style.transition='width .4s,background .4s';
+ const verdict=t=>t>=20?'ঘরের তাপমাত্রায় অণুজীব পুরোদমে কাজ করছে।'
+  :t>=10?'একটু ঠান্ডা হলো, তৎপরতা কমছে। তবু খাবার রেখে দেওয়ার মতো নয়।'
+  :t>4?'আরও নামাও। ৪ ডিগ্রিতে পৌঁছালে সংরক্ষণের সীমায় ঢোকা হবে।'
+  :t>-18?'ফ্রিজের ঠান্ডা। বই বলছে ৪ ডিগ্রি সে. থেকে -১৮ ডিগ্রি সে., এই সীমার মধ্যেই অণুজীব নিষ্ক্রিয় হয়ে পড়ে।'
+  :'<b>সবচেয়ে নিচের মাত্রা, -১৮ ডিগ্রি সে.।</b> অণুজীব এখানে একেবারেই নিষ্ক্রিয়। হিমাগারে এভাবেই আলু, গাজর, মটরশুঁটি আর মাছ রাখা হয়।';
+ const draw=()=>{const t=+r.value;
+  const a=t<=-18?0:t<4?Math.round((t+18)/22*18):Math.round(18+(t-4)/26*82);
+  v.textContent=bn(t)+'° সে.';
+  bar.style.width=a+'%';bar.style.background=a>60?'#B5362C':a>25?'#C9A227':'#2F7D46';
+  num.textContent=bn(a)+'%';
+  const n=Math.round(a/100*12);
+  dots.innerHTML=P.slice(0,n).map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="#5A3E2B" opacity=".7"/>').join('')
+   +(n===0?'<text x="180" y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#2F7D46">সব নিষ্ক্রিয়</text>':'');
+  say('tmpSay',verdict(t))};
+ r.oninput=draw;draw();
+})();
+
+/* অংশ ৪ — উপকরণ আর ধারণাচিত্র */
+(()=>{const row=$('#presBtns');if(!row)return;
+ const PR=[['লোনা ইলিশ','মাছে লবণ মিশিয়ে রাখা হলো। এই পদ্ধতির নাম কিউরিং, আর এভাবেই তৈরি হয় লোনা ইলিশ।'],
+  ['জ্যাম ও জেলি','ফলের সাথে চিনি মিশিয়ে তৈরি হলো জ্যাম আর জেলি। চিনিই এখানে সংরক্ষণের কাজ করছে।'],
+  ['আচার','আম বা জলপাইয়ে লবণ, সরিষার তেল, ভিনেগার আর মসলা মিশিয়ে তৈরি হলো আচার।']];
+ row.onclick=ev=>{const b=ev.target.closest('.pb');if(!b)return;const i=+b.dataset.p;
+  row.querySelectorAll('.pb').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  say('presSay','<b>'+PR[i][0]+'।</b> '+PR[i][1])};
+
+ const map=$('#whyMap');if(!map)return;
+ const W=['অণুজীব জন্মাতে পারে না, খাদ্য নষ্ট হয় না','খাদ্যের অপচয় রোধ হয়','সারাবছর সব খাবার পাওয়া যায়',
+  'সারা দেশে খাদ্য সরবরাহ করা যায়','বিদেশে রপ্তানি করা যায়','খাদ্যের গুণাগুণ অক্ষুণ্ন থাকে'];
+ map.onclick=ev=>{const b=ev.target.closest('.bx');if(!b)return;
+  const i=+b.dataset.w;b.textContent=W[i];b.classList.add('on');
+  const n=map.querySelectorAll('.bx.on').length;
+  say('whySay',n===6?'<b>ছয়টি ঘরই ভরল।</b> বইয়ের ধারণাচিত্র এখন পুরো। এই ছয়টি কারণেই খাদ্য সংরক্ষণ দরকার।'
+   :'ছয়টি ঘরের '+bn(n)+'টি ভরেছে।')};
+})();
+
+/* ---- যাচাই ১–৪ বসানো (এই চারটি লাইন মুছো না) ---- */
+block($('#cp1'),CP1,'cp',()=>advance(2,true));
+block($('#cp2'),CP2,'cp',()=>advance(3,true));
+block($('#cp3'),CP3,'cp',()=>advance(4,true));
+block($('#cp4'),CP4,'cp',()=>advance(5,true));
+
+
+const IDEAS=[
+ "জীবাণুর সংক্রমণ ও পচন রোধ করে স্বাদ ও গুণাগুণ অক্ষুণ্ন রাখার পদ্ধতিই খাদ্য সংরক্ষণ",
+ "ধান, গম, ডাল আর বীজ রোদে শুকিয়ে সংরক্ষণ করা হয়",
+ "শুকানোর চার ধাপ: শুকানো, ঠান্ডা করা, বায়ুরোধী পাত্রে ভরা, মুখ বন্ধ করা",
+ "৪ ডিগ্রি সে. থেকে -১৮ ডিগ্রি সে. তাপমাত্রায় অণুজীব নিষ্ক্রিয় হয়ে পড়ে",
+ "হিমাগারে আলু, গাজর, মটরশুঁটি আর মাছ সংরক্ষণ করা হয়",
+ "লবণ মিশিয়ে সংরক্ষণের নাম কিউরিং, এভাবে তৈরি হয় লোনা ইলিশ",
+ "লবণ, সরিষার তেল, ভিনেগার আর মসলায় তৈরি হয় আচার",
+ "চিনি মিশিয়ে তৈরি হয় জ্যাম আর জেলি",
+ "সংরক্ষণে অপচয় রোধ হয়, সারাবছর খাবার মেলে, সারা দেশে সরবরাহ আর বিদেশে রপ্তানি করা যায়"
+];
+const FC=[
+ ["খাদ্য সংরক্ষণ কাকে বলে?","জীবাণুর সংক্রমণ ও পচন রোধ করে খাদ্যের স্বাদ ও গুণাগুণ অক্ষুণ্ন রাখার পদ্ধতি।"],
+ ["ধান আর গম কীভাবে রাখা হয়?","রোদে শুকিয়ে।"],
+ ["শুকানোর পর দ্বিতীয় ধাপ কী?","সাধারণ তাপমাত্রায় ঠান্ডা করা।"],
+ ["শুকনো বীজ কোন পাত্রে রাখতে হয়?","শুকনো বায়ুরোধী পাত্রে, মুখ কাপড় বা মাটি দিয়ে বন্ধ করে।"],
+ ["ঠান্ডায় সংরক্ষণের তাপমাত্রা কত?","৪ ডিগ্রি সে. থেকে -১৮ ডিগ্রি সে.।"],
+ ["ঠান্ডায় অণুজীবের কী হয়?","নিষ্ক্রিয় হয়ে পড়ে।"],
+ ["হিমাগারে কী কী রাখা হয়?","আলু, গাজর, মটরশুঁটি আর মাছ।"],
+ ["কিউরিং কাকে বলে?","লবণ মিশিয়ে খাদ্য সংরক্ষণ করাকে। যেমন লোনা ইলিশ।"],
+ ["আচারে কী কী মেশানো হয়?","লবণ, সরিষার তেল, ভিনেগার আর মসলা।"],
+ ["জ্যাম-জেলি কীসে তৈরি হয়?","ফলের সাথে চিনি মিশিয়ে।"],
+ ["সংরক্ষণের গুরুত্ব কী কী?","অপচয় রোধ, সারাবছর প্রাপ্তি, সারা দেশে সরবরাহ, বিদেশে রপ্তানি, গুণাগুণ অক্ষুণ্ন।"]
+];
+/* ================= section 5: free recall + final ================= */
+$('#frList').insertAdjacentHTML('beforeend',IDEAS.map(t=>`<label><input type="checkbox">${t}</label>`).join(''));
+const frCount=()=>{const n=$('#frList').querySelectorAll('input:checked').length;$('#frCount').textContent='তুমি '+bn(IDEAS.length)+'টি মূল কথার মধ্যে '+bn(n)+'টি মনে করে লিখতে পেরেছ।'+(n<Math.ceil(IDEAS.length/2)?' যেগুলো বাদ পড়েছে, প্রশ্নের উত্তর দেওয়ার সময় সেগুলোয় বিশেষ নজর দাও।':'')};
+$('#frList').onchange=frCount;
+$('#frBtn').onclick=()=>{$('#frOut').classList.remove('hide');frCount();if($('#finWrap').classList.contains('hide')){$('#finWrap').classList.remove('hide');startFinal()}};
+
+let finR=null,cqR=null,finDone=false;
+function startFinal(){
+  finR=cqR=null;finDone=false;$('#finRes').innerHTML='';
+  block($('#fin'),shuf(FIN),'fin',r=>{finR=r;finCheck()},1);
+  block($('#cq'),CQ,'fin',r=>{cqR=r;finCheck()});
+}
+const TYPEN={mcq:'বহুনির্বাচনি',tf:'সত্য/মিথ্যা (কারণসহ)',num:'গণিত',blank:'শূন্যস্থান পূরণ',match:'মিলকরণ',err:'ভুল ধরা',fill:'ছক পূরণ'};
+function finCheck(){
+  if(!finR||!cqR||finDone)return;finDone=true;
+  const auto=[...finR,...cqR].filter(r=>r.ok!==null);
+  const tot=auto.length,sc=auto.filter(r=>r.ok).length,need=Math.ceil(tot*0.8);
+  const d=today();S.fin.push({d,sc,tot});if(!S.done)S.done=d;save();
+  const by={};auto.forEach(r=>{const k=r.type in TYPEN?r.type:'mcq';by[k]=by[k]||[0,0];by[k][1]++;if(r.ok)by[k][0]++});
+  const miss=[...new Set(auto.filter(r=>!r.ok).map(r=>IT[r.id].t))].sort();
+  const sureWrong=Object.entries(S.res).filter(([id,v])=>v.c==='sure'&&!v.ok&&IT[id]).map(([id])=>IT[id].q||IT[id].s);
+  const preRows=PRE.map(p=>{const k=S.pre[p.id];return `<div><b>${p.q}</b><br>শুরুতে তোমার অনুমান: ${k===undefined?'দাওনি':p.o[k][0]} ${k===0?'✔':'✘'}<br>সঠিক উত্তর: ${p.o[0][0]}</div>`}).join('');
+  $('#finRes').innerHTML=`<div class="res">
+    <div class="lbl">তোমার ফল (প্রথম চেষ্টায়, নম্বর পাওয়া প্রশ্নগুলো)</div>
+    <div class="score">${bn(sc)}/${bn(tot)}</div>
+    <div class="brk">${Object.entries(by).map(([k,v])=>`<div><b>${bn(v[0])}/${bn(v[1])}</b>${TYPEN[k]}</div>`).join('')}</div>
+    <p>${sc>=need?'<b>অভিনন্দন! এই পাঠে তুমি দক্ষ।</b> এবার নিচের "মনে রাখো" অংশে যাও, আর রিভিউয়ের দিনগুলো মনে রেখো।':'<b>এখনও পুরোপুরি পাকা হয়নি।</b> দক্ষ হতে লাগবে অন্তত '+bn(need)+'টি। নিচের অংশগুলো আরেকবার পড়ে আবার চেষ্টা করো।'}</p>
+    <p class="cpnote">"ভেবে লেখো" প্রশ্নগুলোর নম্বর তুমি নিজে নমুনা উত্তরের সাথে মিলিয়ে দিয়েছ — খাতায় লিখে শিক্ষককে দেখালে আরও ভালো।</p>
+    ${miss.length?`<h3>আরেকবার পড়ো</h3><ul>${miss.map(t=>`<li><a href="#${t}">${SEC[t]}</a></li>`).join('')}</ul>`:''}
+    ${sureWrong.length?`<h3>যেগুলোতে নিশ্চিত ছিলে, তবু ভুল হয়েছে</h3><p class="cpnote">এগুলোই সবচেয়ে জেদি ভুল ধারণা। প্রতিটির সঠিক উত্তর খাতায় নিজের ভাষায় লিখে রাখো।</p><ul>${sureWrong.map(q=>`<li>${q}</li>`).join('')}</ul>`:''}
+    <h3>শুরুর অনুমান বনাম এখন</h3><div class="pv">${preRows}</div>
+    <p class="cpnote">${S.fin.length>1?'এ পর্যন্ত '+bn(S.fin.length)+' বার দিয়েছ · ':''}তারিখ: ${fmtD(d)}। এই ফলাফলের স্ক্রিনশট শিক্ষককে দেখাও।</p>
+    <div class="row"><button class="btn alt" id="finAgain">আবার চূড়ান্ত যাচাই দাও</button></div></div>`;
+  $('#finAgain').onclick=()=>{startFinal();$('#finWrap').scrollIntoView({behavior:'smooth'})};
+  advance(6,false);sched();
+}
+
+/* ================= section 6 ================= */
+$('#sumList').innerHTML=IDEAS.map(t=>`<li>${t}</li>`).join('');
+let deck=shuf(FC.map((c,i)=>i)),flip=false;
+function fcShow(){const c=$('#fc');if(!deck.length){c.className='fc';c.textContent='সব কার্ড পেরেছ! আবার খেলতে চাপো।';$('#fcLeft').textContent='';return}
+  const x=FC[deck[0]];c.className='fc'+(flip?' back':'');c.textContent=flip?x[1]:x[0];$('#fcLeft').textContent='বাকি কার্ড: '+bn(deck.length)}
+$('#fc').onclick=()=>{if(!deck.length){deck=shuf(FC.map((c,i)=>i));flip=false}else flip=!flip;fcShow()};
+$('#fcYes').onclick=()=>{if(deck.length){deck.shift();flip=false;fcShow()}};
+$('#fcNo').onclick=()=>{if(deck.length){deck.push(deck.shift());flip=false;fcShow()}};
+fcShow();
+function sched(){
+  if(!S.done){$('#sched').innerHTML='';return}
+  const td=today();
+  $('#sched').innerHTML=[[1,'১ দিন পর'],[7,'৭ দিন পর'],[21,'২১ দিন পর']].map(([n,l])=>{const d=addD(S.done,n);const done=S.rev.some(r=>r.d>=d);const due=!done&&d<=td;
+    return `<div class="${done?'done':due?'due':''}"><b>${l}</b>${fmtD(d)}<br>${done?'সম্পন্ন ✔':due?'আজই দাও':'আসছে'}</div>`}).join('');
+}
+const POOL=ALL.filter(q=>!q.cq&&['mcq','tf','num',undefined].includes(q.type));
+$('#revBtn').onclick=()=>{
+  $('#revRes').innerHTML='';
+  const pick=[...shuf(POOL.filter(q=>!q.type)).slice(0,2),...shuf(POOL.filter(q=>q.type==='tf')).slice(0,2),...shuf(POOL.filter(q=>q.type==='num')).slice(0,2)];
+  const n=pick.length;
+  block($('#rev'),shuf(pick),'rev',r=>{const sc=r.filter(x=>x.ok).length;S.rev.push({d:today(),sc});save();sched();
+    $('#revRes').innerHTML=`<div class="res"><div class="lbl">রিভিউ ফল</div><div class="score">${bn(sc)}/${bn(n)}</div><p>${sc>=n-1?'ভালো মনে আছে!':'যেগুলো ভুল হয়েছে, সেই অংশ আরেকবার পড়ে নাও।'} প্রতিবার রিভিউতে প্রশ্নগুলো আলাদা আসবে।</p></div>`});
+  $('#rev').scrollIntoView({behavior:'smooth',block:'start'});
+};
+sched();
+if(S.step>=6&&S.done){$('#frOut').classList.remove('hide');$('#finWrap').classList.remove('hide');startFinal()}
+}
+</script>
+
+<script>
+/* Montola: iframe-এ বসলে নিজের উচ্চতা বাইরে জানায়।
+   body মাপি, documentElement নয় — documentElement কখনো iframe-এর
+   নিজের উচ্চতার চেয়ে ছোট হয় না, তাই পাঠ ছোট হলেও কমত না। */
+(function(){
+  if(window.parent===window)return;
+  function tell(){
+    var b=document.body,cs=getComputedStyle(b);
+    var h=b.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);
+    parent.postMessage({montolaLessonHeight:Math.ceil(h)},'*');
+  }
+  new ResizeObserver(tell).observe(document.body);
+  addEventListener('load',tell);
+  tell();
+})();
+</script>
+</body>
+</html>
